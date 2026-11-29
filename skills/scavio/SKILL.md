@@ -145,7 +145,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Michaels | [michaels-craft-prices-api](references/michaels-craft-prices-api.md) | 11 | 2; category or deals with a /shop/ link or path 4 |
 | Micro Center | [micro-center-api](references/micro-center-api.md) | 3 | 2; stores 1 |
 | Mouser Electronics | [mouser-api](references/mouser-api.md) | 4 | 2 |
-| MSC Industrial Supply | [msc-industrial-api](references/msc-industrial-api.md) | 5 | 1 |
+| MSC Industrial Supply | [msc-industrial-api](references/msc-industrial-api.md) | 5 | 5 |
 | Natura | [natura-api](references/natura-api.md) | 7 | 1 |
 | Nellis Auction | [nellis-auction-api](references/nellis-auction-api.md) | 4 | 1 |
 | Netshoes | [netshoes-api](references/netshoes-api.md) | 11 | 1 |
