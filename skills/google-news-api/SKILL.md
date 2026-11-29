@@ -65,7 +65,8 @@ Every request costs 1 credit.
 1. **Keyword search:** pass `query`. Add `so: 1` to sort by date instead of relevance.
 2. **Localize:** set `gl` (country) and `hl` (language) for regional editions.
 3. **Browse structured feeds:** pass a `topic_token`, `section_token`, `story_token`, `publication_token`, or `kgmid` (returned in prior responses) to drill into a topic, section, full-coverage story, or publisher.
-4. Read `news_results[]` for headlines, sources, dates, and links.
+4. Read `news_results[]` for headlines, sources, dates, and links. Some items are **clusters**: they carry a `title` and a `stories[]` array (each story has its own `title`, `link`, `source`, `date`) instead of a `link`. Flatten them before listing headlines.
+5. `menu_links[]` (the News sections) and `related_topics[]` carry `topic_token`s you can pass back to browse that topic.
 
 ## Parameters
 
@@ -98,30 +99,69 @@ response = requests.post(
 )
 data = response.json()
 for n in data["news_results"]:
-    print(n.get("date"), n.get("source", {}).get("name"), n.get("title"))
-    print(" ", n.get("link"))
+    # A cluster has stories[] instead of a link of its own
+    for story in n.get("stories", [n]):
+        print(story.get("date"), story.get("source", {}).get("name"), story.get("title"))
+        print(" ", story.get("link"))
 ```
 
 ## Response
 
+Trimmed live capture of `{"query": "Nvidia", "gl": "us", "hl": "en", "so": 1}`, which returned 99 items, 3 of them clusters. `search_parameters` echoes `so` as the string `"1"`.
+
 ```json
 {
+  "search_parameters": {
+    "engine": "google_news",
+    "q": "Nvidia",
+    "google_domain": "google.com",
+    "hl": "en",
+    "gl": "us",
+    "so": "1"
+  },
   "news_results": [
     {
       "position": 1,
-      "title": "Headline text",
-      "source": { "name": "Example Times" },
-      "link": "https://example.com/article",
-      "date": "2 hours ago",
-      "thumbnail": "https://..."
+      "title": "News about Nvidia • Stock",
+      "stories": [
+        {
+          "position": 1,
+          "title": "Stocks snap from a $6 trillion washout to a $3.5 trillion surge as Nvidia, Micron, and SpaceX bounce back",
+          "link": "https://finance.yahoo.com/markets/article/stocks-snap-from-a-6-trillion-washout-to-a-3-trillion-surge-as-nvidia-micron-and-spacex-bounce-back-151218930.html",
+          "source": { "name": "Yahoo Finance", "title": "Yahoo Finance", "authors": ["Jared Blikre"] },
+          "date": "1 day ago",
+          "iso_date": "2026-11-27T18:32:22Z",
+          "topic_token": "CAAqKAgKIiJDQkFTRXdvTkwyY3ZNVEZuWW1wM2JtSnNYeElDWlc0b0FBUAE",
+          "publication_token": "CAAqLQgKIidDQklTRndnTWFoTUtFV1pwYm1GdVkyVXVlV0ZvYjI4dVkyOXRLQUFQAQ"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "title": "5 lightning-quick cartoons about Nvidia reinstating Jensen Huang",
+      "link": "https://theweek.com/cartoons/5-lightning-quick-cartoons-about-nvidia-reinstating-jensen-huang",
+      "source": { "name": "The Week", "title": "The Week" },
+      "date": "53 minutes ago",
+      "iso_date": "2026-11-29T07:00:00Z",
+      "thumbnail": "https://cdn.mos.cms.futurecdn.net/6mmQqXJEr9maiHwQ6WKMLf.jpg",
+      "publication_token": "CAAqJQgKIh9DQklTRVFnTWFnMEtDM1JvWlhkbFpXc3VZMjl0S0FBUAE"
     }
   ],
-  "response_time": 934,
+  "menu_links": [
+    { "position": 1, "title": "U.S.", "topic_token": "CAAqIggKIhxDQkFTRHdvSkwyMHZNRGxqTjNjd0VnSmxiaWdBUAE" },
+    { "position": 5, "title": "Technology", "topic_token": "CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB" }
+  ],
+  "related_topics": [
+    { "position": 1, "title": "Nvidia", "topic_token": "CAAqIQgKIhtDQkFTRGdvSUwyMHZNRGx5YUY4U0FtVnVLQUFQAQ" },
+    { "position": 4, "title": "Nvidia GTC", "topic_token": "CAAqKAgKIiJDQkFTRXdvTkwyY3ZNVEZ5WkY5NGVITnNhaElDWlc0b0FBUAE" }
+  ],
+  "response_time": 2585,
   "credits_used": 1,
-  "credits_remaining": 996,
   "cached": false
 }
 ```
+
+Source objects also carry an `icon`, and items carry `thumbnail_small`. In this capture each cluster held 3 stories.
 
 ## Guardrails
 
@@ -129,7 +169,7 @@ for n in data["news_results"]:
 - Never fabricate headlines, sources, dates, or links. Only return API data.
 - One of `query`, `kgmid`, or a `*_token` must be provided.
 - `so` (relevance vs date) only applies to `query`/`kgmid` requests.
-- Cite the source and link when summarizing news.
+- Cite the source and link when summarizing news. For a cluster, cite each story's own link; the cluster itself has none.
 
 ## Failure handling
 

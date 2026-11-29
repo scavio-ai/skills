@@ -46,7 +46,7 @@ Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/googleplay`. Ev
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/googleplay/search` | 2 | One shelf of ranked apps (~30). No pagination. |
+| `POST /api/v1/googleplay/search` | 2 | One shelf of ranked apps (about 19-22). No pagination. |
 | `POST /api/v1/googleplay/app` | 2 | The complete store listing, plus the 20 server-rendered reviews |
 | `POST /api/v1/googleplay/reviews` | 2 | A page of reviews, cursor-paginated |
 
@@ -54,14 +54,14 @@ Google Play is priced at **2 credits**, not 1. Budget accordingly before plannin
 
 ## Workflow
 
-1. **Find an app:** call `/googleplay/search` with `query`. You get one shelf of roughly 30 apps. A branded query also returns Play's hero card as result 1, projected to the same row shape, plus Play's related-query rail.
+1. **Find an app:** call `/googleplay/search` with `query`. You get one shelf of roughly 19-22 apps. A branded query also returns Play's hero card as result 1, projected to the same row shape, plus Play's related-query rail.
 2. **Read the listing:** call `/googleplay/app` with `app_id` - a package name (`com.notion.id`) or **any** `play.google.com` URL carrying one in its `id` param.
 3. **The listing already carries 20 reviews.** Play server-renders them and they ride along at no extra cost. Only call `/googleplay/reviews` when you need to page past those 20 or sort differently.
 4. **Page reviews:** call `/googleplay/reviews` with `app_id`, then send `next_cursor` back as `cursor`.
 
 ### Pagination
 
-**Search does not paginate.** It is one shelf of about 30 apps. There is no page or cursor parameter - do not invent one. Narrow the query instead.
+**Search does not paginate.** It is one shelf of about 19-22 apps. There is no page or cursor parameter - do not invent one. Narrow the query instead.
 
 **`/app` does not paginate.**
 
@@ -111,7 +111,7 @@ BASE = "https://api.scavio.dev"
 API_KEY = "sk_your_key_here"
 HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 
-# 1. Search - one shelf of ~30 apps, no pagination
+# 1. Search - one shelf of ~19-22 apps, no pagination
 apps = requests.post(f"{BASE}/api/v1/googleplay/search", headers=HEADERS,
     json={"query": "habit tracker", "hl": "en", "gl": "us"}).json()
 
@@ -161,7 +161,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 
 - Every call is **2 credits**, not 1. Say so before planning a multi-page crawl: a 10-page review pull is 20 credits.
 - `/app` already contains 20 reviews. Do not call `/reviews` for the same app unless you need to go deeper or change the sort - that is a second premium call for data you already have.
-- Search is one shelf of ~30 apps with **no pagination**. Never tell the user there is a page 2; narrow the query instead.
+- Search is one shelf of ~19-22 apps with **no pagination**. Never tell the user there is a page 2; narrow the query instead.
 - Keep `sort` fixed while paging reviews. The cursor carries the sort, and changing it mid-walk invalidates the sequence.
 - Do not treat a `404` mid-walk as a failure - a cursor past the last review is how the feed ends.
 - Games are folded into the apps vertical and are covered. **Books and films are not** - they use a different card shape entirely.

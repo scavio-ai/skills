@@ -1,13 +1,13 @@
 # Google Hotels API - Hotel Search, Rates, Ratings, Amenities
 
-Search Google Hotels for a destination and stay dates, then open any property for full details and per-vendor pricing — all as structured JSON. Two endpoints, each 1 credit.
+Search Google Hotels for a destination and stay dates, then open any property for its per-vendor booking prices — all as structured JSON. Property details (rating, class, amenities, GPS, check-in times) come from the search call. Two endpoints, each 1 credit.
 
 ## When to trigger
 
 Use this skill when the user asks to:
 - Find hotels or vacation rentals for a destination and dates
 - Compare lodging by price, rating, class, or amenities
-- Get full details and booking-site prices for a specific property
+- Get booking-site prices for a specific property
 
 ## Setup
 
@@ -36,7 +36,7 @@ cheaper per credit if the usage is steady rather than one-off.
 | Endpoint | Credits | Description |
 |---|---|---|
 | `POST https://api.scavio.dev/api/v2/google/hotels` | 1 | Search lodging, returns `properties[]` |
-| `POST https://api.scavio.dev/api/v2/google/hotels/detail` | 1 | Full property details + vendor prices |
+| `POST https://api.scavio.dev/api/v2/google/hotels/detail` | 1 | Booking-site prices per vendor, returns `property.booking_sources[]` |
 
 ```
 Authorization: Bearer $SCAVIO_API_KEY
@@ -45,8 +45,8 @@ Authorization: Bearer $SCAVIO_API_KEY
 ## Workflow
 
 1. **Search:** call `/hotels` with `query` (use the `"<City> hotels"` form), `check_in_date`, and `check_out_date`. Filter with price, rating, class, and amenities.
-2. Read `properties[]`; each has a `name`, `rate_per_night`, `overall_rating`, and a `detail_token`.
-3. **Details:** call `/hotels/detail` with a property's `detail_token` and the same stay dates to get full info and booking-site prices in `property.booking_sources`.
+2. Read `properties[]`; each has a `name`, `price` (nightly: `display`, `amount`, `currency`), `total_rate` (whole stay), `overall_rating`, `hotel_class`, `amenities`, and a `detail_token`.
+3. **Vendor prices:** call `/hotels/detail` with a property's `detail_token` and the same stay dates. It returns `property` with only `detail_token` and `booking_sources[]` (one row per booking site: `name`, `rate_per_night`, `total_rate`, `sponsored` on ads). Keep the property details from the search result.
 4. Page more results with `next_page_token` from the search response.
 
 ## Hotels Search Parameters
@@ -100,38 +100,71 @@ search = requests.post(f"{BASE}/api/v2/google/hotels", headers=HEADERS,
     json={"query": "Bali hotels", **DATES, "sort_by": 8, "rating": 8}).json()
 
 prop = search["properties"][0]
-print(prop["name"], prop.get("overall_rating"), prop.get("rate_per_night"))
+print(prop["name"], prop.get("overall_rating"), prop.get("price", {}).get("display"))
 
-# 2. Full details + vendor prices for that property
+# 2. Booking-site prices for that property
 detail = requests.post(f"{BASE}/api/v2/google/hotels/detail", headers=HEADERS,
     json={"detail_token": prop["detail_token"], **DATES, "currency": "USD"}).json()
 for src in detail["property"]["booking_sources"]:
-    print(src.get("source"), src.get("rate_per_night"))
+    print(src["name"], src["rate_per_night"]["display"], src.get("sponsored", False))
 ```
 
 ## Responses
 
-Search returns `properties[]`; detail returns `property` with `booking_sources[]`. Each also includes `response_time`, `credits_used`, `credits_remaining`, and `cached`.
+Search returns `properties[]` plus `pagination.next_page_token`; detail returns `property` with `detail_token` and `booking_sources[]` only. Each also includes `response_time`, `credits_used`, `credits_remaining`, and `cached`. Trimmed live captures:
 
 ```json
 {
   "properties": [
     {
-      "name": "Example Resort",
       "type": "hotel",
+      "name": "Brown's | Avenue Hotel",
+      "hotel_class": "5-star hotel",
+      "extracted_hotel_class": 5,
       "overall_rating": 4.6,
-      "reviews": 3120,
-      "hotel_class": 5,
-      "rate_per_night": { "lowest": "$180", "extracted_lowest": 180 },
-      "detail_token": "CggI...Aw"
+      "reviews": 290,
+      "amenities": [54, 29, 17, 22, 2, 23, 1, 31],
+      "check_in_time": "3:00 PM",
+      "check_out_time": "12:00 PM",
+      "price": { "display": "$133", "amount": 132.85, "currency": "USD" },
+      "total_rate": { "display": "$266", "amount": 266, "currency": "USD" },
+      "detail_token": "Q2hrSWhMQ1F3dmpPMklZV0dnMHZaeTh4..."
     }
   ],
-  "response_time": 1760,
+  "pagination": { "current_from": 1, "current_to": 3, "next_page_token": "eyJvZmZzZXQiOjE4fQ==" },
+  "response_time": 2697,
   "credits_used": 1,
-  "credits_remaining": 993,
   "cached": false
 }
 ```
+
+```json
+{
+  "property": {
+    "detail_token": "Q2hrSWhMQ1F3dmpPMklZV0dnMHZaeTh4...",
+    "booking_sources": [
+      {
+        "sponsored": true,
+        "name": "Expedia.com",
+        "id": 89,
+        "rate_per_night": { "display": "$162", "amount": 162.3, "currency": "USD" },
+        "total_rate": { "display": "$325", "amount": 324.59, "currency": "USD" }
+      },
+      {
+        "name": "Agoda",
+        "id": 100337601,
+        "rate_per_night": { "display": "$133", "amount": 132.85, "currency": "USD" },
+        "total_rate": { "display": "$266", "amount": 265.69, "currency": "USD" }
+      }
+    ]
+  },
+  "response_time": 1679,
+  "credits_used": 1,
+  "cached": false
+}
+```
+
+Each booking source also carries `icon` and a relative `click` link.
 
 ## Guardrails
 

@@ -49,7 +49,7 @@ Base URL: `https://api.scavio.dev`. Every AliExpress endpoint costs **1 credit**
 | `POST /api/v1/aliexpress/search` | 1 | Products for a query: price with discounts, rating, units sold, delivery estimate, ship-from country, images, plus related search terms |
 | `POST /api/v1/aliexpress/category` | 1 | Products within a category id, same product shape and filters as search. Sort by `orders` for the category's best sellers |
 | `POST /api/v1/aliexpress/reviews` | 1 | Customer reviews: text with English translation, star rating, buyer country, per-SKU variant, photos, votes, and the product's full rating breakdown. Up to 50 per call |
-| `POST /api/v1/aliexpress/product` | 1 | One product in full: title, current/original price, discount, rating, review count, every SKU variant group with options, full image gallery, free-shipping flag, seller (store name, id, positive-feedback rate, followers). Typically responds in 20-60 seconds |
+| `POST /api/v1/aliexpress/product` | 1 | One product in full: title, current/original price, discount, rating, review count, every SKU variant group with options, full image gallery, free-shipping flag, and flat seller fields (`seller_name`, `store_id`, `seller_positive_rate`, `seller_followers`; null when the page does not show them). Typically responds in 20-60 seconds |
 | `POST /api/v1/aliexpress/seller` | 1 | A storefront profile: name, store id, follower count, plus rating, opening date and catalogue size when published. Typically responds in 20-60 seconds |
 | `POST /api/v1/aliexpress/seller-products` | 1 | A seller's catalogue, 30 items per page, with `total_products` reporting the full size. Typically responds in 20-60 seconds |
 
@@ -102,7 +102,7 @@ Same fields as search, but `category_id` is **required** and there is no `query`
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `store_id` | string | required | Store id, or any storefront URL containing `/store/<id>`. Every product response returns its seller's `store_id` |
+| `store_id` | string | required | Store id, or any storefront URL containing `/store/<id>`. A product response carries its seller's `store_id` when the page shows it (it can be null) |
 | `page` | integer | -- | (`seller-products` only) 1-based, 30 items per page |
 
 ## Examples
@@ -126,16 +126,17 @@ product_id = row["product_id"]
 
 # 2. One product in full - price, every SKU variant group, the seller
 product = requests.post(f"{BASE}/api/v1/aliexpress/product", headers=HEADERS,
-    json={"product_id": product_id, "ship_to": "GB", "currency": "GBP"}).json()
-store_id = product["data"]["seller"]["store_id"]
+    json={"product_id": product_id, "ship_to": "GB", "currency": "GBP"}, timeout=240).json()
+store_id = product["data"]["store_id"]  # flat field; can be null
 
 # 3. Reviews with photos only
 reviews = requests.post(f"{BASE}/api/v1/aliexpress/reviews", headers=HEADERS,
     json={"product_id": product_id, "filter": "image", "page_size": 50}).json()
 
-# 4. The seller's catalogue
-catalogue = requests.post(f"{BASE}/api/v1/aliexpress/seller-products", headers=HEADERS,
-    json={"store_id": store_id, "page": 1}).json()
+# 4. The seller's catalogue (404 when the storefront publishes none)
+if store_id:
+    catalogue = requests.post(f"{BASE}/api/v1/aliexpress/seller-products", headers=HEADERS,
+        json={"store_id": store_id, "page": 1}, timeout=240).json()
 ```
 
 curl:
@@ -149,14 +150,48 @@ curl -s https://api.scavio.dev/api/v1/aliexpress/search \
 
 ## Response shape
 
-Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. `data` carries the product/review/seller payload described in the table above (`products[]`, `products_count`, `total_results`, `reviews[]`, `seller`, and so on).
+Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. `search` and `category` put their cards under `data.products[]` with `products_count`, `total_results` and `total_pages`; `reviews` returns `data.reviews[]` with `summary` and `reviews_pool`; `product` returns flat fields on `data` (`title`, `price`, `variants[]`, `seller_name`, `store_id`, ...). A trimmed live search capture:
+
+```json
+{
+  "data": {
+    "query": "usb c hub",
+    "ship_to": "US",
+    "currency": "USD",
+    "page": 1,
+    "total_results": 12897,
+    "products": [
+      {
+        "pos": 1,
+        "product_id": "1005007097276065",
+        "title": "8 in 1 USB C Hub Adapter USB 3.0 HDMI 4K USB 2.0 SD TF Card Reader Audio Ethernet Multiport Hub for Laptop PC MacBook Windows",
+        "url": "https://www.aliexpress.com/item/1005007097276065.html",
+        "currency": "USD",
+        "price": 1.09,
+        "price_formatted": "US $1.09",
+        "discount_percent": 79,
+        "rating": 4.9,
+        "sold_text": "5K+ sold",
+        "exact_sold": 5739,
+        "ship_from": "CN",
+        "free_shipping": false,
+        "delivery": { "min_days": 7, "max_days": 13, "date_from": "2026-12-05", "date_to": "2026-12-11" }
+      }
+    ],
+    "products_count": 60
+  },
+  "credits_used": 1
+}
+```
+
+`sold` currently carries only the leading number of `sold_text` (`5` for "5K+ sold"), so read `exact_sold` (or `sold_text`) for units sold.
 
 ## Guardrails
 
 - Every call is **1 credit**, including one that comes back empty.
 - Send `ship_to` and `currency` explicitly - they change prices, delivery estimates and which items appear at all.
 - Under a `min_price`/`max_price` filter, `total_results` is `null` by design; use the `products` array, not the total.
-- The `product`, `seller` and `seller-products` endpoints typically take 20-60 seconds. Size your client timeout accordingly (120s is safe).
+- The `product`, `seller` and `seller-products` endpoints typically take 20-60 seconds and can take longer. Allow a client timeout of at least 180 seconds.
 - Never invent a `sort_by` or `filter` value; unrecognised values are rejected before the request runs.
 - Never fabricate prices, ratings, seller details or review text. Only return what the API returned.
 - Review text is written by real buyers. Summarise; do not build profiles of individuals.

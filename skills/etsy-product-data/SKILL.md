@@ -63,10 +63,10 @@ Base URL: `https://api.scavio.dev`. Every Etsy endpoint costs **2 credits**.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/etsy/search` | 2 | Listings for a query: title, price with discounts, image, shop, per-listing rating and review count, ad and free-shipping flags. Paginated by `page` |
+| `POST /api/v1/etsy/search` | 2 | `data.listings[]` for a query: title, price with discounts, image, shop, the shop's rating and review count, ad and free-shipping flags. Paginated by `page` |
 | `POST /api/v1/etsy/product` | 2 | One listing in full: description, price, availability, material, category path, ship-from, all images, buyer-selectable variations, aggregate rating, first page of reviews, and the shop |
 | `POST /api/v1/etsy/shop` | 2 | A shop's profile and stats: headline, location, logo/banner, year opened, sales and admirer counts, rating, review and listing counts, star-seller flag, announcement, about and sections |
-| `POST /api/v1/etsy/shop/products` | 2 | A page of a shop's listings, same card shape as search (shop-grid cards carry no per-card rating) |
+| `POST /api/v1/etsy/shop/products` | 2 | `data.listings[]` for one shop, same card shape as search (`rating`, `review_count` and `shop.name` come back null here) |
 | `POST /api/v1/etsy/reviews` | 2 | A shop's reviews, paginated across all its listings (~14 per page): rating, author, date, text, reviewer avatar, and the source listing |
 
 ## Which endpoint has the reviews
@@ -116,8 +116,8 @@ found = requests.post(f"{BASE}/api/v1/etsy/search", headers=HEADERS,
     json={"query": "ceramic mug", "sort": "most_recent", "on_sale": True,
           "max_price": 40}).json()
 
-row = found["data"]["items"][0]
-listing_id, shop = row["listing_id"], row["shop"]
+row = found["data"]["listings"][0]
+listing_id, shop = row["listing_id"], row["shop"]["name"]
 
 # 2. One listing in full - variations, aggregate rating, first reviews
 listing = requests.post(f"{BASE}/api/v1/etsy/product", headers=HEADERS,
@@ -141,13 +141,40 @@ curl -s https://api.scavio.dev/api/v1/etsy/search \
 
 ## Response shape
 
-Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. `data` carries the listings/shop/reviews payload plus `count` on the paginated endpoints.
+Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. `data` carries the listings/shop/reviews payload plus `count` on the paginated endpoints. Search and shop products put their cards under `data.listings` (not `data.items`). A trimmed live search capture:
+
+```json
+{
+  "data": {
+    "query": "ceramic mug",
+    "page": 1,
+    "listings": [
+      {
+        "pos": 1,
+        "listing_id": "4594960067",
+        "title": "Minimalist Cherry Ceramic Travel Mug - Half Lid, Reusable Coffee Cup (Gift for Her)",
+        "url": "https://www.etsy.com/listing/4594960067/",
+        "price": { "amount": 26.61, "currency": "USD", "original_amount": 53.22, "discount_pct": 50, "on_sale": true },
+        "shop": { "id": "67449216", "name": "PlayingBallShop" },
+        "rating": 4.8,
+        "review_count": 17,
+        "is_ad": false,
+        "free_shipping": false
+      }
+    ],
+    "count": 12
+  },
+  "credits_used": 2
+}
+```
+
+On a search card, `rating` and `review_count` are the **shop's** rating and review count (the same numbers `/shop` returns), not the listing's. For one listing's own rating, call `product`.
 
 ## Guardrails
 
 - Every Etsy call is **2 credits**, including one that comes back empty.
 - Use `product` for one listing's reviews, `reviews` for the whole shop's reviews.
-- Shop-grid cards (`search` and `shop/products`) carry no per-card rating; get the aggregate rating from `product` or `shop`.
+- A search card's `rating` is the shop's rating, not the listing's; `shop/products` cards carry no rating. Get a listing's own rating from `product`.
 - Never invent a `sort` value; unrecognised values are rejected before the request runs.
 - Never fabricate prices, ratings, shop details or review text. Only return what the API returned.
 - Review text is written by real buyers. Summarise; do not build profiles of individuals.

@@ -2766,7 +2766,7 @@
     },
     {
       "dir": "scavio-google-ai-mode",
-      "description": "Google AI Mode answers as structured JSON: the AI-generated response split into text blocks, the cited source references behind it, and shopping results on commercial queries. Localize by country and language. One endpoint on the v2 engine, 1 credit per request.",
+      "description": "Google AI Mode answers as structured JSON: the AI-generated response split into text blocks and the cited source references behind it. Localize by country and language. One endpoint on the v2 engine, 1 credit per request.",
       "tags": "google-ai-mode, google-ai-mode-api, ai-overview, generative-search, answer-engine, aeo, citations, seo, google-search, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
@@ -2786,7 +2786,7 @@
     },
     {
       "dir": "scavio-google-hotels",
-      "description": "Google Hotels search for a destination and stay dates as structured JSON: properties with name, nightly rate and rating, then per-property detail with booking-site vendor prices. Filter by price, rating, hotel class, amenities and vacation rentals. 2 endpoints, 1 credit each.",
+      "description": "Google Hotels search for a destination and stay dates as structured JSON: properties with name, nightly rate and rating, then per-property booking-site vendor prices. Filter by price, rating, hotel class, amenities and vacation rentals. 2 endpoints, 1 credit each.",
       "tags": "google-hotels, google-hotels-api, hotel-search, hotel-prices, nightly-rates, hotel-ratings, amenities, lodging, vacation-rentals, travel, price-comparison, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
@@ -2811,7 +2811,7 @@
     },
     {
       "dir": "scavio-google-trends",
-      "description": "Google Trends search-interest data as structured JSON: interest over time, interest by region (country, region, DMA or city), and related or rising queries and topics for a keyword, scoped by geo, date range and Google property, plus real-time trending searches per country. 2 endpoints, 1 credit each.",
+      "description": "Google Trends search-interest data as structured JSON: interest over time, interest by region (country, region, DMA or city), and related or rising queries and topics for a keyword, scoped by geo, date range and Google property, plus real-time trending searches per country. 2 endpoints, 1 credit each; comparing 2-5 terms in one call is 3 credits.",
       "tags": "google-trends, google-trends-api, search-trends, interest-over-time, trending-searches, keyword-research, market-research, demand-signals, seasonality, seo, agents, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {

@@ -1,6 +1,6 @@
 ---
 name: google-trends-api
-description: "Google Trends search-interest data as structured JSON: interest over time, interest by region (country, region, DMA or city), and related or rising queries and topics for a keyword, scoped by geo, date range and Google property, plus real-time trending searches per country. 2 endpoints, 1 credit each."
+description: "Google Trends search-interest data as structured JSON: interest over time, interest by region (country, region, DMA or city), and related or rising queries and topics for a keyword, scoped by geo, date range and Google property, plus real-time trending searches per country. 2 endpoints, 1 credit each; comparing 2-5 terms in one call is 3 credits."
 version: 1.0.0
 tags: google-trends, google-trends-api, search-trends, interest-over-time, trending-searches, keyword-research, market-research, demand-signals, seasonality, seo, agents, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
@@ -17,7 +17,7 @@ metadata:
 
 # Google Trends API - Interest Over Time, By Region, Related Queries
 
-Measure search interest for a keyword over time and geography, and pull the real-time trending searches for a country — all as structured JSON. Two endpoints, each 1 credit.
+Measure search interest for a keyword over time and geography, and pull the real-time trending searches for a country — all as structured JSON. Two endpoints, each 1 credit; a `/trends` call comparing 2-5 terms costs 3 credits.
 
 ## When to trigger
 
@@ -53,7 +53,7 @@ cheaper per credit if the usage is steady rather than one-off.
 
 | Endpoint | Credits | Description |
 |---|---|---|
-| `POST https://api.scavio.dev/api/v2/google/trends` | 1 | Interest-over-time, by-region, and related data for a keyword |
+| `POST https://api.scavio.dev/api/v2/google/trends` | 1 (3 when comparing 2-5 terms) | Interest-over-time, by-region, and related data for a keyword |
 | `POST https://api.scavio.dev/api/v2/google/trending` | 1 | Real-time trending searches for a country |
 
 ```
@@ -70,7 +70,7 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `query` | string | required | Search keyword (1-500 chars) |
+| `query` | string | required | Search keyword (1-500 chars). Pass up to 5 comma-separated terms to compare them (`bitcoin,ethereum`); 2-5 terms bill 3 credits |
 | `geo` | string | -- | Location code (`US`, `GB`, `US-CA`). Worldwide when empty |
 | `date` | string | -- | Time range (e.g. `today 12-m`, `now 7-d`) |
 | `data_type` | string | `TIMESERIES`+`GEO_MAP` | `TIMESERIES`, `GEO_MAP`, `GEO_MAP_0`, `RELATED_QUERIES`, `RELATED_TOPICS` |
@@ -138,7 +138,7 @@ for t in trending["trends"]:
 
 ## Guardrails
 
-- Each call costs 1 credit.
+- Each call costs 1 credit, except a `/trends` comparison of 2-5 comma-separated terms, which costs 3. Duplicate terms count once; more than 5 terms is a `400` and is not billed.
 - Never fabricate interest values, regions, or trending terms. Only return API data.
 - Trends `value` is a relative 0-100 index, not an absolute search count — describe it as relative interest.
 - `/trending` requires a `geo` country code.

@@ -1,6 +1,6 @@
 ---
 name: google-ai-mode-api
-description: "Google AI Mode answers as structured JSON: the AI-generated response split into text blocks, the cited source references behind it, and shopping results on commercial queries. Localize by country and language. One endpoint on the v2 engine, 1 credit per request."
+description: "Google AI Mode answers as structured JSON: the AI-generated response split into text blocks and the cited source references behind it. Localize by country and language. One endpoint on the v2 engine, 1 credit per request."
 version: 1.0.0
 tags: google-ai-mode, google-ai-mode-api, ai-overview, generative-search, answer-engine, aeo, citations, seo, google-search, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
@@ -17,7 +17,7 @@ metadata:
 
 # Google AI Mode API - AI Answers with Cited Sources
 
-Fetch Google's AI Mode answer as structured JSON: an AI-generated response broken into text blocks, the cited source references behind it, and shopping results for commercial queries. One credit per request.
+Fetch Google's AI Mode answer as structured JSON: an AI-generated response broken into text blocks and the cited source references behind it. One credit per request.
 
 ## When to trigger
 
@@ -62,7 +62,7 @@ Every request costs 1 credit.
 
 1. Send the user's question as `query`.
 2. Localize with `gl`/`hl`/`location` when the answer is region-specific.
-3. Read `text_blocks[]` for the AI answer, `references[]` for the cited sources, and `shopping_results[]` for product suggestions on commercial queries.
+3. Read `text_blocks[]` for the AI answer and `references[]` for the cited sources. The response also carries a `shopping_results` array; treat it as optional, since it is frequently empty, even on product queries.
 
 ## Parameters
 
@@ -121,6 +121,7 @@ for ref in data.get("references", []):
 
 - Each call costs 1 credit.
 - Never fabricate the AI answer, references, or products. Only return API data.
+- Do not promise product cards: if `shopping_results` is empty, answer from `text_blocks` and `references`.
 - Present the answer from `text_blocks` and always surface its `references` so the user can verify sources.
 - AI Mode does not support pagination or result filtering — it is a single answer per query.
 
