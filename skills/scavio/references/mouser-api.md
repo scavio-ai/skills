@@ -12,7 +12,7 @@ Six limits shape every answer, so say them plainly:
 - **No sort, no similar parts.** Search returns 25 parts a page in Mouser's own order; page through with `page` (up to 200). Categories reads mouser.com only; its paths work unchanged in a uk search.
 - **Slow pages.** Usually 30-160 seconds, up to about 240. Allow at least 300.
 
-Mouser offers its own API, with registration and API keys. This skill reads Mouser's public storefront pages instead, with one Scavio key and one response shape it shares with DigiKey and RS Components.
+Mouser offers its own API, with registration and API keys. This skill reads Mouser's public storefront pages instead, with one Scavio key and the same response envelope as DigiKey and RS Components (`data`, `response_time`, `fetched_at`, `credits_used`, `credits_remaining`); the item fields inside `data` differ per distributor.
 
 See also: DigiKey `digikey-api` (US, Canada and Germany), RS Components `rs-components-api` (UK, Germany and Australia), Newegg `newegg-api`, Micro Center `micro-center-api`.
 
@@ -194,7 +194,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 
 - Name it "Mouser Electronics (mouser.com, the electronic component distributor)" on first mention.
 - Prices: quote `unit_price` at the quantity break and packaging group it belongs to, in USD or GBP, with the `fetched_at` time, as shown to a visitor who is not signed in. A Full Reel break needs its `order_multiple`; never apply it to a cut-tape quantity.
-- Stock and lead time: say `in_stock_quantity` and `on_order` are what the page showed when fetched, never a promise of what will ship. `factory_lead_time_weeks` is the manufacturer's lead time Mouser shows for quantities beyond stock, not a delivery date.
+- Stock and lead time: say `in_stock_quantity` and `on_order` are what the page showed when fetched, never a promise of what will ship. `factory_lead_time_weeks` is the manufacturer's lead time Mouser shows for quantities beyond stock, not a delivery date. Search rows carry it for parts with stock on order and leave it null for the others even when the part has one (595-NE555P: null in search, 26 from product), so call `/product` for the lead time.
 - Use: keep any use descriptive - looking up parts, prices, stock and lead times for a purchase or design decision.
 - Links and content: refer to parts by Mouser part number and manufacturer part number; do not republish Mouser's photos or product copy, and do not use the answers to copy or rebuild its catalogue.
 - Not available: sorting, similar or alternative parts, ordering, account pricing, price history, a uk category tree (use the mouser.com paths).

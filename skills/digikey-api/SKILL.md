@@ -28,7 +28,7 @@ Six limits shape every answer, so say them plainly:
 - **Markets.** Search serves us and de; for digikey.ca use product and categories. On digikey.de labels and specs are in German and prices are without VAT (`vat` carries both figures where the page shows them).
 - **Slow pages.** Usually 10-40 seconds, up to about 200 when DigiKey is slow. Allow at least 300.
 
-DigiKey offers its own official API, with registration, API keys and rate limits. This skill reads DigiKey's public storefront pages instead, with one Scavio key and one response shape it shares with Mouser and RS Components.
+DigiKey offers its own official API, with registration, API keys and rate limits. This skill reads DigiKey's public storefront pages instead, with one Scavio key and the same response envelope as Mouser and RS Components (`data`, `response_time`, `fetched_at`, `credits_used`, `credits_remaining`); the item fields inside `data` differ per distributor.
 
 See also: Mouser Electronics `mouser-api` (US and UK electronic component distributor), RS Components `rs-components-api` (UK, Germany and Australia), Newegg `newegg-api`, Micro Center `micro-center-api`.
 

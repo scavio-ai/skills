@@ -23,12 +23,12 @@ Read RS Components (rs-online.com, RS Group's electronic and industrial componen
 Six limits shape every answer, so say them plainly:
 - **Credits.** Every call costs 2 credits. `credits_used` in the response is the truth. A not-found (`404`) and an empty search are charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
 - **Unit price and pack price are different numbers.** `unit_price` is one `base_unit` (each); `pack_price` is one `sales_unit` (a pack, tube or reel of `pack_size` units). RS sells in sales units, from `first_break_qty`. Prices exclude VAT; product adds `unit_price_inc_vat` at `vat_rate_percent`.
-- **Stock differs per market.** Availability is the market's own warehouse, as the page shows it when fetched: `quantity` ships from `ship_date`, `total_available` counts every scheduled shipment, `schedule` lists them. RS shows no lead time in weeks. Quote stock with the `fetched_at` time.
+- **Stock differs per market.** Availability is the market's own warehouse, as the page shows it when fetched: `quantity` ships from `ship_date`; `total_available` is RS's own total of the stock it has scheduled, which can include later shipments the page does not itemise; `schedule` lists the shipments the page itemises, so it can sum to less than `total_available` (131-0276 on 2026-11-29: 3,362 itemised, 4,678 total). RS shows no lead time in weeks. Quote stock with the `fetched_at` time.
 - **Filters are listed, not applied.** `facets` lists the site's filters with their counts; RS applies them in the browser, so they cannot be sent back as filters. There is no sort.
 - **No alternative products.** The product page carries none and none are returned.
 - **RS Americas is a different site.** us.rs-online.com is not covered; `us`, `ca` and `mx` are refused (not charged).
 
-RS Components offers its own API, with registration, keys and rate limits. This skill reads the public rs-online.com pages instead, with one Scavio key and one response shape it shares with DigiKey and Mouser.
+RS Components offers its own API, with registration, keys and rate limits. This skill reads the public rs-online.com pages instead, with one Scavio key and the same response envelope as DigiKey and Mouser (`data`, `response_time`, `fetched_at`, `credits_used`, `credits_remaining`); the item fields inside `data` differ per distributor.
 
 See also: DigiKey `digikey-api` (US, Canada and Germany), Mouser Electronics `mouser-api` (US and UK), Argos `argos-stock-checker-api`, Zoro `zoro-api`.
 
