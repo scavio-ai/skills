@@ -5,10 +5,10 @@ Read MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distribut
 **The job this skill is for: what an MSC item costs at its Web Price today, what that price is for, and how MSC lets you order it.** Every item carries the Web Price as MSC shows it, the quantity it is for (each, or per 100), the price of one unit worked out from it, and MSC's minimum order and order multiple. On 2026-11-28 the Hertel jobber length drill bit, 1/8 inch, 118 degree, HSS (MSC# 71205678) read $1.53 each, minimum 12 in multiples of 12, $18.36 for the minimum order, in stock.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **5 credits per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
 - **The price and what it is for, apart.** `price` is the Web Price as MSC shows it, `price_unit` and `price_per_quantity` say what it is for (`ea.` is one unit; a price shown as "$14.83 per 100" is for 100 units), and `unit_price` is the price of one unit (`price / price_per_quantity`, worked out by Scavio). `minimum_order_quantity` and `order_multiple` are MSC's order rules.
 - **Web Price, not account pricing.** Prices are the Web Price a visitor who is not signed in sees; MSC notes that account pricing may differ.
-- **MSC pages are slow.** Search, category and product calls usually take 30-120 seconds and can take about 240; allow a client timeout of at least 300 seconds. Clearance and locations usually take 5-40 seconds.
+- **Allow time.** Search and category calls usually take 15-30 seconds and product 4-15 seconds; any call can take up to about 120. Allow a client timeout of at least 150 seconds. Clearance and locations usually take about 4 seconds.
 - **Locations are not pickup stores.** `/locations` lists MSC's customer fulfillment centers, regional inventory centers, warehouses, customer care and support centers, offices, manufacturing facilities and affiliated companies with their business phone numbers. MSC has no customer pickup branches by ZIP and publishes no per-branch stock.
 - **No review text or history.** `rating` and `review_count` are aggregates. Everything is the page at the moment of the call; Scavio keeps nothing. Poll and store your own series.
 
@@ -42,7 +42,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=msc-industrial-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every call in this skill costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every call in this skill costs 5 credits, so 50 credits cover 10 calls.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -61,11 +61,11 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | What it returns | Credits |
 |---|---|---|
-| `POST /api/v1/msc/search` | Keywords, a manufacturer part number or an MSC#: 24 products per page to page 400 in MSC's 6 sorts, with total, Web Price, order rules, availability and rating; category, brand, attribute and rating facets with counts; the product itself when MSC answers an MSC# with its page | 1 |
-| `POST /api/v1/msc/category` | A category by navid or link: the same items, sorts and facets, plus the category and its breadcrumbs | 1 |
-| `POST /api/v1/msc/product` | One product by MSC#: Web Price and order rules, minimum order total, availability, Big Book page, specifications, country of origin, documents, Prop 65 flag and alternate MSC numbers | 1 |
-| `POST /api/v1/msc/clearance` | The Clearance Specials list (default) or the Web Specials list: each item's MSC#, order number, name and sale price | 1 |
-| `POST /api/v1/msc/locations` | MSC's locations by type, state and country, with address and published business phone numbers | 1 |
+| `POST /api/v1/msc/search` | Keywords, a manufacturer part number or an MSC#: 24 products per page to page 400 in MSC's 6 sorts, with total, Web Price, order rules, availability and rating; category, brand, attribute and rating facets with counts; the product itself when MSC answers an MSC# with its page | 5 |
+| `POST /api/v1/msc/category` | A category by navid or link: the same items, sorts and facets, plus the category and its breadcrumbs | 5 |
+| `POST /api/v1/msc/product` | One product by MSC#: Web Price and order rules, minimum order total, availability, Big Book page, specifications, country of origin, documents, Prop 65 flag and alternate MSC numbers | 5 |
+| `POST /api/v1/msc/clearance` | The Clearance Specials list (default) or the Web Specials list: each item's MSC#, order number, name and sale price | 5 |
+| `POST /api/v1/msc/locations` | MSC's locations by type, state and country, with address and published business phone numbers | 5 |
 
 United States only: `country` is `us` (the default); anything else is a `400`, not charged. Every answer carries `country` (us) and `currency` (USD), and most carry `note`.
 
@@ -126,7 +126,7 @@ Send `msc_number` (the MSC#, 8 digits with leading zeros: `items[].msc_number`, 
 
 ### One search item
 
-Request `{"query": "drill bit"}` (1 credit): `total` 132,055, `total_pages` 400, 24 items, 39 categories (first Jobber Length Drill Bits, navid 2106186, 51,048), 87 brands, filters {`in_stock` 40,833, `made_in_usa` 45,340}, 15 attribute facets. One item:
+Request `{"query": "drill bit"}` (5 credits): `total` 132,055, `total_pages` 400, 24 items, 39 categories (first Jobber Length Drill Bits, navid 2106186, 51,048), 87 brands, filters {`in_stock` 40,833, `made_in_usa` 45,340}, 15 attribute facets. One item:
 
 ```json
 {
@@ -158,7 +158,7 @@ The item also carried `url` and `image`.
 
 ### One product
 
-Request `{"msc_number": "71205678"}` (1 credit), abridged:
+Request `{"msc_number": "71205678"}` (5 credits), abridged:
 
 ```json
 {
@@ -206,16 +206,16 @@ def msc(endpoint, body):
     r.raise_for_status()
     return r.json()
 
-# 1. Drill bits, lowest price first (1 credit)
+# 1. Drill bits, lowest price first (5 credits)
 hits = msc("search", {"query": "drill bit", "sort": "price"})["data"]
 for it in hits["items"][:5]:
     print(it["msc_number"], it["name"], it["price_text"], it["unit_price"], it["minimum_order_quantity"], it["order_multiple"])
 
-# 2. One product by MSC# (1 credit)
+# 2. One product by MSC# (5 credits)
 item = msc("product", {"msc_number": hits["items"][0]["msc_number"]})["data"]
 print(item["price"], item["price_unit"], item["minimum_order_total"], item["availability"])
 
-# 3. The Clearance Specials list (1 credit)
+# 3. The Clearance Specials list (5 credits)
 specials = msc("clearance", {})["data"]
 for s in specials["items"][:5]:
     print(s["msc_number"], s["name"], s["sale_price"])
@@ -252,10 +252,10 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `400` means a missing or invalid parameter, and it is not charged: "country must be us (default): MSC Industrial Supply (mscdirect.com) serves the United States."; "msc_number or url is required: ..."; "navid is required: ..."; "sort must be one of: bestmatch, price, price_desc, itemnumber, itemnumber_desc, rating."; "list must be one of: clearance, web_specials."; "state must be a 2-letter US state code, e.g. PA."; "type must be one of: ...".
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is charged 1 credit: "No MSC product with MSC# <msc>. Use an MSC# from items[].msc_number (8 digits, e.g. 00647354).", "No MSC category with navid <navid>. Use a navid from categories[].navid or breadcrumbs[].navid (e.g. 2106186).". A search with no products is a `200` with `total` 0.
+- `404` means not found, and it is charged 5 credits: "No MSC product with MSC# <msc>. Use an MSC# from items[].msc_number (8 digits, e.g. 00647354).", "No MSC category with navid <navid>. Use a navid from categories[].navid or breadcrumbs[].navid (e.g. 2106186).". A search with no products is a `200` with `total` 0.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=msc-industrial-api).
 - `502` and `503` mean MSC data was temporarily unavailable ("MSC Industrial Supply is temporarily unavailable. Please try again." or "MSC Industrial Supply is busy right now. Please retry in a few seconds.", with `Retry-After` on a `503`). They are not charged, so retry after a few seconds.
-- Search, category and product usually take 30-120 seconds, up to about 240; clearance and locations 5-40 seconds. Allow a client timeout of at least 300 seconds.
+- Search and category usually take 15-30 seconds, product 4-15, clearance and locations about 4; any call can take up to about 120 seconds. Allow a client timeout of at least 150 seconds.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## SDKs
