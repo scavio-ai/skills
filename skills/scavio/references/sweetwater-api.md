@@ -9,7 +9,7 @@ Seven limits shape every answer, so say them plainly:
 - **Free-text search shows 42 results.** A keyword search returns the results Sweetwater shows on its first page, in its relevance order; the site does not page or sort free-text results, so `page` 2 is an empty list and `sort` does not reorder them. `total` is the site's own count (`shure sm58` read 96 with 42 shown). Use `/category` for a full, sorted, paged listing.
 - **Some keywords open a category.** A keyword that matches a category (`stratocaster`) lands on that category's listing: `landed_on` is `category`, and there `sort` and `page` do apply (Stratocaster page 2 sorted `price_desc`: 503 products, 12 pages). A keyword that opens one product page answers `landed_on` `product` with `landed_url`; send that to `/product`.
 - **Listings stop at 5,000.** Sweetwater counts at most 5,000 products in a listing, 42 per page, so the last page is 120. Narrow a big category with `facets`.
-- **Unit counts are Sweetwater's, as given.** `on_hand` (units on hand), `available` (units available to sell; it can be negative when more are sold than on hand) and `on_order` come on search and deal items. Category cards carry only the stock text the card shows (`In Stock`, `Only 6 Left`, or null).
+- **Unit counts are Sweetwater's, as given.** `on_hand` (units in the warehouse), `available` (`on_hand` minus the units already committed to orders; it can be negative when more are sold than on hand) and `on_order` come on search and deal items, from Sweetwater's search index; `in_stock` there is the index's flag, false once `available` is 0 or below. The index can lag the product page: `/product` reads the live availability badge, so a deal item can say `in_stock` false while `/product` says In Stock!. Category cards carry only the stock text the card shows (`In Stock`, `Only 6 Left`, or null).
 - **US only.** There is no `country` parameter. Every answer carries `store` (sweetwater), `host`, `country` (us), `currency` (USD) and `language` (en).
 - **No history.** Everything is the page at the moment of the call; Scavio keeps nothing. Poll and store your own series.
 
@@ -83,7 +83,7 @@ Search and deal items (`items[]`) carry:
 | `bundle_savings` | Bundle savings as given, or null |
 | `special_offer` | {`title`, `value`}: the offer text and its value ("Save $100.00 For a Limited Time!", 100), or null |
 | `in_stock`, `pre_order`, `special_order`, `free_shipping` | Sweetwater's flags |
-| `on_hand`, `available`, `on_order` | Units on hand, units available to sell (can be negative), units on order |
+| `on_hand`, `available`, `on_order` | Units in the warehouse, units not yet committed to orders (can be negative), units on order (search index; `/product` has the live badge) |
 | `open_box[]` | {`item_id`, `condition` (Demo), `price`}: open-box units of the item |
 
 Category cards (`/category`, and `/search` when it lands on a category) are lighter: `price`, `offer` (the offer text as shown), `stock` (the stock text as shown, or null), `open_box` {`item_id`, `price`, `text`}, `serial` {`number`, `weight`} on a serial-numbered instrument (weight as written, `7lbs. 5oz`), `bundle_savings_available`, `rating`, `review_count`.

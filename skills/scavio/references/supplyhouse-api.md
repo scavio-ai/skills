@@ -8,7 +8,7 @@ Six limits shape every answer, so say them plainly:
 - **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
 - **Unit price and box price, labelled.** Never present a box price as a piece price. `*_special_price` is a sale price when SupplyHouse shows one (`discount_reason` says why); `price_tiers` are SupplyHouse's quantity-break prices as given.
 - **Hidden prices answer null.** `price_hidden` true means SupplyHouse does not show the price on the page (shown in the cart, or kept for pro accounts), so no price is returned.
-- **National stock, not per ZIP.** `in_stock`, `inventory_status` and `total_available` are SupplyHouse's own national figures. `lead_times` are for SupplyHouse's default delivery estimate; delivery dates for a ZIP code are not returned.
+- **National stock, not per ZIP.** `in_stock`, `inventory_status` and `total_available` are SupplyHouse's own national figures. `total_available` is the count SupplyHouse can still promise: on a `BACKORDER` item it goes below zero by the units already ordered beyond stock (`CPDRR1-455` read -261 on 2026-11-29); `/product` `lead_times` give the backorder dates. `lead_times` are for SupplyHouse's default delivery estimate; delivery dates for a ZIP code are not returned.
 - **Slow pages.** SupplyHouse pages usually take 20-120 seconds and up to about 240. Allow a client timeout of at least 250 seconds; categories usually answer in 5-30.
 - **No names in reviews or questions.** Reviewer, asker and answerer names and locations are not returned; `is_expert` marks SupplyHouse staff answers.
 
