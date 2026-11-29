@@ -80,10 +80,11 @@ Every answer carries `market` (us), `host`, `language` (en-US) and `currency` (U
 
 List items (`items[]`, `sponsored_items[]`) carry `price`, `price_max` (a range across options), `price_text` (when the site hides the price), `price_type` (`sale`, `standard`), `base_price`, `compare_price`, `compare_type` (`msrp`, `was`, `compare_at`), `discount_percent`, `discount_amount`, `on_sale`, `sale_ends` (as given), `promo` (the badge, `30% Off Code CYBER30`), `label` (`Best Seller`, `High Satisfaction`, `Top Rated`), `rating`, `review_count`, `option_count`, `fast_delivery`, `club_o_rewards` (the Club O Rewards amount shown) and `sponsored`.
 
-The product carries `price` with `price_label` (`Sale Starts at`), `compare_price` with `compare_label` (`MSRP`, `Was`), `savings`, `savings_percent`, `price_min`, `price_max`, and `options[]` {`option_id`, `description`, `attributes` {`Color`, `Size`}, `price`, `compare_price`, `compare_type`, `savings`, `savings_percent`, `on_sale`, `sale_start`, `sale_end`, `qty_on_hand` (exact online stock), `max_quantity`, `in_stock`, `backorder`, `sub_sku`}.
+The product carries `price` with `price_label` (`Sale Starts at`), `compare_price` with `compare_label` (`MSRP`, `Was`, `At other retailer`), `savings`, `savings_percent`, `price_min`, `price_max`, and `options[]` {`option_id`, `description`, `attributes` {`Color`, `Size`}, `price`, `compare_price`, `compare_type` (`was`, `msrp`, `compare_exact`, `compare_similar`, `none`), `savings`, `savings_percent`, `on_sale`, `sale_start`, `sale_end`, `qty_on_hand` (exact online stock), `max_quantity`, `in_stock`, `backorder`, `sub_sku`}. `compare_exact` is another retailer's price for the same item and `compare_similar` another retailer's price for a similar item; when the lead compare price is one of them, `compare_label` reads `At other retailer` (product `3310416` on 2026-11-29: 49 options, 3 `compare_exact`, 5 `compare_similar`, 1 `was`, 40 `none`).
 
 - Quote "Superior Egyptian Cotton 6 Piece Towel Set, Ash Grey 6-Piece Set: $74.25 at bedbathandbeyond.com on 2026-11-27 (was $93.99, sale ends 2026-12-07)", with the option and date.
-- A compare price is the site's own (MSRP, was or compare at); say which type it is.
+- A compare price is the site's own (MSRP, was, compare at, or another retailer's price for the same or a similar item); say which type it is.
+- `rating` and `review_count` on list rows (search, category, deal lists) are the site's list figures as given and can differ from the product's own: product `10416744` listed 38,834 reviews at 4.45 while `/product` and `/reviews` counted 1,653 at 4.66 (2026-11-29). Quote one product's reviews from `/product` or `/reviews`.
 - Report the site's prices, compare prices, badges and counts as given and the arithmetic only. Never subtract a promo code, never judge a price as a good deal and never describe how often an option is in stock.
 
 ## Workflow
@@ -344,7 +345,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 ## Guardrails
 
 - Name it "Bed Bath & Beyond (bedbathandbeyond.com, the US online home goods store)" on first mention.
-- Prices: quote the option, `price`, the compare price with its type (MSRP, was, compare at) and the `fetched_at` date. Never compute a price after a promo code, and never call a compare price a former selling price unless its type is `was`.
+- Prices: quote the option, `price`, the compare price with its type (MSRP, was, compare at, compare_exact or compare_similar: say "at another retailer" for those two, and "a similar item" for compare_similar) and the `fetched_at` date. Never compute a price after a promo code, and never call a compare price a former selling price unless its type is `was`.
 - Sale windows: quote `sale_end` and `sale_ends` as the site's values; some look like placeholders.
 - Stock: `qty_on_hand` is online stock at the time of the call. Never describe it as store stock, and never promise a unit will still be there.
 - Sponsored tiles: keep `sponsored_items` apart from organic results; never rank them as search results.

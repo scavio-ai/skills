@@ -2,7 +2,7 @@
 
 Read BJ's Wholesale Club (bjs.com, the US warehouse club): keyword search and category listings with BJ's online price, sale, coupon, member-only flag, rating and bought-last-month count, one product in full with UPC, regular price, savings, offer dates and club eligibility, the category tree, customer reviews with BJ's own AI review summary and Q&A, BJ's guest coupon book and the club directory. www.bjs.com only (United States, USD, English). Every endpoint returns structured JSON at 1 credit per call.
 
-**The job this skill is for: BJ's prices, instant savings and coupons.** What an item costs at bjs.com today, whether an instant saving or a manufacturer coupon runs on it, and until when. On 2026-11-26 Scotch-Brite 420-Sheet Lint Rollers, 4 pk. (`3000000000005430255`, item `336678`, UPC `68060497901`) read `price` $9.99 against `regular_price` $12.99, `savings` 3, `offer` from 2026-11-12 to 2026-12-25 (UTC). A search for `coffee` read BJ's `total` 125 and its first 40 results: Folgers Classic Roast Ground Coffee 43.5 oz. $24.79 with `coupon` "$4.00 off" and `bought_last_month` 15,079; Maxwell House 43.1 oz. $21.78 with "$2.50 off" and the badge "NEW Lower Price"; Lavazza Espresso Whole Bean 2 lbs. $23.99 with a `sale` at $18.99 from 2026-11-12 to 2026-12-24. The second job is the coupon book: 268 of BJ's 567 guest offers as the coupon page loaded them, each with its value, redemption limit, expiry and qualifying UPCs. Pair it with `costco-product-data` and `sams-club-product-data` for the same item at the other US warehouse clubs (same UPC or model).
+**The job this skill is for: BJ's prices, instant savings and coupons.** What an item costs at bjs.com today, whether an instant saving or a manufacturer coupon runs on it, and until when. On 2026-11-26 Scotch-Brite 420-Sheet Lint Rollers, 4 pk. (`3000000000005430255`, item `336678`, UPC `68060497901`) read `price` $9.99 against `regular_price` $12.99, `savings` 3, `offer` from 2026-11-12 to 2026-12-25 (UTC). A search for `coffee` read BJ's `total` 125 and its first 40 results: Folgers Classic Roast Ground Coffee 43.5 oz. $24.79 with `coupon` "$4.00 off" and `bought_last_month` 15,079; Maxwell House 43.1 oz. $21.78 with "$2.50 off" and the badge "NEW Lower Price"; Lavazza Espresso Whole Bean 2 lbs. $23.99 with a `sale` at $18.99 from 2026-11-12 to 2026-12-24. The second job is the coupon book: 268 of BJ's 567 guest offers as the coupon page loaded them, each with its value, redemption limit, expiry and qualifying items (BJ's item numbers, zero-padded, in `upcs`). Pair it with `costco-product-data` and `sams-club-product-data` for the same item at the other US warehouse clubs (same UPC or model).
 
 Eight limits shape every answer, so say them plainly:
 - **1 credit per call.** Every endpoint is 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
@@ -25,7 +25,7 @@ See also: for the same item at Costco use `costco-product-data`; at Sam's Club `
 Use this skill when the user asks to:
 - Price an item at BJ's Wholesale Club online, with its regular price, instant savings and offer dates
 - Check which BJ's items carry a manufacturer or BJ's coupon, and for how much
-- List BJ's coupon book with values, redemption limits, expiry dates and qualifying UPCs
+- List BJ's coupon book with values, redemption limits, expiry dates and qualifying BJ's item numbers
 - Search bjs.com by keyword, or list a BJ's category (TVs, grocery, coffee), with BJ's total, facets and departments
 - See whether an item is flagged "Member Only Price" or sold in clubs only
 - Read one BJ's product in full: UPC, model, specifications, variants, unit price and the clubs eligible for same-day delivery, pickup, ship from club or EBT
@@ -72,7 +72,7 @@ Base URL: `https://api.scavio.dev`. Allow a client timeout of at least 240 secon
 | `POST /api/v1/bjs/product` | One product by id or link: UPC, model, price, regular price, savings, offer dates, MAP price, unit price, variants, specifications, rating, and the clubs eligible for each fulfillment option | 1 |
 | `POST /api/v1/bjs/categories` | BJ's full category tree (about 980 categories) or one category's subtree, with product counts | 1 |
 | `POST /api/v1/bjs/reviews` | Reviews of one product, 10 per page newest first, with the rating histogram, recommend ratio, themes, BJ's AI review summary and page 1 of Q&A | 1 |
-| `POST /api/v1/bjs/coupons` | BJ's guest coupon book: offer, brand, value, type, limit, active and expiry dates, qualifying UPCs and GTINs | 1 |
+| `POST /api/v1/bjs/coupons` | BJ's guest coupon book: offer, brand, value, type, limit, active and expiry dates, qualifying items (`upcs` / `gtins`: BJ's item numbers zero-padded, not barcodes) | 1 |
 | `POST /api/v1/bjs/clubs` | BJ's club directory, all clubs or one state's: club id, name, state and bjs.com page | 1 |
 
 US only: there is no `country` or `language` parameter.
@@ -101,7 +101,7 @@ US only: there is no `country` or `language` parameter.
 1. **Find the item.** `/search` with `query` (at least 2 characters), or `/category` with a `category` id from `/categories` (`tvs-and-electronics>tvs`). Each result's `product_id` (19 digits starting with 3) is the input of product and reviews.
 2. **Read it in full.** `/product` with `product_id` or the product `url`: UPC, model, regular price, savings, offer dates, variants and the clubs eligible for same-day delivery, pickup, ship from club and EBT.
 3. **Check the flags.** `member_only_price` true: report the list price as the list price. `club_only` true: report "sold in clubs", no price.
-4. **Coupons.** `/coupons` lists the book; match a coupon to an item by `upcs` or `gtins` against the product's `upc`.
+4. **Coupons.** `/coupons` lists the book. `upcs` and `gtins` are named as BJ's names them but hold BJ's item numbers zero-padded to 11 and 14 digits, not UPC barcodes: the Tide coupon 2253491 lists `00000302291` and `00000352318`, items `302291` and `352318`. Strip the leading zeros and match the product's (or search row's) `item_number`; matching the product `upc` never hits.
 5. **Reviews.** `/reviews` with `product_id` and `page` (10 per page, up to page 500). Page 1 carries `summary`, `ai_summary` and the questions.
 6. **Clubs.** `/clubs` with an optional `state` (`NY`) lists club ids and names. A club id cannot be sent to any other endpoint: BJ's assigns the club for each visit.
 7. **Watching prices:** there is no history. Poll the same products on a schedule and store each answer with its `fetched_at`; that stored series is the history.
@@ -370,10 +370,11 @@ for i in hits["results"][:5]:
 p = bjs("product", {"product_id": "3000000000005430255"})["data"]
 print(p["name"], p["upc"], p["price"], p["regular_price"], p["savings"], p["offer"])
 
-# 3. Coupons that name this item's UPC (1 credit)
+# 3. Coupons that name this item (1 credit). upcs hold BJ's item numbers
+#    zero-padded to 11 digits (00000302291 = item 302291), not barcodes.
 book = bjs("coupons", {})["data"]
 for c in book["coupons"]:
-    if p["upc"] and p["upc"] in c["upcs"]:
+    if p["item_number"] in {u.lstrip("0") for u in c["upcs"]}:
         print(c["offer_id"], c["summary"], c["expires_at"])
 
 # Prices change between calls. Store each answer with fetched_at and run this
@@ -388,7 +389,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - **product** - `product_id`, `item_number`, `name`, `brand`, `model`, `upc`, `url`, `currency`, `price`, `regular_price`, `savings`, `offer` {`starts_at`, `ends_at`}, `map_price`, `unit_price`, `unit_of_measure`, `price_range`, `member_only_price`, `club_only`, `weighted_item`, `available_online`, `available_in_club`, `in_stock_online`, `estimated_delivery`, `free_shipping`, `rating`, `review_count`, `description`, `summary`, `specifications`, `breadcrumbs[]` {`name`, `url`}, `images`, `options`, `variant_count`, `variants[]` {`item_id`, `item_number`, `attributes`, `price`, `regular_price`, `savings`, `offer`, `map_price`, `unit_price`, `unit_of_measure`, `available_online`, `available_in_club`, `in_stock_online`, `gtin`}, `fulfillment[]` {`item_number`, `item_type` (`CLUB_ONLINE` or `CLUB_ONLY`), `ebt_eligible`, `same_day_delivery`, `pickup_in_club`, `ship_from_club`, `fresh_delivery`, `ebt_clubs`: {`eligible_club_ids`, `ineligible_count`}}.
 - **categories** - `root`, `product_count`, `count`, `categories[]` {`category_id`, `name`, `count`, `url`, `level`, `hidden`, `children`}.
 - **reviews** - `product_id`, `item_number`, `page`, `page_size`, `total`, `total_pages`, `has_more`, `count`, `summary` {`average_rating`, `review_count`, `rating_histogram`, `recommended_ratio`, `themes`} (page 1), `ai_summary` {`text`, `generated_at`, `highlights[]` {`label`, `type` (`pro` or `con`), `count`}}, `reviews[]` {`review_id`, `rating`, `title`, `text`, `created_at`, `would_recommend`, `item_number`, `verified_buyer`, `staff_reviewer`, `helpful_votes`, `not_helpful_votes`, `photos`}, `questions_total`, `questions[]` {`question_id`, `text`, `created_at`, `answer_count`, `answers[]` {`answer_id`, `text`, `created_at`, `author_type`, `is_expert`, `helpful_votes`}}.
-- **coupons** - `total`, `count`, `has_more`, `categories`, `coupons[]` {`offer_id`, `description`, `brand`, `manufacturer`, `summary`, `value`, `category`, `offer_type`, `min_quantity`, `redemption_limit`, `redemption_frequency`, `source` (`MFG` or `BJSSCPN`), `active_from`, `expires_at`, `upcs`, `gtins`, `image_url`, `disclaimer`}.
+- **coupons** - `total`, `count`, `has_more`, `categories`, `coupons[]` {`offer_id`, `description`, `brand`, `manufacturer`, `summary`, `value`, `category`, `offer_type`, `min_quantity`, `redemption_limit`, `redemption_frequency`, `source` (`MFG` or `BJSSCPN`), `active_from`, `expires_at`, `upcs` (BJ's item numbers zero-padded to 11 digits, not barcodes), `gtins` (the same item numbers padded to 14), `image_url`, `disclaimer`}.
 - **clubs** - `state`, `state_count`, `count`, `states[]` {`state`, `state_name`, `count`}, `clubs[]` {`club_id`, `name`, `state`, `url`}.
 
 ## Guardrails

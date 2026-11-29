@@ -62,7 +62,7 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 ## Endpoints
 
-Base URL: `https://api.scavio.dev`. Calls usually take 1-20 seconds (product pages up to 50, search and category 15-60, reviews 25-60). Allow a client timeout of at least 150 seconds: a busy moment can queue a request.
+Base URL: `https://api.scavio.dev`. Calls usually take 1-20 seconds (product pages usually 3-50, and up to about 100 when the site's first route stalls and the fallback answers; search and category 15-60, reviews 25-60). Allow a client timeout of at least 150 seconds: a busy moment can queue a request.
 
 | Endpoint | What it returns | Credits |
 |---|---|---|

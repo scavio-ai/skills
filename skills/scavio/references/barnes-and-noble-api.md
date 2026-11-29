@@ -8,7 +8,7 @@ Eight limits shape every answer, so say them plainly:
 - **1 credit per call.** Every endpoint is 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
 - **The first 24 results only.** Search and collections answer the 24 results the site shows on its first page, with the site's `total` for the whole list (`has_more` true when there are more). There is no `page` parameter: narrow the list with `sort` and `filters`.
 - **No member prices.** Prices are what barnesandnoble.com shows a visitor who is not signed in. `member_offers` is the member offer text the page shows, as given ("Premium Members save an extra 10%." on the Sunrise on the Reaping audiobook): quote it as Barnes & Noble's offer text, never compute a member price from it. Badges such as "Bonus $10 Reward" are the site's own text.
-- **Store pickup is a flag per store, never a unit count.** `eligible` and `available` are Barnes & Noble's own pickup flags for that EAN at each store. Never write how many copies a store has. Prices are national: a store charges the price `product` shows.
+- **Store pickup is a flag per store, never a unit count.** `eligible` and `available` are Barnes & Noble's own pickup flags for that EAN at each store. Never write how many copies a store has. No store price is returned: `product` carries the bn.com online price, and Barnes & Noble's help center says online prices are sometimes lower than in its stores, so never say a store charges the `product` price.
 - **The overview is a short excerpt.** `overview` is at most 300 characters of the page's publisher copy, cut at a word and ending with "..." (`overview_truncated` says when it was cut). Never quote more than that excerpt, and never present it as the book's text. No book excerpts, sample pages or review text are returned.
 - **Ratings come from product.** `rating` and `rating_count` are empty in lists (the site does not fill them there); `/product` carries them. No review text is available.
 - **Formats are EANs.** Hardcover, paperback, eBook, audiobook, Large Print and B&N Exclusive editions each have their own EAN and price (`formats[]`). Barnes & Noble digital titles use 2940 EANs (`2940191864129` for an audiobook). `/store-availability` takes one EAN, so pick the format first.
@@ -183,7 +183,7 @@ Captured `data` (2026-11-27; 2 of 28 stores shown):
   ],
   "notes": [
     "eligible and available are Barnes & Noble's own pickup flags for this EAN at each store (available: the store shows it in stock for pickup), not unit counts.",
-    "Prices are national: a store charges the price product shows."
+    "No store price is returned: product carries the bn.com online price, and Barnes & Noble says online prices are sometimes lower than in its stores, so a store can charge more."
   ]
 }
 ```
