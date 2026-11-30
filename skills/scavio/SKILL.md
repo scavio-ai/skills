@@ -57,6 +57,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
 | Allegro | [allegro-api](references/allegro-api.md) | 7 | 2 |
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |
+| Ankorstore | [ankorstore-api](references/ankorstore-api.md) | 5 | search and category 5; product, brand and categories 1 |
 | Argos | [argos-stock-checker-api](references/argos-stock-checker-api.md) | 10 | 2 |
 | Ashley Furniture | [ashley-furniture-api](references/ashley-furniture-api.md) | 6 | 2; search and product 1 on ca, ph, sa and tr |
 | ASOS | [asos-api](references/asos-api.md) | 11 | 1 |
@@ -142,6 +143,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Menards | [menards-product-data](references/menards-product-data.md) | 3 | search 2; product 1, 2 with store_id; stores 1 |
 | Mercado Libre | [mercadolibre-product-data](references/mercadolibre-product-data.md) | 5 | 2; reviews 1 |
 | Mercari | [mercari-api](references/mercari-api.md) | 11 | 1 |
+| METRO / Makro | [metro-makro-api](references/metro-makro-api.md) | 8 | 1 |
 | Michaels | [michaels-craft-prices-api](references/michaels-craft-prices-api.md) | 11 | 2; category or deals with a /shop/ link or path 4 |
 | Micro Center | [micro-center-api](references/micro-center-api.md) | 3 | 2; stores 1 |
 | Mouser Electronics | [mouser-api](references/mouser-api.md) | 4 | 2 |
@@ -193,6 +195,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | TrueCar | [truecar-api](references/truecar-api.md) | 9 | 1 |
 | Ulta Beauty | [ulta-beauty-api](references/ulta-beauty-api.md) | 4 | 1 |
 | Uniqlo | [uniqlo-api](references/uniqlo-api.md) | 12 | 1; store stock by product 2; prices 1 per market |
+| Veepee marketplace | [veepee-api](references/veepee-api.md) | 4 | 1 |
 | Vevor | [vevor-api](references/vevor-api.md) | 11 | 1; prices 3 |
 | Vinted | [vinted-api](references/vinted-api.md) | 9 | 1 |
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |

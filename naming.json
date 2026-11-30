@@ -2651,6 +2651,42 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-metro",
+      "slug": "metro-makro-api",
+      "name": "metro-makro-api",
+      "display": "METRO / Makro API - Cash and Carry Wholesale Prices per Store, Promotions, Stores",
+      "query": "makro",
+      "reused": "no",
+      "platform": "METRO / Makro",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-ankorstore",
+      "slug": "ankorstore-api",
+      "name": "ankorstore-api",
+      "display": "Ankorstore API - Wholesale Marketplace Products, Retail Prices, Margins, Brands",
+      "query": "ankorstore",
+      "reused": "no",
+      "platform": "Ankorstore",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "search and category 5; product, brand and categories 1"
+    },
+    {
+      "dir": "scavio-veepee",
+      "slug": "veepee-api",
+      "name": "veepee-api",
+      "display": "Veepee API - Marketplace Prices, 30-Day Lowest Price, Sellers, Brands",
+      "query": "veepee",
+      "reused": "no",
+      "platform": "Veepee marketplace",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -3758,6 +3794,21 @@
       "dir": "scavio-meijer",
       "description": "Meijer API for Meijer (meijer.com, the Midwest grocery and general-merchandise chain - Michigan, Ohio, Indiana, Illinois, Kentucky, Wisconsin; US only, USD) - what an item costs at the Meijer store you choose, whether that store has it and in which aisle, what is on sale, what the store's weekly ad and mPerks coupons offer, as meijer.com shows them to a visitor who is not signed in (on 2026-11-28 Meijer Whole Milk, Gallon read $2.88 at Franklin IN, $2.99 at Jeffersonville IN and Cincinnati OH, $3.32 at Evergreen Park IL and $3.48 at Grand Rapids MI; at Jeffersonville it sat in aisle B-16-52-4, in stock; the Cincinnati weekly ad ran 35 pages with 339 offers; the Franklin store listed 425 mPerks coupons) with search by keyword or Meijer id (52 items on page 1, the next 48 on page 2), item lookup by Meijer id or UPC / EAN, department listings and deals collections (first 52 items with the total), the departments and collections, stores within 50 miles of a ZIP, one store's department hours and services, the weekly ad page by page, mPerks coupons (listed, never clipped) and an item's first page of reviews with the rating summary. 10 endpoints, 1 credit each. Nutrition and allergens are not on the page; no search suggestions, gas or prescription prices.",
       "tags": "meijer, meijer-com, meijer-api, meijer-prices, meijer-store-prices, meijer-weekly-ad, meijer-ad, meijer-coupons, mperks, mperks-coupons, meijer-deals, meijer-sale, meijer-stores, meijer-store-hours, meijer-aisle, meijer-upc, meijer-reviews, grocery, grocery-prices, grocery-api, store-prices, price-per-store, weekly-ad, digital-coupons, aisle-location, store-stock, upc-lookup, ean-lookup, snap-eligible, wic-eligible, midwest, michigan, ohio, indiana, illinois, kentucky, wisconsin, product-data, price-monitoring, promotion-tracking, us-retail, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-metro",
+      "description": "METRO / Makro API for METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe; 19 national shops, pick one with country) - what an article costs at the METRO or Makro store you choose, net and gross with the VAT rate, per pack, with quantity tiers, promotions and their dates, strike-through prices and deposits, in the market's own currency, plus the store's stock status per pack, as each shop shows it to a visitor who is not signed in (on 2026-11-30 at Makro Netherlands store 00001 the search \"koffie\" matched 806 articles; Douwe EGBERTS Excellent Gold 500 g read 8.47 EUR net / 9.23 EUR gross at 9% VAT under a 25% promotion ending 2026-12-01, list price 12.31 gross, and its 4 PAK 36.92 gross; Makro Spain listed 37 stores; Makro Poland had 1,246 articles on promotion at store 00095) with search, one article with its variants, packs, EANs, ingredients, allergens and nutrition, category listings, the category tree, the promotions at a store, every store of a market and one store's address and hours, and the shop's frequently-bought-together articles. 8 endpoints, 1 credit each. Prices shown in nl, es, bg, hu, kz, md, pl, ro, rs, ua and fr (non-food only); de, at, hr, cz, it, pt, sk and tr show prices to logged-in business customers only (price null, catalog data returned). No reviews, unit counts, leaflets or METRO Markets.",
+      "tags": "metro, makro, metro-makro, metro-api, makro-api, metro-cash-and-carry, makro-cash-and-carry, metro-ag, cash-and-carry, wholesale, wholesale-prices, b2b-prices, horeca, foodservice, net-price, gross-price, vat, quantity-tiers, promotions, store-prices, price-per-store, pack-price, ean-lookup, stores, store-hours, frequently-bought-together, netherlands, spain, poland, hungary, romania, bulgaria, serbia, ukraine, kazakhstan, moldova, france, germany, austria, croatia, czechia, italy, portugal, slovakia, turkey, eur, huf, pln, ron, rsd, uah, kzt, mdl, product-data, price-monitoring, structured-data, json"
+    },
+    {
+      "dir": "scavio-ankorstore",
+      "description": "Ankorstore API for Ankorstore (ankorstore.com, the European wholesale marketplace where independent shops buy from brands; storefronts in English, French, German, Spanish and Italian) - which products and brands it lists for a keyword or category, each product's retail price (MSRP), Ankorstore's retail-to-wholesale margin band, its pack multiple and stock flag, and each brand's minimum first order and reorder, lead time, location, rating and the countries it ships to, as the site shows them to a visitor without an account (on 2026-11-30 the search \"candle\" for a UK visitor hit Ankorstore's 10,000-result cap; the first product, LC Flower Bike by Home Fashion, listed an MSRP of 10.85 GBP in the 2.0_2.5 margin band; the brand small foot from Bremen asked 150 EUR for a first order and 100 EUR for a reorder with a 3-5 day lead time and 1,500 products; the Fragrance category held 3,637 products) with search and category listings for one visitor country (GB, FR, DE, ES, IT; up to 100 a page), one product with its attributes and brand, a brand's public profile and the category tree. 5 endpoints; search and category 5 credits, product, brand and categories 1. Wholesale prices are not returned (signed-in retailers only).",
+      "tags": "ankorstore, ankorstore-api, ankorstore-com, ankorstore-search, ankorstore-products, ankorstore-brands, ankorstore-categories, wholesale-marketplace, b2b-marketplace, wholesale, independent-retail, independent-shops, retail-buyers, msrp, retail-price, margin, wholesale-margin, minimum-order, lead-time, brand-sourcing, product-sourcing, supplier-discovery, brand-research, retail-sourcing, home-decor, gifts, candles, beauty, food-and-drink, kids, europe, uk, france, germany, spain, italy, gbp, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-veepee",
+      "description": "Veepee API for the Veepee marketplace (veepee.fr's public marketplace catalogue - home, leisure and beauty products from partner sellers; France only, EUR) - what a marketplace item costs, the struck-through reference price as the page labels it (the seller's lowest price of the last 30 days or a comparison price) and the discount shown, each size or colour variant's price, the seller with its delivery and return terms, the delivery estimate and cost, as veepee.fr shows them to a visitor who is not signed in (on 2026-11-30 Dyson vacuums between 200 and 600 EUR returned 28 items; the V15 Detect Absolute read 469 EUR against a 30-day lowest price of 799, -41%; Cuisinox's Gourmet - Poêle pan started at 59.90 EUR for 24 cm, 69.90 for 28 cm and 79.90 for 32 cm against a comparison price of 85.60, delivery 4.50 EUR, free from 70 EUR; the Dyson brand page listed 120 items) with the category tree, a category's products (48 a page, 3 sorts, filters for brand, colour, gender, product type and price), one product in full and a brand's products (24 a page). 4 endpoints, 1 credit each. Flash sales and keyword search are members-only and not covered; no reviews.",
+      "tags": "veepee, veepee-api, veepee-fr, veepee-marketplace, vente-privee, veepee-prices, veepee-products, veepee-brands, veepee-categories, french-marketplace, france, marketplace, marketplace-sellers, home, maison, small-appliances, kitchenware, leisure, high-tech, beauty, reference-price, lowest-price-30-days, omnibus, comparison-price, discount, price-monitoring, seller-terms, delivery-terms, eco-participation, repairability-index, eur, product-data, structured-data, json"
     }
   ],
   "groups": [
