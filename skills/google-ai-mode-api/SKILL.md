@@ -130,6 +130,6 @@ for ref in data.get("references", []):
 - `400` means an invalid parameter — fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-ai-mode-api).
-- `502` / `503` mean upstream is temporarily unavailable. Wait a few seconds before retrying.
+- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
 - If no AI answer is returned, the query may not trigger AI Mode — fall back to the `scavio-google` search skill.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

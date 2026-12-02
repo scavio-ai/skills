@@ -183,7 +183,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the company number does not resolve. The transport already pads and upper-cases, so re-check the number via `/search` rather than reformatting it yourself.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=companies-house-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - If a name search returns nothing, try a shorter fragment - the register matches former names, so an old trading name is worth a second attempt.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

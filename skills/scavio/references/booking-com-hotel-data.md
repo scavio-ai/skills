@@ -93,7 +93,7 @@ Only `/search` pages, with a 1-based `page` — **25 properties per page**. `cou
 | `rooms` | integer | `1` | Rooms requested |
 | `currency` | string | `USD` | ISO 4217, 3 letters |
 
-`destination` or `dest_id` is required. `min_review_score` is an enum - an arbitrary threshold such as `8.4` is silently dropped upstream and the results come back unfiltered. `dest_type` on its own is ignored by Booking, so the API rejects it without `dest_id`.
+`destination` or `dest_id` is required. `min_review_score` is an enum - an arbitrary threshold such as `8.4` is silently dropped on the source site and the results come back unfiltered. `dest_type` on its own is ignored by Booking, so the API rejects it without `dest_id`.
 
 ### Hotel (`/hotel`) and reviews (`/reviews`)
 
@@ -204,7 +204,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` on `/hotel` or `/reviews` usually means a bare slug was resolved against the wrong `country_code`. It is a real, **billed** 404 - do not brute-force country codes. Run a search and chain the `url` it returns instead.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=booking-com-hotel-data).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry, up to a few times.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry, up to a few times.
 - A search that returns no properties is usually a filter problem: widen `max_price`, drop `min_review_score`, or loosen `stars`.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

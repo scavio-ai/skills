@@ -888,7 +888,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means an unknown store number ("No Publix store 99991.") or an unknown item code on product. Not-founds are charged 1 credit: take store numbers and item codes from a previous answer rather than guessing them. A search with no match is not a 404: it answers 200 with an empty `items` list.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=publix-api).
-- `502` means Publix data was temporarily unavailable ("Publix is temporarily unavailable. Please try again."). Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Publix data was temporarily unavailable ("Publix is temporarily unavailable. Please try again."). Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means Publix is busy: wait the `Retry-After` seconds (5) and send it again. Not charged.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

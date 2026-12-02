@@ -854,7 +854,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`. On `/compare` the balance must cover every asked market.
 - `404` means an unknown article number on that market ("IKEA de has no product page for article ..."), an unknown category id, an unknown store id on `/stock`, a store of another market on `/as-is`, or a search with no result on a franchise site ("Nothing was found for this query."). Not-founds are charged 1 credit: take article numbers, category ids and store ids from a previous answer rather than guessing them.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=ikea-api).
-- `502` means IKEA data was temporarily unavailable ("IKEA is temporarily unavailable. Please try again."). Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds. On `/compare`, one market failing does not fail the call: it is listed in `errors` and not charged.
+- `502` means IKEA data was temporarily unavailable ("IKEA is temporarily unavailable. Please try again."). Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds. On `/compare`, one market failing does not fail the call: it is listed in `errors` and not charged.
 - `503` with a `Retry-After` header means IKEA is busy: wait the `Retry-After` seconds (5) and send it again. Not charged.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

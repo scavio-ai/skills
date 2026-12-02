@@ -100,7 +100,7 @@ Billed on what each call actually costs, 1 to 3 credits; `credits_used` on every
 - **1 credit:** product, stores, reviews (by `sku`, `product_id` or link), brands, suggestions, the promotion lists, and any list page Media Expert serves in full without a sort (the `telewizor` search redirected to the TV category, the `pralki` category, the `amica` brand, the outlet root and the `autobi` seller all cost 1 in the captures).
 - **2 credits:** store-stock and categories.
 - **3 credits:** any sorted list (`sort` other than `relevance`: Media Expert loads sorted lists lazily, so the rest of the page takes one more lookup), and a search or list page Media Expert loads lazily even without a sort (a search that is not redirected to a category, such as `air fryer`; some deeper pages).
-- A not-found is charged what it spent: an unknown product is a `404` at 1 credit, an unknown product on store-stock a `404` at 2. A marketplace item on store-stock is a `400` charged 2 (it can only be detected after the stock call). Every other `400`, the offer id on store-stock included, is refused before anything is charged. Upstream failures (`502`, `503`) are not charged.
+- A not-found is charged what it spent: an unknown product is a `404` at 1 credit, an unknown product on store-stock a `404` at 2. A marketplace item on store-stock is a `400` charged 2 (it can only be detected after the stock call). Every other `400`, the offer id on store-stock included, is refused before anything is charged. Failed calls (`502`, `503`) are not charged.
 - To keep a crawl cheap: page lists without a sort and re-sort the rows yourself; look reviews up by `sku` (the list items carry it).
 
 ## Market

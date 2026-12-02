@@ -793,7 +793,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product (unknown id), no price history in the range, no such game, a set with nothing in the price guide, or no seller with that key. Not charged. Re-run the search for a fresh `product_id`, or `/games` and `/sets` for valid ids.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=tcgplayer-api).
-- `502` or `503` means TCGplayer is temporarily unavailable or returned an unusable answer. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` or `503` means TCGplayer is temporarily unavailable or returned an unusable answer. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 
 ## SDKs
 

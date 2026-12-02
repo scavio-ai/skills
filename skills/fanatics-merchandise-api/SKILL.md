@@ -762,7 +762,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product or listing on that storefront. Not-founds are charged 1 credit: take ids and URLs from a previous answer rather than guessing them. A keyword with no results is a normal `200` with `total: 0`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=fanatics-merchandise-api).
-- `502` means Fanatics was temporarily unavailable or returned an unusable answer. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Fanatics was temporarily unavailable or returned an unusable answer. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means too many Fanatics calls are running at once: wait the `Retry-After` seconds (5 for most endpoints, 60 when reviews are busy) and send it again. Not charged.
 
 ## SDKs

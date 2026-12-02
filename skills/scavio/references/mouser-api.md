@@ -5,7 +5,7 @@ Read Mouser Electronics (mouser.com, the electronic component distributor) in tw
 **The job this skill is for: price and check a part for a bill of materials - its price at each quantity break, the stock Mouser shows, what is on order and when, and the factory lead time.** On 2026-11-28 Mouser part number 595-NE555P (the Texas Instruments NE555P timer) read 0.59 USD at 1 piece and 0.27 USD at 1,000, with 67,171 in stock and a 26-week factory lead time.
 
 Six limits shape every answer, so say them plainly:
-- **Credits.** Every call costs 2 credits. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **Credits.** Every call costs 2 credits. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Search rows show the row's breaks.** A search row lists the price breaks the row shows; product returns the full price table, grouped as the page groups it (e.g. Cut Tape / MouseReel, Full Reel with its order multiple).
 - **Part numbers with a slash.** A Mouser part number with a "/" (e.g. `595-LM7805S/NOPB`) does not open by number: pass the search row's `url` (with its `qs=` part) to product.
 - **Stock as fetched.** `in_stock_quantity` and `on_order` (quantity and expected date) are what the page showed when fetched. Quote them with the `fetched_at` time.

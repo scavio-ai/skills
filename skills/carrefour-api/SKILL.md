@@ -953,7 +953,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product, store ref or store page. Not-founds are charged (1 credit, 2 on Belgium search and product): take EANs, URLs, refs and slugs from a previous answer rather than guessing them. A keyword with no match is a normal `200` (`results_type: "fallback"` or `total: 0`).
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=carrefour-api).
-- `502` means Carrefour was temporarily unavailable or returned an unusable answer. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Carrefour was temporarily unavailable or returned an unusable answer. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means Carrefour is busy: wait the `Retry-After` seconds (5) and send it again. Not charged.
 
 ## SDKs

@@ -555,7 +555,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means not found, and it is charged 1 credit: "Wayfair has no product W999999999 on this site.", "Wayfair has no product category ... on this site.", a category id that is a department page, "Wayfair found nothing for this query.", or "Wayfair shows no sale events on this site right now." When Wayfair answers a different SKU or category than the one sent, the `404` names it ("send that SKU instead"). Take SKUs and ids from a previous answer rather than guessing them.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=wayfair-api).
-- `502` means Wayfair data was temporarily unavailable ("Wayfair is temporarily unavailable. Please try again."). Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Wayfair data was temporarily unavailable ("Wayfair is temporarily unavailable. Please try again."). Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means Wayfair is busy ("Wayfair is busy right now. Please retry in a few seconds."): wait the `Retry-After` seconds (5) and send it again. Not charged.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

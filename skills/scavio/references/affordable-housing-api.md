@@ -19,7 +19,7 @@ Read AffordableHousing.com (affordablehousing.com, the US affordable and Section
 Quote each figure with AffordableHousing.com, the place, the program and the `fetched_at` date. A waiting list's `status` and `opened_on` are as the site gives them; check with the housing authority before acting on one. For other rentals in the same area use `rent-com-api`, `rentcafe-api` or `zillow-property-data`, matched on city and beds.
 
 Ten limits shape every answer, so say them plainly:
-- **2 credits for search and suggestions, 1 for the rest.** `credits_used` in every answer says what was spent. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **2 credits for search and suggestions, 1 for the rest.** `credits_used` in every answer says what was spent. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **42 listings a page, tiers first.** Search returns 42 a page to page 500; `pages` says how many exist. Premium and spotlight listings are placed first by AffordableHousing.com and the sort applies within each tier, so a `price_asc` page is sorted inside its tier, not across the whole result.
 - **The Section 8 badge is the owner's.** `section8_accepted` (and the `section8` filter) is the listing's badge for an owner with experience with the Section 8 / Housing Choice Voucher program; it is not a promise that a voucher will be accepted for a given unit.
 - **A ZIP code is searched within its city.** Send `zip` with its `city` and `state`; a ZIP alone is refused. Send `city` or `county`, not both; leave both out to search the whole state.

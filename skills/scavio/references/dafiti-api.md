@@ -5,7 +5,7 @@ Read Dafiti (dafiti.com.br, the Brazilian fashion marketplace): keyword search, 
 **The job this skill is for: what an item costs at Dafiti today, how many units each size has left, and who sells and ships it.** Dafiti sells its own stock next to partner stores, and every size carries its own units and delivery type. On 2026-11-27 the Asics Gel 1130 unisex sneaker in beige (`15221282`, sku `AS296SCU17ARY`) read R$ 389.99, R$ 389.99 by Pix (Brazil's instant payment) and R$ 410.52 on card in up to 8 installments, against R$ 699.99 (44 percent off). 4 of its 11 sizes were in stock: 41 and 42 with 5 units each, 43 with 2 and 44 with 1, all from Dafiti's own stock, sold and delivered by Dafiti.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Units are exact from 0 to 10.** `units` is the count the site gives up to 10; above that the site says "more than 10" (`more_than_10` true, `units` null), not a count. Say so.
 - **Prices as given.** `price` is the selling price (the Pix price where `pix_price` is set), `card_price` the price on a card, `list_price` the price before the discount. `/sizes` quotes the plan from the size data, which can differ from the product page's card price.
 - **Sellers by store name.** On listings `marketplace` true only says a partner store sells the item; `/product` and `/sizes` name the store (`store_name`) and the delivery type.

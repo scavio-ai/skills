@@ -212,7 +212,7 @@ Send `country: "ca"` on any of the nine endpoints, or call `/questions` (Canada 
 - **Brand on listings.** Canada listing rows carry no brand field: `brand` is null unless a brand filter is applied. `model` is read from the name when it carries one in parentheses.
 - **Marketplace sellers.** `seller_type: "marketplace"` rows are sold by a third-party seller; name the seller exactly as `seller.name` gives it (e.g. `TVOUTLET`), never as Best Buy.
 - **Reviews.** No reviewer names, nicknames or locations are returned. `syndicated_from` names the site a review was first posted on (often `bestbuy.com`). Review photos hosted off Best Buy are counted in `photo_count` but not linked.
-- **Not-found is charged for Canada.** An unknown SKU or category is a charged `404` (in the US it is not charged). A refused input (`400`) and an upstream failure (`502`) are not charged.
+- **Not-found is charged for Canada.** An unknown SKU or category is a charged `404` (in the US it is not charged). A refused input (`400`) and a failed call (`502`) are not charged.
 - Not available for Canada: per-store prices (the price is national), a Deal of the Day, results past 2,000, review photos hosted off Best Buy, cart / checkout, price history (poll `/prices` and store it yourself).
 
 ### Pairs well with
@@ -1087,7 +1087,7 @@ Best Buy Canada (`country: "ca"`) answers in its own shapes; every Canada `data`
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product (unknown SKU), no such category or a page without a product grid, or a `/prices` call where every SKU is unknown. Not charged in the US; **charged (1 credit) for Canada**. Re-run the search for a fresh `sku` rather than retrying the same one.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=best-buy-product-data).
-- `502` or `503` means Best Buy is temporarily unavailable or returned an unusable page (on `/availability`, when no store could be checked at all). Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds. A single store that could not be checked comes back as `status: "unknown"` with `reason: "store_check_failed"` instead of failing the call.
+- `502` or `503` means Best Buy is temporarily unavailable or returned an unusable page (on `/availability`, when no store could be checked at all). Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds. A single store that could not be checked comes back as `status: "unknown"` with `reason: "store_check_failed"` instead of failing the call.
 
 ## SDKs
 

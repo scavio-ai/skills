@@ -233,7 +233,7 @@ No parameters. Send `{}`.
 |---|---|---|---|
 | `music_id` | string | required | Numeric sound ID |
 | `cursor` | string | `"0"` | Pagination cursor |
-| `count` | number | `10` | Accepted (1-30) but ignored upstream; about 14 videos per page |
+| `count` | number | `10` | Accepted (1-30) but ignored by the source site; about 14 videos per page |
 
 ## Sound Chart Parameters
 
@@ -495,10 +495,10 @@ Note how numeric `id` lost precision while `id_str` kept it - always read `id_st
 
 - `401` means the API key is invalid or missing. Prompt the user to check their `SCAVIO_API_KEY`.
 - `429` means rate limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-scraper-api).
-- `502` / `503` mean upstream is temporarily unavailable. Wait a few seconds before retrying.
+- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
 - If search returns no results, suggest different keywords, a broader `publish_time`, or a different `sort_type`.
 - `404` from `/tiktok/user/live` means no user has that username; it is billed (1 credit). `404` from `/tiktok/user/region` means the same and is not billed.
-- Failed upstream calls (`502`) are never billed.
+- Failed calls (`502`) are never billed.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## LangChain

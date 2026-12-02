@@ -174,7 +174,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `404` on `/reviews` while paging means the cursor ran past the last review. Stop; this is normal.
 - A reviews call that answers **200 with an empty payload is a billed 404** - premium price paid to learn the package has no reviews or does not exist. Confirm the package with `/app` before crawling reviews for it.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-play-store-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## Python SDK

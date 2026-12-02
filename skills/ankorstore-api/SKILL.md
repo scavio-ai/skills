@@ -25,7 +25,7 @@ Five limits shape every answer, so say them plainly:
 - **Language.** `language` (en, fr, de, es, it) sets the storefront: names, descriptions, tags and category names come back in it when the brand provides them. Category paths are localized: use the path `/categories` gives for the same language.
 - **Pages.** Up to 100 products a page on search, 99 on category pages plus sponsored tiles (`sponsored` marks them, kept in page order); `total` is capped by Ankorstore at 10,000.
 - **MSRP and pack multiple.** The page lists the MSRP next to "Sold by N" without saying whether it is per item or per lot, so the two are never multiplied. Quote them side by side.
-- **Credits and time.** search and category cost 5 credits and typically take 20-45 seconds (allow at least 180 s); product, brand and categories cost 1. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **Credits and time.** search and category cost 5 credits and typically take 20-45 seconds (allow at least 180 s); product, brand and categories cost 1. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 
 Ankorstore publishes no public developer API for this data. This skill reads ankorstore.com's public pages on request instead.
 

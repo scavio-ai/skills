@@ -123,7 +123,7 @@ Returns **no price** (`price.current` / `price.original` are `null`) — get the
 
 `sort: "recent"` is fresher but far more text-sparse — many rows are stars only, with no text and no images. `sort: "relevant"` (the default) is text-complete and image-heavy.
 
-`has_media` and `verified_only` share one upstream filter slot: if both are `true`, `has_media` wins. The response echoes what was actually applied in `filters_applied`, so read that rather than assuming.
+`has_media` and `verified_only` share one source filter slot: if both are `true`, `has_media` wins. The response echoes what was actually applied in `filters_applied`, so read that rather than assuming.
 
 ### Categories (`/categories`)
 
@@ -137,7 +137,7 @@ No parameters. Send `{}`. Category ids are identical in every region and names a
 | `cursor` | string | -- | Opaque cursor from a prior `next_cursor` |
 | `region` | string | `US` | `US` or `GB` only |
 
-Page size varies upstream (15-20 items), so always paginate with `next_cursor` instead of assuming a fixed size. These listings are shallow: after a few pages TikTok stops returning new products and `has_more` turns `false` — that is the end of the listing, not an error.
+Page size varies on the source site (15-20 items), so always paginate with `next_cursor` instead of assuming a fixed size. These listings are shallow: after a few pages TikTok stops returning new products and `has_more` turns `false` — that is the end of the listing, not an error.
 
 ### Shop products (`/shop/products`)
 
@@ -241,7 +241,7 @@ results = call("search", {"search": "protein powder"}).json()
 for card in results["data"]["products"]:
     print(card["product_id"], card["price"]["current"], card["rating"]["score"], card["title"][:60])
 
-# 2. Detail is best-effort. Roughly 56% of search ids have no detail upstream:
+# 2. Detail is best-effort. Roughly 56% of search ids have no detail on the source site:
 #    an HTTP 404 is a normal outcome -- skip the item, do not retry. Branch on
 #    r.status_code: the 404 body is {"error": ..., "credits_used": 1,
 #    "credits_remaining": N} and has no "data" key to test.
@@ -409,7 +409,7 @@ Product detail — note `price.current` and `price.original` are `null`:
 }
 ```
 
-A product with no detail upstream — HTTP `404`, and the credit fields are still present because the lookup really happened:
+A product with no detail on the source site — HTTP `404`, and the credit fields are still present because the lookup really happened:
 
 ```json
 {
@@ -526,7 +526,7 @@ Categories and resolve:
 - `400` — an invalid parameter, or a `resolve` URL in a form TikTok Shop does not accept. Not billed. Fix the input; the error message for `resolve` lists the accepted URL forms.
 - `400 "Invalid cursor."` — the cursor was edited, expired or came from a different endpoint. Restart the pagination from page 1.
 - `401` — the API key is invalid or missing. Check `SCAVIO_API_KEY`.
-- `404` on `/product` — **normal.** No detail exists for this product upstream. The body is `{"error": "Product not found in this region.", "credits_used": 1, "credits_remaining": N}`; there is no `data` key, so branch on the status code. Skip it; do not retry. `/product/reviews` is worth one call for the same id: 8 of 8 measured unresolvable ids answered HTTP 200 there, 7 of 8 with reviews.
+- `404` on `/product` — **normal.** No detail exists for this product on the source site. The body is `{"error": "Product not found in this region.", "credits_used": 1, "credits_remaining": N}`; there is no `data` key, so branch on the status code. Skip it; do not retry. `/product/reviews` is worth one call for the same id: 8 of 8 measured unresolvable ids answered HTTP 200 there, 7 of 8 with reviews.
 - `404` on `/category/products` or `/shop/products` — the id returned nothing on the first page, so the category or shop does not exist or has no products. Check the id rather than retrying.
 - `404` on `/resolve` — a supported link that TikTok could not resolve; it may have expired or may not point to a product or shop.
 - `429` — rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-shop-api).

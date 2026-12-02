@@ -264,7 +264,7 @@ Kuaishou uses a narrow set of error codes. **There is no `400`, no `404` and no 
 - `422` means a missing identifier, e.g. no `photo_id` and no `url` on `/video`. Send one.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means a rate or usage limit was exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=kuaishou-scraper-api).
-- `502` is the one to understand. **Kuaishou hides its errors inside HTTP 200 responses**, returning a success status with a failure code in the body. Those are detected and surfaced to you as a `502`. So a 502 here does not necessarily mean the upstream is down; it often means the id, link or keyword was rejected. Re-check the identifier before retrying blindly, and do not retry more than once or twice.
+- `502` is the one to understand. **Kuaishou hides its errors inside HTTP 200 responses**, returning a success status with a failure code in the body. Those are detected and surfaced to you as a `502`. So a 502 here does not necessarily mean the source site is down; it often means the id, link or keyword was rejected. Re-check the identifier before retrying blindly, and do not retry more than once or twice.
 - An empty result set from a kwai.com id is expected, not a bug. See Guardrails.
 - If a paginated call returns a null `next_cursor`, that is the end of the data. Stop paging, especially on the 10-credit search endpoints.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

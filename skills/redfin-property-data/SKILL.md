@@ -122,7 +122,7 @@ Rules the endpoint enforces:
 
 - `location` **or** (`region_id` **and** `region_type`).
 - `sold_within_days` requires `listing_status: sold`. It only ever widens what `listing_status` already chose, so it is rejected elsewhere rather than silently ignored.
-- `max_days_on_market` and `min_days_on_market` **cannot be combined**. Redfin expresses both through a single upstream parameter, so sending both would send the max and quietly drop the min.
+- `max_days_on_market` and `min_days_on_market` **cannot be combined**. Redfin expresses both through a single source-site parameter, so sending both would send the max and quietly drop the min.
 - Every numeric filter is truncated into the underlying query, so **fractional bounds are rejected** - `1.5` baths would have silently become `1`.
 
 ### Property (`/property`)
@@ -185,7 +185,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - **property** - price, Redfin Estimate and rental estimate, the complete MLS fact sheet, price and tax history, listing agents, open houses, schools, climate risk, walkability and location scores, sun exposure, monthly weather, permits, zoning, comparable sales and photos.
 - **market** - median list and sale price, price per sqft, sale-to-list ratio, average offers and days on market, year-over-year movement, Redfin's 0-100 compete score, live inventory by property type, median price and active listings per bedroom count, and Redfin agent presence with an aggregate rating.
 
-**`days_on_market` is always `null` on `/search`.** The upstream payload has no such key. Do not report it as populated, do not infer it from a listing date, and if the user needs time-on-market, use `/market` (which publishes an average for the region) or `min_days_on_market` / `max_days_on_market` as filters.
+**`days_on_market` is always `null` on `/search`.** The source payload has no such key. Do not report it as populated, do not infer it from a listing date, and if the user needs time-on-market, use `/market` (which publishes an average for the region) or `min_days_on_market` / `max_days_on_market` as filters.
 
 ## Guardrails
 
@@ -206,7 +206,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the property or region does not resolve. Re-check the id or URL.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=redfin-property-data).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - If a search returns nothing, relax the price, bed or property-type filters before assuming the region is empty.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

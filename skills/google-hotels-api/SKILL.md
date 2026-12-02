@@ -195,6 +195,6 @@ Each booking source also carries `icon` and a relative `click` link.
 - `400` means an invalid parameter (e.g. missing dates or `detail_token`) — fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-hotels-api).
-- `502` / `503` mean upstream is temporarily unavailable. Wait a few seconds before retrying.
+- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
 - If no properties are returned, loosen price/rating/class filters or try different dates.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

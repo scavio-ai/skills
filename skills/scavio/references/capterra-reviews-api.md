@@ -68,7 +68,7 @@ Every endpoint also accepts a full `capterra.com` URL as `url` instead of an id 
 ### `slug` is cosmetic on one endpoint and load-bearing on another
 
 - On **`/product`**, `slug` is cosmetic. `/p/186596/Zzzjunk/` returns Notion's profile byte for byte.
-- On **`/reviews`**, `slug` is load-bearing. It is case-sensitive upstream, and a wrong one **silently serves page one** under a billed `200`.
+- On **`/reviews`**, `slug` is load-bearing. It is case-sensitive on the source site, and a wrong one **silently serves page one** under a billed `200`.
 
 So never hand-write a slug for a review call. Pass back the `slug` or the `reviews_url` that `/search` or `/product` gave you.
 
@@ -171,7 +171,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the product does not resolve. Re-check the id via `/search`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=capterra-reviews-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - Duplicate review rows across two pages usually mean the slug was wrong or the page number was past 100 - both silently return page one. Re-check the slug and the page rather than retrying blindly.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

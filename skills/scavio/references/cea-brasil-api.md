@@ -5,7 +5,7 @@ Read C&A Brasil (cea.com.br, the Brazilian arm of the C&A fashion chain): keywor
 **The job this skill is for: what each size of a C&A piece costs today, whether it is in stock online, and how it gets to a CEP.** Every size is its own sku with its own price, list price, Pix price and online quantity. On 2026-11-27 the oversized Peruvian-cotton T-shirt `4536055` (labels C&A and Clock House) read R$ 99.99, R$ 99.99 by Pix (Brazil's instant payment) and 3x R$ 33.33 interest-free on C&A Pay, in sizes PP to GG with size G sold out. Size M (`6493983`) shipped free to CEP 01310-100 in 6 business days (normally R$ 24.40), or free pickup the next business day at C&A Avenida Paulista, 0.72 km away.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Prices per size, as given.** `price` is the price now, `list_price` the regular price, `pix_price` the Pix price. On a listing or product, `price` is the lowest price among the sizes in stock; `sizes[]` has each size's own price.
 - **Online quantity is capped.** `available_quantity` is the figure the site gives: a round 100, 10000 or 99999 means plenty, 0 none. It is the online stock, not a store's units. Which stores can hand a size over comes from `/shipping`.
 - **Collections are ids only.** `collection_ids` lists the promotion collections a product is in, by id (the site's collection names are not returned). Pass one to `/deals`.

@@ -755,7 +755,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means an unknown UPC on product or an unknown `store_id`. Not-founds are charged at the endpoint's cost: take UPCs and store ids from a previous answer rather than guessing them. Unknown UPCs on `/prices` are listed in `not_found` instead.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=kroger-grocery-data).
-- `502` means Kroger data was temporarily unavailable or the answer was unusable. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Kroger data was temporarily unavailable or the answer was unusable. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means Kroger is busy: wait the `Retry-After` seconds (5) and send it again. Not charged.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

@@ -210,7 +210,7 @@ Threads uses different error codes from the retail endpoints. **There is no `400
 - `404` means no matching user was found. Check the handle spelling, or resolve it through `/search/users` first.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means a rate or usage limit was exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api).
-- `502` means the upstream errored. Wait a few seconds and retry once.
+- `502` means the source site errored. Wait a few seconds and retry once.
 - If a paginated call returns a null `next_cursor`, that is the end of the data, not a failure. Stop paging.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

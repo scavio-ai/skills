@@ -913,7 +913,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product (none of the `product_ids` either), no such brand, no such category page, no products under a category, or a ZIP Dick's could not locate (try a nearby ZIP or `lat` + `lng`). Not charged. Re-run the search for a fresh `id`, or use a brand as the Brand facet of a search lists it.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=dicks-sporting-goods-api).
-- `502` means Dick's Sporting Goods was temporarily unavailable or returned an unusable answer. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` means Dick's Sporting Goods was temporarily unavailable or returned an unusable answer. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means too many Dick's calls are running at once: wait the `Retry-After` seconds (5) and send it again. Not charged.
 
 ## SDKs

@@ -739,7 +739,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product, `sku_id`, category or brand (including a nordstrom.com-style `/brands/<name>--<id>` path). Re-run the search for a fresh `url`, or take a category path from `subcategories[]` or a brand path from a product's `brand_url`. Not charged.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=nordstrom-rack-product-data).
-- `502` or `503` means Nordstrom Rack is temporarily unavailable or returned an unusable page (for `/availability`, including a failed pickup-store lookup). Upstream checks sometimes fail; it is not charged, so retry after a few seconds. `/reviews` already retries once on its own before answering `502`.
+- `502` or `503` means Nordstrom Rack is temporarily unavailable or returned an unusable page (for `/availability`, including a failed pickup-store lookup). Fetches sometimes fail; it is not charged, so retry after a few seconds. `/reviews` already retries once on its own before answering `502`.
 - `503` from `/reviews` with a `Retry-After: 30` header means the reviews endpoint is at capacity. It is not charged; wait the `Retry-After` seconds and send the same request again, and do not fire several review calls in parallel.
 
 ## SDKs

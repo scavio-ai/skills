@@ -70,7 +70,7 @@ Base URL: `https://api.scavio.dev`. In the captures, search took 5 seconds, prod
 
 ## Credits
 
-Every endpoint costs **1 credit per call**. Each page is one call. A not-found (`404`: unknown handle, a colour the style does not have, unknown collection) is charged; a `400` and an upstream failure (`502`, `503`) are not.
+Every endpoint costs **1 credit per call**. Each page is one call. A not-found (`404`: unknown handle, a colour the style does not have, unknown collection) is charged; a `400` and a failed call (`502`, `503`) are not.
 
 ## Markets
 

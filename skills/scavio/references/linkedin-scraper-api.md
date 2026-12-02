@@ -12,7 +12,7 @@ Use this skill when the user asks to:
 - Read a single job listing, or a single post with its comments
 - Build B2B prospecting, recruiting, or market-research pipelines
 
-Note: LinkedIn upstream can be slow. Set a client timeout of at least 60 seconds and be ready to retry.
+Note: LinkedIn can be slow. Set a client timeout of at least 60 seconds and be ready to retry.
 
 ## Setup
 
@@ -89,9 +89,9 @@ Four endpoints paginate, in two different styles. Every page is a separate call 
 
 Page sizes are 50 posts for the two feeds and 25 listings for job search.
 
-**Page-number style - `/post/comments`.** Pass a 1-based `page`. Two upstream quirks mean you cannot use page size to detect the end: the page size **varies** (10, 10, 8 and 9 comments were observed on a single thread), so a short page does not mean the last page, and `total` is only returned on **page 1** - it is `null` on every later page, so there is no running count to compare against. The only reliable stop signal is an empty page. Keep incrementing until a page comes back with no comments; `has_more` says exactly that (this page had at least one comment) and `next_page` carries the number to ask for.
+**Page-number style - `/post/comments`.** Pass a 1-based `page`. Two source-site quirks mean you cannot use page size to detect the end: the page size **varies** (10, 10, 8 and 9 comments were observed on a single thread), so a short page does not mean the last page, and `total` is only returned on **page 1** - it is `null` on every later page, so there is no running count to compare against. The only reliable stop signal is an empty page. Keep incrementing until a page comes back with no comments; `has_more` says exactly that (this page had at least one comment) and `next_page` carries the number to ask for.
 
-**`/search/jobs` pages, but is not a snapshot.** Upstream rotates its result set, so pages overlap slightly and two identical searches return different listings. Paginate it to widen coverage, dedupe by job `id` across pages, and never present the union as the complete set of matching jobs or diff two runs to infer new postings.
+**`/search/jobs` pages, but is not a snapshot.** The source site rotates its result set, so pages overlap slightly and two identical searches return different listings. Paginate it to widen coverage, dedupe by job `id` across pages, and never present the union as the complete set of matching jobs or diff two runs to infer new postings.
 
 ## Parameters
 
@@ -207,7 +207,7 @@ def paged(path, body, max_pages=3):
 
 feed = paged("person/posts", {"username": "williamhgates"})
 jobs = paged("search/jobs", {"search": "software engineer", "location": "United States"})
-# Job search rotates upstream, so pages overlap - dedupe by id.
+# Job search rotates on the source site, so pages overlap - dedupe by id.
 jobs = list({j["id"]: j for j in jobs}.values())
 ```
 
@@ -272,7 +272,7 @@ An experience entry has two shapes. A single role carries `company` plus its own
 - `/person` already contains the about text, experience and education - do not call `/person/about` as well for the same member, it is the same data billed twice.
 - Stop paging on the signal the endpoint actually gives you: `has_more` false for the three cursor endpoints, an empty `data[]` for `/post/comments`. Never stop on a short page of comments and never use `total` as a page budget - it is present on page 1 only.
 - Cursors are opaque and endpoint-specific. Echo `next_cursor` back unchanged; do not parse, build or increment one, and do not carry a cursor across endpoints or across a changed `username`, `company`, `search` or `type`. An unreadable cursor silently returns page one instead of erroring, which looks like a loop that never advances.
-- `/search/jobs` rotates its result set upstream, so pages overlap and a repeated search returns different listings. Dedupe by job `id`, do not present the pages you walked as an exhaustive list, and do not diff two runs to infer new postings.
+- `/search/jobs` rotates its result set on the source site, so pages overlap and a repeated search returns different listings. Dedupe by job `id`, do not present the pages you walked as an exhaustive list, and do not diff two runs to infer new postings.
 - A `410` is permanent. Report the data as unavailable and move on rather than retrying or substituting a guess.
 - Never fabricate names, titles, employers, job listings, post text, or counts. Only return API data.
 - This is public profile data - treat it accordingly and do not infer private details.
@@ -281,10 +281,10 @@ An experience entry has two shapes. A single role carries `company` plus its own
 
 - `400` means an invalid or missing parameter (e.g. neither `username` nor `url`, or a `type` outside `posts` / `comments` / `reactions`) - fix and retry. A bad `cursor` is the exception: it does not 400, it quietly returns page one.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
-- `404` on `/job` means the listing has no detail record upstream. **Not billed.** Roughly one job id in five returned by `/search/jobs` answers this way - expired and delisted postings linger in search after their detail page is gone. Skip that id and move to the next; retrying will not produce a record.
+- `404` on `/job` means the listing has no detail record on the source site. **Not billed.** Roughly one job id in five returned by `/search/jobs` answers this way - expired and delisted postings linger in search after their detail page is gone. Skip that id and move to the next; retrying will not produce a record.
 - `410` means the endpoint was retired. Permanent - do not retry. Read `reason` in the body.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=linkedin-scraper-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry, up to a few times.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry, up to a few times.
 - If a search returns no results, relax filters or try different keywords.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

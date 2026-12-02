@@ -195,7 +195,7 @@ Two shapes to code for:
 - `404` on `/app` means Apple could not resolve that id. **This one is billed** - Apple answers with a 200 carrying an empty result list and charges for it. Verify the id before looping over a list of them.
 - **`/reviews` cannot 404.** An unknown id and a real app with zero reviews return the same empty feed, so an empty result never proves the app does not exist. Confirm the app with `/app` first.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=apple-app-store-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## Python SDK

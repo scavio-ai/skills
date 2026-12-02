@@ -5,7 +5,7 @@ Read Atacadao (atacadao.com.br, the Brazilian cash-and-carry wholesale chain of 
 **The job this skill is for: what an item costs at one Atacadao store today, per unit and by quantity.** Atacadao prices each store on its own and sells by the unit and by the case: the price drops once you buy enough units. On 2026-11-27 at the Tatuape store (`atacadaobr340`, Sao Paulo), Arroz Branco Namorado Tipo 1 5kg (EAN `7896079431158`) read R$ 21.89 for 1 unit and R$ 21.39 a unit from 6 (a case of 6); Arroz Carreteiro Seara 300g read R$ 19.50 and R$ 17.98 a unit from 3; Arroz Branco Camil Tipo 1 1kg R$ 4.85 and R$ 4.75 from 10.
 
 Seven limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Prices are per store.** Send `store_id` (from `/stores-near` or `/stores`) to price at that store. Without it, prices are the site's default store, `atacadaobr60` (Vila Maria, Sao Paulo), and `notes` says so. Say which store a price is for.
 - **The quantity tiers are the deal.** `price` is the unit price for 1 unit; `price_tiers` lists every tier the store gives (`min_quantity`, `unit_price`), and `bulk_unit_price` is the unit price at the largest tier. There is no was-price.
 - **Items the store does not sell are left out.** Listings count and return the chosen store's items only. On `/product`, an item the store does not sell is a `200` with `available_at_store` false and no price.

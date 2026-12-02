@@ -123,7 +123,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 ## Guardrails
 
 - Costs are **not uniform**: `profile-velocity` is 10 credits, `top-issues` and `dossier` are 5, `user/email` is 2, everything else is 1. Check the table before a loop.
-- A `400` (bad input), `404` (unknown user/repo/issue) and `429` (upstream rate limit) all cost nothing - only a fully-served `200` is billed.
+- A `400` (bad input), `404` (unknown user/repo/issue) and `429` (source-site rate limit) all cost nothing - only a fully-served `200` is billed.
 - `repo/issues` filters pull requests out by default; pass `type: "all"` or `type: "pr"` to include them.
 - `profile-velocity` and the public feed it reads are capped at 300 events / 90 days - it is a recent-activity signal, not a full history.
 - `user/email` is public-commit OSINT and flags `@users.noreply.github.com` addresses. It is personal data - use it responsibly and do not build profiles of individuals.

@@ -943,7 +943,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product (none of the `product_ids` either, or the product of a `/reviews` / `/questions` call), no such brand, no products under that category, or no such SKU. Not charged. A product with no reviews or no questions is a 200 with an empty list, not a 404. Re-run the search for a fresh `id`, or use a brand as the `Brand` facet of a search lists it. `/stores` with no store in range answers 200 with `count: 0`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=jcpenney-product-data).
-- `502` or `503` means JCPenney is temporarily unavailable or returned an unusable page. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` or `503` means JCPenney is temporarily unavailable or returned an unusable page. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - On `/reviews` and `/questions`, a `502` means the reviews or questions could not be loaded this time (already retried once for you, not charged), and a `503` with a `Retry-After` header means too many review and question calls are running at once: wait the `Retry-After` seconds (30) and send it again. Neither is charged.
 
 ## SDKs

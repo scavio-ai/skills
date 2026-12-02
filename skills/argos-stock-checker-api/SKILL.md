@@ -93,7 +93,7 @@ Base URL: `https://api.scavio.dev`. In the captures, search took 8 seconds, prod
 
 ## Credits
 
-Every endpoint costs **2 credits per call**. Each page is one call; one store-stock call covers up to 10 products near one postcode. A not-found (`404`: an unknown or withdrawn product, an unknown store) is charged; a `400` and an upstream failure (`502`, `503`) are not.
+Every endpoint costs **2 credits per call**. Each page is one call; one store-stock call covers up to 10 products near one postcode. A not-found (`404`: an unknown or withdrawn product, an unknown store) is charged; a `400` and a failed call (`502`, `503`) are not.
 
 ## Market
 

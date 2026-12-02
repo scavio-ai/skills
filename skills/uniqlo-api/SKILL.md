@@ -112,7 +112,7 @@ Base URL: `https://api.scavio.dev`. In the captures most calls took 1 to 8 secon
 | `POST /api/v1/uniqlo/new-arrivals` | us jp kr | 1 | Items Uniqlo flags New |
 | `POST /api/v1/uniqlo/categories` | us jp kr | 1 | The market's category tree with the paths to pass as `category_path` |
 
-A not-found (`404`) is charged; a failed upstream call is not.
+A not-found (`404`) is charged; a failed call is not.
 
 ## Markets
 

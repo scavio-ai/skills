@@ -691,7 +691,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product, category or brand page, an unknown `store_id` on `/store-availability`, or a batch where none of the ids was found. Not charged. Re-run the search for a fresh `id`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=macys-product-data).
-- `502` or `503` means Macy's is temporarily unavailable or returned an unusable page. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` or `503` means Macy's is temporarily unavailable or returned an unusable page. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 
 ## SDKs
 

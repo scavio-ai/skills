@@ -202,6 +202,6 @@ Search returns `local_results[]`; place returns `place_results`; reviews returns
 - `400` means an invalid parameter (e.g. missing place identifier) — fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-maps-api).
-- `502` / `503` mean upstream is temporarily unavailable. Wait a few seconds before retrying.
+- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
 - If search returns no results, suggest a broader query or a different `ll`/`gl`.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

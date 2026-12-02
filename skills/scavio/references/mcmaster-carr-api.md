@@ -5,7 +5,7 @@ Read McMaster-Carr (mcmaster.com, the US industrial-supply catalog): one part by
 **The job this skill is for: what a McMaster-Carr part costs, per order unit and per piece.** McMaster-Carr sells many parts in packs: `price` is the price of one order unit as the page shows it, `package_price` that price when the unit is a pack, and `unit_price` the price of one piece. On 2026-11-28 part 91251A540, a black-oxide alloy steel socket head screw, read $12.42 per pack of 50, $0.25 per piece.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Pack price and per-piece price, labelled.** `unit_of_measure` says Each or Pack of N. On search rows `price_basis` says whether the price cell is per package (`Pkg.`) or per piece (`Each`); for `Pkg.` rows Scavio computes `unit_price` as `package_price` / `package_quantity`.
 - **McMaster-Carr part numbers only.** The site shows no manufacturer part numbers or UPCs, and it has no reviews, stores, store stock or deals. CAD and PDF files are not returned.
 - **Slow search pages.** Keyword and category pages are large: usually 10-80 seconds, up to about 240. Allow a client timeout of at least 300 seconds. The largest families (socket head screws, about 29,000 products on one page) can exceed the time limit: narrow them with a family or facet slug.

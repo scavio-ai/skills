@@ -99,7 +99,7 @@ Base URL: `https://api.scavio.dev`. Shop, categories, brands, suggestions and si
 | shop, shop-products, shop-sold, shop-reviews, shops-search, categories, brands | 1 (global, no `country`) | | |
 | similar | 1 (`us` only) | | |
 
-Each shop-products, shop-sold or shop-reviews page is one call. A not-found (`404`) is charged; a `400` and an upstream failure (`502`, `503`) are not.
+Each shop-products, shop-sold or shop-reviews page is one call. A not-found (`404`) is charged; a `400` and a failed call (`502`, `503`) are not.
 
 ## Markets
 

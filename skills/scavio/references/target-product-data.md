@@ -181,7 +181,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the TCIN or category id was not found. Check that `category_id` is the segment after `N-` in the `/c/` URL, not the whole path.
 - `429` means a rate or usage limit was exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=target-product-data).
-- `502` / `503` mean the upstream is temporarily unavailable. Retry once after a few seconds; a 502-then-retry has been seen to complete at 105 seconds total, so do not abandon the request too early.
+- `502` / `503` mean the source site is temporarily unavailable. Retry once after a few seconds; a 502-then-retry has been seen to complete at 105 seconds total, so do not abandon the request too early.
 - A client-side timeout is far more likely than an API error here. Raise the timeout before assuming the endpoint is broken.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

@@ -17,7 +17,7 @@ Read Extra Space Storage (extraspace.com, the US self-storage REIT): facility se
 Quote each price with Extra Space, the facility name and `store_id`, the unit size, the label (IN STORE or WEB RATE) and the `fetched_at` date. For other operators near the same place use `public-storage-api`, matched on unit size and features.
 
 Ten limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in every answer says what was spent. A not-found (`404`: a place with no match, an unknown facility id, a city with no page) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in every answer says what was spent. A not-found (`404`: a place with no match, an unknown facility id, a city with no page) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Two prices per unit, as labelled.** `in_store_price` is the page's IN STORE price and `web_rate` its WEB RATE, monthly in USD; a price Extra Space does not give is `null`. Prices can change at any time.
 - **Up to 120 facilities, no further pages.** Extra Space lists up to 120 facilities near a place, nearest first. The filters and the price sort are applied by Scavio over that list using each facility card's own flags, so `total` is the list Extra Space gave and `count` what was kept.
 - **Available now, unless asked.** `/facility` lists the unit classes available now, as the facility page lists them; `include_unavailable: true` adds every class (`available: false` means none to rent now). `available_count` is Extra Space's count of free units in the class.

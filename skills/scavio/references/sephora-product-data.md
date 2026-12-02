@@ -155,7 +155,7 @@ Send `country: "ca"` on search, category or product, or call one of the six Cana
 - **Offers.** `app_only: true` means the offer's eligibility is the Sephora app only (in the capture, "Black Friday Preview: 50% OFF∆", whose description says it starts 11/26 at 6pm PT). `eligibility[]` is as given (`Online`, `In Store`, `Apps`, `Rouge`, `VIB`, `Insider`). `threshold` and `legal_copy` are Sephora's own text; quote them, do not reword the conditions. Offers carry no product prices or member prices.
 - **Stores.** The store list is Sephora's own list. `/stores` has no postal code or distance search: filter by `province`, or match the city yourself. Store contact details (address, phone) are public business data; show them as returned. `phone` is digits only (`4165957227`).
 - **Hours.** `hours` is the weekly pattern as the page shows it (`10:00AM-09:00PM`); `holiday_hours[]` holds dated exceptions with `closed: true` on closed days. Read the dated entry for the day the user asks about first.
-- **Not-found is charged.** An unknown product, category, brand or store is a charged `404`, as in the US. A refused input (`400`) and an upstream failure (`502`) are not charged.
+- **Not-found is charged.** An unknown product, category, brand or store is a charged `404`, as in the US. A refused input (`400`) and a failed call (`502`) are not charged.
 - Not available for Canada: stock per store, a store finder by postal code, full review paging, review sorts and the star filter, UPC (Sephora Canada does not show it), Beauty Insider member prices, cart / checkout, price history (poll and store it yourself).
 
 ### Pairs well with

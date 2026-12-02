@@ -274,7 +274,7 @@ New since 2.x: `/reviews`, `/category`, `/offers`, `/seller` and `/seller-produc
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` on `/seller` or `/seller-products` almost always means a GUID was sent instead of the numeric `seller_catalog_id`. On a store-targeted `/product` it means the store does not carry the item.
 - `429` means a rate or usage limit was exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=walmart-product-data).
-- `502` / `503` mean the upstream is temporarily unavailable. Transient 502s happen on Walmart; wait a few seconds and retry once before reporting failure.
+- `502` / `503` mean the source site is temporarily unavailable. Transient 502s happen on Walmart; wait a few seconds and retry once before reporting failure.
 - If a response carries `warnings[]`, surface it to the user. It means part of their request was ignored.
 - If search returns nothing, relax the filters (drop `fulfillment_speed`, widen `min_price`/`max_price`) and retry.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

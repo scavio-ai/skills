@@ -148,6 +148,6 @@ for t in trending["trends"]:
 - `400` means an invalid parameter (e.g. `/trending` without `geo`) — fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-trends-api).
-- `502` / `503` mean upstream is temporarily unavailable. Wait a few seconds before retrying.
+- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
 - If a widget is empty, try a different `data_type`, a broader `date`, or drop `geo` for worldwide.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.

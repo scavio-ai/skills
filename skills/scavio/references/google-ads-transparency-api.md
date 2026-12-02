@@ -65,7 +65,7 @@ Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/googleads`. Eve
 ### Pagination
 
 - **`/search` paginates by cursor**: send `cursor` and read `next_cursor` back, 100 rows per page. **Re-send the same filters** alongside the cursor. `next_cursor` is `null` once the set is exhausted.
-- **`limit` is capped at 100, and that is a hard upstream ceiling, not our policy.** Google answers a request for more than 100 with **zero rows** rather than an error, so an over-large limit looks like "this advertiser has no ads".
+- **`limit` is capped at 100, and that is a hard ceiling on the source site, not our policy.** Google answers a request for more than 100 with **zero rows** rather than an error, so an over-large limit looks like "this advertiser has no ads".
 - **`/advertisers` does not paginate** - it is an autocomplete, roughly 20 rows per arm.
 - **`/creative` does not paginate.**
 
@@ -89,7 +89,7 @@ Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/googleads`. Eve
 | `format` | string | -- | `text`, `image`, `video`. Default: all formats. |
 | `platform` | string | -- | `play`, `maps`, `search`, `shopping`, `youtube`. Default: all surfaces. |
 | `topic` | string | `all` | `all` or `political` |
-| `limit` | integer | `40` | 1-100. **100 is a hard upstream ceiling** - larger returns zero rows. |
+| `limit` | integer | `40` | 1-100. **100 is a hard ceiling on the source site** - larger returns zero rows. |
 | `cursor` | string | -- | `next_cursor` from the previous response. Re-send the same filters with it. |
 
 `domain` or `advertiser_id` is required.
@@ -185,11 +185,11 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 
 ## Failure handling
 
-- `400` means an invalid or missing parameter - e.g. neither `domain` nor `advertiser_id`. The advertiser id shape is validated before any upstream request, so a typo there costs nothing. Fix and retry.
+- `400` means an invalid or missing parameter - e.g. neither `domain` nor `advertiser_id`. The advertiser id shape is validated before any fetch, so a typo there costs nothing. Fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` on `/creative` usually means the `advertiser_id` and `creative_id` do not belong together. Re-pull the creative id from `/search` for that advertiser.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=google-ads-transparency-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - Zero rows from `/search` with a large `limit` is almost always the 100 ceiling, not an empty advertiser. Drop `limit` to 100 and retry before concluding anything.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

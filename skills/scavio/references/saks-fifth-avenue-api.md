@@ -663,7 +663,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product, category path or brand slug. Not charged. Re-run the search for a fresh `id`, or look the slug up in `/designers`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=saks-fifth-avenue-api).
-- `502` or `503` means Saks is temporarily unavailable or returned an unusable page. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` or `503` means Saks is temporarily unavailable or returned an unusable page. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 
 ## SDKs
 

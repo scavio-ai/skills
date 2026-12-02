@@ -21,7 +21,7 @@ Read Liquidation.com (liquidation.com, the US online liquidation auction site of
 **The job this skill is for: what an open Liquidation.com lot holds and what similar lots closed at.** Every result carries the current bid, bids, watchers, the close time, condition, packages, items and the seller's stated retail value; the manifest lists the items as the seller wrote them; closed results give the final bid of a seller's past lots. On 2026-11-28 auction 21648824, a gaming PC lot of 4 returns, stood at 1,100 USD after 1 bid, minimum next bid 1,150 USD, with an 11% buyer's premium on top.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **USD or CAD.** Amounts are in each lot's currency: USD, or CAD for lots in Canadian warehouses (Brampton, ON). The buyer's premium, shipping and sales tax come on top of a bid.
 - **Manifest columns are the seller's.** Each manifest keeps its headers as the seller wrote them; price columns keep the seller's label (`retail_price` is per unit on some manifests, per row on others).
 - **Closed lots: by seller, no date.** The site does not apply keywords to closed lots and shows no close date, so `/closed` takes a seller (optionally a category). A closed lot's page is no longer viewable (`/lot` answers a charged `404`).

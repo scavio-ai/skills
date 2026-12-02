@@ -176,7 +176,7 @@ Send `country: "ca"` on search, product, reviews, stores and availability, or ca
 - **No sale end dates.** A sale is a `price_badge` (New Lower Price, Special Buy) plus Home Depot Canada's `promotion_text`; there is no structured end date.
 - **`sort_by: "top_sellers"` is a 400 for Canada.** Use `best_match`, `price_low`, `price_high` or `top_rated`.
 - **`/shipping` with `country: "ca"` is a 400**, not charged, and `zip` on `/availability` is a 400: Home Depot Canada delivery quotes are not available.
-- **Not-found is charged.** An unknown item, store or category is a charged `404`. A refused input (400) and an upstream failure (502) are not charged.
+- **Not-found is charged.** An unknown item, store or category is a charged `404`. A refused input (400) and a failed call (502) are not charged.
 - Not available for Canada: UPC / barcodes, structured sale end dates, reviews past the first 8 per language, delivery quotes, the flyer, cart / checkout, price history (poll and store it yourself).
 
 ### Pairs well with
@@ -352,7 +352,7 @@ Stock near a postal code (`item_id: "1001769719"`, `location: "H3B 1A1"`), captu
 
 - Quote the cost before looping: US calls are **2 credits** (shipping 4), Canada calls are **1 credit**, including one that comes back empty. US search paging is 2 credits per 12 products; Canada search is 1 credit per up to 40.
 - Never invent a `sort_by` value. An unrecognised US sort returns an empty page and is still billed; `top_sellers` is a 400 for Canada.
-- Do not send a page size to US search — there is none. US search is 12 per page and US reviews are 30 per page, both fixed upstream. Canada search and category take `page_size` 1-40.
+- Do not send a page size to US search — there is none. US search is 12 per page and US reviews are 30 per page, both fixed on the source site. Canada search and category take `page_size` 1-40.
 - Do not ask for a US review page past `total_pages`; it is a billed 404, not an empty list. Canada reviews have no page 2.
 - `/product` (US) gives a 10-review preview only. If the user wants review analysis, call `/reviews` — do not present the preview as the full set. For Canada, say that the reviews are the first 8 per language.
 - Report Canada prices as Home Depot Canada gives them, with the store they belong to and whether `price_source` is `store` or `online`. Do not label a store or a price as the lowest across Canada from a sample of stores, and repeat badges (New Lower Price, Special Buy) as given.
@@ -365,7 +365,7 @@ Stock near a postal code (`item_id: "1001769719"`, `location: "H3B 1A1"`), captu
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` on `/product` or `/reviews` means the item id does not exist, or the review page is past the last one; for Canada also an unknown store or category. Charged — do not retry the same id or page.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=home-depot-product-data).
-- `502` / `503` mean upstream is temporarily unavailable — wait a few seconds and retry, up to a few times. For Canada `/availability` and `/stock`, a 502 that names the store side is the store gap above: not charged; read `/product` without `store_id` or retry later.
+- `502` / `503` mean the source site is temporarily unavailable — wait a few seconds and retry, up to a few times. For Canada `/availability` and `/stock`, a 502 that names the store side is the store gap above: not charged; read `/product` without `store_id` or retry later.
 - If search returns nothing, relax the price filters or try broader keywords.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

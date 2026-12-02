@@ -98,7 +98,7 @@ Base URL: `https://api.scavio.dev`. Every data endpoint costs **1 credit**.
 | `domain` | string | -- | Deprecated alias for `country` (`com`, `co.uk`, `de`). Translated for you. |
 | `start_page` | number | -- | Deprecated alias for `page` |
 
-No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no price filter, no `zip_code`, no `device`, no `language`, no `currency`. None of those exist upstream any more, so none are accepted. To narrow a search, use the URLs in `filters[].options[]`, or add the qualifier to `query` ("laptop under 500").
+No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no price filter, no `zip_code`, no `device`, no `language`, no `currency`. None of those exist on the source site any more, so none are accepted. To narrow a search, use the URLs in `filters[].options[]`, or add the qualifier to `query` ("laptop under 500").
 
 ### Product (`/api/v1/amazon/product`)
 
@@ -116,7 +116,7 @@ No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no price filter, n
 | `country` | string | `us` | Marketplace, ISO 3166-1 alpha-2 |
 | `domain` | string | -- | Deprecated alias for `country` |
 
-**Page 1 only.** The response echoes `page` and `has_more_pages`, but there is no verified upstream parameter to request page 2, so none is exposed. If `has_more_pages` is `true`, say the list is the first page rather than implying it is complete.
+**Page 1 only.** The response echoes `page` and `has_more_pages`, but there is no verified source-site parameter to request page 2, so none is exposed. If `has_more_pages` is `true`, say the list is the first page rather than implying it is complete.
 
 ### Marketplaces
 
@@ -201,7 +201,7 @@ if (d["other_sellers_count"] or 0) > 0:
 
 Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. A `warnings` array is added at the top level only when the request carried a retired parameter — see Failure handling.
 
-Fields mean the same thing on all three endpoints: `title`, `price` (a number), `currency` (a separate string), `rating` (0-5), `reviews_count`, `image`. Any field with no upstream equivalent is absent, never a permanent `null`.
+Fields mean the same thing on all three endpoints: `title`, `price` (a number), `currency` (a separate string), `rating` (0-5), `reviews_count`, `image`. Any field with no source-site equivalent is absent, never a permanent `null`.
 
 ### Search
 
@@ -344,9 +344,9 @@ Read these carefully before building on them:
 ```
 
 - `availability` is free text in the marketplace's language ("In Stock", "Nur noch 3 auf Lager"). There is no boolean in-stock flag, because the wording cannot be parsed reliably across 22 storefronts. Quote it; do not derive from it.
-- `reviews[]` is **metadata only** — id, author, date, verified flag. Upstream carries no review body and no per-review rating anywhere on the product page. Never claim to have read a review's text.
+- `reviews[]` is **metadata only** — id, author, date, verified flag. The source site carries no review body and no per-review rating anywhere on the product page. Never claim to have read a review's text.
 - `specifications` and `variants[].dimensions` use Amazon's own human labels as keys ("CPU Model Number", "Color"), kept verbatim. They differ by category and by marketplace, so look keys up defensively.
-- `video.title` arrives double-escaped from upstream (`HP 15.6\\" FHD ...`). It is passed through as sent rather than "fixed", because un-escaping would corrupt legitimate backslashes.
+- `video.title` arrives double-escaped from the source site (`HP 15.6\\" FHD ...`). It is passed through as sent rather than "fixed", because un-escaping would corrupt legitimate backslashes.
 - `image` is a resized thumbnail; `images[]` holds the full-size set.
 - `other_sellers_count` is the cheapest way to decide whether an `/offers` call is worth a credit.
 
@@ -399,7 +399,7 @@ Read these carefully before building on them:
 
 - `price` is the item price and `shipping_price` is separate. The landed cost is `price + shipping_price`; compute it, do not assume `price` includes delivery.
 - `is_buy_box_winner` marks the offer Amazon serves by default. It is not always the cheapest — say which one is which.
-- `count` is the offers on this page; `total_offers` is what upstream reported. They agreed in every observed response, but trust `count` for anything you are about to iterate.
+- `count` is the offers on this page; `total_offers` is what the source site reported. They agreed in every observed response, but trust `count` for anything you are about to iterate.
 - `note` is genuine user-facing text explaining an empty or short list. Surface it instead of reporting "no offers found".
 - `price_notice` and `promotion` were `null` in every offer observed so far. Treat a non-null value as a bonus, never a required field.
 - `condition` is Amazon's own wording ("New", "Used - Very Good"). Do not normalize it into a grade you invented.
@@ -433,7 +433,7 @@ Read these carefully before building on them:
     "credits_used": 1,
     "credits_remaining": 996,
     "warnings": [
-      "sort_by is no longer supported: the upstream marketplace ignores every sort value and returns the default ranking. Results are unsorted."
+      "sort_by is no longer supported: the source site marketplace ignores every sort value and returns the default ranking. Results are unsorted."
     ]
   }
   ```

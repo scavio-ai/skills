@@ -5,7 +5,7 @@ Read MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distribut
 **The job this skill is for: what an MSC item costs at its Web Price today, what that price is for, and how MSC lets you order it.** Every item carries the Web Price as MSC shows it, the quantity it is for (each, or per 100), the price of one unit worked out from it, and MSC's minimum order and order multiple. On 2026-11-28 the Hertel jobber length drill bit, 1/8 inch, 118 degree, HSS (MSC# 71205678) read $1.53 each, minimum 12 in multiples of 12, $18.36 for the minimum order, in stock.
 
 Six limits shape every answer, so say them plainly:
-- **5 credits per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **5 credits per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **The price and what it is for, apart.** `price` is the Web Price as MSC shows it, `price_unit` and `price_per_quantity` say what it is for (`ea.` is one unit; a price shown as "$14.83 per 100" is for 100 units), and `unit_price` is the price of one unit (`price / price_per_quantity`, worked out by Scavio). `minimum_order_quantity` and `order_multiple` are MSC's order rules.
 - **Web Price, not account pricing.** Prices are the Web Price a visitor who is not signed in sees; MSC notes that account pricing may differ.
 - **Allow time.** Search and category calls usually take 15-30 seconds and product 4-15 seconds; any call can take up to about 120. Allow a client timeout of at least 150 seconds. Clearance and locations usually take about 4 seconds.

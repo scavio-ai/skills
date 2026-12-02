@@ -215,7 +215,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the job key or company slug does not exist. It is a real **billed** 404 - re-derive the id from a search result rather than retrying it.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=indeed-jobs-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry, up to a few times.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry, up to a few times.
 - An empty search is usually the filters: widen `radius`, drop `max_age_days`, or remove `min_salary`.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

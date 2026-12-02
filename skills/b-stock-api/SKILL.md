@@ -21,7 +21,7 @@ Read B-Stock (bstock.com, the liquidation marketplace where retailers and brands
 **The job this skill is for: what an open B-Stock lot holds and where its bidding stands right now.** Every lot carries the current bid, the bid count, the seller's stated retail value, the units and pallets, the condition and inventory type and where it ships from; one lot adds the next minimum bid, the end time (and whether a late bid extended it) and the first manifest rows. On 2026-11-28 a lot of 2 pallets of insulated work boots (218 units, stated retail 61,522 USD) stood at 1,508 USD after 21 bids, next minimum bid 1,533 USD.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Open listings only.** Search lists live auctions and offers. Closed and sold lots and their final prices are not available.
 - **Manifest preview, not the full manifest.** `/lot` returns the manifest rows B-Stock shows publicly (up to 10) and `items_total`; the full manifest needs a signed-in buyer account.
 - **Amounts in the listing's currency.** USD for most lots; EUR or GBP for Amazon Europe lots. B-Stock shows fee-inclusive prices and shipping costs to signed-in buyers only.

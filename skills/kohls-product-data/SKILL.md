@@ -729,7 +729,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means no such product (it can take about 20 seconds), no products under that catalog path, or no such brand. Not charged. Re-run the search for a fresh `id`, or use a brand as the `Brand` facet of a search lists it.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=kohls-product-data).
-- `502` or `503` means Kohl's is temporarily unavailable or returned an unusable page. Upstream checks sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
+- `502` or `503` means Kohl's is temporarily unavailable or returned an unusable page. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 
 ## SDKs
 

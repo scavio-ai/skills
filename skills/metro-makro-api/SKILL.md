@@ -25,7 +25,7 @@ Five limits shape every answer, so say them plainly:
 - **Net and gross.** Each pack carries `net` and `gross` (with VAT), `vat_percent`, the list price before a promotion, strike-through prices, `quantity_tiers` and `promotions` with start and end dates, in the market's currency (EUR, HUF, KZT, MDL, PLN, RON, RSD, UAH). Say which one you quote.
 - **Packs.** An article is sold in one or more packs (`bundles`: e.g. 1 PAK and 4 PAK); each pack has its own price, EAN and stock status. `unit_price` is per piece of the pack.
 - **Stock is a status.** `availability` is available, limited or unavailable at the store; there are no unit counts.
-- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 
 METRO / Makro publishes no public developer API for this data. This skill reads the shops' public pages on request instead.
 

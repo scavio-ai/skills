@@ -211,7 +211,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `404` means the id does not exist or the page is past the last one. Tripadvisor answers an unknown location id with a **billed** `200` city listing that the API restates as a 404 - re-resolve the name with `/locations` rather than retrying the id.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=tripadvisor-reviews-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry, up to a few times.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry, up to a few times.
 - If `/locations` returns nothing useful, try the fuller place name ("Austin, Texas" rather than "Austin").
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

@@ -25,7 +25,7 @@ Five limits shape every answer, so say them plainly:
 - **From-prices.** `price_from` true means the page shows a from-price (the lowest of the item's variants); each variant has its own price in `/product`.
 - **French.** Names, labels, filters and notes are in French as the page writes them; prices are in EUR.
 - **Order limits are not stock.** `variants[].max_order_quantity` is the most units one order can hold, not a stock count.
-- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 
 Veepee publishes no public developer API for this data. This skill reads veepee.fr's public marketplace pages on request instead.
 

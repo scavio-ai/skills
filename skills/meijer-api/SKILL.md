@@ -21,7 +21,7 @@ Read Meijer (meijer.com, the Midwest grocery and general-merchandise chain: Mich
 **The one fact to get right: Meijer prices by store.** Every price, stock status and aisle is the store's you send as `store_id` (a Meijer store number from the stores endpoint). Measured 2026-11-28, Meijer Whole Milk, Gallon (Meijer id 4125010200, UPC 041250102007): $2.88 at Franklin IN (#295), $2.99 at Jeffersonville IN (#167) and Cincinnati OH (#224), $3.32 at Evergreen Park IL (#265) and $3.48 at Grand Rapids MI (#20). Without `store_id` Meijer picks a store by location and `store_used` names it, so always send the store you mean and always say which store a price came from.
 
 Five limits shape every answer, so say them plainly:
-- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and an upstream failure (`502`, `503`) are not.
+- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Pages.** Search lists 52 items on page 1 and the next 48 on page 2; there is no page 3. Department and collection listings return their first 52 items with `total` counting them all: narrow with a subcategory path for more.
 - **Coupons are listed, never clipped.** The coupons endpoint returns the mPerks coupons a visitor without an account sees: the first 48 with the total and department counts, or every coupon with `full_list` true (slower, up to about 2 minutes). Clipping needs the shopper's own Meijer account.
 - **Reviews: first page only.** 8 written reviews plus the rating summary; reviewer nicknames, locations and ids are not returned.

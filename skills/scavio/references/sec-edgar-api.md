@@ -203,7 +203,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 ## Guardrails
 
 - Every call is 1 credit, including `include_history`, which can do up to 10 lookups for that one credit. Use it rather than paging blindly into the past.
-- **XBRL tags are case-sensitive.** `netincomeloss` is a 404 upstream, not a fuzzy match. Never guess a tag - call `/sec/facts` and use one it actually reports.
+- **XBRL tags are case-sensitive.** `netincomeloss` is a 404 on the source site, not a fuzzy match. Never guess a tag - call `/sec/facts` and use one it actually reports.
 - **`form` behaves differently on two endpoints.** On `/filings` it matches the form and its root form, so `10-K` also returns `10-K/A` amendments (ask for `10-K/A` to get amendments only). On `/concept` it is an exact match, so `10-K` excludes `10-K/A`. Do not carry an assumption from one to the other.
 - EDGAR's "recent" block is **not a fixed window** - it can be a decade for a quiet filer and about a year for a prolific one. Never tell the user "this is everything" from a default `/filings` call; set `include_history` and check `history_truncated`.
 - Full-text search coverage **starts in 2001**. A phrase absent from `/search` results is not proof it was never filed.
@@ -216,9 +216,9 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 
 - `400` means an invalid or missing parameter - e.g. neither `cik` nor `ticker`, or a malformed date. Fix and retry.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
-- `404` usually means the CIK, the concept tag or the taxonomy does not exist upstream. Re-resolve with `/lookup` or `/facts` rather than retrying the same value.
+- `404` usually means the CIK, the concept tag or the taxonomy does not exist on the source site. Re-resolve with `/lookup` or `/facts` rather than retrying the same value.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=sec-edgar-api).
-- `502` / `503` mean upstream is temporarily unavailable - wait a few seconds and retry.
+- `502` / `503` mean the source site is temporarily unavailable - wait a few seconds and retry.
 - If `/search` returns nothing, remember coverage starts in 2001 and try a looser phrase or a wider date range.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 

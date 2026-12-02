@@ -93,7 +93,7 @@ Base URL: `https://api.scavio.dev`. In the build measurements search, sold, cate
 
 ## Credits
 
-Every endpoint costs **1 credit per call** on `us` and `ca`. Each page is one call. A not-found (`404`: unknown listing, closet, category or brand) is charged; a `400` and an upstream failure (`502`, `503`) are not. Reading a closet's listings on the seller's home market when you asked the other market is still 1 credit.
+Every endpoint costs **1 credit per call** on `us` and `ca`. Each page is one call. A not-found (`404`: unknown listing, closet, category or brand) is charged; a `400` and a failed call (`502`, `503`) are not. Reading a closet's listings on the seller's home market when you asked the other market is still 1 credit.
 
 ## Markets
 
