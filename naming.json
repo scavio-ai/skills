@@ -2687,6 +2687,42 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-alibaba",
+      "slug": "alibaba-wholesale-api",
+      "name": "alibaba-wholesale-api",
+      "display": "Alibaba.com API - B2B Wholesale Products, Quantity Price Tiers, MOQ, Suppliers",
+      "query": "alibaba",
+      "reused": "no",
+      "platform": "Alibaba.com",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-1688",
+      "slug": "1688-api",
+      "name": "1688-api",
+      "display": "1688.com API - China Wholesale Search, Price Breaks, MOQ, SKU Stock, Reviews",
+      "query": "1688 api",
+      "reused": "no",
+      "platform": "1688.com",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-mercato",
+      "slug": "mercato-grocery-api",
+      "name": "mercato-grocery-api",
+      "display": "Mercato API - Independent Grocery Prices per Store, Deals, Delivery Slots",
+      "query": "mercato",
+      "reused": "no",
+      "platform": "Mercato",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -3809,6 +3845,21 @@
       "dir": "scavio-veepee",
       "description": "Veepee API for the Veepee marketplace (veepee.fr's public marketplace catalogue - home, leisure and beauty products from partner sellers; France only, EUR) - what a marketplace item costs, the struck-through reference price as the page labels it (the seller's lowest price of the last 30 days or a comparison price) and the discount shown, each size or colour variant's price, the seller with its delivery and return terms, the delivery estimate and cost, as veepee.fr shows them to a visitor who is not signed in (on 2026-11-30 Dyson vacuums between 200 and 600 EUR returned 28 items; the V15 Detect Absolute read 469 EUR against a 30-day lowest price of 799, -41%; Cuisinox's Gourmet - Poêle pan started at 59.90 EUR for 24 cm, 69.90 for 28 cm and 79.90 for 32 cm against a comparison price of 85.60, delivery 4.50 EUR, free from 70 EUR; the Dyson brand page listed 120 items) with the category tree, a category's products (48 a page, 3 sorts, filters for brand, colour, gender, product type and price), one product in full and a brand's products (24 a page). 4 endpoints, 1 credit each. Flash sales and keyword search are members-only and not covered; no reviews.",
       "tags": "veepee, veepee-api, veepee-fr, veepee-marketplace, vente-privee, veepee-prices, veepee-products, veepee-brands, veepee-categories, french-marketplace, france, marketplace, marketplace-sellers, home, maison, small-appliances, kitchenware, leisure, high-tech, beauty, reference-price, lowest-price-30-days, omnibus, comparison-price, discount, price-monitoring, seller-terms, delivery-terms, eco-participation, repairability-index, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-alibaba",
+      "description": "Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers) - what a product costs per unit at each quantity tier, its minimum order quantity, the lead time per quantity band, the sample price, every variant with its stock and ships-from country, and the supplier's business metrics (years on the platform, verification, rating, response time, on-time delivery, reorder and dispute rates against the industry average), as alibaba.com shows them to a visitor who is not signed in (on 2026-12-02 the search \"led strip lights\" matched 311,878 products; an IP67 COB LED strip from a 15-year Shenzhen manufacturer read $1.80 a meter from 5 meters, $1.60 from 500 and $1.45 from 1,000, MOQ 5 meters, 25 days lead time up to 5,000 meters, 38,319 sold; that supplier's dispute rate read 0.3% against an industry average of 3.6%) with product search (48 a page, filters for supplier country, Trade Assurance, verified suppliers, price, MOQ, rating, samples and delivery date), one product in full, supplier search, one supplier's company profile, a supplier's product list, category listings with subcategories and search suggestions. Display currency (10) and display language (English plus 15) over one global catalogue; category pages are USD only. 7 endpoints, 1 credit each. No review text, top-ranking or deals pages, or image search.",
+      "tags": "alibaba, alibaba-com, alibaba-api, alibaba-wholesale, alibaba-suppliers, alibaba-supplier-search, alibaba-product-search, alibaba-moq, alibaba-price-tiers, alibaba-categories, b2b-marketplace, wholesale, wholesale-prices, bulk-prices, quantity-pricing, price-tiers, moq, minimum-order-quantity, lead-time, sample-price, fob, manufacturers, factories, trading-companies, supplier-discovery, supplier-vetting, product-sourcing, sourcing, procurement, trade-assurance, verified-supplier, ships-from, china, usd, eur, gbp, product-data, price-monitoring, structured-data, json"
+    },
+    {
+      "dir": "scavio-1688",
+      "description": "1688.com API for 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY) - what an offer costs per unit at each order-quantity break, its minimum order quantity, every SKU with its stock, units sold, the good-review rate and the supplier's business card (factory or wholesaler, years on the platform, repeat-buyer rate, service scores), as 1688.com shows them to a visitor who is not signed in (on 2026-12-02 the search 保温杯 (thermos cup) sorted by sales hit 1688.com's 2,000-offer cap, the top offer at 9.50 CNY with a minimum order of 1 and 1万+ sold a month; a dress offer from a Dongguan factory read 17 CNY for 1-99 pieces, 16 for 100-199 and 15 from 200, 4,872 in stock across 6 SKUs, 778 sold in the past year, 82.3% good reviews, ships in 2 days) with search (60 offers a page, sort by sales or price, filters for price, minimum order and supplier province or city; Chinese and Traditional Chinese views in CNY, and en, ru, th, pt, es, tr, ja, ko, vi, km and id views with machine-translated titles and prices in USD), one offer in full (in Chinese, CNY) and the reviews shown on an offer page with the offer's review summary and the supplier's business card. 3 endpoints, 1 credit each. Reviews are the first page only with no star per review; no shop pages, search suggestions, category tree or Taobao.",
+      "tags": "1688, 1688-com, 1688-api, 1688-search, 1688-product, 1688-reviews, 1688-wholesale, 1688-suppliers, 1688-factory, alibaba-1688, china-wholesale, china-sourcing, chinese-suppliers, factory-direct, wholesale, wholesale-prices, bulk-prices, price-breaks, quantity-pricing, moq, minimum-order-quantity, sku-stock, sourcing, product-sourcing, supplier-vetting, procurement, dropshipping, yiwu, guangdong, zhejiang, cny, rmb, usd, chinese, product-data, price-monitoring, structured-data, json"
+    },
+    {
+      "dir": "scavio-mercato",
+      "description": "Mercato API for Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD) - what a product costs at each independent store that lists it, per item or per pound, sale prices with the offer, limit and end time, stock, and each store's order minimum, delivery fee to a ZIP, delivery and pickup windows, rating and reviews, as mercato.com shows them to a visitor who is not signed in (on 2026-12-02 the search \"olive oil\" in ZIP 11201 (Brooklyn) matched 166 stores; Filippo Berio Extra Virgin Olive Oil 50.7 fl oz read $15.99 at Dumbo Market, $32.47 at Foodtown of Brooklyn Heights and $36.99 at a CTown; Sahadi's, 1.0 mi away, listed 53 matching products with a $25 order minimum and delivery from $13.59; Dumbo Market had 78 discounted items, yellow bananas $0.49 a pound instead of $0.99; Captain Marden's Seafoods offered 1,375 delivery slots over the next 30 days) with search across the stores near a ZIP, the stores serving a ZIP, one store's page, a store's products by keyword, category and sort, a store's deals, one store's listing of a product, one product across stores, a store's category tree, store reviews, store business details and delivery and pickup windows. 11 endpoints, 1 credit each. Prices are set per store; Mercato shows no UPC or SKU.",
+      "tags": "mercato, mercato-com, mercato-api, mercato-grocery, mercato-prices, mercato-stores, mercato-deals, mercato-delivery, independent-grocers, independent-grocery, specialty-food, butcher, bakery, fishmonger, cheese-shop, gourmet-grocery, local-grocery, grocery, grocery-prices, grocery-api, grocery-delivery, store-prices, price-per-store, price-per-pound, price-comparison, sale-prices, deals, delivery-fees, delivery-slots, pickup, order-minimum, store-reviews, snap-eligible, organic, nutrition, zip-code, new-york, brooklyn, us-grocery, usd, product-data, price-monitoring, structured-data, json"
     }
   ],
   "groups": [

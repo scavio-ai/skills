@@ -49,11 +49,13 @@ Each row is one reference file. Open it before the first call to that platform. 
 
 | Platform | Reference | Endpoints | Credits per call |
 |---|---|---|---|
+| 1688.com | [1688-api](references/1688-api.md) | 3 | 1 |
 | Abercrombie & Fitch | [abercrombie-hollister-api](references/abercrombie-hollister-api.md) | 10 | 1; reviews without url 2 |
 | Academy Sports + Outdoors | [academy-sports-api](references/academy-sports-api.md) | 9 | 1 |
 | Ace Hardware | [ace-hardware-prices-api](references/ace-hardware-prices-api.md) | 11 | 1; search and product 2, store-stock 1 per 5 stores (nearby 6) |
 | Action | [action-com-api](references/action-com-api.md) | 16 | 1 |
 | ALDI | [aldi-grocery-data](references/aldi-grocery-data.md) | 3 | 1 |
+| Alibaba.com | [alibaba-wholesale-api](references/alibaba-wholesale-api.md) | 7 | 1 |
 | AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
 | Allegro | [allegro-api](references/allegro-api.md) | 7 | 2 |
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |
@@ -143,6 +145,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Menards | [menards-product-data](references/menards-product-data.md) | 3 | search 2; product 1, 2 with store_id; stores 1 |
 | Mercado Libre | [mercadolibre-product-data](references/mercadolibre-product-data.md) | 5 | 2; reviews 1 |
 | Mercari | [mercari-api](references/mercari-api.md) | 11 | 1 |
+| Mercato | [mercato-grocery-api](references/mercato-grocery-api.md) | 11 | 1 |
 | METRO / Makro | [metro-makro-api](references/metro-makro-api.md) | 8 | 1 |
 | Michaels | [michaels-craft-prices-api](references/michaels-craft-prices-api.md) | 11 | 2; category or deals with a /shop/ link or path 4 |
 | Micro Center | [micro-center-api](references/micro-center-api.md) | 3 | 2; stores 1 |
