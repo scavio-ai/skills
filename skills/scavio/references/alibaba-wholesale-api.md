@@ -237,7 +237,7 @@ In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the sam
 
 ## MCP
 
-The Scavio MCP server exposes all 7 endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`.
+The Scavio MCP server exposes all 7 endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_search_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`.
 
 ```json
 {
