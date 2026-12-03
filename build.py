@@ -115,7 +115,9 @@ def build_umbrella(staged: dict, naming: list, groups: list) -> dict:
     return files
 
 
-def build(check: bool = False) -> int:
+def stage() -> tuple:
+    """Generate every per-platform skill in memory: (naming config, {slug: text}, problems).
+    Other generated surfaces (integrations/rakazo-scavio) build from this, never from disk."""
     cfg = json.load(open(os.path.join(HERE, "naming.json")))
     names = {n["dir"]: n for n in cfg["naming"]}
     fmap = {f["dir"]: f for f in cfg["frontmatter"]}
@@ -149,6 +151,11 @@ def build(check: bool = False) -> int:
 
         staged[n["slug"]] = f"---\n{retag(fm, n['slug'])}\n---\n{retag(body, n['slug'])}"
 
+    return cfg, staged, problems
+
+
+def build(check: bool = False) -> int:
+    cfg, staged, problems = stage()
     if problems:
         print("PROBLEMS:")
         for x in problems:
