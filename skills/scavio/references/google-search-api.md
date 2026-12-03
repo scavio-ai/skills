@@ -41,7 +41,7 @@ POST https://api.scavio.dev/api/v2/google
 Authorization: Bearer $SCAVIO_API_KEY
 ```
 
-Every request costs 1 credit.
+Every request costs 1 credit. With `resolve_goto: true`, add 1 credit per result link resolved.
 
 ## Workflow
 
@@ -50,7 +50,8 @@ Every request costs 1 credit.
 3. Narrow recency with `time_period` when the user wants fresh results.
 4. For local rank tracking (organic rankings as seen from a city), send `location` with `web_only: true`. Without it Google localizes only the local pack and ranks organic results nationally. `web_only` returns organic results only (no local pack, ads, AI Overview or related questions); when the user also needs the local pack, send the same request without `web_only` and read `local_results`.
 5. Read `organic_results` for the main links; check `ai_overview`, `knowledge_graph`, and `related_questions` for richer answers.
-6. Return results in a clear, structured response. Cite URLs.
+6. Google serves most organic links as an encrypted `https://www.google.com/goto?url=...` redirect that opens the page only after a short wait. Every link also carries `site_url`, the result's site (`https://www.example.com/`). When the user needs the exact page (to open, read or store it), send `resolve_goto: true`: `link` becomes the real URL, the redirect moves to `goto_link`, and `goto_resolution` gives the resolved and unresolved counts. The request waits about 2 minutes (at most about 4), so give the HTTP client a 300-second timeout, and it costs 1 credit per link resolved on top of the search. Skip it when titles, snippets, positions or domains are enough.
+7. Return results in a clear, structured response. Cite URLs.
 
 ## Parameters
 
@@ -73,6 +74,7 @@ Every request costs 1 credit.
 | `resolve_ai_overview` | boolean | `true` | Inline the full AI Overview when Google defers it; set `false` to skip the extra lookup |
 | `include_html` | boolean | `false` | Include raw Google HTML in the `html` field |
 | `web_only` | boolean | `false` | Google's Web results only: `organic_results` ranked for `location` (local rank tracking); no local pack, ads, related questions, knowledge graph or AI Overview |
+| `resolve_goto` | boolean | `false` | Replace each organic `google.com/goto` redirect with the real page URL (original kept in `goto_link`). Waits about 2 minutes, at most about 4; 1 credit per link resolved, unresolved links stay as served and are free |
 
 ## Example
 
@@ -157,7 +159,7 @@ For new code, or when the user wants the knowledge graph, AI overview or People 
 
 - Never fabricate search results or URLs. Only return what the API gives you.
 - If the query is time-sensitive, always call the API — do not answer from training data.
-- Organic links live in `organic_results[].link` and result order is `position`.
+- Organic links live in `organic_results[].link` and result order is `position`. A `google.com/goto` link is a real result, not an error: cite its `site_url`, or resend with `resolve_goto: true` for the exact page.
 - Cite sources when summarizing results.
 
 ## Failure handling
