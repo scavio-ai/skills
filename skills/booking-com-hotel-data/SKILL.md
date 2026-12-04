@@ -81,6 +81,7 @@ Booking prices a **stay**, not a property, so all three endpoints take dates.
 - **Omitting dates entirely on `/hotel` or `/reviews`** returns prices for a two-night range Booking chose. The response echoes whichever dates were actually used - read `checkin`, `checkout` and `nights` back before quoting a price.
 - **A search with neither `destination` nor `dest_id` would return Booking's homepage** - a credit spent for nothing - so the API rejects it up front.
 - **Always send `currency`.** It defaults to `USD` in the transport; without one Booking picks the currency itself and two identical requests can disagree.
+- **Pass `market` for the country whose prices you need, and compare `price_with_charges`.** Booking can show different rates, and shows taxes differently, by visitor country: `market: "fr"` returns what a visitor in France sees (the same Paris room measured EUR 197.75 all-in for France against EUR 177.24 for India or Japan). The default `us` lists VAT and city tax separately in `excluded_charges`; `price_with_charges` on a `/hotel` room offer is the all-in total either way, so it is the figure to compare across markets. Supported: `ar`, `at`, `au`, `be`, `br`, `ca`, `ch`, `cl`, `cr`, `cy`, `cz`, `de`, `dk`, `ee`, `es`, `fi`, `fr`, `gb`, `gr`, `hr`, `hu`, `id`, `ie`, `in`, `it`, `jp`, `lt`, `lv`, `mt`, `mx`, `nl`, `no`, `pl`, `pt`, `ro`, `rs`, `se`, `sg`, `si`, `sk`, `th`, `tr`, `us`, `za`. Case-insensitive; search and hotel responses echo it as `market`.
 
 ### Pagination
 
@@ -109,6 +110,7 @@ Only `/search` pages, with a 1-based `page` — **25 properties per page**. `cou
 | `children_ages` | integer[] | -- | **Ages** (0-17, max 10 entries), not a count |
 | `rooms` | integer | `1` | Rooms requested |
 | `currency` | string | `USD` | ISO 4217, 3 letters |
+| `market` | string | `us` | Visitor country Booking prices for, 2 letters, case-insensitive (see the supported list above) |
 
 `destination` or `dest_id` is required. `min_review_score` is an enum - an arbitrary threshold such as `8.4` is silently dropped on the source site and the results come back unfiltered. `dest_type` on its own is ignored by Booking, so the API rejects it without `dest_id`.
 
@@ -123,6 +125,7 @@ Only `/search` pages, with a 1-based `page` — **25 properties per page**. `cou
 | `children_ages` | integer[] | -- | Ages, max 10 |
 | `rooms` | integer | `1` | Rooms requested |
 | `currency` | string | `USD` | ISO 4217 |
+| `market` | string | `us` | Visitor country Booking prices for, 2 letters, case-insensitive (see the supported list above) |
 
 ## Examples
 
@@ -166,9 +169,9 @@ family = requests.post(f"{BASE}/api/v1/booking/search", headers=HEADERS,
 
 Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. Key `data` fields:
 
-- **search** — `destination`, `url`, `page`, `checkin`, `checkout`, `nights`, `adults`, `children_ages`, `rooms`, `currency`, `dest_id`, `dest_type`, `destination_name`, `destination_country`, `total_results`, `count`, `properties[]`, `bounding_box`, `sort`, `sort_options`, `applied_filters`, `available_filters`, `breadcrumbs`.
+- **search** — `destination`, `url`, `page`, `checkin`, `checkout`, `nights`, `adults`, `children_ages`, `rooms`, `currency`, `market`, `dest_id`, `dest_type`, `destination_name`, `destination_country`, `total_results`, `count`, `properties[]`, `bounding_box`, `sort`, `sort_options`, `applied_filters`, `available_filters`, `breadcrumbs`.
   A property row: `pos`, `hotel_id`, `name`, `page_name`, `url`, `country_code`, `city`, `address`, `latitude`, `longitude`, `display_location`, `district`, `distance_from_center`, `accommodation_type_id`, `star_rating`, `review_score`, `review_score_word`, `review_count`, `image`, `price`, `price_formatted`, `currency`, `price_per_night`, `original_price`, `charges_info`, `discounts`, `deal_badges`, `room_name`, `beds`, `bedrooms`, `bathrooms`, `unit_area`, `free_cancellation`, `free_cancellation_until`, `no_prepayment`, `meal_plan`, `rooms_left_message`, `is_sold_out`, `sponsored`, `preferred`, `genius_rate_available`, `is_sustainable`, `badges`.
-- **hotel** — `hotel_id`, `name`, `page_name`, `url`, `description`, `country_code`, `city`, `address`, `postal_code`, `region`, `latitude`, `longitude`, `dest_id`, `accommodation_type`, `star_rating`, `chain_ids`, `brand`, `review_score`, `review_count`, `review_subscores[]`, `languages_spoken`, `currency`, `checkin`, `checkout`, `nights`, `adults`, `children_ages`, `rooms_requested`, `price_from`, `is_sold_out`, `image`, `images`, `facilities[]`, `highlights`, `meals`, `checkin_from`, `checkin_until`, `checkout_from`, `checkout_until`, `min_checkin_age`.
+- **hotel** — `hotel_id`, `name`, `page_name`, `url`, `description`, `country_code`, `city`, `address`, `postal_code`, `region`, `latitude`, `longitude`, `dest_id`, `accommodation_type`, `star_rating`, `chain_ids`, `brand`, `review_score`, `review_count`, `review_subscores[]`, `languages_spoken`, `currency`, `market`, `checkin`, `checkout`, `nights`, `adults`, `children_ages`, `rooms_requested`, `price_from`, `rooms[]` (each with `offers[]`: `price`, `price_per_night`, `price_with_charges`, `excluded_charges_total`, `excluded_charges[]`, `cancellation_type`, `meal_plan`), `is_sold_out`, `image`, `images`, `facilities[]`, `highlights`, `meals`, `checkin_from`, `checkin_until`, `checkout_from`, `checkout_until`, `min_checkin_age`.
 - **reviews** — `hotel_id`, `name`, `page_name`, `url`, `score`, `total_count`, `count`, `subscores[]` (`name`, `label`, `score`, `review_count`), `summary` (`review_count`, `pros`, `cons`), `topics[]`, `reviews[]` (`review_id`, `title`, `positive`, `negative`, `score`, `reviewed_at`, `guest_name`, `guest_country`, `guest_review_count`, `is_anonymous`, `customer_type`, `trip_purpose`, `room_name`, `language`).
 
 ```json
