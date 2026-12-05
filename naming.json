@@ -2999,6 +2999,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1; category by path 2"
+    },
+    {
+      "dir": "scavio-ebid",
+      "slug": "ebid-auction-api",
+      "name": "ebid-auction-api",
+      "display": "eBid Auction API - Listings, Bids, Ended Listings, Sellers, Stores",
+      "query": "ebid",
+      "reused": "no",
+      "platform": "eBid",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4251,6 +4263,11 @@
       "dir": "scavio-vestiaire",
       "description": "Vestiaire Collective API for Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion resale marketplace; one global catalogue, 16 buyer countries, 12 currencies, 10 site languages) - what a pre-owned designer piece is listed at on Vestiaire Collective, as shown by Vestiaire Collective to a visitor who is not signed in - the price, the seller's own earlier price (struck through on the page, never a retail price), the site's price-drop figure, condition, measurements and the item's authentication line as the page shows it (on 2026-12-05 a Chanel Timeless/Classique leather crossbody bag in good condition, item 74535422, read USD 987 against the seller's earlier USD 1,313 for a buyer in the US and EUR 1,133 against EUR 1,507 for a buyer in Italy; the search \"hermes birkin\" showed 689 sold listings) with keyword search with Vestiaire Collective's own filters (designer, model, category, condition, colour, material, size, item location, seller badge, vintage, price bucket, price drop), sorted by relevance, newest or price; the sold listings the site still shows; one item in full; a seller's public stats and listings; the designer directory; one designer's listings; the category tree with counts; one category's listings; search suggestions. 10 endpoints, 1 credit each; category by catalog page path 2. No price history, no seller reviews (none public), no similar items.",
       "tags": "vestiaire-collective, vestiaire, vestiairecollective-com, vestiaire-collective-api, vestiaire-api, vestiaire-prices, vestiaire-sold, vestiaire-sold-listings, vestiaire-search, vestiaire-designers, vestiaire-categories, vestiaire-sellers, pre-owned-luxury, preowned-fashion, second-hand-luxury, luxury-resale, resale, resale-prices, designer-bags, designer-fashion, luxury-fashion, handbags, vintage-fashion, sold-listings, condition, price-drop, multi-country, multi-currency, marketplace, fashion-api, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-ebid",
+      "description": "eBid API for eBid (ebid.net, the online auction and buy-now marketplace founded in the UK; 23 country sites and a Europe hub, the translated sites in their own language, one shared listing pool) - what an item is listed at on eBid, as shown by eBid to a visitor without an account - the current or starting bid, the buy-now price, shipping to the site's market, the seller's feedback and eBid's own badges, each price in the seller's currency with eBid's labelled estimate in the site currency (on 2026-12-05 an Australian coin listed in Australian dollars read a buy-now price of AUD 0.50 with eBid's estimate GBP 0.26 on the UK site; the search \"lego\" counted 1,276 live listings and 375 ended listings on the UK site) with keyword search with eBid's filters (category, condition, price, buy-now only, item location, distance from a postcode, seller feedback), 59 a page, 9 sorts; ended listings (an ended listing did not necessarily sell); one listing in full with its bid times and amounts and the sale outcome as eBid shows it; the category tree with live counts; a member's public profile, feedback and live listings; one store; store search and the store directory; the home page lists. 10 endpoints, 1 credit each. No bidder or buyer names, no shipping calculator, no search suggestions.",
+      "tags": "ebid, ebid-net, ebid-api, ebid-auctions, ebid-auction-api, ebid-listings, ebid-search, ebid-ended-listings, ebid-sellers, ebid-feedback, ebid-stores, ebid-categories, online-auctions, auction-api, auction-listings, buy-now, bids, bid-history, ended-listings, seller-feedback, marketplace, collectibles, coins, stamps, multi-country, multi-currency, uk, ecommerce, structured-data, json"
     }
   ],
   "groups": [

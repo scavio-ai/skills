@@ -112,6 +112,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Douglas | [douglas-beauty-api](references/douglas-beauty-api.md) | 10 | 1 (Italy 2); variant EANs +1 each |
 | Drogasil + Droga Raia | [drogasil-droga-raia-api](references/drogasil-droga-raia-api.md) | 11 | 1 |
 | eBay | [ebay-product-data](references/ebay-product-data.md) | 3 | 1 |
+| eBid | [ebid-auction-api](references/ebid-auction-api.md) | 10 | 1 |
 | Edmunds | [edmunds-api](references/edmunds-api.md) | 8 | 2 |
 | El Corte Ingles | [el-corte-ingles-api](references/el-corte-ingles-api.md) | 10 | 1 |
 | Enjoei | [enjoei-api](references/enjoei-api.md) | 9 | 1 |
