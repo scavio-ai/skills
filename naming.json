@@ -2975,6 +2975,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "2; market 4 by url key"
+    },
+    {
+      "dir": "scavio-ssense",
+      "slug": "ssense-api",
+      "name": "ssense-api",
+      "display": "SSENSE API - Designer Fashion Prices, Sale Prices and Stock by Size",
+      "query": "ssense",
+      "reused": "no",
+      "platform": "SSENSE",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4217,6 +4229,11 @@
       "dir": "scavio-stockx",
       "description": "StockX API for StockX (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading cards and electronics; US market only, US dollars) - what a sneaker or other item asks, bids and last sold for on StockX per size, as shown by StockX to a visitor who is not signed in - the lowest ask, the highest bid and the last sale for every size of one size type, with the ask count and lowest ask per shipping speed, the price with StockX's processing fee, and StockX's own annual average, volatility, sales count and price premium, 90-day average and count and 72-hour sales count (on 2026-12-05 the Jordan 4 Retro OG Bred (2026), style id IX8180-001, read 25 men's sizes, US M 10 at a $234 lowest ask, a $225 highest bid and a $234 last sale with 1,197 sales in the year; the search \"jordan 4\" listed StockX's cap of 1,000 results) with keyword or style-id search with StockX's filters (category, brand, gender, condition, color, below retail, available now, Xpress Ship, price range, sizes), 40 a page, sorted featured, most active, lowest ask or release date; one product's catalogue (style id, colorway, retail price, release date, sizes); category and brand listings; StockX's filter tree with its counts and size labels. 6 endpoints, 2 credits each; market 4 with a url key alone. No sellers or buyers (StockX shows none), no sales history list, no markets outside the US.",
       "tags": "stockx, stockx-com, stockx-api, stockx-prices, stockx-market-data, stockx-lowest-ask, stockx-highest-bid, stockx-last-sale, stockx-size-prices, stockx-sneakers, stockx-apparel, stockx-brands, stockx-categories, sneakers, sneaker-prices, sneaker-resale, sneaker-api, sneaker-data, apparel, streetwear, collectibles, trading-cards, resale, resale-prices, marketplace, lowest-ask, highest-bid, last-sale, size-prices, style-id, sku-lookup, price-premium, below-retail, release-dates, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-ssense",
+      "description": "SSENSE API for SSENSE (ssense.com, the luxury and designer fashion retailer; 36 storefront countries, each in the currency SSENSE shows for it) - what a designer piece costs on SSENSE in a given country, as shown by SSENSE to a visitor who is not signed in - the price, the regular price and the sale price with SSENSE's own price source (full price or markdown) and final-sale flag, and stock per size (on 2026-12-05 the VETEMENTS Black Zip Up 'Hoodie Definition' Hoodie, product 19660831, read USD 655 against a USD 1,310 regular price in the US, a markdown SSENSE shows as 50% off, with five sizes in stock and SSENSE's low-stock number on four; in Britain the same hoodie read GBP 600 against GBP 1,000; the men's sneakers category listed 1,945 products) with keyword search in a department (men, women, everything else), within one designer, one category or the sale, 120 a page, sorted by relevance, price, discount, trending or latest arrivals, filtered by SSENSE's own colours and sizes; one product with style code, per-size SKU, composition, country of origin and garment measurements; one designer's products; one category's products; the sale; every designer with SSENSE's product counts; the category tree with its counts. 7 endpoints, 1 credit each. No reviews (SSENSE has none), no search suggestions, no related products.",
+      "tags": "ssense, ssense-com, ssense-api, ssense-prices, ssense-sale, ssense-sale-prices, ssense-stock, ssense-designers, ssense-categories, ssense-products, luxury-fashion, designer-fashion, designer-clothing, luxury-retail, fashion-api, fashion-data, apparel, sneakers, bags, accessories, menswear, womenswear, sale-prices, markdown, final-sale, stock-by-size, size-availability, style-code, sku-lookup, garment-measurements, multi-country, multi-currency, ecommerce, structured-data, json"
     }
   ],
   "groups": [
