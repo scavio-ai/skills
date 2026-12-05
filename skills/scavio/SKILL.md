@@ -125,6 +125,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Foot Locker | [foot-locker-api](references/foot-locker-api.md) | 10 | 1 |
 | Gap Inc. | [gap-old-navy-api](references/gap-old-navy-api.md) | 11 | 1 |
 | Global Industrial | [global-industrial-api](references/global-industrial-api.md) | 5 | 1 |
+| GOAT | [goat-sneaker-prices-api](references/goat-sneaker-prices-api.md) | 8 | 1; product 2, countries 0 |
 | Google Shopping | [google-shopping-api](references/google-shopping-api.md) | 3 | 1 |
 | H&M | [hm-api](references/hm-api.md) | 9 | 1; product 2 |
 | Harbor Freight | [harbor-freight-api](references/harbor-freight-api.md) | 7 | 1 |
