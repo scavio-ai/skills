@@ -229,6 +229,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |
 | Walmart | [walmart-product-data](references/walmart-product-data.md) | 8 | 1; 2 for walmart.com.mx search/category or store-targeted search/product |
 | Wayfair | [wayfair-api](references/wayfair-api.md) | 4 | 1 |
+| Whatnot | [whatnot-api](references/whatnot-api.md) | 10 | 1; search and listing outside the US 2 |
 | Whole Foods Market | [whole-foods-grocery-data](references/whole-foods-grocery-data.md) | 7 | 1 |
 | Williams-Sonoma | [williams-sonoma-api](references/williams-sonoma-api.md) | 12 | 1; search and category 5 |
 | Woolworths Australia | [woolworths-grocery-prices-api](references/woolworths-grocery-prices-api.md) | 10 | 1; category and specials 2, store-stock 2 (3 with a postcode) |

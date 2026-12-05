@@ -3035,6 +3035,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-whatnot",
+      "slug": "whatnot-api",
+      "name": "whatnot-api",
+      "display": "Whatnot API - Live Shopping Shows, Listings, Sellers, Reviews",
+      "query": "whatnot api",
+      "reused": "no",
+      "platform": "Whatnot",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; search and listing outside the US 2"
     }
   ],
   "frontmatter": [
@@ -4302,6 +4314,11 @@
       "dir": "scavio-discogs",
       "description": "Discogs API for Discogs (discogs.com, the music database and record marketplace for vinyl, CDs and cassettes; one global site, visitor figures in US dollars, each offer in the seller's own currency) - what a release is and what it is listed at on the Discogs marketplace, as shown by Discogs to a visitor without an account - the tracklist, formats, labels and catalogue numbers, barcodes and matrix runouts, credits, have / want and rating, the Statistics box of the release page (last sold date, lowest / median / highest sold, as shown by Discogs) and the offers with media and sleeve grade, price, shipping and seller (on 2026-12-05 the UK 7-inch of Rick Astley's Never Gonna Give You Up, release 249504, showed 117 copies for sale from USD 0.65 and a Statistics box of USD 0.45 lowest, USD 2.58 median and USD 11.69 highest sold; the master release of Nirvana's Nevermind counted 893 versions and 3,506 copies for sale) with database search by keywords, type, format, genre, style, country, year and decade, 25 a page; one release; one master release with its first 40 versions; the offers for one release with sort, grade, ships-from and currency filters; one marketplace listing; marketplace search (the first 25 listings with the total); one artist or label with the first 25 of its discography; a seller's storefront; a seller's feedback. 10 endpoints, 1 credit each. No sales history, no price-history chart, no buyer names.",
       "tags": "discogs, discogs-com, discogs-api, discogs-marketplace, discogs-marketplace-api, discogs-releases, discogs-search, discogs-master-releases, discogs-artists, discogs-labels, discogs-listings, discogs-sellers, discogs-feedback, discogs-statistics, vinyl, vinyl-records, records, cds, cassettes, record-prices, music-database, record-marketplace, tracklists, catalogue-numbers, barcodes, media-condition, seller-feedback, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-whatnot",
+      "description": "Whatnot API for Whatnot (whatnot.com, the live-shopping marketplace where sellers run live auction shows and also list buy-it-now items) - what is listed and on air on Whatnot, as shown by Whatnot to a visitor without an account - each listing's price in the seller's own currency (the starting price of an auction, the buy-it-now price), condition and attributes and the show it is sold in, live and upcoming shows with viewers, categories and tags, a show's shop with its flash sales and giveaways, and sellers' public ratings, reviews, followers and items sold (on 2026-12-05 the search \"charizard\" counted 16,749 buy-it-now and 511 live-auction listings; the Pokemon Cards category had 435 live and 88,691 upcoming shows; the business seller clovrcards showed rating 5 from 31,690 reviews and 126,054 items sold) with listing search by keyword with format, price, condition, category, ship-from and Premier Shop filters and 4 sorts, as a visitor in the US, UK, Canada, Germany, Australia, France, the Netherlands or Austria; one listing; show search, live or upcoming; one category's shows; one show with its shop; the category list; a seller's profile, shop and reviews; seller search. 10 endpoints, 1 credit each; search and listing outside the US 2. First page of every list only. No sold prices, no live bids, no buyer names.",
+      "tags": "whatnot, whatnot-com, whatnot-api, whatnot-live-shopping, whatnot-shows, whatnot-live-shows, whatnot-listings, whatnot-search, whatnot-sellers, whatnot-seller-reviews, whatnot-categories, whatnot-auctions, whatnot-buy-it-now, live-shopping, live-auctions, live-commerce, trading-cards, pokemon-cards, sports-cards, sneakers, collectibles, seller-ratings, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
