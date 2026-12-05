@@ -77,6 +77,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Big W | [big-w-stock-checker-api](references/big-w-stock-checker-api.md) | 10 | 1; product 2, store-stock 2-3 |
 | BJ's Wholesale Club | [bjs-wholesale-club-api](references/bjs-wholesale-club-api.md) | 7 | 1 |
 | bol.com | [bol-com-api](references/bol-com-api.md) | 9 | 2; product by EAN 4 |
+| Bonanza | [bonanza-marketplace-api](references/bonanza-marketplace-api.md) | 10 | 1; listing with description 2; booth with profile 2 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
 | Bring a Trailer | [bring-a-trailer-api](references/bring-a-trailer-api.md) | 8 | 1 |
 | Bunnings Warehouse | [bunnings-stock-checker-api](references/bunnings-stock-checker-api.md) | 11 | 1; stock 1 per store |

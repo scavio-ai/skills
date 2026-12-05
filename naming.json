@@ -3011,6 +3011,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-bonanza",
+      "slug": "bonanza-marketplace-api",
+      "name": "bonanza-marketplace-api",
+      "display": "Bonanza Marketplace API - Search, Sold Listings, Listings, Booths, Feedback",
+      "query": "bonanza marketplace",
+      "reused": "no",
+      "platform": "Bonanza",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; listing with description 2; booth with profile 2"
     }
   ],
   "frontmatter": [
@@ -4268,6 +4280,11 @@
       "dir": "scavio-ebid",
       "description": "eBid API for eBid (ebid.net, the online auction and buy-now marketplace founded in the UK; 23 country sites and a Europe hub, the translated sites in their own language, one shared listing pool) - what an item is listed at on eBid, as shown by eBid to a visitor without an account - the current or starting bid, the buy-now price, shipping to the site's market, the seller's feedback and eBid's own badges, each price in the seller's currency with eBid's labelled estimate in the site currency (on 2026-12-05 an Australian coin listed in Australian dollars read a buy-now price of AUD 0.50 with eBid's estimate GBP 0.26 on the UK site; the search \"lego\" counted 1,276 live listings and 375 ended listings on the UK site) with keyword search with eBid's filters (category, condition, price, buy-now only, item location, distance from a postcode, seller feedback), 59 a page, 9 sorts; ended listings (an ended listing did not necessarily sell); one listing in full with its bid times and amounts and the sale outcome as eBid shows it; the category tree with live counts; a member's public profile, feedback and live listings; one store; store search and the store directory; the home page lists. 10 endpoints, 1 credit each. No bidder or buyer names, no shipping calculator, no search suggestions.",
       "tags": "ebid, ebid-net, ebid-api, ebid-auctions, ebid-auction-api, ebid-listings, ebid-search, ebid-ended-listings, ebid-sellers, ebid-feedback, ebid-stores, ebid-categories, online-auctions, auction-api, auction-listings, buy-now, bids, bid-history, ended-listings, seller-feedback, marketplace, collectibles, coins, stamps, multi-country, multi-currency, uk, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-bonanza",
+      "description": "Bonanza API for Bonanza (bonanza.com, the US online marketplace of independent sellers; fixed-price listings with Best Offer, no auctions, prices in US dollars) - what an item is listed at on Bonanza, as shown by Bonanza to a visitor without an account - the price, shipping, the variations and their prices, the seller's booth with Bonanza's own rating, transactions and badges, and the price the seller states on eBay (labelled as the seller's statement) (on 2026-12-05 the search \"nintendo switch\" counted 765 listings; a Terranigma Super Nintendo game in booth RetroGamersUS read USD 29.99, variations USD 29.99 to 36.99, with USD 5.50 shipping to the United States; the search \"pokemon\" showed 61 listings sold in the last year) with keyword and category search, 60 a page plus Featured rows, 5 sorts, price, free-shipping and item-specific filters; listings Bonanza marks as sold in the last year (the price shown, no sale date); the filters with counts; one listing in full; the category list; one category's listings; a seller's booth and its listings; a seller's feedback with the star breakdown; search suggestions; coupons. 10 endpoints, 1 credit each; listing with description 2, booth with profile 2. Optional display currency at Bonanza's own stated rate. No sale dates, no price history, no buyer names.",
+      "tags": "bonanza, bonanza-com, bonanza-api, bonanza-marketplace, bonanza-marketplace-api, bonanza-listings, bonanza-search, bonanza-sold, bonanza-sold-listings, bonanza-booths, bonanza-sellers, bonanza-feedback, bonanza-categories, bonanza-coupons, online-marketplace, fixed-price, best-offer, sold-listings, seller-feedback, item-specifics, coupons, collectibles, video-games, marketplace, us, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
