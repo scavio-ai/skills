@@ -2963,6 +2963,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1; product 2, countries 0"
+    },
+    {
+      "dir": "scavio-stockx",
+      "slug": "stockx-market-data-api",
+      "name": "stockx-market-data-api",
+      "display": "StockX Market Data API - Lowest Ask, Highest Bid, Last Sale by Size",
+      "query": "stockx",
+      "reused": "no",
+      "platform": "StockX",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "2; market 4 by url key"
     }
   ],
   "frontmatter": [
@@ -4200,6 +4212,11 @@
       "dir": "scavio-goat",
       "description": "GOAT API for GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue with product text in English, prices in 14 currencies) - what a sneaker or apparel item costs on GOAT per size and condition, as shown by GOAT to a visitor who is not signed in - the lowest ask, the instant-ship lowest price and the last sale for every size x shoe condition x box condition, with GOAT's stock status - next to GOAT's recent sales, which GOAT shows in US dollars in every market (on 2026-12-05 the Air Jordan 4 Retro OG 'Bred' 2026, retail $230, read 36 size and condition rows with 29 in stock, size 10 new with a box in good condition at a $241 lowest ask, $269 instant-ship and a $241 last sale; in Japan a New Balance 990v6 size 10 read JPY 39,930; the search \"jordan 4\" matched 1,040 products) with keyword or style-code search with GOAT's filters (condition, brand, category, product type, gender, color, release year, size, price, instant ship, under retail, collection), 12 a page, sorted popular, newest release or price; one product in full; size prices alone; recent sales, 20 a page; brands and the category tree with GOAT's counts; the products GOAT recommends; GOAT's country and currency list. 8 endpoints, 1 credit each; product 2, countries 0. No sellers (GOAT shows none), no buyer data, no price history.",
       "tags": "goat, goat-com, goat-api, goat-sneakers, goat-prices, goat-sneaker-prices, goat-lowest-ask, goat-last-sale, goat-recent-sales, goat-size-prices, goat-instant-ship, goat-apparel, goat-brands, sneakers, sneaker-prices, sneaker-resale, sneaker-api, sneaker-data, apparel, streetwear, resale, resale-prices, marketplace, lowest-ask, last-sale, recent-sales, size-prices, shoe-condition, style-code, sku-lookup, release-dates, upcoming-releases, under-retail, multi-currency, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-stockx",
+      "description": "StockX API for StockX (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading cards and electronics; US market only, US dollars) - what a sneaker or other item asks, bids and last sold for on StockX per size, as shown by StockX to a visitor who is not signed in - the lowest ask, the highest bid and the last sale for every size of one size type, with the ask count and lowest ask per shipping speed, the price with StockX's processing fee, and StockX's own annual average, volatility, sales count and price premium, 90-day average and count and 72-hour sales count (on 2026-12-05 the Jordan 4 Retro OG Bred (2026), style id IX8180-001, read 25 men's sizes, US M 10 at a $234 lowest ask, a $225 highest bid and a $234 last sale with 1,197 sales in the year; the search \"jordan 4\" listed StockX's cap of 1,000 results) with keyword or style-id search with StockX's filters (category, brand, gender, condition, color, below retail, available now, Xpress Ship, price range, sizes), 40 a page, sorted featured, most active, lowest ask or release date; one product's catalogue (style id, colorway, retail price, release date, sizes); category and brand listings; StockX's filter tree with its counts and size labels. 6 endpoints, 2 credits each; market 4 with a url key alone. No sellers or buyers (StockX shows none), no sales history list, no markets outside the US.",
+      "tags": "stockx, stockx-com, stockx-api, stockx-prices, stockx-market-data, stockx-lowest-ask, stockx-highest-bid, stockx-last-sale, stockx-size-prices, stockx-sneakers, stockx-apparel, stockx-brands, stockx-categories, sneakers, sneaker-prices, sneaker-resale, sneaker-api, sneaker-data, apparel, streetwear, collectibles, trading-cards, resale, resale-prices, marketplace, lowest-ask, highest-bid, last-sale, size-prices, style-id, sku-lookup, price-premium, below-retail, release-dates, ecommerce, structured-data, json"
     }
   ],
   "groups": [
