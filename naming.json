@@ -3047,6 +3047,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1; search and listing outside the US 2"
+    },
+    {
+      "dir": "scavio-grailed",
+      "slug": "grailed-api",
+      "name": "grailed-api",
+      "display": "Grailed API - Listings, Sold Prices, Sellers, Designers",
+      "query": "grailed api",
+      "reused": "no",
+      "platform": "Grailed",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; search pages 6-25 2-5, seller listings by seller id 2"
     }
   ],
   "frontmatter": [
@@ -4319,6 +4331,11 @@
       "dir": "scavio-whatnot",
       "description": "Whatnot API for Whatnot (whatnot.com, the live-shopping marketplace where sellers run live auction shows and also list buy-it-now items) - what is listed and on air on Whatnot, as shown by Whatnot to a visitor without an account - each listing's price in the seller's own currency (the starting price of an auction, the buy-it-now price), condition and attributes and the show it is sold in, live and upcoming shows with viewers, categories and tags, a show's shop with its flash sales and giveaways, and sellers' public ratings, reviews, followers and items sold (on 2026-12-05 the search \"charizard\" counted 16,749 buy-it-now and 511 live-auction listings; the Pokemon Cards category had 435 live and 88,691 upcoming shows; the business seller clovrcards showed rating 5 from 31,690 reviews and 126,054 items sold) with listing search by keyword with format, price, condition, category, ship-from and Premier Shop filters and 4 sorts, as a visitor in the US, UK, Canada, Germany, Australia, France, the Netherlands or Austria; one listing; show search, live or upcoming; one category's shows; one show with its shop; the category list; a seller's profile, shop and reviews; seller search. 10 endpoints, 1 credit each; search and listing outside the US 2. First page of every list only. No sold prices, no live bids, no buyer names.",
       "tags": "whatnot, whatnot-com, whatnot-api, whatnot-live-shopping, whatnot-shows, whatnot-live-shows, whatnot-listings, whatnot-search, whatnot-sellers, whatnot-seller-reviews, whatnot-categories, whatnot-auctions, whatnot-buy-it-now, live-shopping, live-auctions, live-commerce, trading-cards, pokemon-cards, sports-cards, sneakers, collectibles, seller-ratings, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-grailed",
+      "description": "Grailed API for Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing; one global storefront, prices in US dollars) - what is listed and what has sold on Grailed, as shown by Grailed to a visitor without an account - each listing's price and earlier prices, size, condition, designers, category and shipping price per buyer region, the sold price and shipping of a sold listing, a seller's rated sales with the price as that feed shows it, and sellers' public ratings, sold counts and badges (on 2026-12-05 the search \"rick owens geobasket\" counted 1,152 listings for sale; the Rick Owens designer page showed 1,320,163 followers and 59,345 listings; the Low-Top Sneakers category had 313,215 listings; the designer directory listed 7,315 designers) with listing search by keyword with designer, category, size, condition, department, market section, ships-from region, badge and price filters and 6 sorts, 40 a page up to 25 pages; one listing; similar listings; a seller's rated sales; a seller's profile stats; a seller's first 30 listings for sale; a designer's page with its first 40 listings; a category's first 40 listings; the designer directory; the category tree with size charts. 10 endpoints, 1 credit each; search pages 6-25 cost 2-5, seller listings by seller id 2. No keyword search of sold listings, no buyer names.",
+      "tags": "grailed, grailed-com, grailed-api, grailed-listings, grailed-search, grailed-sold-listings, grailed-sold-prices, grailed-sellers, grailed-seller-sales, grailed-designers, grailed-categories, grailed-size-charts, menswear, womenswear, designer-clothing, streetwear, vintage-clothing, archive-fashion, resale, pre-owned-fashion, sold-prices, seller-ratings, marketplace, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
