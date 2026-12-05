@@ -2987,6 +2987,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-vestiaire",
+      "slug": "vestiaire-collective-api",
+      "name": "vestiaire-collective-api",
+      "display": "Vestiaire Collective API - Search, Sold Listings, Product, Seller",
+      "query": "vestiaire collective",
+      "reused": "no",
+      "platform": "Vestiaire Collective",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; category by path 2"
     }
   ],
   "frontmatter": [
@@ -4234,6 +4246,11 @@
       "dir": "scavio-ssense",
       "description": "SSENSE API for SSENSE (ssense.com, the luxury and designer fashion retailer; 36 storefront countries, each in the currency SSENSE shows for it) - what a designer piece costs on SSENSE in a given country, as shown by SSENSE to a visitor who is not signed in - the price, the regular price and the sale price with SSENSE's own price source (full price or markdown) and final-sale flag, and stock per size (on 2026-12-05 the VETEMENTS Black Zip Up 'Hoodie Definition' Hoodie, product 19660831, read USD 655 against a USD 1,310 regular price in the US, a markdown SSENSE shows as 50% off, with five sizes in stock and SSENSE's low-stock number on four; in Britain the same hoodie read GBP 600 against GBP 1,000; the men's sneakers category listed 1,945 products) with keyword search in a department (men, women, everything else), within one designer, one category or the sale, 120 a page, sorted by relevance, price, discount, trending or latest arrivals, filtered by SSENSE's own colours and sizes; one product with style code, per-size SKU, composition, country of origin and garment measurements; one designer's products; one category's products; the sale; every designer with SSENSE's product counts; the category tree with its counts. 7 endpoints, 1 credit each. No reviews (SSENSE has none), no search suggestions, no related products.",
       "tags": "ssense, ssense-com, ssense-api, ssense-prices, ssense-sale, ssense-sale-prices, ssense-stock, ssense-designers, ssense-categories, ssense-products, luxury-fashion, designer-fashion, designer-clothing, luxury-retail, fashion-api, fashion-data, apparel, sneakers, bags, accessories, menswear, womenswear, sale-prices, markdown, final-sale, stock-by-size, size-availability, style-code, sku-lookup, garment-measurements, multi-country, multi-currency, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-vestiaire",
+      "description": "Vestiaire Collective API for Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion resale marketplace; one global catalogue, 16 buyer countries, 12 currencies, 10 site languages) - what a pre-owned designer piece is listed at on Vestiaire Collective, as shown by Vestiaire Collective to a visitor who is not signed in - the price, the seller's own earlier price (struck through on the page, never a retail price), the site's price-drop figure, condition, measurements and the item's authentication line as the page shows it (on 2026-12-05 a Chanel Timeless/Classique leather crossbody bag in good condition, item 74535422, read USD 987 against the seller's earlier USD 1,313 for a buyer in the US and EUR 1,133 against EUR 1,507 for a buyer in Italy; the search \"hermes birkin\" showed 689 sold listings) with keyword search with Vestiaire Collective's own filters (designer, model, category, condition, colour, material, size, item location, seller badge, vintage, price bucket, price drop), sorted by relevance, newest or price; the sold listings the site still shows; one item in full; a seller's public stats and listings; the designer directory; one designer's listings; the category tree with counts; one category's listings; search suggestions. 10 endpoints, 1 credit each; category by catalog page path 2. No price history, no seller reviews (none public), no similar items.",
+      "tags": "vestiaire-collective, vestiaire, vestiairecollective-com, vestiaire-collective-api, vestiaire-api, vestiaire-prices, vestiaire-sold, vestiaire-sold-listings, vestiaire-search, vestiaire-designers, vestiaire-categories, vestiaire-sellers, pre-owned-luxury, preowned-fashion, second-hand-luxury, luxury-resale, resale, resale-prices, designer-bags, designer-fashion, luxury-fashion, handbags, vintage-fashion, sold-listings, condition, price-drop, multi-country, multi-currency, marketplace, fashion-api, ecommerce, structured-data, json"
     }
   ],
   "groups": [

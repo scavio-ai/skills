@@ -220,6 +220,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Ulta Beauty | [ulta-beauty-api](references/ulta-beauty-api.md) | 4 | 1 |
 | Uniqlo | [uniqlo-api](references/uniqlo-api.md) | 12 | 1; store stock by product 2; prices 1 per market |
 | Veepee marketplace | [veepee-api](references/veepee-api.md) | 4 | 1 |
+| Vestiaire Collective | [vestiaire-collective-api](references/vestiaire-collective-api.md) | 10 | 1; category by path 2 |
 | Vevor | [vevor-api](references/vevor-api.md) | 11 | 1; prices 3 |
 | Vinted | [vinted-api](references/vinted-api.md) | 9 | 1 |
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |
