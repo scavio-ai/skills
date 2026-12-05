@@ -195,6 +195,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | QVC + HSN | [qvc-hsn-api](references/qvc-hsn-api.md) | 10 | 1 |
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |
+| Reverb | [reverb-price-guide-api](references/reverb-price-guide-api.md) | 15 | 1; listing, shop, seller feedback 2; product reviews by slug 2 |
 | Riachuelo | [riachuelo-api](references/riachuelo-api.md) | 4 | 1 |
 | RockAuto | [rockauto-parts-api](references/rockauto-parts-api.md) | 11 | 1 |
 | RONA | [rona-api](references/rona-api.md) | 9 | prices, categories, stores, store 1; search, deals 2-3; category 1-3; product, stock 3 |

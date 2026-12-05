@@ -3071,6 +3071,18 @@
       "group": "Commerce",
       "endpoints": "12",
       "credits": "1; product with comments 2"
+    },
+    {
+      "dir": "scavio-reverb",
+      "slug": "reverb-price-guide-api",
+      "name": "reverb-price-guide-api",
+      "display": "Reverb API - Price Guide, Music Gear Listings, Shops, Reviews",
+      "query": "reverb price guide",
+      "reused": "no",
+      "platform": "Reverb",
+      "group": "Commerce",
+      "endpoints": "15",
+      "credits": "1; listing, shop, seller feedback 2; product reviews by slug 2"
     }
   ],
   "frontmatter": [
@@ -4353,6 +4365,11 @@
       "dir": "scavio-curtsy",
       "description": "Curtsy API for Curtsy (curtsyapp.com, the US women's fashion resale marketplace, app-first; US listings, prices in US dollars) - what is listed for sale on Curtsy, as shown by Curtsy to a visitor without an account - each listing's price, the price with Curtsy's buyer fee as shown by Curtsy, the retail price as entered on the listing, shipping, size, condition, brand, badges and price drops, the listings Curtsy shows as similar, and a seller's closet, public stats and reviews, with sellers identified by id only (on 2026-12-05 the brand directory listed 5,086 brands; the category tree had 14 top-level categories and 498 categories in all; Curtsy showed 10 trending searches) with listing search by keyword with category, brand, size, color, price, new-with-tags, free-shipping, occasion, formality, length and sleeve filters and 5 sorts, 24 a page up to 100 pages; one listing with optional comments; similar listings; a brand's, a category's or an editorial collection's listings; a seller's closet; a seller's reviews; the brand directory; the category tree; search suggestions; trending searches. 12 endpoints, 1 credit each; product with comments 2. No sold listings or sold prices, no seller names.",
       "tags": "curtsy, curtsyapp, curtsy-api, curtsy-listings, curtsy-search, curtsy-closet, curtsy-sellers, curtsy-seller-reviews, curtsy-brands, curtsy-categories, curtsy-collections, curtsy-trending, womens-fashion, womens-clothing, resale, pre-owned-fashion, secondhand-clothing, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-reverb",
+      "description": "Reverb API for Reverb (reverb.com, the music gear marketplace for guitars, pedals, amps, synths, drums and pro audio, new, used and vintage; one global store, prices in the buyer's currency - USD, GBP, EUR, JPY, AUD or CAD - for a buyer in one shipping country) - what is listed for sale on Reverb and what Reverb's Price Guide shows, as shown by Reverb to a visitor without an account - each listing's price, sale price, condition, specs, shipping to the buyer's country and shop, the estimated value Reverb's Price Guide shows (low / middle / high now and 30 days ago), its dated completed sales (date, condition, item price) and monthly sales with the average price, shops with their rating and return windows, seller feedback and product reviews, with private shops identified by storefront slug and id only (on 2026-12-05 the Boss DS-1 Distortion Price Guide entry showed an estimated value of USD 42-52 in Mint and USD 30-40 in Good condition, 10,534 completed US sales and 52 sales in November 2026 at an average of USD 38.09; Reverb's brand directory listed 995 makes) with listing search by keywords, condition, make, category, price, year, seller location, deals and sold listings, 4 sorts, 60 a page up to 166 pages; one listing; one catalog product and its live listings; Price Guide search, estimated value, completed sales and monthly history; one shop, its live or sold listings and its owner's feedback; product reviews; search suggestions; the brand directory; the category tree. 15 endpoints, 1 credit each; listing, shop and seller feedback 2, product reviews by slug 2. No buyer or reviewer names, no sale dates on sold listings.",
+      "tags": "reverb, reverb-com, reverb-api, reverb-price-guide, reverb-price-guide-api, reverb-marketplace, reverb-listings, reverb-search, reverb-sold-listings, reverb-shops, reverb-seller-feedback, reverb-reviews, reverb-brands, reverb-categories, music-gear, used-gear, vintage-gear, guitars, electric-guitars, bass-guitars, guitar-pedals, effects-pedals, amps, synths, keyboards, drums, pro-audio, estimated-value, completed-sales, gear-prices, marketplace, multi-currency, ecommerce, structured-data, json"
     }
   ],
   "groups": [
