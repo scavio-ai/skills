@@ -3059,6 +3059,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1; search pages 6-25 2-5, seller listings by seller id 2"
+    },
+    {
+      "dir": "scavio-curtsy",
+      "slug": "curtsy-api",
+      "name": "curtsy-api",
+      "display": "Curtsy API - Listings, Closets, Seller Reviews, Brands",
+      "query": "curtsy api",
+      "reused": "no",
+      "platform": "Curtsy",
+      "group": "Commerce",
+      "endpoints": "12",
+      "credits": "1; product with comments 2"
     }
   ],
   "frontmatter": [
@@ -4336,6 +4348,11 @@
       "dir": "scavio-grailed",
       "description": "Grailed API for Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing; one global storefront, prices in US dollars) - what is listed and what has sold on Grailed, as shown by Grailed to a visitor without an account - each listing's price and earlier prices, size, condition, designers, category and shipping price per buyer region, the sold price and shipping of a sold listing, a seller's rated sales with the price as that feed shows it, and sellers' public ratings, sold counts and badges (on 2026-12-05 the search \"rick owens geobasket\" counted 1,152 listings for sale; the Rick Owens designer page showed 1,320,163 followers and 59,345 listings; the Low-Top Sneakers category had 313,215 listings; the designer directory listed 7,315 designers) with listing search by keyword with designer, category, size, condition, department, market section, ships-from region, badge and price filters and 6 sorts, 40 a page up to 25 pages; one listing; similar listings; a seller's rated sales; a seller's profile stats; a seller's first 30 listings for sale; a designer's page with its first 40 listings; a category's first 40 listings; the designer directory; the category tree with size charts. 10 endpoints, 1 credit each; search pages 6-25 cost 2-5, seller listings by seller id 2. No keyword search of sold listings, no buyer names.",
       "tags": "grailed, grailed-com, grailed-api, grailed-listings, grailed-search, grailed-sold-listings, grailed-sold-prices, grailed-sellers, grailed-seller-sales, grailed-designers, grailed-categories, grailed-size-charts, menswear, womenswear, designer-clothing, streetwear, vintage-clothing, archive-fashion, resale, pre-owned-fashion, sold-prices, seller-ratings, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-curtsy",
+      "description": "Curtsy API for Curtsy (curtsyapp.com, the US women's fashion resale marketplace, app-first; US listings, prices in US dollars) - what is listed for sale on Curtsy, as shown by Curtsy to a visitor without an account - each listing's price, the price with Curtsy's buyer fee as shown by Curtsy, the retail price as entered on the listing, shipping, size, condition, brand, badges and price drops, the listings Curtsy shows as similar, and a seller's closet, public stats and reviews, with sellers identified by id only (on 2026-12-05 the brand directory listed 5,086 brands; the category tree had 14 top-level categories and 498 categories in all; Curtsy showed 10 trending searches) with listing search by keyword with category, brand, size, color, price, new-with-tags, free-shipping, occasion, formality, length and sleeve filters and 5 sorts, 24 a page up to 100 pages; one listing with optional comments; similar listings; a brand's, a category's or an editorial collection's listings; a seller's closet; a seller's reviews; the brand directory; the category tree; search suggestions; trending searches. 12 endpoints, 1 credit each; product with comments 2. No sold listings or sold prices, no seller names.",
+      "tags": "curtsy, curtsyapp, curtsy-api, curtsy-listings, curtsy-search, curtsy-closet, curtsy-sellers, curtsy-seller-reviews, curtsy-brands, curtsy-categories, curtsy-collections, curtsy-trending, womens-fashion, womens-clothing, resale, pre-owned-fashion, secondhand-clothing, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

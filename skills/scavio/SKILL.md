@@ -99,6 +99,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
 | Cult Beauty | [cult-beauty-api](references/cult-beauty-api.md) | 7 | 1 |
 | Currys | [currys-prices-api](references/currys-prices-api.md) | 7 | 1; search 2 |
+| Curtsy | [curtsy-api](references/curtsy-api.md) | 12 | 1; product with comments 2 |
 | CVS | [cvs-product-data](references/cvs-product-data.md) | 3 | 1; product 2 |
 | Dafiti | [dafiti-api](references/dafiti-api.md) | 7 | 1 |
 | Darty | [darty-store-stock-api](references/darty-store-stock-api.md) | 11 | 1; offers 2 |
