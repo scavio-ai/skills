@@ -61,6 +61,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |
 | Ankorstore | [ankorstore-api](references/ankorstore-api.md) | 5 | search and category 5; product, brand and categories 1 |
 | Argos | [argos-stock-checker-api](references/argos-stock-checker-api.md) | 10 | 2 |
+| Asda | [asda-grocery-prices-api](references/asda-grocery-prices-api.md) | 8 | 1 |
 | Ashley Furniture | [ashley-furniture-api](references/ashley-furniture-api.md) | 6 | 2; search and product 1 on ca, ph, sa and tr |
 | ASOS | [asos-api](references/asos-api.md) | 11 | 1 |
 | Atacadao | [atacadao-api](references/atacadao-api.md) | 10 | 1 |
@@ -76,6 +77,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | bol.com | [bol-com-api](references/bol-com-api.md) | 9 | 2; product by EAN 4 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
 | Bring a Trailer | [bring-a-trailer-api](references/bring-a-trailer-api.md) | 8 | 1 |
+| Bunnings Warehouse | [bunnings-stock-checker-api](references/bunnings-stock-checker-api.md) | 11 | 1; stock 1 per store |
 | Buscape + Zoom | [buscape-zoom-api](references/buscape-zoom-api.md) | 12 | 1 |
 | C&A Brasil | [cea-brasil-api](references/cea-brasil-api.md) | 11 | 1 |
 | Canadian Tire | [canadian-tire-api](references/canadian-tire-api.md) | 6 | 1 |
@@ -89,6 +91,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Centauro | [centauro-api](references/centauro-api.md) | 7 | 1 |
 | Chewy | [chewy-product-data](references/chewy-product-data.md) | 2 | 10 |
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
+| Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
 | Cult Beauty | [cult-beauty-api](references/cult-beauty-api.md) | 7 | 1 |
 | CVS | [cvs-product-data](references/cvs-product-data.md) | 3 | 1; product 2 |
@@ -139,6 +142,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Magalu (Magazine Luiza) | [magalu-magazine-luiza-api](references/magalu-magazine-luiza-api.md) | 8 | 2 |
 | Maisons du Monde | [maisons-du-monde-api](references/maisons-du-monde-api.md) | 9 | 1 |
 | Mark's | [marks-api](references/marks-api.md) | 8 | 1 |
+| Marktplaats | [marktplaats-api](references/marktplaats-api.md) | 8 | 1; seller-listings page 2+ up to 2 |
 | McMaster-Carr | [mcmaster-carr-api](references/mcmaster-carr-api.md) | 3 | 1 |
 | Media Expert | [media-expert-api](references/media-expert-api.md) | 13 | 1; store-stock and categories 2, sorted or lazy lists 3 |
 | Meijer | [meijer-api](references/meijer-api.md) | 10 | 1 |
@@ -177,6 +181,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | RockAuto | [rockauto-parts-api](references/rockauto-parts-api.md) | 11 | 1 |
 | RONA | [rona-api](references/rona-api.md) | 9 | prices, categories, stores, store 1; search, deals 2-3; category 1-3; product, stock 3 |
 | RS Components | [rs-components-api](references/rs-components-api.md) | 4 | 2 |
+| Sainsbury's | [sainsburys-grocery-prices-api](references/sainsburys-grocery-prices-api.md) | 9 | 1 |
 | Saks Fifth Avenue | [saks-fifth-avenue-api](references/saks-fifth-avenue-api.md) | 9 | 2 |
 | Sally Beauty | [sally-beauty-api](references/sally-beauty-api.md) | 9 | 1 |
 | Sam's Club | [sams-club-product-data](references/sams-club-product-data.md) | 6 | 2; clubs 1 |
@@ -190,6 +195,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Target | [target-product-data](references/target-product-data.md) | 5 | 1 |
 | TCGplayer | [tcgplayer-api](references/tcgplayer-api.md) | 13 | 1 |
 | Terabyteshop | [terabyte-api](references/terabyte-api.md) | 9 | 1 |
+| Tesco | [tesco-grocery-prices-api](references/tesco-grocery-prices-api.md) | 7 | gb 2, ie 1 |
 | thredUP | [thredup-api](references/thredup-api.md) | 12 | 1 |
 | ThriftBooks | [thriftbooks-api](references/thriftbooks-api.md) | 8 | 1 |
 | TikTok Shop | [tiktok-shop-api](references/tiktok-shop-api.md) | 8 | 1 |
@@ -206,6 +212,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Wayfair | [wayfair-api](references/wayfair-api.md) | 4 | 1 |
 | Whole Foods Market | [whole-foods-grocery-data](references/whole-foods-grocery-data.md) | 7 | 1 |
 | Williams-Sonoma | [williams-sonoma-api](references/williams-sonoma-api.md) | 12 | 1; search and category 5 |
+| Woolworths Australia | [woolworths-grocery-prices-api](references/woolworths-grocery-prices-api.md) | 10 | 1; category and specials 2, store-stock 2 (3 with a postcode) |
 | YesStyle | [yesstyle-api](references/yesstyle-api.md) | 9 | search, category, brand, deals, product 2; product with variants 3; reviews, suggestions, brands, markets 1 |
 | Zappos | [zappos-api](references/zappos-api.md) | 7 | 1 |
 | Zara | [zara-api](references/zara-api.md) | 12 | 2; some 4 or 6; cn 1 |

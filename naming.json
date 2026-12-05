@@ -2723,6 +2723,90 @@
       "group": "Commerce",
       "endpoints": "11",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-coles",
+      "slug": "coles-grocery-prices-api",
+      "name": "coles-grocery-prices-api",
+      "display": "Coles Grocery Prices API - Store Prices, Specials, Unit Price, Store Stock",
+      "query": "coles",
+      "reused": "no",
+      "platform": "Coles",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-woolworths",
+      "slug": "woolworths-grocery-prices-api",
+      "name": "woolworths-grocery-prices-api",
+      "display": "Woolworths Australia Grocery Prices API - Search, Specials, Unit Price, Store Stock",
+      "query": "woolworths",
+      "reused": "no",
+      "platform": "Woolworths Australia",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; category and specials 2, store-stock 2 (3 with a postcode)"
+    },
+    {
+      "dir": "scavio-bunnings",
+      "slug": "bunnings-stock-checker-api",
+      "name": "bunnings-stock-checker-api",
+      "display": "Bunnings Stock Checker API - Store Stock, Prices by Store, Search, Reviews",
+      "query": "bunnings",
+      "reused": "no",
+      "platform": "Bunnings Warehouse",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1; stock 1 per store"
+    },
+    {
+      "dir": "scavio-tesco",
+      "slug": "tesco-grocery-prices-api",
+      "name": "tesco-grocery-prices-api",
+      "display": "Tesco Grocery Prices API - Clubcard Prices, Search, Nutrition, Stores",
+      "query": "tesco",
+      "reused": "no",
+      "platform": "Tesco",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "gb 2, ie 1"
+    },
+    {
+      "dir": "scavio-sainsburys",
+      "slug": "sainsburys-grocery-prices-api",
+      "name": "sainsburys-grocery-prices-api",
+      "display": "Sainsbury's Grocery Prices API - Nectar Prices, Offers, Reviews, Stores",
+      "query": "sainsburys",
+      "reused": "no",
+      "platform": "Sainsbury's",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-asda",
+      "slug": "asda-grocery-prices-api",
+      "name": "asda-grocery-prices-api",
+      "display": "Asda Grocery Prices API - Rollback, Multibuys, Fuel Prices, Stores",
+      "query": "asda",
+      "reused": "no",
+      "platform": "Asda",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-marktplaats",
+      "slug": "marktplaats-api",
+      "name": "marktplaats-api",
+      "display": "Marktplaats API - 2dehands, 2ememain Listings, Sellers, Price Guide",
+      "query": "marktplaats",
+      "reused": "no",
+      "platform": "Marktplaats",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; seller-listings page 2+ up to 2"
     }
   ],
   "frontmatter": [
@@ -3860,6 +3944,41 @@
       "dir": "scavio-mercato",
       "description": "Mercato API for Mercato (mercato.com, the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, USD) - what a product costs at each independent store that lists it, per item or per pound, sale prices with the offer, limit and end time, stock, and each store's order minimum, delivery fee to a ZIP, delivery and pickup windows, rating and reviews, as mercato.com shows them to a visitor who is not signed in (on 2026-12-02 the search \"olive oil\" in ZIP 11201 (Brooklyn) matched 166 stores; Filippo Berio Extra Virgin Olive Oil 50.7 fl oz read $15.99 at Dumbo Market, $32.47 at Foodtown of Brooklyn Heights and $36.99 at a CTown; Sahadi's, 1.0 mi away, listed 53 matching products with a $25 order minimum and delivery from $13.59; Dumbo Market had 78 discounted items, yellow bananas $0.49 a pound instead of $0.99; Captain Marden's Seafoods offered 1,375 delivery slots over the next 30 days) with search across the stores near a ZIP, the stores serving a ZIP, one store's page, a store's products by keyword, category and sort, a store's deals, one store's listing of a product, one product across stores, a store's category tree, store reviews, store business details and delivery and pickup windows. 11 endpoints, 1 credit each. Prices are set per store; Mercato shows no UPC or SKU.",
       "tags": "mercato, mercato-com, mercato-api, mercato-grocery, mercato-prices, mercato-stores, mercato-deals, mercato-delivery, independent-grocers, independent-grocery, specialty-food, butcher, bakery, fishmonger, cheese-shop, gourmet-grocery, local-grocery, grocery, grocery-prices, grocery-api, grocery-delivery, store-prices, price-per-store, price-per-pound, price-comparison, sale-prices, deals, delivery-fees, delivery-slots, pickup, order-minimum, store-reviews, snap-eligible, organic, nutrition, zip-code, new-york, brooklyn, us-grocery, usd, product-data, price-monitoring, structured-data, json"
+    },
+    {
+      "dir": "scavio-coles",
+      "description": "Coles API for Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, AUD) - what a product costs at the Coles store you choose, the was price, saving and half-price or multibuy special exactly as shown by Coles, the unit price, the stock units at that store and the aisle, as coles.com.au shows them to a visitor who is not signed in (on 2026-12-05 the search \"milk\" matched 324 products; Coles Full Cream Milk 3L read $4.95, $1.65 per litre, with 5,003 units at the default store 7674; 1,357 products were on half price, a Maltesers Milk Chocolate Gift Box 360g at $7.75 with a was price of $15.50 as shown by Coles; on 2026-12-04 the Karratha store in Western Australia priced 12 of 18 shared milk products higher than the default store) with search, one product in full (barcode, ingredients, allergens, nutrition, country of origin with the Australian ingredients percentage), a category's products, the category tree, this week's specials, a brand's products, one store's address and hours and the Coles group stores nearest a postcode or suburb. 8 endpoints, 1 credit each. Coles shows no end date for its specials; no Flybuys member prices and no reviews.",
+      "tags": "coles, coles-com-au, coles-api, coles-supermarkets, coles-prices, coles-specials, coles-half-price, coles-multibuy, coles-stores, coles-stock, australian-supermarket, australia, australian-grocery, grocery, grocery-prices, grocery-api, supermarket, supermarket-prices, store-prices, price-per-store, unit-price, half-price, multibuy, specials, was-price, stock-by-store, aisle-location, barcode, ean, nutrition, ingredients, allergens, country-of-origin, store-locator, liquorland, aud, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-woolworths",
+      "description": "Woolworths Australia API for Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, AUD; not Woolworths New Zealand or South Africa) - what a product costs online, the was price, saving and promotion tags exactly as shown by Woolworths (half price, Lower Shelf Price, multibuys, \"lowest in 14 days\"), the unit price, Health Star Rating, the Australian ingredients percentage, and whether the stores nearest a postcode show it as available, as woolworths.com.au shows them to a visitor who is not signed in (on 2026-12-05 the search \"milk\" matched 287 products; Dairy Farmers Full Cream Milk 2L read $4.70, $2.35 per litre, Health Star Rating 4, 100% Australian ingredients; 2,666 products were in the Half Price group, a Philadelphia Light Cream Cheese Block 250g at $2.85 with a was price of $5.70 as shown by Woolworths; all 5 stores nearest Fremantle (6160) showed one product as available) with search, one product in full (ingredients, allergens, nutrition, country-of-origin label), the category tree, a category's products, five specials groups, search suggestions, the supermarkets nearest a postcode or suburb, one store, store availability and product reviews. 10 endpoints; 1 credit, category and specials 2, store-stock 2 (3 with a postcode). One national online price, with no per-store prices, no Everyday Rewards member prices.",
+      "tags": "woolworths, woolworths-australia, woolworths-com-au, woolworths-api, woolies, woolworths-prices, woolworths-specials, woolworths-half-price, woolworths-stores, woolworths-stock, woolworths-reviews, australian-supermarket, australia, australian-grocery, grocery, grocery-prices, grocery-api, supermarket, supermarket-prices, unit-price, half-price, lower-shelf-price, multibuy, specials, was-price, health-star-rating, country-of-origin, nutrition, ingredients, allergens, barcode, gtin, store-availability, store-locator, click-and-collect, search-suggestions, product-reviews, aud, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-bunnings",
+      "description": "Bunnings API for Bunnings Warehouse (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain; AUD or NZD) - the exact stock units of a product at each Bunnings store with its aisle and bay, and its price at that store's pricing region, as Bunnings shows them to a visitor who is not signed in (on 2026-12-05 a 90 x 45mm H3 treated pine length of 3.0m read $23.13 at Mentone VIC, $27.57 at Joondalup WA with 43 in store at aisle 404 bay 6, and $35.49 at Alice Springs NT with 42 in store; the search \"cordless drill\" matched 272 products, an Ozito PXC 18V drill driver kit at $79 rated 4.38 from 48 reviews) with search (nine sorts, brand and promotion-label filters), one product in full (specs, manuals, variants, store stock), stock at up to 10 stores, category and brand listings, the department menu, products carrying a Bunnings promotion label, one store's address and hours, the store locator (311 stores in Australia) with the nearest to a point, customer reviews with the rating breakdown and the product's barcodes, and search suggestions. country au or nz. 11 endpoints, 1 credit each; stock 1 per store. Bunnings shows no was price; no PowerPass trade prices.",
+      "tags": "bunnings, bunnings-warehouse, bunnings-com-au, bunnings-co-nz, bunnings-api, bunnings-stock, bunnings-stock-checker, bunnings-prices, bunnings-stores, bunnings-reviews, bunnings-specials, home-improvement, hardware, hardware-store, diy, tools, power-tools, timber, building-supplies, garden, paint, australia, new-zealand, store-stock, stock-by-store, inventory, aisle-bay, store-prices, pricing-region, price-by-store, unit-price, store-locator, product-reviews, search-suggestions, barcode, ean, aud, nzd, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-tesco",
+      "description": "Tesco API for Tesco (the UK's largest supermarket; tesco.com in GBP and tesco.ie in EUR) - what a product costs in the online shop, its unit price, the Clubcard Price with its start and end dates and the offer text exactly as shown by Tesco, ingredients, allergens, nutrition and the 10 most recent reviews, as the shop shows them to a visitor who is not signed in (on 2026-12-05 the search \"semi skimmed milk\" on tesco.com matched 28 products, Tesco British Semi Skimmed Milk 2.272L, 4 Pints at GBP 1.75, 0.77 a litre, rated 4 from 718 reviews; Cadbury Dairy Milk Chocolate Fingers 114g read GBP 2.25 with a GBP 1.00 Clubcard Price valid 2026-12-02 to 2027-01-05 as shown by Tesco; on tesco.ie the promotion \"Any 2 for EUR 4 Clubcard Price - Selected Tesco Fruits\" listed 3 products) with search, one product in full, a category's products, the category tree one level at a time, the products on offer (Clubcard Prices only if asked), one promotion's products and the Tesco stores near a postcode, Eircode or town with hours and services. country gb (2 credits a call) or ie (1 credit). 7 endpoints. The online price is national per market, with no store prices, no search suggestions.",
+      "tags": "tesco, tesco-com, tesco-ie, tesco-api, tesco-uk, tesco-ireland, tesco-groceries, tesco-prices, tesco-clubcard, clubcard-prices, tesco-offers, tesco-promotions, tesco-stores, tesco-express, uk-supermarket, uk-grocery, ireland, supermarket, grocery, grocery-prices, grocery-api, unit-price, multibuy, offers, nutrition, ingredients, allergens, gtin, barcode, product-reviews, store-locator, store-hours, gbp, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-sainsburys",
+      "description": "Sainsbury's API for Sainsbury's (sainsburys.co.uk, one of the UK's largest supermarket chains; GBP) - what a product costs in the online shop without a Nectar card, its Nectar Price with the non-Nectar price and the offer's start and end dates exactly as shown by Sainsbury's, multibuy offers and their product lists, the unit price, ingredients, nutrition and reviews, as the shop shows them to a visitor who is not signed in (on 2026-12-05 the search \"semi skimmed milk\" matched 29 products, Sainsbury's British Semi Skimmed Milk SO Organic 2.27L at GBP 2.55, 1.12 a litre, rated 4.53 from 285; Nescafe Gold Blend Intense 190g read GBP 8.35 without Nectar and a GBP 6 Nectar Price from 2026-11-25 to 2026-12-15 as shown by Sainsbury's; the offer \"Buy any 2 for GBP 9.00 with Nectar\" listed 12 products; 425 stores lay within 15 miles of Westminster) with search (four sorts, brand and offers filters), one product in full, its reviews (10 a page with quality and value ratings), the category tree (2,417 nodes), a category's products, offers by promotion, search or category, the supermarkets and Local stores near a latitude and longitude, one store with its facilities and in-store Argos or cafe, and the trending searches. 9 endpoints, 1 credit each. National online price, with no store prices, no search suggestions; stores take a point, not a postcode.",
+      "tags": "sainsburys, sainsbury, sainsburys-co-uk, sainsburys-api, sainsburys-groceries, sainsburys-prices, nectar, nectar-prices, sainsburys-nectar, sainsburys-offers, sainsburys-multibuy, sainsburys-stores, sainsburys-local, sainsburys-reviews, uk-supermarket, uk-grocery, supermarket, grocery, grocery-prices, grocery-api, unit-price, multibuy, offers, nutrition, ingredients, allergy-advice, ean, barcode, product-reviews, store-locator, store-hours, trending-searches, gbp, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-asda",
+      "description": "Asda API for Asda (asda.com groceries, one of the UK's largest supermarket chains; Great Britain, GBP) - what a product costs in the online shop, the Rollback or Dropped was price, multibuy offers with their dates and the Asda Rewards value exactly as shown by Asda, the unit price, stock at a store, ingredients and nutrition, plus petrol and diesel prices at Asda filling stations, as asda.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"semi skimmed milk\" matched 26 products, British Milk Semi Skimmed 2 Pints at GBP 1.30, 1.15 a litre, rated 4.35 from 284; Organic Whole Fresh Milk 1L read GBP 1.40 on Rollback with a was price of GBP 1.84 as shown by Asda; 5,351 products carried a multibuy such as \"Any 7 for GBP 10\"; the Asda Leckwith Road Superstore in Cardiff listed unleaded at 150.7 and diesel at 185.7 pence per litre, dated 2026-12-04) with search (six sorts, with the shop's search suggestions), one product in full, an aisle's or shelf's products, the grocery menu, the multibuy and Rollback lists, the stores near a UK postcode or town, one store page and the fuel prices of the Asda stations near a postcode. 8 endpoints, 1 credit each. National online price; rating aggregate only, no review text; no George clothing.",
+      "tags": "asda, asda-com, asda-api, asda-groceries, asda-prices, asda-rollback, rollback, asda-multibuy, multibuy, asda-rewards, asda-offers, asda-stores, asda-fuel-prices, fuel-prices, petrol-prices, diesel-prices, uk-fuel-prices, pence-per-litre, uk-supermarket, uk-grocery, supermarket, grocery, grocery-prices, grocery-api, unit-price, was-price, offers, nutrition, ingredients, allergens, gtin, store-locator, store-hours, gbp, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-marktplaats",
+      "description": "Marktplaats API for Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) plus its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), in EUR - live ads with their asking price and price type, condition, delivery options and costs, city, bids (amounts and times only), views and favourites, business sellers' names and ratings, and the asking-price range of similar live ads, as the sites show them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 13\" on marktplaats.nl returned 5,172 ads; an iPhone 13 Pro Max ad asked 299 EUR with bidding open, 4 bids up to 245 EUR, 76 views and 8 favourites, pickup or parcel delivery from 4.29 EUR; Batavus women's bikes listed 2,946 ads at an average asking price of 215.55 EUR; the price guide for \"playstation 5\" put similar live ads in three asking-price bands averaging 233, 721 and 1,083 EUR) with search (keywords, top-level category, condition, facet values, price range, postcode and radius, five sorts), a subcategory's listing page, one ad in full, one seller, a seller's live ads, the category tree with live counts, search suggestions and the price guide (marktplaats.nl only). 8 endpoints, 1 credit each; seller-listings past page 1 up to 2. Private sellers' names, bidders and contact details are never returned; asking prices only, never sold prices.",
+      "tags": "marktplaats, marktplaats-nl, marktplaats-api, 2dehands, 2dehands-be, 2ememain, 2ememain-be, classifieds, classified-ads, second-hand, tweedehands, used-goods, marketplace, netherlands, dutch, belgium, flemish, french, listings, asking-price, price-guide, bids, sellers, business-sellers, seller-ratings, delivery-options, shipping-costs, categories, search-suggestions, bikes, fietsen, phones, eur, structured-data, json"
     }
   ],
   "groups": [
