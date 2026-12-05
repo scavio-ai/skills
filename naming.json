@@ -3023,6 +3023,18 @@
       "group": "Commerce",
       "endpoints": "10",
       "credits": "1; listing with description 2; booth with profile 2"
+    },
+    {
+      "dir": "scavio-discogs",
+      "slug": "discogs-api",
+      "name": "discogs-api",
+      "display": "Discogs API - Record Prices, Marketplace Listings, Releases, Sellers",
+      "query": "discogs api",
+      "reused": "no",
+      "platform": "Discogs",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4285,6 +4297,11 @@
       "dir": "scavio-bonanza",
       "description": "Bonanza API for Bonanza (bonanza.com, the US online marketplace of independent sellers; fixed-price listings with Best Offer, no auctions, prices in US dollars) - what an item is listed at on Bonanza, as shown by Bonanza to a visitor without an account - the price, shipping, the variations and their prices, the seller's booth with Bonanza's own rating, transactions and badges, and the price the seller states on eBay (labelled as the seller's statement) (on 2026-12-05 the search \"nintendo switch\" counted 765 listings; a Terranigma Super Nintendo game in booth RetroGamersUS read USD 29.99, variations USD 29.99 to 36.99, with USD 5.50 shipping to the United States; the search \"pokemon\" showed 61 listings sold in the last year) with keyword and category search, 60 a page plus Featured rows, 5 sorts, price, free-shipping and item-specific filters; listings Bonanza marks as sold in the last year (the price shown, no sale date); the filters with counts; one listing in full; the category list; one category's listings; a seller's booth and its listings; a seller's feedback with the star breakdown; search suggestions; coupons. 10 endpoints, 1 credit each; listing with description 2, booth with profile 2. Optional display currency at Bonanza's own stated rate. No sale dates, no price history, no buyer names.",
       "tags": "bonanza, bonanza-com, bonanza-api, bonanza-marketplace, bonanza-marketplace-api, bonanza-listings, bonanza-search, bonanza-sold, bonanza-sold-listings, bonanza-booths, bonanza-sellers, bonanza-feedback, bonanza-categories, bonanza-coupons, online-marketplace, fixed-price, best-offer, sold-listings, seller-feedback, item-specifics, coupons, collectibles, video-games, marketplace, us, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-discogs",
+      "description": "Discogs API for Discogs (discogs.com, the music database and record marketplace for vinyl, CDs and cassettes; one global site, visitor figures in US dollars, each offer in the seller's own currency) - what a release is and what it is listed at on the Discogs marketplace, as shown by Discogs to a visitor without an account - the tracklist, formats, labels and catalogue numbers, barcodes and matrix runouts, credits, have / want and rating, the Statistics box of the release page (last sold date, lowest / median / highest sold, as shown by Discogs) and the offers with media and sleeve grade, price, shipping and seller (on 2026-12-05 the UK 7-inch of Rick Astley's Never Gonna Give You Up, release 249504, showed 117 copies for sale from USD 0.65 and a Statistics box of USD 0.45 lowest, USD 2.58 median and USD 11.69 highest sold; the master release of Nirvana's Nevermind counted 893 versions and 3,506 copies for sale) with database search by keywords, type, format, genre, style, country, year and decade, 25 a page; one release; one master release with its first 40 versions; the offers for one release with sort, grade, ships-from and currency filters; one marketplace listing; marketplace search (the first 25 listings with the total); one artist or label with the first 25 of its discography; a seller's storefront; a seller's feedback. 10 endpoints, 1 credit each. No sales history, no price-history chart, no buyer names.",
+      "tags": "discogs, discogs-com, discogs-api, discogs-marketplace, discogs-marketplace-api, discogs-releases, discogs-search, discogs-master-releases, discogs-artists, discogs-labels, discogs-listings, discogs-sellers, discogs-feedback, discogs-statistics, vinyl, vinyl-records, records, cds, cassettes, record-prices, music-database, record-marketplace, tracklists, catalogue-numbers, barcodes, media-condition, seller-feedback, marketplace, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

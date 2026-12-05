@@ -107,6 +107,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Dermstore | [dermstore-skincare-prices-api](references/dermstore-skincare-prices-api.md) | 7 | 1 |
 | Dick's Sporting Goods | [dicks-sporting-goods-api](references/dicks-sporting-goods-api.md) | 9 | 1; product, reviews 2 |
 | DigiKey | [digikey-api](references/digikey-api.md) | 3 | 2; product by DigiKey part number 4 |
+| Discogs | [discogs-api](references/discogs-api.md) | 10 | 1 |
 | Discount Tire | [discount-tire-prices-api](references/discount-tire-prices-api.md) | 15 | 1 |
 | Dollar General | [dollar-general-api](references/dollar-general-api.md) | 5 | 1 |
 | Dollar Tree | [dollar-tree-bulk-prices-api](references/dollar-tree-bulk-prices-api.md) | 10 | 1; stores 5 |
