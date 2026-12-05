@@ -54,6 +54,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Academy Sports + Outdoors | [academy-sports-api](references/academy-sports-api.md) | 9 | 1 |
 | Ace Hardware | [ace-hardware-prices-api](references/ace-hardware-prices-api.md) | 11 | 1; search and product 2, store-stock 1 per 5 stores (nearby 6) |
 | Action | [action-com-api](references/action-com-api.md) | 16 | 1 |
+| Albert Heijn | [albert-heijn-bonus-prices-api](references/albert-heijn-bonus-prices-api.md) | 8 | 1 |
 | ALDI | [aldi-grocery-data](references/aldi-grocery-data.md) | 3 | 1 |
 | Alibaba.com | [alibaba-wholesale-api](references/alibaba-wholesale-api.md) | 7 | 1 |
 | AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
@@ -73,6 +74,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Bed Bath & Beyond | [bed-bath-and-beyond-api](references/bed-bath-and-beyond-api.md) | 9 | 1; search, category and deal lists 2 |
 | Belk | [belk-api](references/belk-api.md) | 10 | 2; product and variant 2 or 4, store availability 1 plus 2 per variant looked up |
 | Best Buy | [best-buy-product-data](references/best-buy-product-data.md) | 10 | US 2 (stores and suggestions 1, deals and pcmcat pages 3); Canada 1 |
+| Big W | [big-w-stock-checker-api](references/big-w-stock-checker-api.md) | 10 | 1; product 2, store-stock 2-3 |
 | BJ's Wholesale Club | [bjs-wholesale-club-api](references/bjs-wholesale-club-api.md) | 7 | 1 |
 | bol.com | [bol-com-api](references/bol-com-api.md) | 9 | 2; product by EAN 4 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
@@ -88,14 +90,17 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Cars.com | [cars-com-api](references/cars-com-api.md) | 8 | 1 |
 | Carvana | [carvana-api](references/carvana-api.md) | 6 | 1 |
 | Casas Bahia | [casas-bahia-api](references/casas-bahia-api.md) | 4 | 2 |
+| Cdiscount | [cdiscount-prices-api](references/cdiscount-prices-api.md) | 5 | 2; offers 5 |
 | Centauro | [centauro-api](references/centauro-api.md) | 7 | 1 |
 | Chewy | [chewy-product-data](references/chewy-product-data.md) | 2 | 10 |
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
 | Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
 | Cult Beauty | [cult-beauty-api](references/cult-beauty-api.md) | 7 | 1 |
+| Currys | [currys-prices-api](references/currys-prices-api.md) | 7 | 1; search 2 |
 | CVS | [cvs-product-data](references/cvs-product-data.md) | 3 | 1; product 2 |
 | Dafiti | [dafiti-api](references/dafiti-api.md) | 7 | 1 |
+| Darty | [darty-store-stock-api](references/darty-store-stock-api.md) | 11 | 1; offers 2 |
 | Decathlon | [decathlon-product-data](references/decathlon-product-data.md) | 2 | 2 |
 | Depop | [depop-api](references/depop-api.md) | 14 | 1; product 2 outside the US; nz 5, product 6 |
 | Dermstore | [dermstore-skincare-prices-api](references/dermstore-skincare-prices-api.md) | 7 | 1 |
@@ -108,6 +113,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Drogasil + Droga Raia | [drogasil-droga-raia-api](references/drogasil-droga-raia-api.md) | 11 | 1 |
 | eBay | [ebay-product-data](references/ebay-product-data.md) | 3 | 1 |
 | Edmunds | [edmunds-api](references/edmunds-api.md) | 8 | 2 |
+| El Corte Ingles | [el-corte-ingles-api](references/el-corte-ingles-api.md) | 10 | 1 |
 | Enjoei | [enjoei-api](references/enjoei-api.md) | 9 | 1 |
 | Estante Virtual | [estante-virtual-api](references/estante-virtual-api.md) | 12 | 1; copies with sellers ceil((1 + copies) / 5) |
 | EstateSales.net | [estate-sales-net-api](references/estate-sales-net-api.md) | 6 | 1 |
@@ -115,6 +121,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Fanatics | [fanatics-merchandise-api](references/fanatics-merchandise-api.md) | 5 | 1 |
 | Fashion Nova | [fashion-nova-api](references/fashion-nova-api.md) | 7 | 1 |
 | Ferguson | [ferguson-api](references/ferguson-api.md) | 3 | search and category 2; product 4 (2 when no price shown) |
+| Fnac | [fnac-api](references/fnac-api.md) | 9 | 1; reviews 2 |
 | Foot Locker | [foot-locker-api](references/foot-locker-api.md) | 10 | 1 |
 | Gap Inc. | [gap-old-navy-api](references/gap-old-navy-api.md) | 11 | 1 |
 | Global Industrial | [global-industrial-api](references/global-industrial-api.md) | 5 | 1 |
@@ -127,7 +134,9 @@ Each row is one reference file. Open it before the first call to that platform. 
 | iHerb | [iherb-product-data](references/iherb-product-data.md) | 4 | 2 |
 | IKEA | [ikea-api](references/ikea-api.md) | 12 | 1; compare 1 per market |
 | Instacart | [instacart-api](references/instacart-api.md) | 11 | 1; search 3, cross-search 3-4 |
+| JB Hi-Fi | [jb-hi-fi-prices-api](references/jb-hi-fi-prices-api.md) | 11 | 1; store-stock by postcode and reviews by SKU 2 |
 | JCPenney | [jcpenney-product-data](references/jcpenney-product-data.md) | 11 | 1 |
+| Jumbo Supermarkten | [jumbo-supermarket-prices-api](references/jumbo-supermarket-prices-api.md) | 8 | 1 |
 | KaBuM! | [kabum-api](references/kabum-api.md) | 7 | 1 |
 | Kelley Blue Book | [kelley-blue-book-api](references/kelley-blue-book-api.md) | 8 | 1 (car value at a chosen ZIP 2 or 6; deep reviews 1 or 5) |
 | Kohl's | [kohls-product-data](references/kohls-product-data.md) | 9 | 2; stores 1 |
@@ -145,6 +154,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Marktplaats | [marktplaats-api](references/marktplaats-api.md) | 8 | 1; seller-listings page 2+ up to 2 |
 | McMaster-Carr | [mcmaster-carr-api](references/mcmaster-carr-api.md) | 3 | 1 |
 | Media Expert | [media-expert-api](references/media-expert-api.md) | 13 | 1; store-stock and categories 2, sorted or lazy lists 3 |
+| MediaMarkt | [mediamarkt-api](references/mediamarkt-api.md) | 8 | 1; Spain 2 |
 | Meijer | [meijer-api](references/meijer-api.md) | 10 | 1 |
 | Menards | [menards-product-data](references/menards-product-data.md) | 3 | search 2; product 1, 2 with store_id; stores 1 |
 | Mercado Libre | [mercadolibre-product-data](references/mercadolibre-product-data.md) | 5 | 2; reviews 1 |
@@ -167,7 +177,9 @@ Each row is one reference file. Open it before the first call to that platform. 
 | O'Reilly Auto Parts | [oreilly-auto-parts-api](references/oreilly-auto-parts-api.md) | 14 | 2; product by part number, ZIP lookups, brand index and deals 4, cross-reference 2-6 |
 | OfferUp | [offerup-api](references/offerup-api.md) | 5 | 1; listing 2 when it needs a second fetch |
 | OLX | [olx-api](references/olx-api.md) | 9 | 1 |
+| OTTO | [otto-de-api](references/otto-de-api.md) | 9 | 1; product 2 |
 | PC Express (Superstore, No Frills, Loblaws, Maxi) | [loblaws-grocery-prices-api](references/loblaws-grocery-prices-api.md) | 7 | 1; product 5 (1 from the search listing), store 5 |
+| PcComponentes | [pccomponentes-prices-api](references/pccomponentes-prices-api.md) | 8 | 1 |
 | Petco | [petco-product-data](references/petco-product-data.md) | 5 | 1 |
 | PetSmart | [petsmart-product-data](references/petsmart-product-data.md) | 6 | 1 |
 | Petz | [petz-api](references/petz-api.md) | 7 | 1 |

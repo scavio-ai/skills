@@ -2807,6 +2807,150 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1; seller-listings page 2+ up to 2"
+    },
+    {
+      "dir": "scavio-mediamarkt",
+      "slug": "mediamarkt-api",
+      "name": "mediamarkt-api",
+      "display": "MediaMarkt API - Saturn, MediaWorld Prices, Deals, Stores",
+      "query": "mediamarkt",
+      "reused": "no",
+      "platform": "MediaMarkt",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; Spain 2"
+    },
+    {
+      "dir": "scavio-currys",
+      "slug": "currys-prices-api",
+      "name": "currys-prices-api",
+      "display": "Currys Prices API - UK and Ireland Prices, Was Prices, Reviews, Stores",
+      "query": "currys",
+      "reused": "no",
+      "platform": "Currys",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1; search 2"
+    },
+    {
+      "dir": "scavio-otto",
+      "slug": "otto-de-api",
+      "name": "otto-de-api",
+      "display": "OTTO API - otto.de Search, Prices, Deals, Reviews, Sellers",
+      "query": "otto",
+      "reused": "no",
+      "platform": "OTTO",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1; product 2"
+    },
+    {
+      "dir": "scavio-cdiscount",
+      "slug": "cdiscount-prices-api",
+      "name": "cdiscount-prices-api",
+      "display": "Cdiscount Prices API - Search, Product, Marketplace Offers, Sellers",
+      "query": "cdiscount",
+      "reused": "no",
+      "platform": "Cdiscount",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "2; offers 5"
+    },
+    {
+      "dir": "scavio-fnac",
+      "slug": "fnac-api",
+      "name": "fnac-api",
+      "display": "Fnac API - Prices, Marketplace Offers, Reviews, Store Stock",
+      "query": "fnac",
+      "reused": "no",
+      "platform": "Fnac",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1; reviews 2"
+    },
+    {
+      "dir": "scavio-darty",
+      "slug": "darty-store-stock-api",
+      "name": "darty-store-stock-api",
+      "display": "Darty Store Stock API - Prices, Offers, Reviews, Click and Collect",
+      "query": "darty",
+      "reused": "no",
+      "platform": "Darty",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1; offers 2"
+    },
+    {
+      "dir": "scavio-pccomponentes",
+      "slug": "pccomponentes-prices-api",
+      "name": "pccomponentes-prices-api",
+      "display": "PcComponentes Prices API - Search, Product, Price Lows, Reviews, Sellers",
+      "query": "pccomponentes",
+      "reused": "no",
+      "platform": "PcComponentes",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-albertheijn",
+      "slug": "albert-heijn-bonus-prices-api",
+      "name": "albert-heijn-bonus-prices-api",
+      "display": "Albert Heijn Bonus Prices API - Search, Product, Weekly Bonus, Stores",
+      "query": "albert heijn",
+      "reused": "no",
+      "platform": "Albert Heijn",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-jumbo",
+      "slug": "jumbo-supermarket-prices-api",
+      "name": "jumbo-supermarket-prices-api",
+      "display": "Jumbo Supermarkten Prices API - Search, Product, Offers, Stores",
+      "query": "jumbo supermarkt",
+      "reused": "no",
+      "platform": "Jumbo Supermarkten",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-jbhifi",
+      "slug": "jb-hi-fi-prices-api",
+      "name": "jb-hi-fi-prices-api",
+      "display": "JB Hi-Fi Prices API - Store Stock, Was Prices, Deals, Reviews",
+      "query": "jb hi-fi",
+      "reused": "no",
+      "platform": "JB Hi-Fi",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1; store-stock by postcode and reviews by SKU 2"
+    },
+    {
+      "dir": "scavio-elcorteingles",
+      "slug": "el-corte-ingles-api",
+      "name": "el-corte-ingles-api",
+      "display": "El Corte Ingles API - Prices, Store Stock, Deals, Reviews",
+      "query": "el corte ingles",
+      "reused": "no",
+      "platform": "El Corte Ingles",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-bigw",
+      "slug": "big-w-stock-checker-api",
+      "name": "big-w-stock-checker-api",
+      "display": "Big W Stock Checker API - Store Stock, Prices by State, Deals",
+      "query": "big w",
+      "reused": "no",
+      "platform": "Big W",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; product 2, store-stock 2-3"
     }
   ],
   "frontmatter": [
@@ -3979,6 +4123,66 @@
       "dir": "scavio-marktplaats",
       "description": "Marktplaats API for Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) plus its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), in EUR - live ads with their asking price and price type, condition, delivery options and costs, city, bids (amounts and times only), views and favourites, business sellers' names and ratings, and the asking-price range of similar live ads, as the sites show them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 13\" on marktplaats.nl returned 5,172 ads; an iPhone 13 Pro Max ad asked 299 EUR with bidding open, 4 bids up to 245 EUR, 76 views and 8 favourites, pickup or parcel delivery from 4.29 EUR; Batavus women's bikes listed 2,946 ads at an average asking price of 215.55 EUR; the price guide for \"playstation 5\" put similar live ads in three asking-price bands averaging 233, 721 and 1,083 EUR) with search (keywords, top-level category, condition, facet values, price range, postcode and radius, five sorts), a subcategory's listing page, one ad in full, one seller, a seller's live ads, the category tree with live counts, search suggestions and the price guide (marktplaats.nl only). 8 endpoints, 1 credit each; seller-listings past page 1 up to 2. Private sellers' names, bidders and contact details are never returned; asking prices only, never sold prices.",
       "tags": "marktplaats, marktplaats-nl, marktplaats-api, 2dehands, 2dehands-be, 2ememain, 2ememain-be, classifieds, classified-ads, second-hand, tweedehands, used-goods, marketplace, netherlands, dutch, belgium, flemish, french, listings, asking-price, price-guide, bids, sellers, business-sellers, seller-ratings, delivery-options, shipping-costs, categories, search-suggestions, bikes, fietsen, phones, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-mediamarkt",
+      "description": "MediaMarkt API for MediaMarkt, Saturn and MediaWorld (the European electronics chains; MediaMarkt in Germany, Austria, the Netherlands, Belgium, Switzerland, Spain, Poland, Hungary and Turkey, MediaWorld in Italy, Saturn in Germany; prices in EUR, CHF, PLN, HUF or TRY) - prices with the reference price and its label (UVP in Germany) and the difference exactly as shown by the retailer, EAN, energy label, delivery dates, marketplace and refurbished offers with business seller names, Saturn's price for the same product in Germany, ratings and the first 10 reviews, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 16\" on mediamarkt.de matched 348 products; a Bosch Serie 6 washing machine read 499 EUR with a UVP of 1,179 EUR as shown by MediaMarkt, the same price at Saturn, 4.77 stars from 362 reviews; mediaworld.it listed 157 stores in 17 regions) with search with sorts and filters, category listings, the category navigation, one product in full, deals pages, brand listings, the store directory and one store's address, hours and legal entity. 8 endpoints, 1 credit each; Spain 2. No store stock, no search suggestions, no reviews past the first 10.",
+      "tags": "mediamarkt, mediamarkt-api, saturn, saturn-de, mediaworld, mediamarkt-prices, mediamarkt-deals, mediamarkt-stores, mediamarkt-marketplace, electronics, consumer-electronics, home-appliances, europe, germany, austria, netherlands, belgium, switzerland, italy, spain, poland, hungary, turkey, ecommerce, product-search, product-data, product-prices, uvp, rrp, strike-price, ean, energy-label, refurbished, marketplace-offers, reviews, ratings, store-locator, store-hours, eur, chf, pln, huf, try, structured-data, json"
+    },
+    {
+      "dir": "scavio-currys",
+      "description": "Currys API for Currys (currys.co.uk, the UK electronics retailer, GBP, and Currys Ireland, currys.ie, EUR) - prices with the was price and save text verbatim as shown by Currys, including the date window Currys prints for the was price, offers and cashback texts, delivery rates, care plans, energy class, specs, ratings with star counts and review text, the stores near a point with hours and services, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"samsung galaxy buds\" on currys.co.uk matched 315 products; Samsung Galaxy Buds3 FE read £99 with \"Was £129.00 (from 28/10/26 to 18/11/26)\" and \"Save £30.00\" as shown by Currys; a JVC 40-inch Roku TV read £169, 4.6 stars from 33 reviews, energy class E; 9 stores were listed near central Manchester) with search with sorts and filters, category, brand and deal listings, one product in full, customer reviews, the stores near a point, search box suggestions and the category menu. 7 endpoints, 1 credit each; search 2. No delivery by postcode and no store stock or click and collect.",
+      "tags": "currys, currys-co-uk, currys-ie, currys-api, currys-prices, currys-deals, currys-was-price, currys-reviews, currys-stores, uk, ireland, uk-electronics, electronics, consumer-electronics, home-appliances, tvs, laptops, ecommerce, product-search, product-data, product-prices, was-price, save-text, cashback, care-plans, ean, energy-class, specs, reviews, ratings, store-locator, store-hours, search-suggestions, gbp, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-otto",
+      "description": "OTTO API for OTTO (otto.de, the German online store and marketplace; Germany only, EUR, content in German) - prices with the UVP (recommended retail price), OTTO's own discount label and deal tags exactly as shown by OTTO, who sells each product (OTTO or a marketplace seller with its legal entity, VAT id and registry), delivery and shipping costs, ratings, energy labels and full specs, as otto.de shows them to a visitor who is not signed in (on 2026-12-05 the search \"kaffeevollautomat\" for the brand De'Longhi matched 131 products; a Samsung 55-inch 4K TV read 349 EUR with a UVP of 749 EUR as shown by OTTO, 4.6 stars from 112 reviews, sold by OTTO; 191 products were in the Deal der Woche campaign) with search with OTTO's own sorts and filters, the filter panel, category menu and category listings, deals, one product in full, customer reviews (30 a page, by stars), search box suggestions and one marketplace seller's business details. 9 endpoints, 1 credit each; product 2. No price history, no Q&A, no reviewer names.",
+      "tags": "otto, otto-de, otto-api, otto-prices, otto-marketplace, otto-sellers, otto-deals, otto-reviews, germany, german-ecommerce, german-marketplace, ecommerce, marketplace, marketplace-sellers, electronics, home-appliances, furniture, fashion, product-search, product-data, product-prices, uvp, recommended-retail-price, deals, reduced, energy-label, specs, ean, reviews, ratings, search-suggestions, seller-details, vat-id, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-cdiscount",
+      "description": "Cdiscount API for Cdiscount (cdiscount.com, the French store and marketplace; France only, EUR, content in French) - prices with VAT, the eco-participation and the strike-through price with Cdiscount's own label (Prix de comparaison, or Prix le + bas sur 30j) exactly as shown by Cdiscount, who sells each offer (Cdiscount itself or a marketplace shop), delivery fees and dates, ratings and specs, as cdiscount.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"aspirateur dyson\" matched 91 products, a Dyson V8 Cyclone at 249 EUR sold by Cdiscount with 900 reviews; the AirPods 5 read 139 EUR, 115.83 EUR before VAT, 4.59 stars from 27 reviews; the Dyson V8 Absolute had 2 offers from 299 EUR) with search with the site's own filters, one product in full (EAN, specs, energy label, rating, five reviews, questions), every offer of a product with seller ratings and delivery options, a category's products and one marketplace seller's shop with its company details and listings. 5 endpoints, 2 credits each; offers 5. Relevance order only (no sort); no reviewer names.",
+      "tags": "cdiscount, cdiscount-com, cdiscount-api, cdiscount-prices, cdiscount-marketplace, cdiscount-sellers, cdiscount-offers, france, french-ecommerce, french-marketplace, ecommerce, marketplace, marketplace-sellers, electronics, appliances, product-search, product-data, product-prices, strike-price, prix-de-comparaison, eco-participation, price-excl-vat, ean, specs, energy-label, ratings, reviews, delivery-dates, seller-ratings, siret, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-fnac",
+      "description": "Fnac API for Fnac (the French retailer of electronics, books, music and games; fnac.com in France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch; EUR, CHF on fnac.ch) - prices with the crossed-out price, the eco-participation and member offer texts exactly as shown by Fnac, marketplace offers by condition with professional seller names and ratings, store stock at the Fnac stores near a postcode, reviews with the star histogram, Labo Fnac scores and energy classes, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 15\" on fnac.com matched 11,425 products; the Apple iPhone 15 128 Go read 809.99 EUR sold by Fnac, 4.5 stars from 429 reviews, with \"40 occasions dès 403,99 €\" on the marketplace; near postcode 69002, 25 stores were listed and 3 showed it on the shelf in limited quantity) with search with sorts and filters, category and deal listings, the site plan, one product in full, marketplace offers, customer reviews, store stock and the stores near a point. 9 endpoints, 1 credit each; reviews 2. Used-offer seller names withheld; no search suggestions.",
+      "tags": "fnac, fnac-com, fnac-api, fnac-prices, fnac-marketplace, fnac-offers, fnac-store-stock, fnac-stores, fnac-reviews, france, belgium, portugal, spain, switzerland, french-ecommerce, electronics, books, music, video-games, ecommerce, marketplace, marketplace-offers, refurbished, product-search, product-data, product-prices, strike-price, eco-participation, ean, labo-fnac, energy-class, store-stock, click-and-collect, store-locator, reviews, ratings, eur, chf, structured-data, json"
+    },
+    {
+      "dir": "scavio-darty",
+      "description": "Darty API for Darty (darty.com, the French electronics and home appliance retailer; France only, EUR) - click and collect per store near a French postcode (one-hour pickup from that store's stock, or the pickup date), prices with the struck-through price, its label (e.g. Prix le plus bas sur 30j) and the promo badge exactly as shown by Darty, every offer of a product (Darty and marketplace sellers, new, refurbished and used), after-purchase and long-term reviews, energy class and durability or repairability index, as darty.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"lave linge\" matched 1,440 products; an Electrolux washing machine read 399.99 EUR with a struck-through 479.99 EUR \"Prix le plus bas sur 30j\" and a Bon Plan 17% badge as shown by Darty, 4.6 stars from 1,844 after-purchase reviews, durability index 8.3/10; near postcode 75001 the 5 nearest stores offered pickup from 08/12 at 14:00; an iPhone 16e had 8 offers, 7 of them refurbished) with search, category and Bons Plans listings, categories, one product in full, offers, reviews, store stock, one store, the store directory and search suggestions. 11 endpoints, 1 credit each; offers 2. No unit counts; nothing is reserved.",
+      "tags": "darty, darty-com, darty-api, darty-prices, darty-store-stock, darty-click-and-collect, darty-stores, darty-reviews, darty-offers, darty-bons-plans, france, french-ecommerce, electronics, home-appliances, appliances, washing-machine, ecommerce, marketplace, marketplace-offers, refurbished, product-search, product-data, product-prices, strike-price, eco-participation, ean, energy-class, durability-index, repairability-index, store-stock, click-and-collect, store-pickup, store-locator, store-hours, reviews, long-term-reviews, search-suggestions, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-pccomponentes",
+      "description": "PcComponentes API for PcComponentes (pccomponentes.com, Spain's PC hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium; EUR) - prices with VAT, the PVPR (recommended retail price) and discount, and PcComponentes' own 30, 60 and 90-day lows exactly as shown by PcComponentes, every seller offer on a product (PcComponentes and marketplace sellers with ratings), PcComponentes' own stock units, stock yes or no at its six Spanish shops, delivery dates, ratings and review text, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"ssd 1tb\" on pccomponentes.com matched 289 products; the Crucial BX500 1TB read 169.95 EUR with a PVPR of 196.33 EUR as shown by PcComponentes, 18 units in stock, 4.71 stars from 2,401 ratings, with offers from PcComponentes and marketplace sellers; the search \"rtx 5070\" on the German storefront matched 1,044) with search with sorts and filters, one product in full, customer reviews, the category menu, category and brand listings, the weekly top offers and one marketplace seller's store. 8 endpoints, 1 credit each. Deals on the Spanish storefront only; no reviewer names.",
+      "tags": "pccomponentes, pccomponentes-com, pccomponentes-api, pccomponentes-prices, pccomponentes-offers, pccomponentes-marketplace, pccomponentes-deals, pccomponentes-reviews, spain, portugal, france, italy, germany, belgium, spanish-ecommerce, pc-hardware, pc-components, graphics-cards, ssd, laptops, electronics, ecommerce, marketplace, marketplace-sellers, refurbished, product-search, product-data, product-prices, pvpr, recommended-retail-price, price-lows, stock-units, store-stock, ean, mpn, energy-label, reviews, ratings, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-albertheijn",
+      "description": "Albert Heijn API for Albert Heijn (ah.nl, the Netherlands' largest supermarket chain, and ah.be in Belgium; Dutch, EUR) - the weekly Bonus offers with their texts (25% korting, 2 voor 3.99, 1 + 1 gratis), start and end dates and the products in each Bonus group, prices, was prices and Gall & Gall customer-card prices exactly as shown by Albert Heijn, unit prices, Nutri-Score, ingredients, allergens and nutrition, and the stores in a city with opening days and services, as the shop shows them to a visitor who is not signed in (on 2026-12-05, Bonus week 49 ran 2026-11-30 to 2026-12-06 with \"Alle Old Amsterdam\" at 25% korting; the Bonus group \"Alle Hak 630-720 gram\" held 19 products at 2 voor 3.99; Campina Halfvolle melk 1.5 l read 1.89 EUR, 1.26 EUR per litre, Nutri-Score B; the search \"kaas\" limited to products with a Bonus offer matched 87; Utrecht had 28 Albert Heijn stores) with search with the shop's filters and sorts, one product in full, the Bonus offers of this week or next, one Bonus group's products, the category tree, a category's products, the stores in a city and one store. 8 endpoints, 1 credit each. National online price per market (no store prices); no personal Bonus Box, no reviews.",
+      "tags": "albert-heijn, albertheijn, ah, ah-nl, ah-be, albert-heijn-api, albert-heijn-bonus, ah-bonus, albert-heijn-prices, albert-heijn-stores, bonus, bonus-offers, weekly-offers, netherlands, belgium, dutch-supermarket, dutch-grocery, supermarket, supermarket-prices, grocery, grocery-prices, grocery-api, unit-price, nutri-score, ingredients, allergens, nutrition, gtin, ean, gall-en-gall, etos, member-price, store-locator, opening-hours, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-jumbo",
+      "description": "Jumbo Supermarkten API for Jumbo Supermarkten (jumbo.com, the second-largest supermarket chain in the Netherlands; Dutch, EUR) - online prices with the offer price and offer tags (10% korting, 2e halve prijs, Alleen online) exactly as shown by Jumbo, the full start and end of every promotion and the products in it, unit prices, availability, ingredients, allergens and nutrition, and the stores near a Dutch town with delivery and collection flags and holiday hours, as jumbo.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"melk\" matched 331 products; the offers page listed 165 promotions, 140 weekly and 25 seasonal; \"Campina, Optimel en Vifit\" at 10% korting ran 2 to 27 December with 9 products, a Campina Halfvolle Melk Voordeelpack 4 x 2.4 L at 11.16 EUR with an offer price of 10.04 EUR as shown by Jumbo; Eindhoven had 25 Jumbo stores within 10 km) with search with filters and sorts, one product in full, the current offers, one promotion's products, the category tree, a category's products, the stores near a town and one store. 8 endpoints, 1 credit each. National online price (no store prices); no reviews, no search suggestions, no personal Jumbo Extra's offers.",
+      "tags": "jumbo-supermarkten, jumbo-com, jumbo-supermarkt, jumbo-supermarket, jumbo-supermarkt-api, jumbo-aanbiedingen, jumbo-offers, jumbo-prices, jumbo-stores, netherlands, dutch-supermarket, dutch-grocery, supermarket, supermarket-prices, grocery, grocery-prices, grocery-api, weekly-offers, aanbiedingen, promotions, offer-price, unit-price, ingredients, allergens, nutrition, gtin, ean, store-locator, opening-hours, holiday-hours, home-delivery, click-and-collect, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-jbhifi",
+      "description": "JB Hi-Fi API for JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer; AUD or NZD) - prices with GST, the was price only when JB Hi-Fi shows one, promotion and cashback texts exactly as shown by JB Hi-Fi, in stock and on display flags per store (no unit counts), national delivery, click and collect and in-store status, ratings and reviews, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"airpods\" on jbhifi.com.au matched 205 products; Apple AirPods 5 read A$219, in stock at 214 stores; Beats Studio Pro read A$264 with a was price of A$479 as shown by JB Hi-Fi, in stock at 210 stores and on display at 3, 4.45 stars from 134 ratings; 1,614 products were on sale; 218 locations were listed in Australia) with search with sorts and filters, one product in full, store stock by store id or postcode, the store finder, category, brand and deal listings, the site menu, the current catalogues, search box suggestions and reviews. 11 endpoints, 1 credit each; store-stock by postcode and reviews by SKU 2. No unit counts, no member prices.",
+      "tags": "jb-hi-fi, jbhifi, jbhifi-com-au, jbhifi-co-nz, jb-hi-fi-api, jb-hi-fi-prices, jb-hi-fi-stock, jb-hi-fi-store-stock, jb-hi-fi-deals, jb-hi-fi-stores, jb-hi-fi-catalogue, australia, new-zealand, australian-electronics, electronics, consumer-electronics, gaming, tvs, headphones, ecommerce, product-search, product-data, product-prices, was-price, cashback, store-stock, stock-checker, on-display, click-and-collect, store-locator, store-hours, reviews, ratings, search-suggestions, catalogues, aud, nzd, structured-data, json"
+    },
+    {
+      "dir": "scavio-elcorteingles",
+      "description": "El Corte Ingles API for El Corte Ingles (elcorteingles.es, Spain's department store chain, and elcorteingles.pt in Portugal; EUR) - prices with the PVPR (the supplier's recommended retail price) and the discount percent exactly as shown by El Corte Ingles, every variant's availability, home delivery date, in-store stock and pickup flags per store by province (no unit counts), ratings and review text, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"funda movil\" on elcorteingles.es matched 136 products; an LG OLED 48-inch TV read 1,149 EUR with a PVPR of 1,899 EUR (39%) as shown by El Corte Ingles, delivery from 2026-12-11, 4.9 stars from 3,714 reviews; a bath towel was in stock at 2 of 7 stores in the Barcelona province, with pickup from 2026-12-07; Madrid province had 25 pickup centres) with search, one product in full, store stock by province or store, the stores, the menu tree, category, brand and discount listings with the site's filters, search box suggestions and reviews (Spain only). 10 endpoints, 1 credit each. Search takes no filters; no unit counts.",
+      "tags": "el-corte-ingles, elcorteingles, elcorteingles-es, elcorteingles-pt, el-corte-ingles-api, el-corte-ingles-prices, el-corte-ingles-stock, el-corte-ingles-stores, hipercor, spain, portugal, spanish-ecommerce, department-store, ecommerce, fashion, electronics, home, beauty, product-search, product-data, product-prices, pvpr, recommended-retail-price, discounts, variants, ean, energy-class, store-stock, store-pickup, click-and-collect, store-locator, delivery-date, reviews, ratings, search-suggestions, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-bigw",
+      "description": "Big W API for Big W (bigw.com.au, the Australian discount department store chain; Australia only, AUD) - what a product costs nationally or in one state, the was price with its date, saving and deal labels exactly as shown by Big W, and the stock status Big W shows at each store (in stock, low stock or out of stock - no unit counts) with pickup and delivery estimates, as bigw.com.au shows them to a visitor who is not signed in (on 2026-12-05 the search \"air fryer\" matched 3,639 products; a Masterclass air fry basket read $3.50 with a was price of $4.50 from 2026-09-14 and the label PRICE DROP as shown by Big W; a Breville Easy Flow kettle read $69 in WA; 1,640 products were on clearance; 178 stores were listed) with search with Big W's filters, search suggestions, one product in full (barcodes, specifications, fulfilment flags, variants), prices for up to 150 products in one call by state, category, brand and deal listings, the category tree, the stores nearest a postcode, suburb or point, and store stock at up to 10 stores. 10 endpoints, 1 credit each; product 2, store-stock 2 (3 with a delivery postcode and no suburb). No unit counts, no review texts.",
+      "tags": "big-w, bigw, bigw-com-au, big-w-api, big-w-prices, big-w-stock, big-w-stock-checker, big-w-store-stock, big-w-clearance, big-w-deals, big-w-stores, australia, australian-retail, discount-department-store, department-store, homewares, appliances, toys, gaming, clothing, ecommerce, product-search, product-data, product-prices, price-by-state, bulk-prices, was-price, price-drop, clearance, deals, store-stock, stock-checker, click-and-collect, store-locator, store-hours, search-suggestions, barcode, ean, marketplace-sellers, aud, structured-data, json"
     }
   ],
   "groups": [
