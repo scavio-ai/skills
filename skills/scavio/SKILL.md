@@ -205,6 +205,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Sally Beauty | [sally-beauty-api](references/sally-beauty-api.md) | 9 | 1 |
 | Sam's Club | [sams-club-product-data](references/sams-club-product-data.md) | 6 | 2; clubs 1 |
 | Sephora | [sephora-product-data](references/sephora-product-data.md) | 9 | US 1 (product 2); Canada 1 (product and offers 2) |
+| Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
 | Space NK | [space-nk-api](references/space-nk-api.md) | 9 | 1; search, category, brand with full=true up to 5 |
 | Spec's | [specs-liquor-prices](references/specs-liquor-prices.md) | 3 | 5 |
 | SportChek | [sportchek-api](references/sportchek-api.md) | 8 | 1 |
