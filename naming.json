@@ -3191,6 +3191,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-albertsons",
+      "slug": "safeway-grocery-data",
+      "name": "safeway-grocery-data",
+      "display": "Safeway Grocery Data API - Albertsons, Vons, Jewel-Osco, ACME, Store Prices, Weekly Ad",
+      "query": "safeway",
+      "reused": "no",
+      "platform": "Albertsons (Safeway, Vons, Jewel-Osco)",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4523,6 +4535,11 @@
       "dir": "scavio-tjmaxx",
       "description": "T.J. Maxx API for T.J. Maxx (tjmaxx.tjx.com, the online store of the US off-price retailer TJ Maxx; US only, USD, online assortment only) - what an item costs online at T.J. Maxx and how many units the site shows as available online, as shown by T.J. Maxx - the price and its type (regular or marked down), the clearance flag, the struck-through original price, the Compare At price as shown by T.J. Maxx with the site's own explanation of it, the page's own savings line verbatim, the exact online units per SKU and in total, colors, sizes, the shipping surcharge, details, breadcrumbs and images (on 2026-12-06 an Estate by Hudson Valley Lighting table lamp, style 1001204350, showed USD 119.99, a Compare At price of USD 225 as shown by T.J. Maxx and 22 units online; a search for throw blanket listed 816 items; the clearance category listed 13,889) with keyword search and category pages (clearance, new arrivals and every menu category), up to 180 a page, in the site's six sorts with category, size, color and price refinements; the main menu; the brand behind a tile whose brand the grid hides; the store directory of 1,374 US stores (Puerto Rico included) filtered by state, city, ZIP start and store features; one store with hours, features, coordinates and the stores near it. 7 endpoints, 1 credit each. No store prices, store stock or pickup; no stores near a ZIP by distance; no reviews.",
       "tags": "tj-maxx, tjmaxx, t-j-maxx, tj-maxx-api, tjmaxx-api, tj-maxx-product-data, tjmaxx-product-data, tj-maxx-prices, tj-maxx-products, tj-maxx-clearance, tj-maxx-new-arrivals, tj-maxx-stores, tj-maxx-store-locator, compare-at-price, off-price, off-price-retail, designer-brands, apparel, home-decor, clearance, online-stock, product-search, product-data, store-locator, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-albertsons",
+      "description": "Grocery data API for Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners (Pavilions, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner param, Safeway by default; US only, USD) - what an item costs at one store, as shown by the banner's site to a visitor who is not signed in - the price, the regular price, unit prices, the Club Card, Member or Sale price with the site's own label, text and end date, UPC, aisle and shelf, the units shown for delivery, pickup and in store, SNAP eligibility, nutrition, ingredients, allergens, the rating and the first page of reviews (on 2026-12-06 Oatly Full Fat Oatmilk 64 oz, product 960536091, showed USD 4.99 as a Club Card Price ending 2026-12-29 against a regular USD 5.99 at Safeway's default store, 39 units in store; Nature Valley Oats n Honey granola bars showed a USD 2.99 Club Card Price at Safeway store 1635, Aisle 5) with a department's own product carousels at the store you name, up to 14 products each with the carousel's total, and the department's aisles; the departments menu; the banner's grocery stores near a US ZIP with hours, holiday hours, services and the business phone; the current weekly ad of the banner's default store and its division, each item as the ad prints it with its valid dates (Vons SoCal, 205 items); search box suggestions. 6 endpoints, 1 credit each. Product prices are the banner's default store's; no keyword search, deals listings or coupons; no reviewer names.",
+      "tags": "safeway, safeway-grocery-data, safeway-prices, safeway-weekly-ad, safeway-club-card-price, albertsons, albertsons-api, albertsons-prices, albertsons-weekly-ad, albertsons-companies, vons, vons-prices, vons-weekly-ad, jewel-osco, jewel-osco-prices, jewel-osco-weekly-ad, acme-markets, shaws, star-market, tom-thumb, randalls, pavilions, carrs, haggen, club-card-price, member-price, grocery, grocery-prices, store-prices, price-per-store, weekly-ad, store-locator, nutrition, ingredients, allergens, upc, aisle-location, product-data, us-grocery, structured-data, json"
     }
   ],
   "groups": [
