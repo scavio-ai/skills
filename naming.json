@@ -3107,6 +3107,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-spencers",
+      "slug": "spirit-halloween-spencers-api",
+      "name": "spirit-halloween-spencers-api",
+      "display": "Spirit Halloween + Spencer's API - Costumes, Gifts, Prices, Store Stock, Reviews",
+      "query": "spirit halloween api",
+      "reused": "no",
+      "platform": "Spirit Halloween + Spencer's",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4404,6 +4416,11 @@
       "dir": "scavio-hottopic",
       "description": "Hot Topic API for Hot Topic and BoxLunch (hottopic.com and boxlunch.com, the US pop culture, band merch and fandom retailers of one company; brand hottopic or boxlunch, US store, USD) - what an item costs and where it can be picked up, as shown by Hot Topic or BoxLunch - each item's price, the struck list price shown next to it, a \"From\" flag, the site's own promotion text and rating, every size and color variant with its list price and availability word, a pre-order's ships-by window, and per store near a US ZIP whether it can be picked up today (In Stock or Low Stock, with the ready time), shipped to that store or is unavailable (on 2026-12-06 a Hot Topic search for funko listed 1,410 results; the Dungeons & Dragons Hell Creature Hoodie showed USD 23.60 with a struck USD 58.99 and the promotion text \"60% Off\"; one item was available for pickup today at 16 of the 19 Hot Topic stores within 50 miles of ZIP 11234) with keyword search and category pages, up to 120 a page, in the site's six sorts with license, band, size, gender, product type, color, rating, brand or silhouette, clearance and price filters and pickup at one store; the site menu; search suggestions; stores near a ZIP or a point with hours and business phone (Hot Topic US and Canada, BoxLunch US); the newest reviews with the rating breakdown. 8 endpoints, 1 credit each. No unit counts, no loyalty prices, no reviewer names.",
       "tags": "hot-topic, hottopic, hot-topic-api, hot-topic-store, hot-topic-prices, hot-topic-products, hot-topic-store-stock, hot-topic-stores, hot-topic-reviews, boxlunch, boxlunch-api, boxlunch-prices, boxlunch-store-stock, pop-culture-merch, band-merch, band-tees, fandom-merch, licensed-merch, funko, funko-pop, anime-merch, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-spencers",
+      "description": "Spirit Halloween and Spencer's API for Spirit Halloween and Spencer's (spirithalloween.com and spencersonline.com, the US Halloween costume and decor store and the US gift and pop culture store of one company; brand spencers or spirithalloween, US store, USD, prices national) - what an item costs and where it can be picked up, as shown by Spencer's or Spirit Halloween - each item's price and the original price shown with it, a sale flag, the site's own promotion text, rating and review count, the online units the site lists, every color and size with its own price and ship-to-me units, and for a US ZIP or a city the 10 nearest stores with whether the item can be picked up there and the exact units per variant at one store (on 2026-12-06 Spencer's 16 Inch Black Base Magma Lava Lamp showed USD 49.99 and could be picked up at all 8 stores the store picker listed near ZIP 33101, with 9 units at the nearest; the Spirit Halloween menu held 11 sections and 753 category links) with keyword search and category, sale and clearance pages, 24 or 48 a page, in the site's six sorts with size, license, color, gender, product type and in-stock filters; the site menu; search suggestions; stores near a ZIP, by state or by city with hours and business phone (Spencer's US and Canada; Spirit Halloween's seasonal stores); reviews, 6 a page up to page 10, with the rating breakdown. 8 endpoints, 1 credit each. Spirit Halloween store pickup only while its Halloween stores are open; no reviewer names.",
+      "tags": "spirit-halloween, spirithalloween, spirit-halloween-api, spirit-halloween-costumes, spirit-halloween-prices, spirit-halloween-stores, spencers, spencers-gifts, spencers-api, spencers-gifts-api, spencers-prices, spencers-store-stock, spencers-stores, spencers-reviews, halloween-costumes, halloween-decor, costumes, inflatables, animatronics, lava-lamps, band-merch, pop-culture-merch, gifts, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
