@@ -3215,6 +3215,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-booksamillion",
+      "slug": "books-a-million-api",
+      "name": "books-a-million-api",
+      "display": "Books-A-Million API - Book Prices, Store Stock by ZIP, ISBN Lookup, Bestsellers, Reviews",
+      "query": "books a million",
+      "reused": "no",
+      "platform": "Books-A-Million",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4557,6 +4569,11 @@
       "dir": "scavio-skatewarehouse",
       "description": "Skate Warehouse API for Skate Warehouse (skatewarehouse.com, the US online skate shop; US only, USD, online only) - what a skateboard part, deck, shoe or piece of clothing costs at Skate Warehouse and whether each size is in stock, as shown by Skate Warehouse - the price, the struck-through MSRP and the site's own You Save line, sale badge and deal line as shown, every SKU with its size, color, price, GTIN-13 and the site's In Stock value exactly as shown (\"Yes\", a number or \"6+\"), the brand, style number, season, description bullets, the rating, the star distribution and the product's reviews (on 2026-12-06 an Independent Stage 11 Standard Truck in Silver, code INELSTR, showed USD 20.95 for the 7.75 inch truck up to USD 30.95 for the 9 inch, each size \"6+\" in stock as shown; the clearance shoes category SALESHOE listed 34 items, an Adidas Campus ADV at USD 40.00 with a struck-through MSRP of USD 100.00 and the badge \"Clearance -60%\") with keyword search and category, brand and clearance listings, 20, 50 or 100 a page, in five sorts with the site's own filters (brand, size, color, price range, new, clearance, best seller and type filters such as wheel durometer or sole type) and their counts; every review of one product; 149 brands; the category menu. 6 endpoints, 1 credit each. No store prices or store stock; no search suggestions; no reviewer names.",
       "tags": "skate-warehouse, skatewarehouse, skate-warehouse-api, skatewarehouse-api, skate-warehouse-product-data, skate-warehouse-prices, skate-warehouse-clearance, skateboard, skateboarding, skateboard-parts, skateboard-decks, complete-skateboards, skateboard-trucks, skateboard-wheels, skateboard-bearings, griptape, skate-shoes, skate-clothing, skate-shop, msrp, in-stock, gtin, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-booksamillion",
+      "description": "Books-A-Million API for Books-A-Million (booksamillion.com, the US bookstore chain; US only, USD) - what a book costs at Books-A-Million online and in its stores, and how many copies each store near a ZIP has on hand, as shown by Books-A-Million - our price, online price, in-store price, the Millionaire's Club member price, the retail price and the site's own savings figures as shown, ISBN-13, ISBN-10, UPC, format, publisher, dates, dimensions, pages, other formats and subject paths, the exact units on hand per store within 50 miles of a US ZIP with the store's address, hours, phone and distance (on 2026-12-06 Frank Herbert's Dune Saga 6-Book Boxed Set, ISBN 9780593201886, showed an online price of USD 89.60 and an in-store price of USD 112.00 against a retail price of USD 112.00, \"Save 20%\" as shown; Dune, ISBN 9780441172719, showed 3, 4, 3 and 3 copies on hand at four stores near Orlando ZIP 32801 and 0 at a fifth) with keyword, title, author or ISBN search, 20 a page, in five sorts with the site's own filters (product type, subject, author, format, series, price range, age range, language, new releases, available in stores) and their counts; bargain books; stores near a ZIP; bestseller, coming soon and curated lists; customer reviews 10 a page with the rating summary. 7 endpoints, 1 credit each. No 2nd & Charles, no search suggestions, no reviewer names.",
+      "tags": "books-a-million, booksamillion, booksamillion-com, books-a-million-api, booksamillion-api, bam-books, bam, books-a-million-prices, books-a-million-book-prices, books-a-million-store-stock, books-a-million-stock-checker, books-a-million-in-store-availability, books-a-million-stores, books-a-million-bestsellers, books-a-million-bargain-books, books-a-million-reviews, millionaires-club, book-prices, book-data, isbn-lookup, isbn-13, isbn-10, book-search, bestseller-lists, bargain-books, bookstore, bookstore-locator, store-stock, store-inventory, units-on-hand, us-retail, usd, product-data, structured-data, json"
     }
   ],
   "groups": [
