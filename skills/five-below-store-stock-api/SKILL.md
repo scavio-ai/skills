@@ -135,6 +135,8 @@ Base URL: `https://api.scavio.dev`.
   "on_clearance": false,
   "sticker": null,
   "order_limit": 10,
+  "avg_units_sold_past_7_days": 18,
+  "avg_units_sold_past_14_days": null,
   "pickup_eligible": true,
   "local_delivery": true,
   "in_stock_online": true,
@@ -174,6 +176,8 @@ Each facet is `{name, values: [{value, count}]}`; the category facet showed Tech
     "price_max": 8,
     "currency": "USD",
     "on_clearance": false,
+    "avg_units_sold_past_7_days": 18,
+    "avg_units_sold_past_14_days": 25,
     "variant_count": 17,
     "variants": [
       { "sku": "9097984", "upc": "1922342844137", "price": 8, "currency": "USD", "color": "Black", "style": "Black", "size": null, "product_state": "available", "price_state": null, "on_clearance": false, "sticker": null, "order_limit": 10, "release_date": "2023-09-25", "pickup_eligible": true, "local_delivery": true }
@@ -182,7 +186,7 @@ Each facet is `{name, values: [{value, count}]}`; the category facet showed Tech
 }
 ```
 
-`sku` is Five Below's item number. `description` holds the product's own bullet points as plain text; `categories` lists the categories the product appears in.
+`sku` is Five Below's item number. `avg_units_sold_past_7_days` and `avg_units_sold_past_14_days` are Five Below's own published average units sold over the past 7 / 14 days, as given by the site; Scavio derives nothing from them (null when the site gives none; search and category rows normally carry only the 7-day figure). `description` holds the product's own bullet points as plain text; `categories` lists the categories the product appears in.
 
 ### Store stock
 
@@ -268,10 +272,10 @@ print(stock["store"]["name"], [(v["sku"], v["style"], v["store_units"], v["ship_
 
 Every response uses the envelope `{ data, response_time, fetched_at, credits_used, credits_remaining }`. Every answer carries `retailer`, `country` (`us`), `currency` (`USD`) and `notes` that restate the limits.
 
-- **search** - `query`, `redirected_to_category` {`name`, `path`, `url`} or null, `page`, `page_size`, `total`, `total_pages`, `has_more`, `count`, `products` [{`position`, `slug`, `name`, `url`, `department`, `class`, `price`, `price_max`, `currency`, `on_clearance`, `sticker`, `order_limit`, `pickup_eligible`, `local_delivery`, `in_stock_online`, `image`, `variant_count`, `variants` [{`sku`, `style`, `size`, `price`, `price_state`, `sticker`, `in_stock_online`, `image`}]}], `facets` [{`name`, `values` [{`value`, `count`}]}].
+- **search** - `query`, `redirected_to_category` {`name`, `path`, `url`} or null, `page`, `page_size`, `total`, `total_pages`, `has_more`, `count`, `products` [{`position`, `slug`, `name`, `url`, `department`, `class`, `price`, `price_max`, `currency`, `on_clearance`, `sticker`, `order_limit`, `avg_units_sold_past_7_days`, `avg_units_sold_past_14_days`, `pickup_eligible`, `local_delivery`, `in_stock_online`, `image`, `variant_count`, `variants` [{`sku`, `style`, `size`, `price`, `price_state`, `sticker`, `in_stock_online`, `image`}]}], `facets` [{`name`, `values` [{`value`, `count`}]}].
 - **category** - `path`, `url`, `name`, `sort`, `page`, `page_size`, `total`, `total_pages`, `has_more`, `count`, `products` (as in search), `facets`.
 - **categories** - `count`, `categories` [{`path`, `name`, `title`, `level`, `parent_path`, `url`, `featured_page`}].
-- **product** - `requested_slug`, `product` {`slug`, `name`, `url`, `brand`, `department`, `sub_department`, `class`, `style_number`, `price_min`, `price_max`, `currency`, `on_clearance`, `description`, `categories` [{`name`, `level`}], `variant_count`, `variants` [{`sku`, `upc`, `price`, `currency`, `color`, `style`, `size`, `product_state`, `price_state`, `on_clearance`, `sticker`, `order_limit`, `release_date`, `pickup_eligible`, `local_delivery`, `age`, `flavor`, `images`}]}.
+- **product** - `requested_slug`, `product` {`slug`, `name`, `url`, `brand`, `department`, `sub_department`, `class`, `style_number`, `price_min`, `price_max`, `currency`, `on_clearance`, `avg_units_sold_past_7_days`, `avg_units_sold_past_14_days`, `description`, `categories` [{`name`, `level`}], `variant_count`, `variants` [{`sku`, `upc`, `price`, `currency`, `color`, `style`, `size`, `product_state`, `price_state`, `on_clearance`, `sticker`, `order_limit`, `release_date`, `pickup_eligible`, `local_delivery`, `age`, `flavor`, `images`}]}.
 - **store-stock** - `product` {`slug`, `name`, `url`, `style_number`}, `store` {`store_id`, `name`, `address_line`, `city`, `state`, `postal_code`, `country`, `phone`, `latitude`, `longitude`, `pickup_eligible`, `same_day_delivery`, `timezone`, `url`}, `ship_center` {`id`, `name`}, `count`, `variants` [{`sku`, `color`, `style`, `size`, `price`, `store_units`, `store_in_stock`, `ship_center_units`, `ship_center_in_stock`}].
 - **stores** - `state`, `city`, `count`, `cities` [{`name`, `slug`, `url`}] (by state), `stores` [{`store_id`, `name`, `location_name`, `address_line1`, `address_line2`, `city`, `state`, `postal_code`, `country`, `phone`, `timezone`, `hours` [{`day`, `open`, `close`, `closed`}], `url`}] (by state and city).
 - **store** - `store` {`store_id`, `name`, `location_name`, `store_name`, `address_line1`, `address_line2`, `city`, `state`, `postal_code`, `country`, `phone`, `latitude`, `longitude`, `timezone`, `hours`, `holiday_hours` [{`date`, `open`, `close`, `closed`}], `hours_note`, `services`, `pickup_in_store`, `same_day_delivery`, `helium_balloons`, `open_date`, `coming_soon`, `closed`, `url`}.
