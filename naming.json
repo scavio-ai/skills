@@ -3155,6 +3155,18 @@
       "group": "Commerce",
       "endpoints": "11",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-officedepot",
+      "slug": "office-depot-product-data",
+      "name": "office-depot-product-data",
+      "display": "Office Depot Product Data API - OfficeMax, Prices, Bulk Pricing, Reviews",
+      "query": "office depot api",
+      "reused": "no",
+      "platform": "Office Depot",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4472,6 +4484,11 @@
       "dir": "scavio-familydollar",
       "description": "Family Dollar API for Family Dollar (familydollar.com, the US variety store chain; US only, USD) - what an item costs and how many units one Family Dollar store holds, as shown by Family Dollar - each item's online price from one national online price list, the list and sale price during a sale, unit price text, case price, case pack and order minimum, UPCs, clearance, new, SNAP and in-store-only flags, rating and review count, the online stock answer, and for one store the exact units on hand with Family Dollar's own status, the store list and promo price the product page received for that store, and ship-to-store units, whole cases and estimated date from the distribution center Family Dollar names (on 2026-12-06 a search for paper towels listed 36 items, 1 of them in stock online; Snuggle Crystals Morning Breeze, 4/11.5oz showed USD 4 online, and store 23635 in Abilene, TX held 3 units, LIMITED_STOCK, with a store list price of USD 4.20 and a promo price of USD 3.78 as the page received them) with keyword search and category pages, 48 a page, in the site's five sorts with category, sale or clearance, brand, price point, rating, in-store-only, price range and facet filters; the category tree; the 12 nearest stores to a US ZIP with hours, EBT, WIC, ATM and propane flags; the store directory by state and city; the 8 newest reviews with the rating breakdown; the digital coupon list; a store's weekly ad with its price text and dates. 11 endpoints, 1 credit each. Weekly ad prices are regional; no reviewer names, no search suggestions.",
       "tags": "family-dollar, familydollar, family-dollar-api, family-dollar-store-stock, family-dollar-stock-checker, family-dollar-inventory, family-dollar-prices, family-dollar-products, family-dollar-weekly-ad, family-dollar-coupons, family-dollar-stores, family-dollar-reviews, family-dollar-clearance, variety-store, dollar-store, household-essentials, paper-towels, laundry-care, cleaning-supplies, case-packs, weekly-ad, digital-coupons, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-officedepot",
+      "description": "Office Depot API for Office Depot and OfficeMax (officedepot.com, the US office supply retailer; Office Depot and OfficeMax share one online store; US only, USD) - what an item costs online at Office Depot, as shown to a visitor who is not signed in - the price, the regular price and Office Depot's own savings figure with its end date, the unit, bulk price tiers, the subscription price, the online quantity, the delivery promise, same-day delivery, store pickup, delivery-only, walk-in-only, clearance and overstock flags, manufacturer number, UPC, specifications, variants and related item numbers, rating and review count (on 2026-12-06 Boise X-9 copy paper, 10 reams, item 196517, showed USD 48.99 with a regular price of USD 71.89, Office Depot's own savings figure of USD 22.90 through 12/26/26, a subscription price of USD 46.54 and 9,762 available online; a search for stapler listed 120 items; Electronics with the On Sale refinement listed 283) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 3 refinements (brand, availability, On Sale, Clearance, Pickup & Save or any facet) and the category's own tree; an item's rating breakdown, its 4 newest written reviews and its photo reviews; search-box suggestions with categories; one Office Depot or OfficeMax store by store number with address, hours, phone and services. 6 endpoints, 1 credit each. No store stock, store prices or store search by ZIP; no reviewer names; business contract prices not covered.",
+      "tags": "office-depot, officedepot, office-depot-api, office-depot-product-data, office-depot-prices, office-depot-products, office-depot-reviews, office-depot-stores, office-depot-clearance, officemax, officemax-api, officemax-prices, office-supplies, office-supplies-prices, copy-paper, ink-and-toner, staplers, school-supplies, office-electronics, bulk-pricing, product-search, product-data, product-reviews, upc, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [

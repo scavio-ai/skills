@@ -185,6 +185,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | O Boticario + Eudora | [boticario-eudora-api](references/boticario-eudora-api.md) | 11 | 1; page endpoints 1-2, prices 1 per 5 SKUs |
 | O'Reilly Auto Parts | [oreilly-auto-parts-api](references/oreilly-auto-parts-api.md) | 14 | 2; product by part number, ZIP lookups, brand index and deals 4, cross-reference 2-6 |
 | OfferUp | [offerup-api](references/offerup-api.md) | 5 | 1; listing 2 when it needs a second fetch |
+| Office Depot | [office-depot-product-data](references/office-depot-product-data.md) | 6 | 1 |
 | OLX | [olx-api](references/olx-api.md) | 9 | 1 |
 | OTTO | [otto-de-api](references/otto-de-api.md) | 9 | 1; product 2 |
 | Party City | [party-city-api](references/party-city-api.md) | 9 | 1 |
