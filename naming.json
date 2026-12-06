@@ -3263,6 +3263,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-entertainmentearth",
+      "slug": "entertainment-earth-api",
+      "name": "entertainment-earth-api",
+      "display": "Entertainment Earth API - Action Figure Prices, Pre-Order Arrival Months, Drop Zone, Deals",
+      "query": "entertainment earth",
+      "reused": "no",
+      "platform": "Entertainment Earth",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4625,6 +4637,11 @@
       "dir": "scavio-hallmark",
       "description": "Hallmark API for Hallmark (hallmark.com, the US store; USD) - what a Keepsake Ornament, card or gift costs on Hallmark, how many units the site says are available online, and what the Hallmark stores near a place show for it, as shown by Hallmark - the price, a struck price and the site's own discount percent when one is shown, the stock words (In Stock, Pre-Order, Only 2 left), the exact units available online as the site's own figure, the site's labels (Continuing Series, SALE, Keepsake), the delivery estimate, pickup options, final sale and pre-order flags, specs, package size, the average rating and review count (on 2026-12-06 the Sweet Decade 2026 Ornament, item 5QXR8102, showed USD 19.99 \"In Stock\" with 19,800 units available online as the site's own figure and \"Arrives 12/14-12/16\"; near Kansas City ZIP 64108 one store showed \"Ships to store 12/14-12/16\", two \"Call for availability\" and five \"In stock\") with keyword search and category, collection, theme, sale and pre-order listings, up to 99 a page, in the site's eight sorts with the site's own filters and their counts (occasion, recipient, character, collection, theme, feature, Keepsake year, ornament series and more) and price bands; Hallmark stores (most are independently owned Gold Crown stores) near a US ZIP or a point, 8 a page, with address, business phone, hours and pickup flags; each store's status for one item as the store picker shows it; product reviews 4 a page in four sorts; search box suggestions; the site menu. 8 endpoints, 1 credit each. US store only, no per-store unit counts, no member pricing, no reviewer names.",
       "tags": "hallmark, hallmark-com, hallmark-api, hallmark-ornaments, hallmark-ornaments-api, keepsake-ornaments, hallmark-keepsake-ornaments, keepsake-ornament-api, hallmark-keepsake, hallmark-prices, hallmark-sale, hallmark-search, hallmark-stock, hallmark-online-stock, hallmark-store-availability, hallmark-store-locator, hallmark-gold-crown-stores, hallmark-store-hours, hallmark-reviews, hallmark-cards, christmas-ornaments, ornament-series, greeting-cards, gifts, pre-order, store-availability, store-locator, in-store-pickup, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-entertainmentearth",
+      "description": "Entertainment Earth API for Entertainment Earth (entertainmentearth.com, the US online store for action figures, vinyl figures and collectibles; USD) - what an item costs on Entertainment Earth and when a pre-order is estimated to arrive, as shown by Entertainment Earth - the price, a struck price when one is shown, the site's own stock words (In Stock, Sold Out, Estimated to Arrive in February 2027), the pre-order arrival month exactly as shown (never a day), low-stock words (Just 1 Left), tile ribbons (Hot Off The Truck, New Pre-Orders), the free US shipping flag, UPC, company, theme, product type, character, collection, studio, age, country of origin and package size (on 2026-12-06 the Godzilla ULTIMATES! Wave 09 King Ghidorah (Minus Zero) Action Figure, item SUP82734Z, showed USD 195 \"Estimated to Arrive in February 2027\") with keyword search and theme, product type, company, character, collection and shop listings, 60, 99 or 198 a page, in the site's seven sorts with the site's own filters and their counts (theme, product type, company, character, collection, ETA month, price band, special feature) and an in-stock or pre-order switch; the site's A-Z lists of companies, themes, product types and characters with item counts; the deals page and the discounted Not Mint listing; the Drop Zone launch calendar; search box suggestions. 7 endpoints, 1 credit each. US store only, no reviews, no stores.",
+      "tags": "entertainment-earth, entertainmentearth, entertainmentearth-com, entertainment-earth-api, entertainment-earth-prices, entertainment-earth-pre-orders, entertainment-earth-search, entertainment-earth-stock, entertainment-earth-deals, entertainment-earth-not-mint, entertainment-earth-drop-zone, action-figures, action-figure-pre-orders, vinyl-figures, funko-pop, star-wars-black-series, marvel-legends, collectibles, toys, pre-order, pre-order-arrival, launch-calendar, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

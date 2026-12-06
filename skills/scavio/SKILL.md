@@ -123,6 +123,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Edmunds | [edmunds-api](references/edmunds-api.md) | 8 | 2 |
 | El Corte Ingles | [el-corte-ingles-api](references/el-corte-ingles-api.md) | 10 | 1 |
 | Enjoei | [enjoei-api](references/enjoei-api.md) | 9 | 1 |
+| Entertainment Earth | [entertainment-earth-api](references/entertainment-earth-api.md) | 7 | 1 |
 | Estante Virtual | [estante-virtual-api](references/estante-virtual-api.md) | 12 | 1; copies with sellers ceil((1 + copies) / 5) |
 | EstateSales.net | [estate-sales-net-api](references/estate-sales-net-api.md) | 6 | 1 |
 | Etsy | [etsy-product-data](references/etsy-product-data.md) | 5 | 2 |
