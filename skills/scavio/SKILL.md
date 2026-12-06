@@ -151,6 +151,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Instacart | [instacart-api](references/instacart-api.md) | 11 | 1; search 3, cross-search 3-4 |
 | JB Hi-Fi | [jb-hi-fi-prices-api](references/jb-hi-fi-prices-api.md) | 11 | 1; store-stock by postcode and reviews by SKU 2 |
 | JCPenney | [jcpenney-product-data](references/jcpenney-product-data.md) | 11 | 1 |
+| Journeys | [journeys-shoes-api](references/journeys-shoes-api.md) | 9 | 1 |
 | Jumbo Supermarkten | [jumbo-supermarket-prices-api](references/jumbo-supermarket-prices-api.md) | 8 | 1 |
 | KaBuM! | [kabum-api](references/kabum-api.md) | 7 | 1 |
 | Kelley Blue Book | [kelley-blue-book-api](references/kelley-blue-book-api.md) | 8 | 1 (car value at a chosen ZIP 2 or 6; deep reviews 1 or 5) |

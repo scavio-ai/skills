@@ -3275,6 +3275,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-journeys",
+      "slug": "journeys-shoes-api",
+      "name": "journeys-shoes-api",
+      "display": "Journeys Shoes API - Store Stock by ZIP, Sizes, Prices, Reviews",
+      "query": "journeys shoes",
+      "reused": "no",
+      "platform": "Journeys",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4642,6 +4654,11 @@
       "dir": "scavio-entertainmentearth",
       "description": "Entertainment Earth API for Entertainment Earth (entertainmentearth.com, the US online store for action figures, vinyl figures and collectibles; USD) - what an item costs on Entertainment Earth and when a pre-order is estimated to arrive, as shown by Entertainment Earth - the price, a struck price when one is shown, the site's own stock words (In Stock, Sold Out, Estimated to Arrive in February 2027), the pre-order arrival month exactly as shown (never a day), low-stock words (Just 1 Left), tile ribbons (Hot Off The Truck, New Pre-Orders), the free US shipping flag, UPC, company, theme, product type, character, collection, studio, age, country of origin and package size (on 2026-12-06 the Godzilla ULTIMATES! Wave 09 King Ghidorah (Minus Zero) Action Figure, item SUP82734Z, showed USD 195 \"Estimated to Arrive in February 2027\") with keyword search and theme, product type, company, character, collection and shop listings, 60, 99 or 198 a page, in the site's seven sorts with the site's own filters and their counts (theme, product type, company, character, collection, ETA month, price band, special feature) and an in-stock or pre-order switch; the site's A-Z lists of companies, themes, product types and characters with item counts; the deals page and the discounted Not Mint listing; the Drop Zone launch calendar; search box suggestions. 7 endpoints, 1 credit each. US store only, no reviews, no stores.",
       "tags": "entertainment-earth, entertainmentearth, entertainmentearth-com, entertainment-earth-api, entertainment-earth-prices, entertainment-earth-pre-orders, entertainment-earth-search, entertainment-earth-stock, entertainment-earth-deals, entertainment-earth-not-mint, entertainment-earth-drop-zone, action-figures, action-figure-pre-orders, vinyl-figures, funko-pop, star-wars-black-series, marvel-legends, collectibles, toys, pre-order, pre-order-arrival, launch-calendar, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-journeys",
+      "description": "Journeys API for Journeys and Journeys Kidz (journeys.com, the US shoe store; USD) - what a pair costs at Journeys and how many units of one size the Journeys stores near a US ZIP code hold, as shown by Journeys - the price, the list price shown next to it, the site's own sale flag and badges, the site's own stock quantity and times-bought figures for a style exactly as its grid gives them, every size with its SKU, size id, UPC, price and the site's own in-stock, warehouse and on-order unit figures, and for one size the exact units at each nearby store the site's own pickup check shows, with pickup and ship-to-store flags, address, published phone and hours (on 2026-12-06 the Vans Old Skool Skate Shoe in Black, style 498066, showed USD 74.99 in 21 sizes, and the site's pickup check for size Mens 8/Womens 9.5 near Atlanta ZIP 30301 listed 20 stores, nearest first, each with its own unit count) with keyword search, category pages and brand pages, 48 a page, in the site's five sorts with the site's own filters and their counts (brand, brand style, gender, six size systems, color, price band, product type, style, ways to shop); the store directory by state (Journeys, Journeys Kidz, SHI by Journeys and Underground by Journeys stores) and one store's page with weekly hours; search box suggestions; a product's review rollup with fit, comfort and quality breakdowns and its 5 newest reviews. 9 endpoints, 1 credit each. US store only, no reviewer names, no review paging.",
+      "tags": "journeys, journeys-com, journeys-shoes, journeys-api, journeys-shoes-api, journeys-kidz, journeys-store-stock, journeys-stock-checker, journeys-inventory, journeys-prices, journeys-sale, journeys-search, journeys-stores, journeys-store-locator, journeys-store-hours, journeys-reviews, shi-by-journeys, underground-by-journeys, shoes, sneakers, skate-shoes, boots, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
