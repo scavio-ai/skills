@@ -339,7 +339,7 @@ In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the sam
 
 ## MCP
 
-The Scavio MCP server exposes all 7 endpoints as tools: `search_tjmaxx`, `get_tjmaxx_category`, `get_tjmaxx_categories`, `get_tjmaxx_product`, `get_tjmaxx_reveal_brand`, `get_tjmaxx_stores` and `get_tjmaxx_store`. T.J. Maxx is opt-in: add `tjmaxx` to `SCAVIO_PLATFORMS`.
+The Scavio MCP server exposes all 7 endpoints as tools: `search_tjmaxx`, `get_tjmaxx_category`, `get_tjmaxx_categories`, `get_tjmaxx_product`, `reveal_tjmaxx_brand`, `get_tjmaxx_stores` and `get_tjmaxx_store`. T.J. Maxx is opt-in: add `tjmaxx` to `SCAVIO_PLATFORMS`.
 
 ```json
 {
