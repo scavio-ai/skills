@@ -197,6 +197,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Pichau | [pichau-api](references/pichau-api.md) | 11 | 1 |
 | Poshmark | [poshmark-api](references/poshmark-api.md) | 15 | 1 |
 | Publix | [publix-api](references/publix-api.md) | 11 | 1 |
+| Quill | [quill-office-supplies-api](references/quill-office-supplies-api.md) | 6 | 1 |
 | QVC + HSN | [qvc-hsn-api](references/qvc-hsn-api.md) | 10 | 1 |
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |

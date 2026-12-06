@@ -3167,6 +3167,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-quill",
+      "slug": "quill-office-supplies-api",
+      "name": "quill-office-supplies-api",
+      "display": "Quill Office Supplies API - quill.com Prices, Product Data, Reviews, Hot Deals",
+      "query": "quill office supplies",
+      "reused": "no",
+      "platform": "Quill",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4489,6 +4501,11 @@
       "dir": "scavio-officedepot",
       "description": "Office Depot API for Office Depot and OfficeMax (officedepot.com, the US office supply retailer; Office Depot and OfficeMax share one online store; US only, USD) - what an item costs online at Office Depot, as shown to a visitor who is not signed in - the price, the regular price and Office Depot's own savings figure with its end date, the unit, bulk price tiers, the subscription price, the online quantity, the delivery promise, same-day delivery, store pickup, delivery-only, walk-in-only, clearance and overstock flags, manufacturer number, UPC, specifications, variants and related item numbers, rating and review count (on 2026-12-06 Boise X-9 copy paper, 10 reams, item 196517, showed USD 48.99 with a regular price of USD 71.89, Office Depot's own savings figure of USD 22.90 through 12/26/26, a subscription price of USD 46.54 and 9,762 available online; a search for stapler listed 120 items; Electronics with the On Sale refinement listed 283) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 3 refinements (brand, availability, On Sale, Clearance, Pickup & Save or any facet) and the category's own tree; an item's rating breakdown, its 4 newest written reviews and its photo reviews; search-box suggestions with categories; one Office Depot or OfficeMax store by store number with address, hours, phone and services. 6 endpoints, 1 credit each. No store stock, store prices or store search by ZIP; no reviewer names; business contract prices not covered.",
       "tags": "office-depot, officedepot, office-depot-api, office-depot-product-data, office-depot-prices, office-depot-products, office-depot-reviews, office-depot-stores, office-depot-clearance, officemax, officemax-api, officemax-prices, office-supplies, office-supplies-prices, copy-paper, ink-and-toner, staplers, school-supplies, office-electronics, bulk-pricing, product-search, product-data, product-reviews, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-quill",
+      "description": "Quill API for Quill (quill.com, the US online office supply retailer; US only, USD, online only - no stores) - what an item costs online at Quill, as shown to a visitor who is not signed in - the price, the struck-through was price and percent-off text as shown, the selling unit and the site's own per-unit price, quantity price tiers, the subscribe + save offer, availability, the delivery estimate, free shipping and returns terms, rating and review count, key and full specifications, item and model numbers, and the compatible printers of ink and toner (on 2026-12-06 Quill Brand copy paper, 10 reams, item 200885, showed USD 72.99 per carton, USD 7.30 a ream, a subscribe + save price of USD 69.34, in stock, 4.6 stars from 4,354 reviews; a search for copy paper listed 2,005 items; the Hot Deals page listed 1,671 deals) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 5 refinements (brand, category, delivery speed, price range, rating or any facet); the first page of Quill's Hot Deals with the deal price as shown there; an item's reviews, 10 a page in four sorts, with the rating breakdown; search-box suggestions with top products. 6 endpoints, 1 credit each. No stores, no Rewards+ or business account prices, no reviewer names.",
+      "tags": "quill, quill-com, quill-api, quill-office-supplies, quill-office-supplies-api, quill-product-data, quill-prices, quill-products, quill-reviews, quill-deals, quill-hot-deals, office-supplies, office-supplies-api, office-supplies-prices, copy-paper, ink-and-toner, toner-cartridges, compatible-printers, school-supplies, breakroom-supplies, quantity-pricing, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
