@@ -3299,6 +3299,18 @@
       "group": "Commerce",
       "endpoints": "9",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-rackroomshoes",
+      "slug": "rack-room-shoes-api",
+      "name": "rack-room-shoes-api",
+      "display": "Rack Room Shoes API - Store Stock by ZIP, Sizes, Prices, Off Broadway",
+      "query": "rack room shoes",
+      "reused": "no",
+      "platform": "Rack Room Shoes",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; store stock by ZIP ceil((stores checked + 1) / 5)"
     }
   ],
   "frontmatter": [
@@ -4676,6 +4688,11 @@
       "dir": "scavio-pacsun",
       "description": "PacSun API for PacSun (pacsun.com, the US store; USD) - what a piece costs at PacSun and whether the PacSun stores near a US ZIP code show one size as available for pickup, as shown by PacSun - the price, the struck-through list price shown beside it, the site's own sale flag, its promotion lines and product tags exactly as shown, the site's own like count, every size of a color with its variant id and the site's own in-stock flag, and for one size the status the site's own pickup check shows at each nearby store (Available, Out of Stock), with address, published phone and hours (on 2026-12-06 the Pacsun Parallel Applique Striped Fleece Hoodie, product 0193519271044, showed USD 67.96 beside a list price of USD 84.95 in 5 sizes, and the site's pickup check for size MED near Chicago ZIP 60601 listed 8 stores, nearest first, one of them reading Available) with keyword search, category pages, brand pages and the sale pages, up to 48 a page, in the site's five sorts with the site's own filters (brand, size, color, gender, style, special offer); the stores near a ZIP code or a point within the store finder's own radius choices and one store's page with weekly hours and its in-store pickup line; search box suggestions. 9 endpoints, 1 credit each. US store only, USD only, store stock is a status (no unit counts), no reviews.",
       "tags": "pacsun, pacsun-com, pacsun-api, pacific-sunwear, pacsun-prices, pacsun-search, pacsun-store-stock, pacsun-stock-checker, pacsun-in-store-pickup, pacsun-stores, pacsun-store-locator, pacsun-store-hours, pacsun-sale, pacsun-brands, fear-of-god-essentials, streetwear, apparel, graphic-tees, hoodies, jeans, store-stock, in-store-pickup, store-locator, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-rackroomshoes",
+      "description": "Rack Room Shoes API for Rack Room Shoes and Off Broadway Shoe Warehouse (rackroomshoes.com, one US store; USD) - what a pair costs at Rack Room Shoes and the stock figure of one size at one store or at the stores nearest a US ZIP code, as shown by Rack Room Shoes - the price, the compare price shown next to it, the site's own sale, best seller, new arrival and online only tags, every size with its 12-digit variant code, width, size conversion, UPC, price and the site's own pickup, ship and expedited flags, and for one size the site's own exact stock level and status (inStock, lowStock, outOfStock) at each store checked, with address, published phone and pickup flag (on 2026-12-06 the Nike Womens Court Vision Low Sneaker, product 402698, showed USD 59.97 beside a compare price of USD 84.99 in 10 sizes, and size 7 read 1 unit at two of the 4 stores nearest Raleigh ZIP 27601 and 0 at the other two) with keyword search, category pages, the On Sale page and brand pages, 30 or 90 a page, in the site's seven sorts with the site's own filters and their counts (gender, brand, category, color, women's, men's and kids' sizes, style, feature, width, availability, price band, rating, material, heel height); the stores near a ZIP code or a point (Rack Room Shoes and Off Broadway Shoe Warehouse) with weekly and special hours; a product's review rollup and its 10 newest reviews. 8 endpoints, 1 credit each; store stock by ZIP ceil((stores checked + 1) / 5). US store only, no reviewer names, no review paging, no search suggestions.",
+      "tags": "rack-room-shoes, rackroomshoes, rack-room-shoes-com, rack-room-shoes-api, off-broadway-shoes, off-broadway-shoe-warehouse, rack-room-shoes-store-stock, rack-room-shoes-stock-checker, rack-room-shoes-inventory, rack-room-shoes-prices, rack-room-shoes-sale, rack-room-shoes-search, rack-room-shoes-brands, rack-room-shoes-stores, rack-room-shoes-store-locator, rack-room-shoes-store-hours, rack-room-shoes-reviews, shoes, sneakers, boots, sandals, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

@@ -207,6 +207,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Publix | [publix-api](references/publix-api.md) | 11 | 1 |
 | Quill | [quill-office-supplies-api](references/quill-office-supplies-api.md) | 6 | 1 |
 | QVC + HSN | [qvc-hsn-api](references/qvc-hsn-api.md) | 10 | 1 |
+| Rack Room Shoes | [rack-room-shoes-api](references/rack-room-shoes-api.md) | 8 | 1; store stock by ZIP ceil((stores checked + 1) / 5) |
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |
 | Reverb | [reverb-price-guide-api](references/reverb-price-guide-api.md) | 15 | 1; listing, shop, seller feedback 2; product reviews by slug 2 |
