@@ -250,7 +250,7 @@ Prices are decimals in USD. `availability` on a product or variant is the site's
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=hot-topic-api).
 - `502` and `503` mean the site could not be read right now. They are not charged; a `503` carries `Retry-After`.
 - A page past the last returns `count` 0, not an error.
-- Most calls answer in 3-6 seconds; `/reviews` takes 30 seconds or more (one call took about 80 seconds). Allow a client timeout of at least 120 s, and 180 s to be safe.
+- Most calls answer in 3-6 seconds; `/reviews` takes 30 seconds or more (one call took about 80 seconds). Allow a client timeout of 180 s.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## SDKs
