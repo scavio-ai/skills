@@ -3239,6 +3239,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-buildabear",
+      "slug": "build-a-bear-api",
+      "name": "build-a-bear-api",
+      "display": "Build-A-Bear API - buildabear.com Prices, Workshop Availability, Stores",
+      "query": "build a bear",
+      "reused": "no",
+      "platform": "Build-A-Bear",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4591,6 +4603,11 @@
       "dir": "scavio-disneystore",
       "description": "Disney Store API for Disney Store (disneystore.com, shopDisney; the US store only, USD) - what an item costs on Disney Store and whether it can be ordered online, as shown by Disney Store - the price, the struck original price shown next to it, a price range's high end, the site's own badges (Limited Time Offer, New, Low Stock, Sold Out) and callouts (DAILY DEAL), the date the shown price ends (a sale's end date when the site gives one), the online stock word and flags (in stock, low stock, sold out, pre-order, back-order with the in-stock date), the most one order may hold and the promotions that apply, every size or color with its variant id and price, details, features, images, the rating and the newest reviews with the rating breakdown (on 2026-12-06 the Stitch Gingerbread Plush, pid 415131166349, showed USD 18.89 with a struck USD 26.99 and a price end date of 2026-12-07 07:59 UTC as shown; the Sorcerer Mickey Mouse Pullover Sweatshirt for Adults showed USD 69.99 in six sizes, size M \"In Stock\" with at most 20 per order) with keyword search and category, character, brand, franchise, movie and sale listings, up to 48 a page, in the site's four sorts with product type, character, franchise, movie or show, gender, age, size, brand, toys by age and department filters, an on-sale switch and a price band; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, no unit counts, no store stock, no reviews past the newest 8, no reviewer names.",
       "tags": "disney-store, disneystore, disneystore-com, shopdisney, shop-disney, disney-store-api, shopdisney-api, disney-store-prices, disney-store-sale, disney-store-search, disney-store-reviews, disney-merchandise, disney-merch, disney-plush, disney-toys, disney-collectibles, disney-pins, disney-clothing, disney-costumes, star-wars-merchandise, marvel-merchandise, pixar-merchandise, loungefly, spirit-jersey, sale-end-date, pre-order, back-order, low-stock, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-buildabear",
+      "description": "Build-A-Bear API for Build-A-Bear Workshop (buildabear.com, the US store; USD) - what a stuffed animal, outfit or gift set costs on Build-A-Bear and which workshops near a place have it, as shown by Build-A-Bear - the price, a struck list price when one is shown, the site's own badges (Online Exclusive, Sold Out) and promotion text (Build-Your-Gift for $30!), the online stock words and flags, whether it can be picked up in a workshop, the order limits, UPC, color, friend height, the parts and prices of a gift set, the average rating, breadcrumbs, the page's FAQs and images (on 2026-12-06 the Disney Stitch Plush, pid 028682, showed USD 42 \"In Stock\" with in-store pickup, and 13 of the 15 workshops within 30 miles of New York ZIP 10001 listed it as in stock; the Moodicorn Unicorn Plush Gift Set, pid 35078_35060, showed USD 49.50 \"Sold Out\" with its two parts at USD 36 and USD 13.50) with keyword search and category, character, collection, new-arrival and sale listings, up to 48 a page, in the site's six sorts with the site's own filters (stuffed animal type, character, collection, size, color, occasion, interest and more) and price bands; workshops near a US ZIP or a point within 15, 30 or 50 miles with address, phone, hours as the site lists them and the build party flag; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, workshop availability is yes or no (no unit counts), reviews are not available.",
+      "tags": "build-a-bear, buildabear, buildabear-com, build-a-bear-workshop, build-a-bear-api, buildabear-api, build-a-bear-prices, build-a-bear-sale, build-a-bear-search, build-a-bear-stock, build-a-bear-store-availability, build-a-bear-store-locator, build-a-bear-workshop-hours, build-a-bear-gift-sets, stuffed-animals, plush, teddy-bears, plush-clothing, plush-accessories, gift-sets, store-availability, store-locator, in-store-pickup, toy-prices, toys, gifts, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

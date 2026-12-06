@@ -82,6 +82,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Books-A-Million | [books-a-million-api](references/books-a-million-api.md) | 7 | 1 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
 | Bring a Trailer | [bring-a-trailer-api](references/bring-a-trailer-api.md) | 8 | 1 |
+| Build-A-Bear | [build-a-bear-api](references/build-a-bear-api.md) | 7 | 1 |
 | Bunnings Warehouse | [bunnings-stock-checker-api](references/bunnings-stock-checker-api.md) | 11 | 1; stock 1 per store |
 | Buscape + Zoom | [buscape-zoom-api](references/buscape-zoom-api.md) | 12 | 1 |
 | C&A Brasil | [cea-brasil-api](references/cea-brasil-api.md) | 11 | 1 |
