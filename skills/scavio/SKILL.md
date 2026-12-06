@@ -195,6 +195,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Office Depot | [office-depot-product-data](references/office-depot-product-data.md) | 6 | 1 |
 | OLX | [olx-api](references/olx-api.md) | 9 | 1 |
 | OTTO | [otto-de-api](references/otto-de-api.md) | 9 | 1; product 2 |
+| PacSun | [pacsun-api](references/pacsun-api.md) | 9 | 1 |
 | Party City | [party-city-api](references/party-city-api.md) | 9 | 1 |
 | PC Express (Superstore, No Frills, Loblaws, Maxi) | [loblaws-grocery-prices-api](references/loblaws-grocery-prices-api.md) | 7 | 1; product 5 (1 from the search listing), store 5 |
 | PcComponentes | [pccomponentes-prices-api](references/pccomponentes-prices-api.md) | 8 | 1 |

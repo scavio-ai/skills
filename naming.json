@@ -3287,6 +3287,18 @@
       "group": "Commerce",
       "endpoints": "9",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-pacsun",
+      "slug": "pacsun-api",
+      "name": "pacsun-api",
+      "display": "PacSun API - Product Search, Prices, Store Stock Status, Stores",
+      "query": "pacsun api",
+      "reused": "no",
+      "platform": "PacSun",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4659,6 +4671,11 @@
       "dir": "scavio-journeys",
       "description": "Journeys API for Journeys and Journeys Kidz (journeys.com, the US shoe store; USD) - what a pair costs at Journeys and how many units of one size the Journeys stores near a US ZIP code hold, as shown by Journeys - the price, the list price shown next to it, the site's own sale flag and badges, the site's own stock quantity and times-bought figures for a style exactly as its grid gives them, every size with its SKU, size id, UPC, price and the site's own in-stock, warehouse and on-order unit figures, and for one size the exact units at each nearby store the site's own pickup check shows, with pickup and ship-to-store flags, address, published phone and hours (on 2026-12-06 the Vans Old Skool Skate Shoe in Black, style 498066, showed USD 74.99 in 21 sizes, and the site's pickup check for size Mens 8/Womens 9.5 near Atlanta ZIP 30301 listed 20 stores, nearest first, each with its own unit count) with keyword search, category pages and brand pages, 48 a page, in the site's five sorts with the site's own filters and their counts (brand, brand style, gender, six size systems, color, price band, product type, style, ways to shop); the store directory by state (Journeys, Journeys Kidz, SHI by Journeys and Underground by Journeys stores) and one store's page with weekly hours; search box suggestions; a product's review rollup with fit, comfort and quality breakdowns and its 5 newest reviews. 9 endpoints, 1 credit each. US store only, no reviewer names, no review paging.",
       "tags": "journeys, journeys-com, journeys-shoes, journeys-api, journeys-shoes-api, journeys-kidz, journeys-store-stock, journeys-stock-checker, journeys-inventory, journeys-prices, journeys-sale, journeys-search, journeys-stores, journeys-store-locator, journeys-store-hours, journeys-reviews, shi-by-journeys, underground-by-journeys, shoes, sneakers, skate-shoes, boots, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-pacsun",
+      "description": "PacSun API for PacSun (pacsun.com, the US store; USD) - what a piece costs at PacSun and whether the PacSun stores near a US ZIP code show one size as available for pickup, as shown by PacSun - the price, the struck-through list price shown beside it, the site's own sale flag, its promotion lines and product tags exactly as shown, the site's own like count, every size of a color with its variant id and the site's own in-stock flag, and for one size the status the site's own pickup check shows at each nearby store (Available, Out of Stock), with address, published phone and hours (on 2026-12-06 the Pacsun Parallel Applique Striped Fleece Hoodie, product 0193519271044, showed USD 67.96 beside a list price of USD 84.95 in 5 sizes, and the site's pickup check for size MED near Chicago ZIP 60601 listed 8 stores, nearest first, one of them reading Available) with keyword search, category pages, brand pages and the sale pages, up to 48 a page, in the site's five sorts with the site's own filters (brand, size, color, gender, style, special offer); the stores near a ZIP code or a point within the store finder's own radius choices and one store's page with weekly hours and its in-store pickup line; search box suggestions. 9 endpoints, 1 credit each. US store only, USD only, store stock is a status (no unit counts), no reviews.",
+      "tags": "pacsun, pacsun-com, pacsun-api, pacific-sunwear, pacsun-prices, pacsun-search, pacsun-store-stock, pacsun-stock-checker, pacsun-in-store-pickup, pacsun-stores, pacsun-store-locator, pacsun-store-hours, pacsun-sale, pacsun-brands, fear-of-god-essentials, streetwear, apparel, graphic-tees, hoodies, jeans, store-stock, in-store-pickup, store-locator, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
