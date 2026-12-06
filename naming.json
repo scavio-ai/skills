@@ -3251,6 +3251,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-hallmark",
+      "slug": "hallmark-ornaments-api",
+      "name": "hallmark-ornaments-api",
+      "display": "Hallmark Ornaments API - Keepsake Ornament Prices, Online Stock, Store Availability",
+      "query": "hallmark ornaments",
+      "reused": "no",
+      "platform": "Hallmark",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4608,6 +4620,11 @@
       "dir": "scavio-buildabear",
       "description": "Build-A-Bear API for Build-A-Bear Workshop (buildabear.com, the US store; USD) - what a stuffed animal, outfit or gift set costs on Build-A-Bear and which workshops near a place have it, as shown by Build-A-Bear - the price, a struck list price when one is shown, the site's own badges (Online Exclusive, Sold Out) and promotion text (Build-Your-Gift for $30!), the online stock words and flags, whether it can be picked up in a workshop, the order limits, UPC, color, friend height, the parts and prices of a gift set, the average rating, breadcrumbs, the page's FAQs and images (on 2026-12-06 the Disney Stitch Plush, pid 028682, showed USD 42 \"In Stock\" with in-store pickup, and 13 of the 15 workshops within 30 miles of New York ZIP 10001 listed it as in stock; the Moodicorn Unicorn Plush Gift Set, pid 35078_35060, showed USD 49.50 \"Sold Out\" with its two parts at USD 36 and USD 13.50) with keyword search and category, character, collection, new-arrival and sale listings, up to 48 a page, in the site's six sorts with the site's own filters (stuffed animal type, character, collection, size, color, occasion, interest and more) and price bands; workshops near a US ZIP or a point within 15, 30 or 50 miles with address, phone, hours as the site lists them and the build party flag; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, workshop availability is yes or no (no unit counts), reviews are not available.",
       "tags": "build-a-bear, buildabear, buildabear-com, build-a-bear-workshop, build-a-bear-api, buildabear-api, build-a-bear-prices, build-a-bear-sale, build-a-bear-search, build-a-bear-stock, build-a-bear-store-availability, build-a-bear-store-locator, build-a-bear-workshop-hours, build-a-bear-gift-sets, stuffed-animals, plush, teddy-bears, plush-clothing, plush-accessories, gift-sets, store-availability, store-locator, in-store-pickup, toy-prices, toys, gifts, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-hallmark",
+      "description": "Hallmark API for Hallmark (hallmark.com, the US store; USD) - what a Keepsake Ornament, card or gift costs on Hallmark, how many units the site says are available online, and what the Hallmark stores near a place show for it, as shown by Hallmark - the price, a struck price and the site's own discount percent when one is shown, the stock words (In Stock, Pre-Order, Only 2 left), the exact units available online as the site's own figure, the site's labels (Continuing Series, SALE, Keepsake), the delivery estimate, pickup options, final sale and pre-order flags, specs, package size, the average rating and review count (on 2026-12-06 the Sweet Decade 2026 Ornament, item 5QXR8102, showed USD 19.99 \"In Stock\" with 19,800 units available online as the site's own figure and \"Arrives 12/14-12/16\"; near Kansas City ZIP 64108 one store showed \"Ships to store 12/14-12/16\", two \"Call for availability\" and five \"In stock\") with keyword search and category, collection, theme, sale and pre-order listings, up to 99 a page, in the site's eight sorts with the site's own filters and their counts (occasion, recipient, character, collection, theme, feature, Keepsake year, ornament series and more) and price bands; Hallmark stores (most are independently owned Gold Crown stores) near a US ZIP or a point, 8 a page, with address, business phone, hours and pickup flags; each store's status for one item as the store picker shows it; product reviews 4 a page in four sorts; search box suggestions; the site menu. 8 endpoints, 1 credit each. US store only, no per-store unit counts, no member pricing, no reviewer names.",
+      "tags": "hallmark, hallmark-com, hallmark-api, hallmark-ornaments, hallmark-ornaments-api, keepsake-ornaments, hallmark-keepsake-ornaments, keepsake-ornament-api, hallmark-keepsake, hallmark-prices, hallmark-sale, hallmark-search, hallmark-stock, hallmark-online-stock, hallmark-store-availability, hallmark-store-locator, hallmark-gold-crown-stores, hallmark-store-hours, hallmark-reviews, hallmark-cards, christmas-ornaments, ornament-series, greeting-cards, gifts, pre-order, store-availability, store-locator, in-store-pickup, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
