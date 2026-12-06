@@ -3095,6 +3095,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-hottopic",
+      "slug": "hot-topic-api",
+      "name": "hot-topic-api",
+      "display": "Hot Topic API - Product Search, Prices, Store Stock, BoxLunch",
+      "query": "hot topic api",
+      "reused": "no",
+      "platform": "Hot Topic + BoxLunch",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4387,6 +4399,11 @@
       "dir": "scavio-shopify",
       "description": "Shopify store API for any store built on Shopify, read by its domain (public storefronts only - no store-owner access, no Admin API, not affiliated with Shopify) - the catalog a store shows to a visitor without an account, as shown by the store - each product's title, vendor, type, tags, price range and compare-at prices in the currency the store answered in, its variants with price, compare-at price, availability true or false, SKU, barcode and weight, the store's collections, its own product search, its search-box suggestions and the products it recommends with a product, priced for one country when the store runs that country as a market (on 2026-12-06 www.leatherman.com listed 124 published products and 74 collections and answered in USD; totalcards.net answered in GBP and store.wizardtower.com in CAD) with the store's identity, primary currency and ship-to countries; the newest products, up to 250 a page; one product by handle or link; the store's collections; one collection's products in the store's default order or one of 8 sorts; the store's product search with 7 sorts, an availability filter and a price range; search suggestions; product recommendations. 8 endpoints, 1 credit each. No stock counts, no reviews, no order or customer data.",
       "tags": "shopify, shopify-api, shopify-store-api, shopify-stores, shopify-storefront, shopify-store-data, shopify-products, shopify-product-data, shopify-catalog, shopify-collections, shopify-search, shopify-prices, shopify-variants, shopify-recommendations, any-shopify-store, online-stores, product-catalog, product-data, compare-at-price, multi-currency, markets, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-hottopic",
+      "description": "Hot Topic API for Hot Topic and BoxLunch (hottopic.com and boxlunch.com, the US pop culture, band merch and fandom retailers of one company; brand hottopic or boxlunch, US store, USD) - what an item costs and where it can be picked up, as shown by Hot Topic or BoxLunch - each item's price, the struck list price shown next to it, a \"From\" flag, the site's own promotion text and rating, every size and color variant with its list price and availability word, a pre-order's ships-by window, and per store near a US ZIP whether it can be picked up today (In Stock or Low Stock, with the ready time), shipped to that store or is unavailable (on 2026-12-06 a Hot Topic search for funko listed 1,410 results; the Dungeons & Dragons Hell Creature Hoodie showed USD 23.60 with a struck USD 58.99 and the promotion text \"60% Off\"; one item was available for pickup today at 16 of the 19 Hot Topic stores within 50 miles of ZIP 11234) with keyword search and category pages, up to 120 a page, in the site's six sorts with license, band, size, gender, product type, color, rating, brand or silhouette, clearance and price filters and pickup at one store; the site menu; search suggestions; stores near a ZIP or a point with hours and business phone (Hot Topic US and Canada, BoxLunch US); the newest reviews with the rating breakdown. 8 endpoints, 1 credit each. No unit counts, no loyalty prices, no reviewer names.",
+      "tags": "hot-topic, hottopic, hot-topic-api, hot-topic-store, hot-topic-prices, hot-topic-products, hot-topic-store-stock, hot-topic-stores, hot-topic-reviews, boxlunch, boxlunch-api, boxlunch-prices, boxlunch-store-stock, pop-culture-merch, band-merch, band-tees, fandom-merch, licensed-merch, funko, funko-pop, anime-merch, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
