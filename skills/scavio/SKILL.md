@@ -185,6 +185,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | OfferUp | [offerup-api](references/offerup-api.md) | 5 | 1; listing 2 when it needs a second fetch |
 | OLX | [olx-api](references/olx-api.md) | 9 | 1 |
 | OTTO | [otto-de-api](references/otto-de-api.md) | 9 | 1; product 2 |
+| Party City | [party-city-api](references/party-city-api.md) | 9 | 1 |
 | PC Express (Superstore, No Frills, Loblaws, Maxi) | [loblaws-grocery-prices-api](references/loblaws-grocery-prices-api.md) | 7 | 1; product 5 (1 from the search listing), store 5 |
 | PcComponentes | [pccomponentes-prices-api](references/pccomponentes-prices-api.md) | 8 | 1 |
 | Petco | [petco-product-data](references/petco-product-data.md) | 5 | 1 |

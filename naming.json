@@ -3119,6 +3119,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-partycity",
+      "slug": "party-city-api",
+      "name": "party-city-api",
+      "display": "Party City API - Party Supplies, Balloons, Prices, Store Pickup, Reviews",
+      "query": "party city api",
+      "reused": "no",
+      "platform": "Party City",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4421,6 +4433,11 @@
       "dir": "scavio-spencers",
       "description": "Spirit Halloween and Spencer's API for Spirit Halloween and Spencer's (spirithalloween.com and spencersonline.com, the US Halloween costume and decor store and the US gift and pop culture store of one company; brand spencers or spirithalloween, US store, USD, prices national) - what an item costs and where it can be picked up, as shown by Spencer's or Spirit Halloween - each item's price and the original price shown with it, a sale flag, the site's own promotion text, rating and review count, the online units the site lists, every color and size with its own price and ship-to-me units, and for a US ZIP or a city the 10 nearest stores with whether the item can be picked up there and the exact units per variant at one store (on 2026-12-06 Spencer's 16 Inch Black Base Magma Lava Lamp showed USD 49.99 and could be picked up at all 8 stores the store picker listed near ZIP 33101, with 9 units at the nearest; the Spirit Halloween menu held 11 sections and 753 category links) with keyword search and category, sale and clearance pages, 24 or 48 a page, in the site's six sorts with size, license, color, gender, product type and in-stock filters; the site menu; search suggestions; stores near a ZIP, by state or by city with hours and business phone (Spencer's US and Canada; Spirit Halloween's seasonal stores); reviews, 6 a page up to page 10, with the rating breakdown. 8 endpoints, 1 credit each. Spirit Halloween store pickup only while its Halloween stores are open; no reviewer names.",
       "tags": "spirit-halloween, spirithalloween, spirit-halloween-api, spirit-halloween-costumes, spirit-halloween-prices, spirit-halloween-stores, spencers, spencers-gifts, spencers-api, spencers-gifts-api, spencers-prices, spencers-store-stock, spencers-stores, spencers-reviews, halloween-costumes, halloween-decor, costumes, inflatables, animatronics, lava-lamps, band-merch, pop-culture-merch, gifts, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-partycity",
+      "description": "Party City API for Party City (partycity.com, the US party supply store - today an online store, US only, USD, with pickup at franchise stores and Party City at Staples shop-in-shops) - what party supplies cost and where an item can be picked up, as shown by Party City - each product's price, the store's own struck-through compare-at price where one is shown, online availability, every variant with its SKU (Party City's item number), UPC where listed, price and availability, and for one variant the franchise stores Party City lists for pickup with the site's own availability text, address and business phone (on 2026-12-06 a search for birthday balloons in the Birthday Party occasion listed 695 results, Modern Birthday Latex Balloons, 15ct showed USD 6, and one variant of a 34in number balloon was listed for pickup at 5 franchise stores, 4 of them \"Pickup available, usually ready within 2 hours\") with keyword search, 24 a page, sorted by relevance or price with occasion, theme, character, color, material and in-stock filters and facet counts; search suggestions; the 208 published collections with product counts and one collection's products in its own order or one of 8 sorts; Party City at Staples and franchise locations near a ZIP, by state or by city with weekly hours, services and business phone; a product's rating summary and first 5 reviews; the site's current promotions with their own terms and dates. 9 endpoints, 1 credit each. No unit counts, no store prices, no reviewer names.",
+      "tags": "party-city, partycity, party-city-api, party-city-prices, party-city-products, party-city-store-pickup, party-city-stores, party-city-reviews, party-city-deals, party-city-at-staples, party-supplies, party-supplies-api, balloons, latex-balloons, foil-balloons, number-balloons, party-plates, party-decorations, birthday-party-supplies, costumes, halloween-costumes, store-pickup, store-locator, product-data, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
