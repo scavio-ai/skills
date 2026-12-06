@@ -221,6 +221,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | StockX | [stockx-market-data-api](references/stockx-market-data-api.md) | 6 | 2; market 4 by url key |
 | SupplyHouse.com | [supplyhouse-api](references/supplyhouse-api.md) | 7 | 1 |
 | Sweetwater | [sweetwater-api](references/sweetwater-api.md) | 6 | 1 |
+| T.J. Maxx | [tj-maxx-api](references/tj-maxx-api.md) | 7 | 1 |
 | Target | [target-product-data](references/target-product-data.md) | 5 | 1 |
 | TCGplayer | [tcgplayer-api](references/tcgplayer-api.md) | 13 | 1 |
 | Terabyteshop | [terabyte-api](references/terabyte-api.md) | 9 | 1 |

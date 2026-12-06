@@ -3179,6 +3179,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-tjmaxx",
+      "slug": "tj-maxx-api",
+      "name": "tj-maxx-api",
+      "display": "TJ Maxx API - T.J. Maxx Prices, Compare At, Online Stock, Clearance, Stores",
+      "query": "tj maxx",
+      "reused": "no",
+      "platform": "T.J. Maxx",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4506,6 +4518,11 @@
       "dir": "scavio-quill",
       "description": "Quill API for Quill (quill.com, the US online office supply retailer; US only, USD, online only - no stores) - what an item costs online at Quill, as shown to a visitor who is not signed in - the price, the struck-through was price and percent-off text as shown, the selling unit and the site's own per-unit price, quantity price tiers, the subscribe + save offer, availability, the delivery estimate, free shipping and returns terms, rating and review count, key and full specifications, item and model numbers, and the compatible printers of ink and toner (on 2026-12-06 Quill Brand copy paper, 10 reams, item 200885, showed USD 72.99 per carton, USD 7.30 a ream, a subscribe + save price of USD 69.34, in stock, 4.6 stars from 4,354 reviews; a search for copy paper listed 2,005 items; the Hot Deals page listed 1,671 deals) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 5 refinements (brand, category, delivery speed, price range, rating or any facet); the first page of Quill's Hot Deals with the deal price as shown there; an item's reviews, 10 a page in four sorts, with the rating breakdown; search-box suggestions with top products. 6 endpoints, 1 credit each. No stores, no Rewards+ or business account prices, no reviewer names.",
       "tags": "quill, quill-com, quill-api, quill-office-supplies, quill-office-supplies-api, quill-product-data, quill-prices, quill-products, quill-reviews, quill-deals, quill-hot-deals, office-supplies, office-supplies-api, office-supplies-prices, copy-paper, ink-and-toner, toner-cartridges, compatible-printers, school-supplies, breakroom-supplies, quantity-pricing, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-tjmaxx",
+      "description": "T.J. Maxx API for T.J. Maxx (tjmaxx.tjx.com, the online store of the US off-price retailer TJ Maxx; US only, USD, online assortment only) - what an item costs online at T.J. Maxx and how many units the site shows as available online, as shown by T.J. Maxx - the price and its type (regular or marked down), the clearance flag, the struck-through original price, the Compare At price as shown by T.J. Maxx with the site's own explanation of it, the page's own savings line verbatim, the exact online units per SKU and in total, colors, sizes, the shipping surcharge, details, breadcrumbs and images (on 2026-12-06 an Estate by Hudson Valley Lighting table lamp, style 1001204350, showed USD 119.99, a Compare At price of USD 225 as shown by T.J. Maxx and 22 units online; a search for throw blanket listed 816 items; the clearance category listed 13,889) with keyword search and category pages (clearance, new arrivals and every menu category), up to 180 a page, in the site's six sorts with category, size, color and price refinements; the main menu; the brand behind a tile whose brand the grid hides; the store directory of 1,374 US stores (Puerto Rico included) filtered by state, city, ZIP start and store features; one store with hours, features, coordinates and the stores near it. 7 endpoints, 1 credit each. No store prices, store stock or pickup; no stores near a ZIP by distance; no reviews.",
+      "tags": "tj-maxx, tjmaxx, t-j-maxx, tj-maxx-api, tjmaxx-api, tj-maxx-product-data, tjmaxx-product-data, tj-maxx-prices, tj-maxx-products, tj-maxx-clearance, tj-maxx-new-arrivals, tj-maxx-stores, tj-maxx-store-locator, compare-at-price, off-price, off-price-retail, designer-brands, apparel, home-decor, clearance, online-stock, product-search, product-data, store-locator, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
