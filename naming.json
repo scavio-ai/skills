@@ -3203,6 +3203,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-skatewarehouse",
+      "slug": "skate-warehouse-api",
+      "name": "skate-warehouse-api",
+      "display": "Skate Warehouse API - Skateboard Parts, Decks, Shoes, Prices, Stock, Reviews",
+      "query": "skate warehouse",
+      "reused": "no",
+      "platform": "Skate Warehouse",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4540,6 +4552,11 @@
       "dir": "scavio-albertsons",
       "description": "Grocery data API for Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners (Pavilions, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner param, Safeway by default; US only, USD) - what an item costs at one store, as shown by the banner's site to a visitor who is not signed in - the price, the regular price, unit prices, the Club Card, Member or Sale price with the site's own label, text and end date, UPC, aisle and shelf, the units shown for delivery, pickup and in store, SNAP eligibility, nutrition, ingredients, allergens, the rating and the first page of reviews (on 2026-12-06 Oatly Full Fat Oatmilk 64 oz, product 960536091, showed USD 4.99 as a Club Card Price ending 2026-12-29 against a regular USD 5.99 at Safeway's default store, 39 units in store; Nature Valley Oats n Honey granola bars showed a USD 2.99 Club Card Price at Safeway store 1635, Aisle 5) with a department's own product carousels at the store you name, up to 14 products each with the carousel's total, and the department's aisles; the departments menu; the banner's grocery stores near a US ZIP with hours, holiday hours, services and the business phone; the current weekly ad of the banner's default store and its division, each item as the ad prints it with its valid dates (Vons SoCal, 205 items); search box suggestions. 6 endpoints, 1 credit each. Product prices are the banner's default store's; no keyword search, deals listings or coupons; no reviewer names.",
       "tags": "safeway, safeway-grocery-data, safeway-prices, safeway-weekly-ad, safeway-club-card-price, albertsons, albertsons-api, albertsons-prices, albertsons-weekly-ad, albertsons-companies, vons, vons-prices, vons-weekly-ad, jewel-osco, jewel-osco-prices, jewel-osco-weekly-ad, acme-markets, shaws, star-market, tom-thumb, randalls, pavilions, carrs, haggen, club-card-price, member-price, grocery, grocery-prices, store-prices, price-per-store, weekly-ad, store-locator, nutrition, ingredients, allergens, upc, aisle-location, product-data, us-grocery, structured-data, json"
+    },
+    {
+      "dir": "scavio-skatewarehouse",
+      "description": "Skate Warehouse API for Skate Warehouse (skatewarehouse.com, the US online skate shop; US only, USD, online only) - what a skateboard part, deck, shoe or piece of clothing costs at Skate Warehouse and whether each size is in stock, as shown by Skate Warehouse - the price, the struck-through MSRP and the site's own You Save line, sale badge and deal line as shown, every SKU with its size, color, price, GTIN-13 and the site's In Stock value exactly as shown (\"Yes\", a number or \"6+\"), the brand, style number, season, description bullets, the rating, the star distribution and the product's reviews (on 2026-12-06 an Independent Stage 11 Standard Truck in Silver, code INELSTR, showed USD 20.95 for the 7.75 inch truck up to USD 30.95 for the 9 inch, each size \"6+\" in stock as shown; the clearance shoes category SALESHOE listed 34 items, an Adidas Campus ADV at USD 40.00 with a struck-through MSRP of USD 100.00 and the badge \"Clearance -60%\") with keyword search and category, brand and clearance listings, 20, 50 or 100 a page, in five sorts with the site's own filters (brand, size, color, price range, new, clearance, best seller and type filters such as wheel durometer or sole type) and their counts; every review of one product; 149 brands; the category menu. 6 endpoints, 1 credit each. No store prices or store stock; no search suggestions; no reviewer names.",
+      "tags": "skate-warehouse, skatewarehouse, skate-warehouse-api, skatewarehouse-api, skate-warehouse-product-data, skate-warehouse-prices, skate-warehouse-clearance, skateboard, skateboarding, skateboard-parts, skateboard-decks, complete-skateboards, skateboard-trucks, skateboard-wheels, skateboard-bearings, griptape, skate-shoes, skate-clothing, skate-shop, msrp, in-stock, gtin, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [
