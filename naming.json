@@ -3131,6 +3131,18 @@
       "group": "Commerce",
       "endpoints": "9",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-fivebelow",
+      "slug": "five-below-store-stock-api",
+      "name": "five-below-store-stock-api",
+      "display": "Five Below Store Stock API - Units per Store, Prices, Products, Stores",
+      "query": "five below store stock",
+      "reused": "no",
+      "platform": "Five Below",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4438,6 +4450,11 @@
       "dir": "scavio-partycity",
       "description": "Party City API for Party City (partycity.com, the US party supply store - today an online store, US only, USD, with pickup at franchise stores and Party City at Staples shop-in-shops) - what party supplies cost and where an item can be picked up, as shown by Party City - each product's price, the store's own struck-through compare-at price where one is shown, online availability, every variant with its SKU (Party City's item number), UPC where listed, price and availability, and for one variant the franchise stores Party City lists for pickup with the site's own availability text, address and business phone (on 2026-12-06 a search for birthday balloons in the Birthday Party occasion listed 695 results, Modern Birthday Latex Balloons, 15ct showed USD 6, and one variant of a 34in number balloon was listed for pickup at 5 franchise stores, 4 of them \"Pickup available, usually ready within 2 hours\") with keyword search, 24 a page, sorted by relevance or price with occasion, theme, character, color, material and in-stock filters and facet counts; search suggestions; the 208 published collections with product counts and one collection's products in its own order or one of 8 sorts; Party City at Staples and franchise locations near a ZIP, by state or by city with weekly hours, services and business phone; a product's rating summary and first 5 reviews; the site's current promotions with their own terms and dates. 9 endpoints, 1 credit each. No unit counts, no store prices, no reviewer names.",
       "tags": "party-city, partycity, party-city-api, party-city-prices, party-city-products, party-city-store-pickup, party-city-stores, party-city-reviews, party-city-deals, party-city-at-staples, party-supplies, party-supplies-api, balloons, latex-balloons, foil-balloons, number-balloons, party-plates, party-decorations, birthday-party-supplies, costumes, halloween-costumes, store-pickup, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-fivebelow",
+      "description": "Five Below API for Five Below (fivebelow.com, the US discount store; US only, USD, prices national) - what an item costs and how many units one Five Below store and the online ship center hold, as shown by Five Below - each product's price, the site's own clearance flag and multi-buy sticker text, online availability, every variant with its SKU (Five Below's item number), UPC, color or style, size, price, order limit and release date, and for one store the exact units per SKU at that store and at the ship center that serves online orders (on 2026-12-06 a search for headphones listed 137 results, the Bluetooth Elite Wireless Headphones With Mic showed USD 8 in 17 colors, and store 8116 in Astoria, NY held 9 units of the black one against 84 at the ship center) with keyword search, 24 a page, with facet counts; category pages, 24 a page, in the page's own five sorts, clearance included; the site's category map (650 paths); search-box suggestions and trending searches; the store directory by state and city with address, weekly hours and business phone; one store with coordinates, holiday hours, services and pickup and same-day delivery flags. 8 endpoints, 1 credit each. One store per stock call; no store prices, no stores near a ZIP, no reviews.",
+      "tags": "five-below, fivebelow, five-below-api, five-below-store-stock, five-below-stock-checker, five-below-inventory, five-below-prices, five-below-products, five-below-stores, five-below-clearance, discount-store, variety-store, tech-accessories, headphones, toys, candy, room-decor, beauty, party-supplies, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [

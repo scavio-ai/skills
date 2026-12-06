@@ -125,6 +125,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Fanatics | [fanatics-merchandise-api](references/fanatics-merchandise-api.md) | 5 | 1 |
 | Fashion Nova | [fashion-nova-api](references/fashion-nova-api.md) | 7 | 1 |
 | Ferguson | [ferguson-api](references/ferguson-api.md) | 3 | search and category 2; product 4 (2 when no price shown) |
+| Five Below | [five-below-store-stock-api](references/five-below-store-stock-api.md) | 8 | 1 |
 | Fnac | [fnac-api](references/fnac-api.md) | 9 | 1; reviews 2 |
 | Foot Locker | [foot-locker-api](references/foot-locker-api.md) | 10 | 1 |
 | Gap Inc. | [gap-old-navy-api](references/gap-old-navy-api.md) | 11 | 1 |
