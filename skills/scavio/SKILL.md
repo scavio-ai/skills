@@ -112,6 +112,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | DigiKey | [digikey-api](references/digikey-api.md) | 3 | 2; product by DigiKey part number 4 |
 | Discogs | [discogs-api](references/discogs-api.md) | 10 | 1 |
 | Discount Tire | [discount-tire-prices-api](references/discount-tire-prices-api.md) | 15 | 1 |
+| Disney Store | [disney-store-api](references/disney-store-api.md) | 7 | 1 |
 | Dollar General | [dollar-general-api](references/dollar-general-api.md) | 5 | 1 |
 | Dollar Tree | [dollar-tree-bulk-prices-api](references/dollar-tree-bulk-prices-api.md) | 10 | 1; stores 5 |
 | Douglas | [douglas-beauty-api](references/douglas-beauty-api.md) | 10 | 1 (Italy 2); variant EANs +1 each |

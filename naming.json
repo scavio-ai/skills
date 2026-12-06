@@ -3227,6 +3227,18 @@
       "group": "Commerce",
       "endpoints": "7",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-disneystore",
+      "slug": "disney-store-api",
+      "name": "disney-store-api",
+      "display": "Disney Store API - shopDisney Prices, Sale End Dates, Stock Flags, Reviews",
+      "query": "disney store",
+      "reused": "no",
+      "platform": "Disney Store",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4574,6 +4586,11 @@
       "dir": "scavio-booksamillion",
       "description": "Books-A-Million API for Books-A-Million (booksamillion.com, the US bookstore chain; US only, USD) - what a book costs at Books-A-Million online and in its stores, and how many copies each store near a ZIP has on hand, as shown by Books-A-Million - our price, online price, in-store price, the Millionaire's Club member price, the retail price and the site's own savings figures as shown, ISBN-13, ISBN-10, UPC, format, publisher, dates, dimensions, pages, other formats and subject paths, the exact units on hand per store within 50 miles of a US ZIP with the store's address, hours, phone and distance (on 2026-12-06 Frank Herbert's Dune Saga 6-Book Boxed Set, ISBN 9780593201886, showed an online price of USD 89.60 and an in-store price of USD 112.00 against a retail price of USD 112.00, \"Save 20%\" as shown; Dune, ISBN 9780441172719, showed 3, 4, 3 and 3 copies on hand at four stores near Orlando ZIP 32801 and 0 at a fifth) with keyword, title, author or ISBN search, 20 a page, in five sorts with the site's own filters (product type, subject, author, format, series, price range, age range, language, new releases, available in stores) and their counts; bargain books; stores near a ZIP; bestseller, coming soon and curated lists; customer reviews 10 a page with the rating summary. 7 endpoints, 1 credit each. No 2nd & Charles, no search suggestions, no reviewer names.",
       "tags": "books-a-million, booksamillion, booksamillion-com, books-a-million-api, booksamillion-api, bam-books, bam, books-a-million-prices, books-a-million-book-prices, books-a-million-store-stock, books-a-million-stock-checker, books-a-million-in-store-availability, books-a-million-stores, books-a-million-bestsellers, books-a-million-bargain-books, books-a-million-reviews, millionaires-club, book-prices, book-data, isbn-lookup, isbn-13, isbn-10, book-search, bestseller-lists, bargain-books, bookstore, bookstore-locator, store-stock, store-inventory, units-on-hand, us-retail, usd, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-disneystore",
+      "description": "Disney Store API for Disney Store (disneystore.com, shopDisney; the US store only, USD) - what an item costs on Disney Store and whether it can be ordered online, as shown by Disney Store - the price, the struck original price shown next to it, a price range's high end, the site's own badges (Limited Time Offer, New, Low Stock, Sold Out) and callouts (DAILY DEAL), the date the shown price ends (a sale's end date when the site gives one), the online stock word and flags (in stock, low stock, sold out, pre-order, back-order with the in-stock date), the most one order may hold and the promotions that apply, every size or color with its variant id and price, details, features, images, the rating and the newest reviews with the rating breakdown (on 2026-12-06 the Stitch Gingerbread Plush, pid 415131166349, showed USD 18.89 with a struck USD 26.99 and a price end date of 2026-12-07 07:59 UTC as shown; the Sorcerer Mickey Mouse Pullover Sweatshirt for Adults showed USD 69.99 in six sizes, size M \"In Stock\" with at most 20 per order) with keyword search and category, character, brand, franchise, movie and sale listings, up to 48 a page, in the site's four sorts with product type, character, franchise, movie or show, gender, age, size, brand, toys by age and department filters, an on-sale switch and a price band; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, no unit counts, no store stock, no reviews past the newest 8, no reviewer names.",
+      "tags": "disney-store, disneystore, disneystore-com, shopdisney, shop-disney, disney-store-api, shopdisney-api, disney-store-prices, disney-store-sale, disney-store-search, disney-store-reviews, disney-merchandise, disney-merch, disney-plush, disney-toys, disney-collectibles, disney-pins, disney-clothing, disney-costumes, star-wars-merchandise, marvel-merchandise, pixar-merchandise, loungefly, spirit-jersey, sale-end-date, pre-order, back-order, low-stock, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
