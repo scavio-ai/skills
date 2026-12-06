@@ -3143,6 +3143,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-familydollar",
+      "slug": "family-dollar-api",
+      "name": "family-dollar-api",
+      "display": "Family Dollar API - Store Stock, Prices, Weekly Ad, Coupons",
+      "query": "family dollar api",
+      "reused": "no",
+      "platform": "Family Dollar",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4455,6 +4467,11 @@
       "dir": "scavio-fivebelow",
       "description": "Five Below API for Five Below (fivebelow.com, the US discount store; US only, USD, prices national) - what an item costs and how many units one Five Below store and the online ship center hold, as shown by Five Below - each product's price, the site's own clearance flag and multi-buy sticker text, online availability, every variant with its SKU (Five Below's item number), UPC, color or style, size, price, order limit and release date, and for one store the exact units per SKU at that store and at the ship center that serves online orders (on 2026-12-06 a search for headphones listed 137 results, the Bluetooth Elite Wireless Headphones With Mic showed USD 8 in 17 colors, and store 8116 in Astoria, NY held 9 units of the black one against 84 at the ship center) with keyword search, 24 a page, with facet counts; category pages, 24 a page, in the page's own five sorts, clearance included; the site's category map (650 paths); search-box suggestions and trending searches; the store directory by state and city with address, weekly hours and business phone; one store with coordinates, holiday hours, services and pickup and same-day delivery flags. 8 endpoints, 1 credit each. One store per stock call; no store prices, no stores near a ZIP, no reviews.",
       "tags": "five-below, fivebelow, five-below-api, five-below-store-stock, five-below-stock-checker, five-below-inventory, five-below-prices, five-below-products, five-below-stores, five-below-clearance, discount-store, variety-store, tech-accessories, headphones, toys, candy, room-decor, beauty, party-supplies, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-familydollar",
+      "description": "Family Dollar API for Family Dollar (familydollar.com, the US variety store chain; US only, USD) - what an item costs and how many units one Family Dollar store holds, as shown by Family Dollar - each item's online price from one national online price list, the list and sale price during a sale, unit price text, case price, case pack and order minimum, UPCs, clearance, new, SNAP and in-store-only flags, rating and review count, the online stock answer, and for one store the exact units on hand with Family Dollar's own status, the store list and promo price the product page received for that store, and ship-to-store units, whole cases and estimated date from the distribution center Family Dollar names (on 2026-12-06 a search for paper towels listed 36 items, 1 of them in stock online; Snuggle Crystals Morning Breeze, 4/11.5oz showed USD 4 online, and store 23635 in Abilene, TX held 3 units, LIMITED_STOCK, with a store list price of USD 4.20 and a promo price of USD 3.78 as the page received them) with keyword search and category pages, 48 a page, in the site's five sorts with category, sale or clearance, brand, price point, rating, in-store-only, price range and facet filters; the category tree; the 12 nearest stores to a US ZIP with hours, EBT, WIC, ATM and propane flags; the store directory by state and city; the 8 newest reviews with the rating breakdown; the digital coupon list; a store's weekly ad with its price text and dates. 11 endpoints, 1 credit each. Weekly ad prices are regional; no reviewer names, no search suggestions.",
+      "tags": "family-dollar, familydollar, family-dollar-api, family-dollar-store-stock, family-dollar-stock-checker, family-dollar-inventory, family-dollar-prices, family-dollar-products, family-dollar-weekly-ad, family-dollar-coupons, family-dollar-stores, family-dollar-reviews, family-dollar-clearance, variety-store, dollar-store, household-essentials, paper-towels, laundry-care, cleaning-supplies, case-packs, weekly-ad, digital-coupons, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
     }
   ],
   "groups": [

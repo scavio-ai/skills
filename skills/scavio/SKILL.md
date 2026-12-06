@@ -122,6 +122,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Estante Virtual | [estante-virtual-api](references/estante-virtual-api.md) | 12 | 1; copies with sellers ceil((1 + copies) / 5) |
 | EstateSales.net | [estate-sales-net-api](references/estate-sales-net-api.md) | 6 | 1 |
 | Etsy | [etsy-product-data](references/etsy-product-data.md) | 5 | 2 |
+| Family Dollar | [family-dollar-api](references/family-dollar-api.md) | 11 | 1 |
 | Fanatics | [fanatics-merchandise-api](references/fanatics-merchandise-api.md) | 5 | 1 |
 | Fashion Nova | [fashion-nova-api](references/fashion-nova-api.md) | 7 | 1 |
 | Ferguson | [ferguson-api](references/ferguson-api.md) | 3 | search and category 2; product 4 (2 when no price shown) |
