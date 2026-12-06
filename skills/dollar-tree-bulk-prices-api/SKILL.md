@@ -473,7 +473,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 
 ## Guardrails
 
-- Name it "Dollar Tree (dollartree.com, the US and Canada discount variety store chain)" on first mention. Family Dollar is a separate company and is not read.
+- Name it "Dollar Tree (dollartree.com, the US and Canada discount variety store chain)" on first mention. Family Dollar is a separate company with its own skill (family-dollar-api); this skill does not read it.
 - Prices: quote `price` as the online unit price at dollartree.com with the `fetched_at` date, and `case_price` with `case_pack`. Prices are one national online price: never call a price a store's or a ZIP's price, and never present it as the store shelf price (Dollar Tree says prices may vary between stores and online).
 - Report Dollar Tree's own price, list price, case price, units and flags plus the arithmetic. Never write that everything at Dollar Tree costs $1.25, never describe a price as an increase, a cut or shrinking packs, and never judge an item's quality or value.
 - Case and unit: show the case price, the units in the case and the division; quote `minimum_quantity` and `split_case`; never call `split_case_fee` a fee. Never compute a case price where `case_pack` or `case_price` is `null`.
