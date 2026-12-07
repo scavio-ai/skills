@@ -3323,6 +3323,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-farmandfleet",
+      "slug": "blains-farm-and-fleet-api",
+      "name": "blains-farm-and-fleet-api",
+      "display": "Blain's Farm & Fleet API - Store Stock Units, Aisle, Prices, Deals",
+      "query": "farm and fleet",
+      "reused": "no",
+      "platform": "Blain's Farm & Fleet",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "2"
     }
   ],
   "frontmatter": [
@@ -4710,6 +4722,11 @@
       "dir": "scavio-scheels",
       "description": "Scheels API for Scheels (scheels.com, one US store; USD) - what an item costs at Scheels and how many units of each size and color the site itself shows at each Scheels store and online, as shown by Scheels - the price of every variant with the list price the site gives before a sale, the site's own on sale flag, the site's EXACT online units and online in-stock flag, and per variant the site's EXACT units, in-stock flag and low-stock flag at each Scheels store (filter by store number, state or the stores nearest a US ZIP code), with SKU, UPC, color, size and width (on 2026-12-07 the Men's Carhartt Washed Duck Insulated Active Jacket, product 35481-104050, showed USD 129.99 to 139.99 in 24 variants, and the Carhartt Brown 2XLarge, SKU 19277618041, read 3,934 units online, 12 at the Fargo store and 3 at Grand Forks) plus specifications, features, the states the site does not ship to and the site's own ships-from-vendor flag; keyword search, category pages (optionally one brand within a category) and brand pages, the FIRST 24 items only in the site's four sorts (most popular, newest, price low to high, price high to low) with the site's own On Sale refinement, total count, price ranges, regular prices, rating, review count and badge; every Scheels store by state or nearest a ZIP code with address, published phone and weekly hours; a product's review rollup with rating dimensions and up to 63 reviews and comments from one visit; the site's own search box suggestions. 8 endpoints, 1 credit each. US store only, page 1 only, no facet filters beyond sort and on sale, no reviewer names, no review paging, no product questions and answers.",
       "tags": "scheels, scheels-com, scheels-api, scheels-store-stock, scheels-stock-checker, scheels-inventory, scheels-prices, scheels-sale, scheels-search, scheels-brands, scheels-categories, scheels-stores, scheels-store-locator, scheels-store-hours, scheels-reviews, scheels-search-suggestions, sporting-goods, outdoor-gear, hunting, fishing, camping, apparel, footwear, coolers, drinkware, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-farmandfleet",
+      "description": "Blain's Farm & Fleet API for Blain's Farm & Fleet (farmandfleet.com, one US store; USD; stores in Wisconsin, Illinois, Iowa and Michigan) - what an item costs at Farm & Fleet and how many units Blain's itself shows on hand at one store, with the aisle, as shown by Blain's Farm & Fleet - the price as shown with the site's own label (Today's Price, Clearance), regular price, the was price and the site's own savings words next to a sale price, promotional prices with the site's own start and end times, the site's EXACT online units and online status, and at one store the site's EXACT units on hand, units offered for store pickup, the aisle, the site's not-carried flag, the store it names as nearest with stock and the incoming stock it lists (on 2026-12-07 the Men's Mid Chore Waterproof Insulated Rubber Boots by The Original Muck Boot Company, Blain number 725537, showed $124.99 labeled Today's Price with 56 units online, and 2 units on hand in aisle B10 at the Madison, WI store 22); keyword search, category pages and the site's Today's Deals page by its own Current Offers (clearance, on sale, rewards offer, special offer, free shipping), 60 items per page up to page 200, in the site's six sorts with the site's own filters and their counts (category, brand, current offers, size, price range, color, rating, gender and more), Blain number, manufacturer item number, rating, review count and the site's own best seller, new, clearance and sponsored flags; one product with GTIN, specifications, key attributes, promotions, every size or color as its own Blain number, the 10 newest reviews the page carries and the site's own popularity figures exactly as shown (for example 5+ in carts now); every store (45) by state or nearest a US ZIP code with address, published phone and the store's weekly hours. 6 endpoints, 2 credits each. US store only, no review paging, no reviewer names, no search suggestions, no questions and answers; a price the page hides is never returned.",
+      "tags": "blains-farm-and-fleet, blains, farm-and-fleet, farmandfleet, farmandfleet-com, farm-and-fleet-api, blains-farm-and-fleet-api, farm-and-fleet-store-stock, farm-and-fleet-stock-checker, farm-and-fleet-inventory, farm-and-fleet-aisle, farm-and-fleet-prices, farm-and-fleet-deals, farm-and-fleet-clearance, farm-and-fleet-search, farm-and-fleet-stores, farm-and-fleet-store-locator, farm-and-fleet-store-hours, farm-store, farm-supply, pet-food, animal-feed, work-boots, outdoor-power-equipment, automotive, hardware, store-stock, store-inventory, store-locator, product-search, product-data, gtin, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [

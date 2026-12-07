@@ -77,6 +77,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Best Buy | [best-buy-product-data](references/best-buy-product-data.md) | 10 | US 2 (stores and suggestions 1, deals and pcmcat pages 3); Canada 1 |
 | Big W | [big-w-stock-checker-api](references/big-w-stock-checker-api.md) | 10 | 1; product 2, store-stock 2-3 |
 | BJ's Wholesale Club | [bjs-wholesale-club-api](references/bjs-wholesale-club-api.md) | 7 | 1 |
+| Blain's Farm & Fleet | [blains-farm-and-fleet-api](references/blains-farm-and-fleet-api.md) | 6 | 2 |
 | bol.com | [bol-com-api](references/bol-com-api.md) | 9 | 2; product by EAN 4 |
 | Bonanza | [bonanza-marketplace-api](references/bonanza-marketplace-api.md) | 10 | 1; listing with description 2; booth with profile 2 |
 | Books-A-Million | [books-a-million-api](references/books-a-million-api.md) | 7 | 1 |
