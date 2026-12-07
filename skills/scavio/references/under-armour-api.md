@@ -9,7 +9,7 @@ Read Under Armour (underarmour.com), the sportswear brand's own store: keyword s
 Eight limits shape every answer, so say them plainly:
 - **1 credit per call.** Every endpoint on every store is 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Search is slow and sometimes fails at the source.** It usually takes 12 to 75 s and can take up to about 135 s: allow a client timeout of 180 s on search. When Under Armour does not answer in time the call fails and is not charged; asking again a little later usually works. Product, reviews, stores and store answer in a few seconds.
-- **Prices are as shown by Under Armour**, in the store's own currency. `price` is the price a SKU sells at today and `list_price` the site's own list price (the same figure when nothing is reduced). `promotions` are the site's own callouts with their details and end date as written (e.g. "Ends 12/14"). Scavio computes no saving. On a product, `price_min` / `price_max` are the style's own range as the page gives it and can differ from the colors' and SKUs' own prices: for one color and size, quote `variants[].price`.
+- **Prices are as shown by Under Armour**, in the store's own currency. `price` is the price a SKU sells at today and `list_price` the site's own list price (the same figure when nothing is reduced). `promotions` are the site's own callouts with their details and end date as written (e.g. "Ends 12/14"). Scavio computes no saving. On a product, `price_min` / `price_max` and `list_price_min` / `list_price_max` are the range of its SKUs' own prices as shown (each color carries its own range); for one color and size, quote `variants[].price`.
 - **Members-only and exclusive items carry no price.** `members_only` is the site's own flag for an item or color sold to signed-in members only, and `exclusive_type` marks a SKU the site sells as exclusive: neither carries a price here.
 - **Online units are Under Armour's own exact figures.** `variants[].online_units` is the site's count of units available to sell online for one SKU (color, size and length), as the page gives it, never derived and never totalled. `purchase_limit` is the site's per-order limit, not a unit count.
 - **No category pages: the refinements stand in for them.** Search takes the site's own refinement boxes as `filters`: `facets[].id` with ONE of its `facets[].values[].value`, as returned, up to 3 filters (e.g. `{"gender": "Womens"}`, `{"subsilhouette": "Hoodies and Sweatshirts"}`). Price ranges and rating boxes come back in `reference_facets` for reference only and are not offered as filters.
@@ -151,6 +151,10 @@ Send it back as `{"query": "hoodie", "filters": {"icons": "Keeps You Warm", "gen
   "silhouette": "Tops",
   "fit_type": "Regular",
   "currency": "USD",
+  "price_min": 22.78,
+  "price_max": 32.38,
+  "list_price_min": 60,
+  "list_price_max": 60,
   "members_only": false,
   "exclusive_type": null,
   "orderable": true,
@@ -172,7 +176,7 @@ Send it back as `{"query": "hoodie", "filters": {"icons": "Keeps You Warm", "gen
 }
 ```
 
-Report a SKU as "399 units online for Marine OD Green / White, size SM, at $22.78 (list price $60), as shown by Under Armour". Send `{"path": "/p/ua_rival_fleece_mens_hoodie/1379861.html", "color": "390"}` for that color's SKUs only. An unknown style is a charged `404`.
+The style reads $22.78 to $32.38 across its colors, list price $60, as shown. Report a SKU as "399 units online for Marine OD Green / White, size SM, at $22.78 (list price $60), as shown by Under Armour". Send `{"path": "/p/ua_rival_fleece_mens_hoodie/1379861.html", "color": "390"}` for that color's SKUs only. An unknown style is a charged `404`.
 
 On the German store, `{"path": "/p/ua-icon-fleece/6013544.html", "country": "de"}`: `currency` "EUR", `language` "de", `sub_header` "Hoodie für Damen", 5 colors, 30 SKUs. Ultimate Black / White (`009`) read 65 EUR with 56 units online in size `MD` (`sizes[].name` "M"); Claret / White read 51.97 EUR beside a list price of 65 EUR. Features, specs and icons come in German (`"Hält dich warm"`, `"Artikelnr.: 6013544"`).
 
@@ -204,7 +208,7 @@ These are the first 10 reviews only; there is no way to page further. Quote `ave
 
 ### Stores and store
 
-`/stores` with `{"region": "US/TX"}`: `title` "United States - Texas", `count` 14. Rows carry `store_id`, `name` and `url`, e.g. `{"store_id": "UABH-8687NCESE7", "name": "Under Armour Brand House - NorthPark Center"}` and `{"store_id": "22", "name": "Under Armour Factory House - Houston Premium Outlets"}`. Without `region`, the directory lists every country with its regions (`countries[].regions[].region`).
+`/stores` with `{"region": "US/TX"}`: `title` "United States - Texas", `count` 14. Rows carry `store_id`, `name` and `url` only (address, phone and hours come from `/store`), e.g. `{"store_id": "UABH-8687NCESE7", "name": "Under Armour Brand House - NorthPark Center"}` and `{"store_id": "22", "name": "Under Armour Factory House - Houston Premium Outlets"}`. Without `region`, the directory lists every country with its regions (`countries[].regions[].region`).
 
 `/store` with `{"store_id": "UABH-10300LPPS2"}`. Abridged, as the page gives it:
 
