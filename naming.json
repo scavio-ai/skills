@@ -3371,6 +3371,18 @@
       "group": "Commerce",
       "endpoints": "9",
       "credits": "1; Kate Spade Outlet 2"
+    },
+    {
+      "dir": "scavio-crocs",
+      "slug": "crocs-api",
+      "name": "crocs-api",
+      "display": "Crocs API - Clog Prices, Exact Online Stock by Size, 12 Storefronts",
+      "query": "crocs api",
+      "reused": "no",
+      "platform": "Crocs",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4778,6 +4790,11 @@
       "dir": "scavio-coach",
       "description": "Coach API for Coach (coach.com; US, Canada in English or French, Australia) and Kate Spade Outlet (katespadeoutlet.com, US), picked with `brand` - what a Coach or Kate Spade Outlet handbag, wallet or shoe costs today and how many units the site itself shows online and at each store, as shown by the brand's site - the price today, the comparable price the site shows beside it and its own discount percentage, the site's sale, final-sale and clearance flags and its promotion text as shown, every color with its price, every size and color with its UPC, Coach's own EXACT online units per color and per size, and EXACT units of one variant at each store near a US ZIP code, 5 stores per page with the store's status (on 2026-12-07 the Tabby Shoulder Bag 26 in Brass/Ballet Pink, CCX04-B4BAT, read $475 with 3,239 units online and 6 units at the Hudson Yards store in New York; a Kate Spade Outlet Juliette Mini Crossbody Bag read $59 beside a comparable $279, 79% as shown, with 1,625 units online); keyword search at the site's own page size in 4 sorts (relevance, price high to low, price low to high, top rated) and category pages up to 48 per page, both with the site's own filters and counts (category, color, size, bag size, material, collection, discount, gender); the store's navigation tree; one product with rating, details, colors and variants; a style's reviews by UPC, up to 100 per call, with the rating histogram and the site's own review property histograms; Coach stores near a US ZIP code with address, published phone and hours; search box suggestions. 9 endpoints, 1 credit per call for Coach, 2 for Kate Spade Outlet. Canada and Australia cover search, product and inventory only; no reviewer names, no review summary, no member or early-access prices.",
       "tags": "coach, coach-com, coach-api, coach-handbags, coach-bags, coach-prices, coach-sale, coach-stock, coach-stock-checker, coach-store-stock, coach-inventory, coach-stores, coach-store-locator, coach-reviews, coach-tabby, coach-canada, coach-australia, kate-spade-outlet, kate-spade-outlet-api, katespadeoutlet, kate-spade-outlet-prices, kate-spade-outlet-stock, handbags, handbag-prices, leather-goods, wallets, accessories, size-availability, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, cad, aud, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-crocs",
+      "description": "Crocs API for Crocs (crocs.com and 11 of its country storefronts - Canada in English or French, the UK, Germany, France, the Netherlands, Finland, the pan-European crocs.eu, Japan, South Korea, Australia and Singapore; 13 storefront-languages, each in its own currency) - what a Crocs clog, sandal, slipper or Jibbitz charm costs on the brand's own store today and how many units Crocs itself shows online for every color and size, as shown by Crocs - the price today and the site's own list price beside it, the top of the product's price span, the on-sale flag, badges, the site's own discount percentage on listings, every color with its hex code, and every color and size with its UPC, price, Crocs' own EXACT online units, orderable flag, back-in-stock alert flag and coming-soon date (on 2026-12-07 the Classic Clog, product 10001, read $30 in 9 of its 24 colors and $49.99 in 7, beside a list price of $49.99, as shown, with 315 color and size variants and 21,837 units online for Black in size M7W9; on crocs.de the Classic Cozzzy Slipper read 44.99 EUR in Black beside 49.99 EUR, with 71 units online in size 36-37); keyword search and US category pages, 24 items per page up to 42 pages, in 6 sorts (recommended, price low to high, price high to low, newest, best sellers, top rated) with the site's own filters and their counts (style, size, color, Jibbitz compatibility, Jibbitz theme) and a price range; the site's rating summary and rating count. 3 endpoints, 1 credit each. Category is US only; no store locator, no store stock, no review text, no search suggestions, no gender filter.",
+      "tags": "crocs, crocs-com, crocs-api, crocs-product-api, crocs-product-data, crocs-prices, crocs-sale, crocs-stock, crocs-stock-checker, crocs-size-stock, crocs-size-availability, crocs-inventory, crocs-clogs, crocs-classic-clog, crocs-jibbitz, jibbitz, crocs-sandals, crocs-slippers, crocs-canada, crocs-uk, crocs-germany, crocs-france, crocs-netherlands, crocs-finland, crocs-europe, crocs-japan, crocs-korea, crocs-australia, crocs-singapore, clogs, footwear, shoes, size-availability, product-search, product-data, upc, ecommerce, usd, cad, gbp, eur, jpy, krw, aud, sgd, structured-data, json"
     }
   ],
   "groups": [

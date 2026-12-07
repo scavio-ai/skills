@@ -103,6 +103,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
 | Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
+| Crocs | [crocs-api](references/crocs-api.md) | 3 | 1 |
 | Cult Beauty | [cult-beauty-api](references/cult-beauty-api.md) | 7 | 1 |
 | Currys | [currys-prices-api](references/currys-prices-api.md) | 7 | 1; search 2 |
 | Curtsy | [curtsy-api](references/curtsy-api.md) | 12 | 1; product with comments 2 |
