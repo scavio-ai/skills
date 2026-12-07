@@ -219,6 +219,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Saks Fifth Avenue | [saks-fifth-avenue-api](references/saks-fifth-avenue-api.md) | 9 | 2 |
 | Sally Beauty | [sally-beauty-api](references/sally-beauty-api.md) | 9 | 1 |
 | Sam's Club | [sams-club-product-data](references/sams-club-product-data.md) | 6 | 2; clubs 1 |
+| Scheels | [scheels-api](references/scheels-api.md) | 8 | 1 |
 | Sephora | [sephora-product-data](references/sephora-product-data.md) | 9 | US 1 (product 2); Canada 1 (product and offers 2) |
 | Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
 | Skate Warehouse | [skate-warehouse-api](references/skate-warehouse-api.md) | 6 | 1 |

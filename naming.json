@@ -3311,6 +3311,18 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1; store stock by ZIP ceil((stores checked + 1) / 5)"
+    },
+    {
+      "dir": "scavio-scheels",
+      "slug": "scheels-api",
+      "name": "scheels-api",
+      "display": "Scheels API - Store Stock Units per Store, Prices, Search, Reviews",
+      "query": "scheels api",
+      "reused": "no",
+      "platform": "Scheels",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4693,6 +4705,11 @@
       "dir": "scavio-rackroomshoes",
       "description": "Rack Room Shoes API for Rack Room Shoes and Off Broadway Shoe Warehouse (rackroomshoes.com, one US store; USD) - what a pair costs at Rack Room Shoes and the stock figure of one size at one store or at the stores nearest a US ZIP code, as shown by Rack Room Shoes - the price, the compare price shown next to it, the site's own sale, best seller, new arrival and online only tags, every size with its 12-digit variant code, width, size conversion, UPC, price and the site's own pickup, ship and expedited flags, and for one size the site's own exact stock level and status (inStock, lowStock, outOfStock) at each store checked, with address, published phone and pickup flag (on 2026-12-06 the Nike Womens Court Vision Low Sneaker, product 402698, showed USD 59.97 beside a compare price of USD 84.99 in 10 sizes, and size 7 read 1 unit at two of the 4 stores nearest Raleigh ZIP 27601 and 0 at the other two) with keyword search, category pages, the On Sale page and brand pages, 30 or 90 a page, in the site's seven sorts with the site's own filters and their counts (gender, brand, category, color, women's, men's and kids' sizes, style, feature, width, availability, price band, rating, material, heel height); the stores near a ZIP code or a point (Rack Room Shoes and Off Broadway Shoe Warehouse) with weekly and special hours; a product's review rollup and its 10 newest reviews. 8 endpoints, 1 credit each; store stock by ZIP ceil((stores checked + 1) / 5). US store only, no reviewer names, no review paging, no search suggestions.",
       "tags": "rack-room-shoes, rackroomshoes, rack-room-shoes-com, rack-room-shoes-api, off-broadway-shoes, off-broadway-shoe-warehouse, rack-room-shoes-store-stock, rack-room-shoes-stock-checker, rack-room-shoes-inventory, rack-room-shoes-prices, rack-room-shoes-sale, rack-room-shoes-search, rack-room-shoes-brands, rack-room-shoes-stores, rack-room-shoes-store-locator, rack-room-shoes-store-hours, rack-room-shoes-reviews, shoes, sneakers, boots, sandals, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-scheels",
+      "description": "Scheels API for Scheels (scheels.com, one US store; USD) - what an item costs at Scheels and how many units of each size and color the site itself shows at each Scheels store and online, as shown by Scheels - the price of every variant with the list price the site gives before a sale, the site's own on sale flag, the site's EXACT online units and online in-stock flag, and per variant the site's EXACT units, in-stock flag and low-stock flag at each Scheels store (filter by store number, state or the stores nearest a US ZIP code), with SKU, UPC, color, size and width (on 2026-12-07 the Men's Carhartt Washed Duck Insulated Active Jacket, product 35481-104050, showed USD 129.99 to 139.99 in 24 variants, and the Carhartt Brown 2XLarge, SKU 19277618041, read 3,934 units online, 12 at the Fargo store and 3 at Grand Forks) plus specifications, features, the states the site does not ship to and the site's own ships-from-vendor flag; keyword search, category pages (optionally one brand within a category) and brand pages, the FIRST 24 items only in the site's four sorts (most popular, newest, price low to high, price high to low) with the site's own On Sale refinement, total count, price ranges, regular prices, rating, review count and badge; every Scheels store by state or nearest a ZIP code with address, published phone and weekly hours; a product's review rollup with rating dimensions and up to 63 reviews and comments from one visit; the site's own search box suggestions. 8 endpoints, 1 credit each. US store only, page 1 only, no facet filters beyond sort and on sale, no reviewer names, no review paging, no product questions and answers.",
+      "tags": "scheels, scheels-com, scheels-api, scheels-store-stock, scheels-stock-checker, scheels-inventory, scheels-prices, scheels-sale, scheels-search, scheels-brands, scheels-categories, scheels-stores, scheels-store-locator, scheels-store-hours, scheels-reviews, scheels-search-suggestions, sporting-goods, outdoor-gear, hunting, fishing, camping, apparel, footwear, coolers, drinkware, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
