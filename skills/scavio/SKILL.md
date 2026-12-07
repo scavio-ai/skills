@@ -264,6 +264,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Williams-Sonoma | [williams-sonoma-api](references/williams-sonoma-api.md) | 12 | 1; search and category 5 |
 | Woolworths Australia | [woolworths-grocery-prices-api](references/woolworths-grocery-prices-api.md) | 10 | 1; category and specials 2, store-stock 2 (3 with a postcode) |
 | YesStyle | [yesstyle-api](references/yesstyle-api.md) | 9 | search, category, brand, deals, product 2; product with variants 3; reviews, suggestions, brands, markets 1 |
+| YETI | [yeti-api](references/yeti-api.md) | 7 | 1 |
 | Zappos | [zappos-api](references/zappos-api.md) | 7 | 1 |
 | Zara | [zara-api](references/zara-api.md) | 12 | 2; some 4 or 6; cn 1 |
 | Zoro | [zoro-api](references/zoro-api.md) | 6 | 1 |

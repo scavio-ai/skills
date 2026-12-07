@@ -3407,6 +3407,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-yeti",
+      "slug": "yeti-api",
+      "name": "yeti-api",
+      "display": "YETI API (yeti.com) - Cooler and Tumbler Prices, Stock Status, Reviews, Stores",
+      "query": "yeti",
+      "reused": "no",
+      "platform": "YETI",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4829,6 +4841,11 @@
       "dir": "scavio-underarmour",
       "description": "Under Armour API for Under Armour (underarmour.com, the sportswear brand's own store; the US store for every endpoint and the German store underarmour.de, in German and EUR, for search and product) - what an Under Armour hoodie, shoe or piece of gear costs on the brand's own store today and how many units Under Armour itself shows online for every color, size and length, as shown by Under Armour - the price today and the site's own list price, the site's own promotion callouts with their end date as written, badges, and every SKU with its UPC, color, size, length, price, list price, Under Armour's own EXACT online units, orderable and preorder flags and the site's per-order limit, plus every color with its colorway, hex code and prices, sizes, lengths, features, specs, care, the site's feature icons and the rating summary (on 2026-12-07 the UA Rival Fleece Men's Hoodie, style 1379861, read $22.78 in Marine OD Green / White beside a list price of $60, as shown, with 9 colors, 59 SKUs and 399 units online in size SM; on underarmour.de the UA Icon Fleece women's hoodie read 65 EUR in Ultimate Black / White with 56 units online in size M); keyword search, 24 items per page with paging, in 2 sorts on the US store (now trending, price low to high) with the site's own refinement boxes and their counts (gender, product type, category, sport, color, size, size range, fit, team, collection, age group, features and more) as filters, up to 3 at a time, standing in for category pages; the first 10 reviews of a product with the site's own rating average, total, distribution, recommendation counts, secondary averages (size, comfort) and question and answer counts; Under Armour's own store directory by country and region, and one store with address, the store's published phone, weekly and special hours, coordinates, store type and in-store pickup flag. 5 endpoints, 1 credit each. Search on the German store keeps the site's own order with no filters; reviews, stores and store are US only; no category pages, store stock, ZIP store finder, search suggestions, reviews past the first 10 or reviewer names.",
       "tags": "under-armour, underarmour, under-armour-api, underarmour-api, under-armour-product-data, under-armour-prices, under-armour-sale, under-armour-stock, under-armour-stock-checker, under-armour-size-stock, under-armour-inventory, under-armour-hoodies, under-armour-shoes, under-armour-reviews, under-armour-stores, under-armour-store-locator, under-armour-factory-house, under-armour-brand-house, ua-rival-fleece, ua-icon-fleece, under-armour-germany, underarmour-de, sportswear, athletic-apparel, activewear, hoodies, size-availability, product-search, product-data, upc, product-reviews, store-hours, ecommerce, usd, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-yeti",
+      "description": "YETI API for YETI (yeti.com and yeti.ca, the cooler and drinkware brand's own store; the US store in English or Spanish, USD, and the Canadian store in English or French, CAD, for search, category, product, variant and suggestions; reviews and stores on the US store) - what a YETI cooler, tumbler, bottle, bag or gift set costs on the brand's own store today and whether each color and size is in stock, as shown by YETI - the price today and the struck list price the site shows next to it, a price the site writes as text (\"Starting at $270\"), the site's own badges and promotion callouts as written, UPC (US store), breadcrumbs, features, every color and size with the site's selectable flag and its own out-of-stock note, and for one color and size the site's own stock status and message (\"In Stock\", \"Out of Stock\", \"Custom Only\"), back-in-stock alert flag, order quantity limits and specs (capacity, dimensions, empty weight); YETI shows no unit counts (on 2026-12-07 the Rambler 30 oz Tumbler with MagSlider lid, pid 21071503813, read $30 beside a list price of $40 with the site's \"25% Off\" badge, as shown, 14 colors and 29 color and size pairs, and in Black it read \"Out of Stock\" with a back-in-stock alert; on yeti.ca in French the Rambler 769 ml water bottle read 50 CAD); keyword search and category pages (/coolers/hard-coolers, /drinkware/tumblers, /bags/backpacks), 32 items per page with paging, in 5 sorts (best matches, price low to high, price high to low, best selling, newest) with the site's own filters and their counts (product type, product family, size, color, features, collections and more) and a price range; what the search box suggests for a few words (related searches, the site's result count, top products without prices); the newest 8 reviews of a product with the site's own totals, average, star distribution and recommendation counts; YETI's own 28 stores (27 in the US and Calgary) and one store with address, published phone, weekly hours, parking note and coordinates. 7 endpoints, 1 credit each. Reviews and stores are US only; older reviews, unit counts, dealer stock and YETI's other country stores are not offered.",
+      "tags": "yeti, yeti-api, yeti-com, yeti-ca, yeti-product-data, yeti-prices, yeti-sale, yeti-stock, yeti-stock-checker, yeti-in-stock, yeti-cooler, yeti-coolers, yeti-cooler-prices, yeti-tumbler, yeti-tumblers, yeti-rambler, yeti-tundra, yeti-hopper, yeti-roadie, yeti-bottle, yeti-backpack, yeti-gift-sets, yeti-reviews, yeti-stores, yeti-store-locator, yeti-canada, coolers, drinkware, tumblers, water-bottles, outdoor-gear, product-search, product-data, upc, stock-status, product-reviews, store-hours, ecommerce, usd, cad, structured-data, json"
     }
   ],
   "groups": [
