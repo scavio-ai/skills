@@ -149,6 +149,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Harley-Davidson | [harley-davidson-api](references/harley-davidson-api.md) | 3 | 1 |
 | HEB | [heb-grocery-data](references/heb-grocery-data.md) | 3 | 2 |
 | HEMA | [hema-store-stock-api](references/hema-store-stock-api.md) | 13 | 1 |
+| Hershey's Store | [hersheys-candy-prices-api](references/hersheys-candy-prices-api.md) | 5 | 1 |
 | Home Depot | [home-depot-product-data](references/home-depot-product-data.md) | 11 | US 2 (shipping 4); Canada 1 |
 | Hot Topic + BoxLunch | [hot-topic-api](references/hot-topic-api.md) | 8 | 1 |
 | iHerb | [iherb-product-data](references/iherb-product-data.md) | 4 | 2 |

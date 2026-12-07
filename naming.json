@@ -3503,6 +3503,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-hersheys",
+      "slug": "hersheys-candy-prices-api",
+      "name": "hersheys-candy-prices-api",
+      "display": "Hershey's Candy Prices API (The Hershey's Store) - KISSES, REESE'S, Chocolate, Sale Items, Stock Status, Reviews",
+      "query": "hershey candy prices",
+      "reused": "no",
+      "platform": "Hershey's Store",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4965,6 +4977,11 @@
       "dir": "scavio-supreme",
       "description": "Supreme clothing API for the streetwear brand Supreme's own online stores (supreme.com, Supreme New York; jackets, shirts, sweaters, hooded sweatshirts, pants, hats, bags, accessories, shoes and skate items, in the US in USD, the EU in EUR as shown in Germany, the UK in GBP and Japan in JPY) - what Supreme lists at the moment, what it costs and which sizes are available, as shown by Supreme. There is no site search - start from the catalog, a snapshot of the store's whole current list or of one category, with an optional keyword filter over that list. Each color is its own item with price, style code, the store's new and sold-out flags and its sizes with availability; one product adds the description, images, and the price, SKU and barcode of every size (on 2026-12-07 the US store listed 189 items and the Japanese one 246; the Box Logo Hooded Sweatshirt in Black, style SW31, read $168 and sold out, and the Facemask Cordura Down Puffer Jacket in Purple read 73,700 JPY in Japan with all 5 sizes available); Supreme's own shops worldwide (19) by city with address, position, phone and hours. 3 endpoints, 1 credit each; usually 1 to 6 s, at times about 25 s, allow 120 s. While Supreme's online store is closed or shows a waiting page, the answer is an uncharged 503 that says to try again later. Site search, season previews, unit counts, stock in shops, reviews, price history, cart and checkout are not offered.",
       "tags": "supreme, supreme-api, supreme-clothing, supreme-clothing-api, supreme-new-york, supreme-newyork, supreme-nyc, supreme-com, supreme-brand, supreme-streetwear, supreme-product-data, supreme-catalog, supreme-prices, supreme-price, supreme-price-list, supreme-box-logo, supreme-hoodie, supreme-hoodies, supreme-hooded-sweatshirt, supreme-sweatshirts, supreme-jacket, supreme-jackets, supreme-shirts, supreme-sweater, supreme-pants, supreme-jeans, supreme-hat, supreme-hats, supreme-beanie, supreme-bag, supreme-bags, supreme-backpack, supreme-accessories, supreme-shoes, supreme-skateboard, supreme-sizes, supreme-stores, supreme-shops, supreme-store-locations, supreme-usa, supreme-uk, supreme-eu, supreme-japan, streetwear, streetwear-brand, streetwear-prices, skatewear, hoodies, clothing, fashion, store-locator, product-data, ecommerce, usd, eur, gbp, jpy, structured-data, json"
+    },
+    {
+      "dir": "scavio-hersheys",
+      "description": "Hershey's candy prices API for The Hershey's Store (shop.hersheys.com, the candy brand's own online store, US only, USD) - what HERSHEY'S, KISSES, REESE'S, JOLLY RANCHER, TWIZZLERS and other Hershey candy, bulk bags, holiday candy, gifts and branded clothing cost on the brand's own store today, as shown by the store - the price and the struck list price next to it, the store's stock line, its badges and its offers as written (an offer such as 5 for $25 is never part of the price), the UPC, the largest order quantity, the Cool Ship flag and the sizes of clothing (on 2026-12-07 the GOLDEN ALMOND Box of Five 2.8oz Candy Bars, UPC 034000021031, read $19.99, \"In Stock\", rated 4.84 from 185 ratings; the sale items category held 8 items, with REESE'S Mini Pumpkins, 7 oz, at $4.19 and $5.99 struck); keyword search and category pages (brands, candy types, seasons, gifts, sale items), 36 items per page with paging and the store's total, in five sorts (customer favorites, best selling, newest, price up or down), with the store's own filters (brand, chocolate type, candy type, new, best seller, exclusive) and a price band; the rating totals, the first 8 reviews and the first 10 questions with answers of a product, without names; what the search box suggests, without prices. 5 endpoints, 1 credit each; usually 1 to 10 s, reviews 15 to 30 s. No nutrition, ingredient or allergen data, and an agent must not guess it. Unit counts, images, later reviews, stores, store stock, price history and checkout are not offered.",
+      "tags": "hersheys, hershey, hersheys-api, hersheys-store, hersheys-store-api, hershey-store, shop-hersheys-com, hersheys-candy, hershey-candy, hersheys-candy-prices, hershey-candy-prices, hersheys-prices, hersheys-product-data, hersheys-chocolate, hershey-chocolate, hershey-bar, hersheys-kisses, hershey-kisses, kisses, golden-almond, hersheys-sale, hersheys-in-stock, hersheys-reviews, hersheys-bulk-candy, hersheys-gifts, hersheys-christmas-candy, reeses, reeses-prices, reeses-peanut-butter-cups, jolly-rancher, twizzlers, candy, candy-prices, candy-store, bulk-candy, chocolate, chocolate-prices, dark-chocolate, milk-chocolate, christmas-candy, halloween-candy, easter-candy, holiday-candy, candy-gifts, candy-upc, upc-lookup, product-search, product-data, product-reviews, stock-status, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
