@@ -237,6 +237,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | SSENSE | [ssense-api](references/ssense-api.md) | 7 | 1 |
 | Staples | [staples-ink-prices-api](references/staples-ink-prices-api.md) | 12 | 1 |
 | StockX | [stockx-market-data-api](references/stockx-market-data-api.md) | 6 | 2; market 4 by url key |
+| Stone Island | [stone-island-api](references/stone-island-api.md) | 6 | 1 |
 | SupplyHouse.com | [supplyhouse-api](references/supplyhouse-api.md) | 7 | 1 |
 | Sweetwater | [sweetwater-api](references/sweetwater-api.md) | 6 | 1 |
 | T.J. Maxx | [tj-maxx-api](references/tj-maxx-api.md) | 7 | 1 |
