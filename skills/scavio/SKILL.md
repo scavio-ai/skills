@@ -99,6 +99,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Cdiscount | [cdiscount-prices-api](references/cdiscount-prices-api.md) | 5 | 2; offers 5 |
 | Centauro | [centauro-api](references/centauro-api.md) | 7 | 1 |
 | Chewy | [chewy-product-data](references/chewy-product-data.md) | 2 | 10 |
+| Coach and Kate Spade Outlet | [coach-api](references/coach-api.md) | 9 | 1; Kate Spade Outlet 2 |
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
 | Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
