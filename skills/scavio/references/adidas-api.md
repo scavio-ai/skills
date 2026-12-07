@@ -156,7 +156,7 @@ Send it back as `{"query": "running shorts", "filters": {"searchcolor": "black"}
 ]
 ```
 
-Where the listing shows no rating, `rating` is null and `rating_count` is the site's own value as given (`-99` in the capture): report "no rating shown". A path that is not one of the site's pages is a charged `404`.
+Where the listing shows no rating, `rating` and `rating_count` are null: report "no rating shown". A path that is not one of the site's pages is a charged `404`.
 
 ### Deals
 
