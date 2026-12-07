@@ -234,6 +234,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | SupplyHouse.com | [supplyhouse-api](references/supplyhouse-api.md) | 7 | 1 |
 | Sweetwater | [sweetwater-api](references/sweetwater-api.md) | 6 | 1 |
 | T.J. Maxx | [tj-maxx-api](references/tj-maxx-api.md) | 7 | 1 |
+| TackleDirect | [tackledirect-fishing-tackle-prices](references/tackledirect-fishing-tackle-prices.md) | 5 | 1 |
 | Target | [target-product-data](references/target-product-data.md) | 5 | 1 |
 | TCGplayer | [tcgplayer-api](references/tcgplayer-api.md) | 13 | 1 |
 | Terabyteshop | [terabyte-api](references/terabyte-api.md) | 9 | 1 |

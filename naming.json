@@ -3335,6 +3335,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-tackledirect",
+      "slug": "tackledirect-fishing-tackle-prices",
+      "name": "tackledirect-fishing-tackle-prices",
+      "display": "TackleDirect API - Fishing Tackle Prices, Sale and Closeout, Reviews",
+      "query": "tackledirect",
+      "reused": "no",
+      "platform": "TackleDirect",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4727,6 +4739,11 @@
       "dir": "scavio-farmandfleet",
       "description": "Blain's Farm & Fleet API for Blain's Farm & Fleet (farmandfleet.com, one US store; USD; stores in Wisconsin, Illinois, Iowa and Michigan) - what an item costs at Farm & Fleet and how many units Blain's itself shows on hand at one store, with the aisle, as shown by Blain's Farm & Fleet - the price as shown with the site's own label (Today's Price, Clearance), regular price, the was price and the site's own savings words next to a sale price, promotional prices with the site's own start and end times, the site's EXACT online units and online status, and at one store the site's EXACT units on hand, units offered for store pickup, the aisle, the site's not-carried flag, the store it names as nearest with stock and the incoming stock it lists (on 2026-12-07 the Men's Mid Chore Waterproof Insulated Rubber Boots by The Original Muck Boot Company, Blain number 725537, showed $124.99 labeled Today's Price with 56 units online, and 2 units on hand in aisle B10 at the Madison, WI store 22); keyword search, category pages and the site's Today's Deals page by its own Current Offers (clearance, on sale, rewards offer, special offer, free shipping), 60 items per page up to page 200, in the site's six sorts with the site's own filters and their counts (category, brand, current offers, size, price range, color, rating, gender and more), Blain number, manufacturer item number, rating, review count and the site's own best seller, new, clearance and sponsored flags; one product with GTIN, specifications, key attributes, promotions, every size or color as its own Blain number, the 10 newest reviews the page carries and the site's own popularity figures exactly as shown (for example 5+ in carts now); every store (45) by state or nearest a US ZIP code with address, published phone and the store's weekly hours. 6 endpoints, 2 credits each. US store only, no review paging, no reviewer names, no search suggestions, no questions and answers; a price the page hides is never returned.",
       "tags": "blains-farm-and-fleet, blains, farm-and-fleet, farmandfleet, farmandfleet-com, farm-and-fleet-api, blains-farm-and-fleet-api, farm-and-fleet-store-stock, farm-and-fleet-stock-checker, farm-and-fleet-inventory, farm-and-fleet-aisle, farm-and-fleet-prices, farm-and-fleet-deals, farm-and-fleet-clearance, farm-and-fleet-search, farm-and-fleet-stores, farm-and-fleet-store-locator, farm-and-fleet-store-hours, farm-store, farm-supply, pet-food, animal-feed, work-boots, outdoor-power-equipment, automotive, hardware, store-stock, store-inventory, store-locator, product-search, product-data, gtin, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-tackledirect",
+      "description": "TackleDirect API for TackleDirect (tackledirect.com, the US online fishing tackle store; one US store; USD) - what a rod, reel, line, lure or hook costs at TackleDirect, as shown by TackleDirect - the grid's Our Price, the struck-through MSRP, the price range of a group whose models differ, the site's own on-sale flag and sale percent figure, and on the product page the price with the site's own label (Now), the Was price, the site's own '% Off' text, MSRP and 'You save' text, with the site's own stock code and words (In-Stock, Available at its vendors, Pre-Order), in-stock and purchasable flags (on 2026-12-07 the OTI Raptor Lure Hooks 10/0 - 3 Pack, SKU OTI-5106-10, showed $4.49 labeled Now, Was $8.99 and '50% Off'); keyword search or a browse of the whole store by filters, 50 a page up to page 200, in the site's seven sorts with the site's own filters and their counts (brand, tackle type, price, rating, sale percent off, classification, target species, fishing location, special and more), the items on sale and closeouts as search filters, SKU, child SKUs, free shipping, new flag, rating and the site's own labels (Best Sellers); one product by link or SKU with UPC, MPN, GTIN, rating and count, the Prop 65 text and breadcrumbs; every model of a group page (rods in several lengths and powers, line in several tests) with its SKU, price and availability; the review rollup with the 1-5 star breakdown, the recommend share and the first 10 reviews with pros and cons; search box suggestions. 5 endpoints, 1 credit each. US store only, no unit counts, no category endpoint, no stores, no review paging, no reviewer names, no member prices.",
+      "tags": "tackledirect, tackle-direct, tackledirect-com, tackledirect-api, tackle-direct-api, tackledirect-prices, tackledirect-sale, tackledirect-closeout, tackledirect-reviews, tackledirect-search, fishing-tackle, fishing-tackle-prices, fishing-gear, fishing-rods, fishing-reels, fishing-line, fishing-lures, fishing-hooks, terminal-tackle, saltwater-fishing, freshwater-fishing, fly-fishing, outdoor, product-search, product-data, product-reviews, search-suggestions, upc, gtin, us-retail, usd, ecommerce, structured-data, json"
     }
   ],
   "groups": [
