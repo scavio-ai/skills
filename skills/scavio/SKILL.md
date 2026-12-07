@@ -54,6 +54,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Academy Sports + Outdoors | [academy-sports-api](references/academy-sports-api.md) | 9 | 1 |
 | Ace Hardware | [ace-hardware-prices-api](references/ace-hardware-prices-api.md) | 11 | 1; search and product 2, store-stock 1 per 5 stores (nearby 6) |
 | Action | [action-com-api](references/action-com-api.md) | 16 | 1 |
+| adidas | [adidas-api](references/adidas-api.md) | 8 | 2 |
 | Albert Heijn | [albert-heijn-bonus-prices-api](references/albert-heijn-bonus-prices-api.md) | 8 | 1 |
 | Albertsons (Safeway, Vons, Jewel-Osco) | [safeway-grocery-data](references/safeway-grocery-data.md) | 6 | 1 |
 | ALDI | [aldi-grocery-data](references/aldi-grocery-data.md) | 3 | 1 |
