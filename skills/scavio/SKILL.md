@@ -240,6 +240,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | StockX | [stockx-market-data-api](references/stockx-market-data-api.md) | 6 | 2; market 4 by url key |
 | Stone Island | [stone-island-api](references/stone-island-api.md) | 6 | 1 |
 | SupplyHouse.com | [supplyhouse-api](references/supplyhouse-api.md) | 7 | 1 |
+| Supreme | [supreme-clothing-api](references/supreme-clothing-api.md) | 3 | 1 |
 | Sweetwater | [sweetwater-api](references/sweetwater-api.md) | 6 | 1 |
 | T.J. Maxx | [tj-maxx-api](references/tj-maxx-api.md) | 7 | 1 |
 | TackleDirect | [tackledirect-fishing-tackle-prices](references/tackledirect-fishing-tackle-prices.md) | 5 | 1 |

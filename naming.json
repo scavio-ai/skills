@@ -3491,6 +3491,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-supreme",
+      "slug": "supreme-clothing-api",
+      "name": "supreme-clothing-api",
+      "display": "Supreme Clothing API (supreme.com, Supreme New York) - Prices, Available Sizes, Shop Locations",
+      "query": "supreme clothing",
+      "reused": "no",
+      "platform": "Supreme",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4948,6 +4960,11 @@
       "dir": "scavio-louisvuitton",
       "description": "Louis Vuitton API for Louis Vuitton's own online store (louisvuitton.com; handbags, wallets, shoes, clothing, travel bags, jewelry, watches, perfumes and gifts, on the US storefront in USD in English, the French one in EUR in French and the Japanese one in JPY in Japanese) - what a Louis Vuitton bag, wallet or pair of shoes costs on the brand's own store today, as shown by Louis Vuitton. There is no keyword search - go from the menu's categories to a category to a product. Category lists hold 24 items per page with price, the site's own flag for buying online now, its tag and the site's total; one product has its price, color, material, size, dimensions, details, its other colors and sizes with their prices, and the same design in other materials or models with a link and no price (on 2026-12-07 the US All Handbags category held 355 items, with the Neverfull MM in Monogram, SKU M46987, at $2,240 and not flagged for buying online at that moment, and the Silhouette Ankle Boot in Black, SKU 1ALCJU, read $1,800; the Mocassin Major in Noir read 1 000,00€ on the French storefront); the US stores in Louis Vuitton's store locator (105 entries) by state or city with address, phone, hours, departments and the pickup flag. 4 endpoints, 2 credits each; usually 3 to 15 s, allow 120 s. Keyword search, lookup by SKU alone, sorts, filters, unit counts, store stock, reviews, images, price history, checkout, stores outside the US and Louis Vuitton's other country storefronts are not offered.",
       "tags": "louis-vuitton, louis-vuitton-api, louisvuitton, louisvuitton-com, lv, louis-vuitton-product-data, louis-vuitton-prices, louis-vuitton-price, louis-vuitton-price-list, louis-vuitton-bags, louis-vuitton-bag, louis-vuitton-bag-prices, louis-vuitton-handbags, louis-vuitton-neverfull, louis-vuitton-speedy, louis-vuitton-alma, louis-vuitton-onthego, louis-vuitton-pochette, louis-vuitton-monogram, louis-vuitton-wallet, louis-vuitton-wallets, louis-vuitton-belt, louis-vuitton-shoes, louis-vuitton-sneakers, louis-vuitton-boots, louis-vuitton-luggage, louis-vuitton-jewelry, louis-vuitton-watches, louis-vuitton-perfume, louis-vuitton-men, louis-vuitton-women, louis-vuitton-stores, louis-vuitton-store-locator, louis-vuitton-usa, louis-vuitton-france, louis-vuitton-japan, designer-bags, designer-handbags, luxury-handbags, luxury-bags, luxury-fashion, luxury, handbags, handbag-prices, fashion, store-locator, product-data, ecommerce, usd, eur, jpy, structured-data, json"
+    },
+    {
+      "dir": "scavio-supreme",
+      "description": "Supreme clothing API for the streetwear brand Supreme's own online stores (supreme.com, Supreme New York; jackets, shirts, sweaters, hooded sweatshirts, pants, hats, bags, accessories, shoes and skate items, in the US in USD, the EU in EUR as shown in Germany, the UK in GBP and Japan in JPY) - what Supreme lists at the moment, what it costs and which sizes are available, as shown by Supreme. There is no site search - start from the catalog, a snapshot of the store's whole current list or of one category, with an optional keyword filter over that list. Each color is its own item with price, style code, the store's new and sold-out flags and its sizes with availability; one product adds the description, images, and the price, SKU and barcode of every size (on 2026-12-07 the US store listed 189 items and the Japanese one 246; the Box Logo Hooded Sweatshirt in Black, style SW31, read $168 and sold out, and the Facemask Cordura Down Puffer Jacket in Purple read 73,700 JPY in Japan with all 5 sizes available); Supreme's own shops worldwide (19) by city with address, position, phone and hours. 3 endpoints, 1 credit each; usually 1 to 6 s, at times about 25 s, allow 120 s. While Supreme's online store is closed or shows a waiting page, the answer is an uncharged 503 that says to try again later. Site search, season previews, unit counts, stock in shops, reviews, price history, cart and checkout are not offered.",
+      "tags": "supreme, supreme-api, supreme-clothing, supreme-clothing-api, supreme-new-york, supreme-newyork, supreme-nyc, supreme-com, supreme-brand, supreme-streetwear, supreme-product-data, supreme-catalog, supreme-prices, supreme-price, supreme-price-list, supreme-box-logo, supreme-hoodie, supreme-hoodies, supreme-hooded-sweatshirt, supreme-sweatshirts, supreme-jacket, supreme-jackets, supreme-shirts, supreme-sweater, supreme-pants, supreme-jeans, supreme-hat, supreme-hats, supreme-beanie, supreme-bag, supreme-bags, supreme-backpack, supreme-accessories, supreme-shoes, supreme-skateboard, supreme-sizes, supreme-stores, supreme-shops, supreme-store-locations, supreme-usa, supreme-uk, supreme-eu, supreme-japan, streetwear, streetwear-brand, streetwear-prices, skatewear, hoodies, clothing, fashion, store-locator, product-data, ecommerce, usd, eur, gbp, jpy, structured-data, json"
     }
   ],
   "groups": [
