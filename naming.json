@@ -3383,6 +3383,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-onrunning",
+      "slug": "on-running-shoes-api",
+      "name": "on-running-shoes-api",
+      "display": "On Running Shoes API (onrunning) - Cloud Prices, Exact Online Stock per Size, Stores",
+      "query": "on running",
+      "reused": "no",
+      "platform": "On",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4795,6 +4807,11 @@
       "dir": "scavio-crocs",
       "description": "Crocs API for Crocs (crocs.com and 11 of its country storefronts - Canada in English or French, the UK, Germany, France, the Netherlands, Finland, the pan-European crocs.eu, Japan, South Korea, Australia and Singapore; 13 storefront-languages, each in its own currency) - what a Crocs clog, sandal, slipper or Jibbitz charm costs on the brand's own store today and how many units Crocs itself shows online for every color and size, as shown by Crocs - the price today and the site's own list price beside it, the top of the product's price span, the on-sale flag, badges, the site's own discount percentage on listings, every color with its hex code, and every color and size with its UPC, price, Crocs' own EXACT online units, orderable flag, back-in-stock alert flag and coming-soon date (on 2026-12-07 the Classic Clog, product 10001, read $30 in 9 of its 24 colors and $49.99 in 7, beside a list price of $49.99, as shown, with 315 color and size variants and 21,837 units online for Black in size M7W9; on crocs.de the Classic Cozzzy Slipper read 44.99 EUR in Black beside 49.99 EUR, with 71 units online in size 36-37); keyword search and US category pages, 24 items per page up to 42 pages, in 6 sorts (recommended, price low to high, price high to low, newest, best sellers, top rated) with the site's own filters and their counts (style, size, color, Jibbitz compatibility, Jibbitz theme) and a price range; the site's rating summary and rating count. 3 endpoints, 1 credit each. Category is US only; no store locator, no store stock, no review text, no search suggestions, no gender filter.",
       "tags": "crocs, crocs-com, crocs-api, crocs-product-api, crocs-product-data, crocs-prices, crocs-sale, crocs-stock, crocs-stock-checker, crocs-size-stock, crocs-size-availability, crocs-inventory, crocs-clogs, crocs-classic-clog, crocs-jibbitz, jibbitz, crocs-sandals, crocs-slippers, crocs-canada, crocs-uk, crocs-germany, crocs-france, crocs-netherlands, crocs-finland, crocs-europe, crocs-japan, crocs-korea, crocs-australia, crocs-singapore, clogs, footwear, shoes, size-availability, product-search, product-data, upc, ecommerce, usd, cad, gbp, eur, jpy, krw, aud, sgd, structured-data, json"
+    },
+    {
+      "dir": "scavio-onrunning",
+      "description": "On running shoes API for On (on.com, the running shoe and sportswear brand's own store; product pages in 7 markets - the US, Germany, Japan, the UK, Canada in French, South Korea and Australia - each in its own currency and language; listings, search and stores on the US store) - what an On Cloud shoe or piece of apparel costs on the brand's own store today and how many units On itself shows online for every size, as shown by On - the price today, the site's own was price and discount percentage where it shows a discount, every size with its EAN and On's own EXACT online units, every color of the style with its price and availability, the style's facts, scales (cushioning, responsiveness, stability), materials, technologies and country of origin, and the site's own flags for members-only, early-access, app-only, retail-only, coming-soon, last-season and subscription items (on 2026-12-07 the LightSpray Cloudmonster 3 Hyper in White | Cherrywood read $280 in each of its 6 colors, with 21 sizes and 39 units online in size W9.5 / M8; on the German store the Cloud 6 in Navy | Black read 160 EUR with 228 units online in size 43); US listing pages (shoes, apparel, accessories, trail-running, shoes/cloudmonster, mens/shoes or the whole shop) in 4 sorts (featured, price low to high, price high to low, newest) with the site's own filter boxes (gender, size, product model, activity, cushioning, conditions, color, technology, terrain and more; one value per filter, no counts on the page), the site's own page size (55 or 24 items) up to 18 pages; what the site's own navigation search box shows for the words typed (its top 6 products, the site's total count of matching styles and up to 8 suggested searches - no paging, sort or filters); On's own stores worldwide (60, in 5 regions) with address, opening hours and map link. 4 endpoints, 1 credit each. Search, category and stores are US only; no reviews, no store stock, no store phone numbers.",
+      "tags": "on-running, onrunning, on-running-api, on-running-shoes, on-running-shoes-api, on-cloud, on-cloud-shoes, on-cloudmonster, on-cloudsurfer, on-cloud-6, on-cloudrunner, on-cloudultra, on-running-prices, on-running-sale, on-running-stock, on-running-size-stock, on-running-stock-checker, on-running-inventory, on-running-stores, on-running-store-locator, on-com, on-running-germany, on-running-japan, on-running-uk, on-running-canada, on-running-korea, on-running-australia, running-shoes, trail-running-shoes, sportswear, footwear, shoes, size-availability, product-search, product-data, ean, ecommerce, usd, eur, jpy, gbp, cad, krw, aud, structured-data, json"
     }
   ],
   "groups": [
