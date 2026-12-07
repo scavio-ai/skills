@@ -167,6 +167,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Liquidation.com | [liquidation-com-api](references/liquidation-com-api.md) | 4 | 1 |
 | Lojas Renner | [lojas-renner-api](references/lojas-renner-api.md) | 7 | 1 |
 | Lookfantastic | [lookfantastic-api](references/lookfantastic-api.md) | 7 | 1 |
+| Louis Vuitton | [louis-vuitton-api](references/louis-vuitton-api.md) | 4 | 2 |
 | Lowe's | [lowes-product-data](references/lowes-product-data.md) | 4 | 2; reviews 1 |
 | Macy's | [macys-product-data](references/macys-product-data.md) | 9 | 1 |
 | Magalu (Magazine Luiza) | [magalu-magazine-luiza-api](references/magalu-magazine-luiza-api.md) | 8 | 2 |
