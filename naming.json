@@ -2807,6 +2807,642 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1; seller-listings page 2+ up to 2"
+    },
+    {
+      "dir": "scavio-mediamarkt",
+      "slug": "mediamarkt-api",
+      "name": "mediamarkt-api",
+      "display": "MediaMarkt API - Saturn, MediaWorld Prices, Deals, Stores",
+      "query": "mediamarkt",
+      "reused": "no",
+      "platform": "MediaMarkt",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; Spain 2"
+    },
+    {
+      "dir": "scavio-currys",
+      "slug": "currys-prices-api",
+      "name": "currys-prices-api",
+      "display": "Currys Prices API - UK and Ireland Prices, Was Prices, Reviews, Stores",
+      "query": "currys",
+      "reused": "no",
+      "platform": "Currys",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1; search 2"
+    },
+    {
+      "dir": "scavio-otto",
+      "slug": "otto-de-api",
+      "name": "otto-de-api",
+      "display": "OTTO API - otto.de Search, Prices, Deals, Reviews, Sellers",
+      "query": "otto",
+      "reused": "no",
+      "platform": "OTTO",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1; product 2"
+    },
+    {
+      "dir": "scavio-cdiscount",
+      "slug": "cdiscount-prices-api",
+      "name": "cdiscount-prices-api",
+      "display": "Cdiscount Prices API - Search, Product, Marketplace Offers, Sellers",
+      "query": "cdiscount",
+      "reused": "no",
+      "platform": "Cdiscount",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "2; offers 5"
+    },
+    {
+      "dir": "scavio-fnac",
+      "slug": "fnac-api",
+      "name": "fnac-api",
+      "display": "Fnac API - Prices, Marketplace Offers, Reviews, Store Stock",
+      "query": "fnac",
+      "reused": "no",
+      "platform": "Fnac",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1; reviews 2"
+    },
+    {
+      "dir": "scavio-darty",
+      "slug": "darty-store-stock-api",
+      "name": "darty-store-stock-api",
+      "display": "Darty Store Stock API - Prices, Offers, Reviews, Click and Collect",
+      "query": "darty",
+      "reused": "no",
+      "platform": "Darty",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1; offers 2"
+    },
+    {
+      "dir": "scavio-pccomponentes",
+      "slug": "pccomponentes-prices-api",
+      "name": "pccomponentes-prices-api",
+      "display": "PcComponentes Prices API - Search, Product, Price Lows, Reviews, Sellers",
+      "query": "pccomponentes",
+      "reused": "no",
+      "platform": "PcComponentes",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-albertheijn",
+      "slug": "albert-heijn-bonus-prices-api",
+      "name": "albert-heijn-bonus-prices-api",
+      "display": "Albert Heijn Bonus Prices API - Search, Product, Weekly Bonus, Stores",
+      "query": "albert heijn",
+      "reused": "no",
+      "platform": "Albert Heijn",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-jumbo",
+      "slug": "jumbo-supermarket-prices-api",
+      "name": "jumbo-supermarket-prices-api",
+      "display": "Jumbo Supermarkten Prices API - Search, Product, Offers, Stores",
+      "query": "jumbo supermarkt",
+      "reused": "no",
+      "platform": "Jumbo Supermarkten",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-jbhifi",
+      "slug": "jb-hi-fi-prices-api",
+      "name": "jb-hi-fi-prices-api",
+      "display": "JB Hi-Fi Prices API - Store Stock, Was Prices, Deals, Reviews",
+      "query": "jb hi-fi",
+      "reused": "no",
+      "platform": "JB Hi-Fi",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1; store-stock by postcode and reviews by SKU 2"
+    },
+    {
+      "dir": "scavio-elcorteingles",
+      "slug": "el-corte-ingles-api",
+      "name": "el-corte-ingles-api",
+      "display": "El Corte Ingles API - Prices, Store Stock, Deals, Reviews",
+      "query": "el corte ingles",
+      "reused": "no",
+      "platform": "El Corte Ingles",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-bigw",
+      "slug": "big-w-stock-checker-api",
+      "name": "big-w-stock-checker-api",
+      "display": "Big W Stock Checker API - Store Stock, Prices by State, Deals",
+      "query": "big w",
+      "reused": "no",
+      "platform": "Big W",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; product 2, store-stock 2-3"
+    },
+    {
+      "dir": "scavio-goat",
+      "slug": "goat-sneaker-prices-api",
+      "name": "goat-sneaker-prices-api",
+      "display": "GOAT Sneaker Prices API - Lowest Ask by Size, Last Sale, Recent Sales",
+      "query": "goat sneaker prices",
+      "reused": "no",
+      "platform": "GOAT",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; product 2, countries 0"
+    },
+    {
+      "dir": "scavio-stockx",
+      "slug": "stockx-market-data-api",
+      "name": "stockx-market-data-api",
+      "display": "StockX Market Data API - Lowest Ask, Highest Bid, Last Sale by Size",
+      "query": "stockx",
+      "reused": "no",
+      "platform": "StockX",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "2; market 4 by url key"
+    },
+    {
+      "dir": "scavio-ssense",
+      "slug": "ssense-api",
+      "name": "ssense-api",
+      "display": "SSENSE API - Designer Fashion Prices, Sale Prices and Stock by Size",
+      "query": "ssense",
+      "reused": "no",
+      "platform": "SSENSE",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-vestiaire",
+      "slug": "vestiaire-collective-api",
+      "name": "vestiaire-collective-api",
+      "display": "Vestiaire Collective API - Search, Sold Listings, Product, Seller",
+      "query": "vestiaire collective",
+      "reused": "no",
+      "platform": "Vestiaire Collective",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; category by path 2"
+    },
+    {
+      "dir": "scavio-ebid",
+      "slug": "ebid-auction-api",
+      "name": "ebid-auction-api",
+      "display": "eBid Auction API - Listings, Bids, Ended Listings, Sellers, Stores",
+      "query": "ebid",
+      "reused": "no",
+      "platform": "eBid",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-bonanza",
+      "slug": "bonanza-marketplace-api",
+      "name": "bonanza-marketplace-api",
+      "display": "Bonanza Marketplace API - Search, Sold Listings, Listings, Booths, Feedback",
+      "query": "bonanza marketplace",
+      "reused": "no",
+      "platform": "Bonanza",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; listing with description 2; booth with profile 2"
+    },
+    {
+      "dir": "scavio-discogs",
+      "slug": "discogs-api",
+      "name": "discogs-api",
+      "display": "Discogs API - Record Prices, Marketplace Listings, Releases, Sellers",
+      "query": "discogs api",
+      "reused": "no",
+      "platform": "Discogs",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-whatnot",
+      "slug": "whatnot-api",
+      "name": "whatnot-api",
+      "display": "Whatnot API - Live Shopping Shows, Listings, Sellers, Reviews",
+      "query": "whatnot api",
+      "reused": "no",
+      "platform": "Whatnot",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; search and listing outside the US 2"
+    },
+    {
+      "dir": "scavio-grailed",
+      "slug": "grailed-api",
+      "name": "grailed-api",
+      "display": "Grailed API - Listings, Sold Prices, Sellers, Designers",
+      "query": "grailed api",
+      "reused": "no",
+      "platform": "Grailed",
+      "group": "Commerce",
+      "endpoints": "10",
+      "credits": "1; search pages 6-25 2-5, seller listings by seller id 2"
+    },
+    {
+      "dir": "scavio-curtsy",
+      "slug": "curtsy-api",
+      "name": "curtsy-api",
+      "display": "Curtsy API - Listings, Closets, Seller Reviews, Brands",
+      "query": "curtsy api",
+      "reused": "no",
+      "platform": "Curtsy",
+      "group": "Commerce",
+      "endpoints": "12",
+      "credits": "1; product with comments 2"
+    },
+    {
+      "dir": "scavio-reverb",
+      "slug": "reverb-price-guide-api",
+      "name": "reverb-price-guide-api",
+      "display": "Reverb API - Price Guide, Music Gear Listings, Shops, Reviews",
+      "query": "reverb price guide",
+      "reused": "no",
+      "platform": "Reverb",
+      "group": "Commerce",
+      "endpoints": "15",
+      "credits": "1; listing, shop, seller feedback 2; product reviews by slug 2"
+    },
+    {
+      "dir": "scavio-shopify",
+      "slug": "shopify-store-api",
+      "name": "shopify-store-api",
+      "display": "Shopify Store API - Products, Prices, Collections of Any Public Store Built on Shopify",
+      "query": "shopify store api",
+      "reused": "no",
+      "platform": "Shopify stores",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-hottopic",
+      "slug": "hot-topic-api",
+      "name": "hot-topic-api",
+      "display": "Hot Topic API - Product Search, Prices, Store Stock, BoxLunch",
+      "query": "hot topic api",
+      "reused": "no",
+      "platform": "Hot Topic + BoxLunch",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-spencers",
+      "slug": "spirit-halloween-spencers-api",
+      "name": "spirit-halloween-spencers-api",
+      "display": "Spirit Halloween + Spencer's API - Costumes, Gifts, Prices, Store Stock, Reviews",
+      "query": "spirit halloween api",
+      "reused": "no",
+      "platform": "Spirit Halloween + Spencer's",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-partycity",
+      "slug": "party-city-api",
+      "name": "party-city-api",
+      "display": "Party City API - Party Supplies, Balloons, Prices, Store Pickup, Reviews",
+      "query": "party city api",
+      "reused": "no",
+      "platform": "Party City",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-fivebelow",
+      "slug": "five-below-store-stock-api",
+      "name": "five-below-store-stock-api",
+      "display": "Five Below Store Stock API - Units per Store, Prices, Products, Stores",
+      "query": "five below store stock",
+      "reused": "no",
+      "platform": "Five Below",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-familydollar",
+      "slug": "family-dollar-api",
+      "name": "family-dollar-api",
+      "display": "Family Dollar API - Store Stock, Prices, Weekly Ad, Coupons",
+      "query": "family dollar api",
+      "reused": "no",
+      "platform": "Family Dollar",
+      "group": "Commerce",
+      "endpoints": "11",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-officedepot",
+      "slug": "office-depot-product-data",
+      "name": "office-depot-product-data",
+      "display": "Office Depot Product Data API - OfficeMax, Prices, Bulk Pricing, Reviews",
+      "query": "office depot api",
+      "reused": "no",
+      "platform": "Office Depot",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-quill",
+      "slug": "quill-office-supplies-api",
+      "name": "quill-office-supplies-api",
+      "display": "Quill Office Supplies API - quill.com Prices, Product Data, Reviews, Hot Deals",
+      "query": "quill office supplies",
+      "reused": "no",
+      "platform": "Quill",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-tjmaxx",
+      "slug": "tj-maxx-api",
+      "name": "tj-maxx-api",
+      "display": "TJ Maxx API - T.J. Maxx Prices, Compare At, Online Stock, Clearance, Stores",
+      "query": "tj maxx",
+      "reused": "no",
+      "platform": "T.J. Maxx",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-albertsons",
+      "slug": "safeway-grocery-data",
+      "name": "safeway-grocery-data",
+      "display": "Safeway Grocery Data API - Albertsons, Vons, Jewel-Osco, ACME, Store Prices, Weekly Ad",
+      "query": "safeway",
+      "reused": "no",
+      "platform": "Albertsons (Safeway, Vons, Jewel-Osco)",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-skatewarehouse",
+      "slug": "skate-warehouse-api",
+      "name": "skate-warehouse-api",
+      "display": "Skate Warehouse API - Skateboard Parts, Decks, Shoes, Prices, Stock, Reviews",
+      "query": "skate warehouse",
+      "reused": "no",
+      "platform": "Skate Warehouse",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-booksamillion",
+      "slug": "books-a-million-api",
+      "name": "books-a-million-api",
+      "display": "Books-A-Million API - Book Prices, Store Stock by ZIP, ISBN Lookup, Bestsellers, Reviews",
+      "query": "books a million",
+      "reused": "no",
+      "platform": "Books-A-Million",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-disneystore",
+      "slug": "disney-store-api",
+      "name": "disney-store-api",
+      "display": "Disney Store API - shopDisney Prices, Sale End Dates, Stock Flags, Reviews",
+      "query": "disney store",
+      "reused": "no",
+      "platform": "Disney Store",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-buildabear",
+      "slug": "build-a-bear-api",
+      "name": "build-a-bear-api",
+      "display": "Build-A-Bear API - buildabear.com Prices, Workshop Availability, Stores",
+      "query": "build a bear",
+      "reused": "no",
+      "platform": "Build-A-Bear",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-hallmark",
+      "slug": "hallmark-ornaments-api",
+      "name": "hallmark-ornaments-api",
+      "display": "Hallmark Ornaments API - Keepsake Ornament Prices, Online Stock, Store Availability",
+      "query": "hallmark ornaments",
+      "reused": "no",
+      "platform": "Hallmark",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-entertainmentearth",
+      "slug": "entertainment-earth-api",
+      "name": "entertainment-earth-api",
+      "display": "Entertainment Earth API - Action Figure Prices, Pre-Order Arrival Months, Drop Zone, Deals",
+      "query": "entertainment earth",
+      "reused": "no",
+      "platform": "Entertainment Earth",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-journeys",
+      "slug": "journeys-shoes-api",
+      "name": "journeys-shoes-api",
+      "display": "Journeys Shoes API - Store Stock by ZIP, Sizes, Prices, Reviews",
+      "query": "journeys shoes",
+      "reused": "no",
+      "platform": "Journeys",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-pacsun",
+      "slug": "pacsun-api",
+      "name": "pacsun-api",
+      "display": "PacSun API - Product Search, Prices, Store Stock Status, Stores",
+      "query": "pacsun api",
+      "reused": "no",
+      "platform": "PacSun",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-rackroomshoes",
+      "slug": "rack-room-shoes-api",
+      "name": "rack-room-shoes-api",
+      "display": "Rack Room Shoes API - Store Stock by ZIP, Sizes, Prices, Off Broadway",
+      "query": "rack room shoes",
+      "reused": "no",
+      "platform": "Rack Room Shoes",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1; store stock by ZIP ceil((stores checked + 1) / 5)"
+    },
+    {
+      "dir": "scavio-scheels",
+      "slug": "scheels-api",
+      "name": "scheels-api",
+      "display": "Scheels API - Store Stock Units per Store, Prices, Search, Reviews",
+      "query": "scheels api",
+      "reused": "no",
+      "platform": "Scheels",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-farmandfleet",
+      "slug": "blains-farm-and-fleet-api",
+      "name": "blains-farm-and-fleet-api",
+      "display": "Blain's Farm & Fleet API - Store Stock Units, Aisle, Prices, Deals",
+      "query": "farm and fleet",
+      "reused": "no",
+      "platform": "Blain's Farm & Fleet",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "2"
+    },
+    {
+      "dir": "scavio-tackledirect",
+      "slug": "tackledirect-fishing-tackle-prices",
+      "name": "tackledirect-fishing-tackle-prices",
+      "display": "TackleDirect API - Fishing Tackle Prices, Sale and Closeout, Reviews",
+      "query": "tackledirect",
+      "reused": "no",
+      "platform": "TackleDirect",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-adidas",
+      "slug": "adidas-api",
+      "name": "adidas-api",
+      "display": "adidas API - Prices, Online Stock per Size, Store Stock Checker, Reviews",
+      "query": "adidas api",
+      "reused": "no",
+      "platform": "adidas",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "2"
+    },
+    {
+      "dir": "scavio-coach",
+      "slug": "coach-api",
+      "name": "coach-api",
+      "display": "Coach API - Handbag Prices, Exact Online and Store Stock, Kate Spade Outlet",
+      "query": "coach api",
+      "reused": "no",
+      "platform": "Coach and Kate Spade Outlet",
+      "group": "Commerce",
+      "endpoints": "9",
+      "credits": "1; Kate Spade Outlet 2"
+    },
+    {
+      "dir": "scavio-crocs",
+      "slug": "crocs-api",
+      "name": "crocs-api",
+      "display": "Crocs API - Clog Prices, Exact Online Stock by Size, 12 Storefronts",
+      "query": "crocs api",
+      "reused": "no",
+      "platform": "Crocs",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-onrunning",
+      "slug": "on-running-shoes-api",
+      "name": "on-running-shoes-api",
+      "display": "On Running Shoes API (onrunning) - Cloud Prices, Exact Online Stock per Size, Stores",
+      "query": "on running",
+      "reused": "no",
+      "platform": "On",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-underarmour",
+      "slug": "under-armour-api",
+      "name": "under-armour-api",
+      "display": "Under Armour API (underarmour) - Prices, Exact Online Stock per Size, Reviews, Stores",
+      "query": "under armour",
+      "reused": "no",
+      "platform": "Under Armour",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-yeti",
+      "slug": "yeti-api",
+      "name": "yeti-api",
+      "display": "YETI API (yeti.com) - Cooler and Tumbler Prices, Stock Status, Reviews, Stores",
+      "query": "yeti",
+      "reused": "no",
+      "platform": "YETI",
+      "group": "Commerce",
+      "endpoints": "7",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-sharkninja",
+      "slug": "sharkninja-api",
+      "name": "sharkninja-api",
+      "display": "SharkNinja API (sharkninja.com) - Shark Vacuum and Ninja Air Fryer Prices, Stock Status, Reviews",
+      "query": "sharkninja",
+      "reused": "no",
+      "platform": "SharkNinja",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-titleist",
+      "slug": "titleist-api",
+      "name": "titleist-api",
+      "display": "Titleist API (titleist.com) - Pro V1 Golf Ball and Golf Club Prices, Stock Status, Club Fitting Locator",
+      "query": "titleist",
+      "reused": "no",
+      "platform": "Titleist",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -3979,6 +4615,271 @@
       "dir": "scavio-marktplaats",
       "description": "Marktplaats API for Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) plus its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French), in EUR - live ads with their asking price and price type, condition, delivery options and costs, city, bids (amounts and times only), views and favourites, business sellers' names and ratings, and the asking-price range of similar live ads, as the sites show them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 13\" on marktplaats.nl returned 5,172 ads; an iPhone 13 Pro Max ad asked 299 EUR with bidding open, 4 bids up to 245 EUR, 76 views and 8 favourites, pickup or parcel delivery from 4.29 EUR; Batavus women's bikes listed 2,946 ads at an average asking price of 215.55 EUR; the price guide for \"playstation 5\" put similar live ads in three asking-price bands averaging 233, 721 and 1,083 EUR) with search (keywords, top-level category, condition, facet values, price range, postcode and radius, five sorts), a subcategory's listing page, one ad in full, one seller, a seller's live ads, the category tree with live counts, search suggestions and the price guide (marktplaats.nl only). 8 endpoints, 1 credit each; seller-listings past page 1 up to 2. Private sellers' names, bidders and contact details are never returned; asking prices only, never sold prices.",
       "tags": "marktplaats, marktplaats-nl, marktplaats-api, 2dehands, 2dehands-be, 2ememain, 2ememain-be, classifieds, classified-ads, second-hand, tweedehands, used-goods, marketplace, netherlands, dutch, belgium, flemish, french, listings, asking-price, price-guide, bids, sellers, business-sellers, seller-ratings, delivery-options, shipping-costs, categories, search-suggestions, bikes, fietsen, phones, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-mediamarkt",
+      "description": "MediaMarkt API for MediaMarkt, Saturn and MediaWorld (the European electronics chains; MediaMarkt in Germany, Austria, the Netherlands, Belgium, Switzerland, Spain, Poland, Hungary and Turkey, MediaWorld in Italy, Saturn in Germany; prices in EUR, CHF, PLN, HUF or TRY) - prices with the reference price and its label (UVP in Germany) and the difference exactly as shown by the retailer, EAN, energy label, delivery dates, marketplace and refurbished offers with business seller names, Saturn's price for the same product in Germany, ratings and the first 10 reviews, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 16\" on mediamarkt.de matched 348 products; a Bosch Serie 6 washing machine read 499 EUR with a UVP of 1,179 EUR as shown by MediaMarkt, the same price at Saturn, 4.77 stars from 362 reviews; mediaworld.it listed 157 stores in 17 regions) with search with sorts and filters, category listings, the category navigation, one product in full, deals pages, brand listings, the store directory and one store's address, hours and legal entity. 8 endpoints, 1 credit each; Spain 2. No store stock, no search suggestions, no reviews past the first 10.",
+      "tags": "mediamarkt, mediamarkt-api, saturn, saturn-de, mediaworld, mediamarkt-prices, mediamarkt-deals, mediamarkt-stores, mediamarkt-marketplace, electronics, consumer-electronics, home-appliances, europe, germany, austria, netherlands, belgium, switzerland, italy, spain, poland, hungary, turkey, ecommerce, product-search, product-data, product-prices, uvp, rrp, strike-price, ean, energy-label, refurbished, marketplace-offers, reviews, ratings, store-locator, store-hours, eur, chf, pln, huf, try, structured-data, json"
+    },
+    {
+      "dir": "scavio-currys",
+      "description": "Currys API for Currys (currys.co.uk, the UK electronics retailer, GBP, and Currys Ireland, currys.ie, EUR) - prices with the was price and save text verbatim as shown by Currys, including the date window Currys prints for the was price, offers and cashback texts, delivery rates, care plans, energy class, specs, ratings with star counts and review text, the stores near a point with hours and services, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"samsung galaxy buds\" on currys.co.uk matched 315 products; Samsung Galaxy Buds3 FE read £99 with \"Was £129.00 (from 28/10/26 to 18/11/26)\" and \"Save £30.00\" as shown by Currys; a JVC 40-inch Roku TV read £169, 4.6 stars from 33 reviews, energy class E; 9 stores were listed near central Manchester) with search with sorts and filters, category, brand and deal listings, one product in full, customer reviews, the stores near a point, search box suggestions and the category menu. 7 endpoints, 1 credit each; search 2. No delivery by postcode and no store stock or click and collect.",
+      "tags": "currys, currys-co-uk, currys-ie, currys-api, currys-prices, currys-deals, currys-was-price, currys-reviews, currys-stores, uk, ireland, uk-electronics, electronics, consumer-electronics, home-appliances, tvs, laptops, ecommerce, product-search, product-data, product-prices, was-price, save-text, cashback, care-plans, ean, energy-class, specs, reviews, ratings, store-locator, store-hours, search-suggestions, gbp, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-otto",
+      "description": "OTTO API for OTTO (otto.de, the German online store and marketplace; Germany only, EUR, content in German) - prices with the UVP (recommended retail price), OTTO's own discount label and deal tags exactly as shown by OTTO, who sells each product (OTTO or a marketplace seller with its legal entity, VAT id and registry), delivery and shipping costs, ratings, energy labels and full specs, as otto.de shows them to a visitor who is not signed in (on 2026-12-05 the search \"kaffeevollautomat\" for the brand De'Longhi matched 131 products; a Samsung 55-inch 4K TV read 349 EUR with a UVP of 749 EUR as shown by OTTO, 4.6 stars from 112 reviews, sold by OTTO; 191 products were in the Deal der Woche campaign) with search with OTTO's own sorts and filters, the filter panel, category menu and category listings, deals, one product in full, customer reviews (30 a page, by stars), search box suggestions and one marketplace seller's business details. 9 endpoints, 1 credit each; product 2. No price history, no Q&A, no reviewer names.",
+      "tags": "otto, otto-de, otto-api, otto-prices, otto-marketplace, otto-sellers, otto-deals, otto-reviews, germany, german-ecommerce, german-marketplace, ecommerce, marketplace, marketplace-sellers, electronics, home-appliances, furniture, fashion, product-search, product-data, product-prices, uvp, recommended-retail-price, deals, reduced, energy-label, specs, ean, reviews, ratings, search-suggestions, seller-details, vat-id, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-cdiscount",
+      "description": "Cdiscount API for Cdiscount (cdiscount.com, the French store and marketplace; France only, EUR, content in French) - prices with VAT, the eco-participation and the strike-through price with Cdiscount's own label (Prix de comparaison, or Prix le + bas sur 30j) exactly as shown by Cdiscount, who sells each offer (Cdiscount itself or a marketplace shop), delivery fees and dates, ratings and specs, as cdiscount.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"aspirateur dyson\" matched 91 products, a Dyson V8 Cyclone at 249 EUR sold by Cdiscount with 900 reviews; the AirPods 5 read 139 EUR, 115.83 EUR before VAT, 4.59 stars from 27 reviews; the Dyson V8 Absolute had 2 offers from 299 EUR) with search with the site's own filters, one product in full (EAN, specs, energy label, rating, five reviews, questions), every offer of a product with seller ratings and delivery options, a category's products and one marketplace seller's shop with its company details and listings. 5 endpoints, 2 credits each; offers 5. Relevance order only (no sort); no reviewer names.",
+      "tags": "cdiscount, cdiscount-com, cdiscount-api, cdiscount-prices, cdiscount-marketplace, cdiscount-sellers, cdiscount-offers, france, french-ecommerce, french-marketplace, ecommerce, marketplace, marketplace-sellers, electronics, appliances, product-search, product-data, product-prices, strike-price, prix-de-comparaison, eco-participation, price-excl-vat, ean, specs, energy-label, ratings, reviews, delivery-dates, seller-ratings, siret, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-fnac",
+      "description": "Fnac API for Fnac (the French retailer of electronics, books, music and games; fnac.com in France, fnac.be in French and Dutch, fnac.pt, fnac.es and fnac.ch; EUR, CHF on fnac.ch) - prices with the crossed-out price, the eco-participation and member offer texts exactly as shown by Fnac, marketplace offers by condition with professional seller names and ratings, store stock at the Fnac stores near a postcode, reviews with the star histogram, Labo Fnac scores and energy classes, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"iphone 15\" on fnac.com matched 11,425 products; the Apple iPhone 15 128 Go read 809.99 EUR sold by Fnac, 4.5 stars from 429 reviews, with \"40 occasions dès 403,99 €\" on the marketplace; near postcode 69002, 25 stores were listed and 3 showed it on the shelf in limited quantity) with search with sorts and filters, category and deal listings, the site plan, one product in full, marketplace offers, customer reviews, store stock and the stores near a point. 9 endpoints, 1 credit each; reviews 2. Used-offer seller names withheld; no search suggestions.",
+      "tags": "fnac, fnac-com, fnac-api, fnac-prices, fnac-marketplace, fnac-offers, fnac-store-stock, fnac-stores, fnac-reviews, france, belgium, portugal, spain, switzerland, french-ecommerce, electronics, books, music, video-games, ecommerce, marketplace, marketplace-offers, refurbished, product-search, product-data, product-prices, strike-price, eco-participation, ean, labo-fnac, energy-class, store-stock, click-and-collect, store-locator, reviews, ratings, eur, chf, structured-data, json"
+    },
+    {
+      "dir": "scavio-darty",
+      "description": "Darty API for Darty (darty.com, the French electronics and home appliance retailer; France only, EUR) - click and collect per store near a French postcode (one-hour pickup from that store's stock, or the pickup date), prices with the struck-through price, its label (e.g. Prix le plus bas sur 30j) and the promo badge exactly as shown by Darty, every offer of a product (Darty and marketplace sellers, new, refurbished and used), after-purchase and long-term reviews, energy class and durability or repairability index, as darty.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"lave linge\" matched 1,440 products; an Electrolux washing machine read 399.99 EUR with a struck-through 479.99 EUR \"Prix le plus bas sur 30j\" and a Bon Plan 17% badge as shown by Darty, 4.6 stars from 1,844 after-purchase reviews, durability index 8.3/10; near postcode 75001 the 5 nearest stores offered pickup from 08/12 at 14:00; an iPhone 16e had 8 offers, 7 of them refurbished) with search, category and Bons Plans listings, categories, one product in full, offers, reviews, store stock, one store, the store directory and search suggestions. 11 endpoints, 1 credit each; offers 2. No unit counts; nothing is reserved.",
+      "tags": "darty, darty-com, darty-api, darty-prices, darty-store-stock, darty-click-and-collect, darty-stores, darty-reviews, darty-offers, darty-bons-plans, france, french-ecommerce, electronics, home-appliances, appliances, washing-machine, ecommerce, marketplace, marketplace-offers, refurbished, product-search, product-data, product-prices, strike-price, eco-participation, ean, energy-class, durability-index, repairability-index, store-stock, click-and-collect, store-pickup, store-locator, store-hours, reviews, long-term-reviews, search-suggestions, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-pccomponentes",
+      "description": "PcComponentes API for PcComponentes (pccomponentes.com, Spain's PC hardware and electronics store, and its storefronts in Portugal, France, Italy, Germany and Belgium; EUR) - prices with VAT, the PVPR (recommended retail price) and discount, and PcComponentes' own 30, 60 and 90-day lows exactly as shown by PcComponentes, every seller offer on a product (PcComponentes and marketplace sellers with ratings), PcComponentes' own stock units, stock yes or no at its six Spanish shops, delivery dates, ratings and review text, as each storefront shows them to a visitor who is not signed in (on 2026-12-05 the search \"ssd 1tb\" on pccomponentes.com matched 289 products; the Crucial BX500 1TB read 169.95 EUR with a PVPR of 196.33 EUR as shown by PcComponentes, 18 units in stock, 4.71 stars from 2,401 ratings, with offers from PcComponentes and marketplace sellers; the search \"rtx 5070\" on the German storefront matched 1,044) with search with sorts and filters, one product in full, customer reviews, the category menu, category and brand listings, the weekly top offers and one marketplace seller's store. 8 endpoints, 1 credit each. Deals on the Spanish storefront only; no reviewer names.",
+      "tags": "pccomponentes, pccomponentes-com, pccomponentes-api, pccomponentes-prices, pccomponentes-offers, pccomponentes-marketplace, pccomponentes-deals, pccomponentes-reviews, spain, portugal, france, italy, germany, belgium, spanish-ecommerce, pc-hardware, pc-components, graphics-cards, ssd, laptops, electronics, ecommerce, marketplace, marketplace-sellers, refurbished, product-search, product-data, product-prices, pvpr, recommended-retail-price, price-lows, stock-units, store-stock, ean, mpn, energy-label, reviews, ratings, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-albertheijn",
+      "description": "Albert Heijn API for Albert Heijn (ah.nl, the Netherlands' largest supermarket chain, and ah.be in Belgium; Dutch, EUR) - the weekly Bonus offers with their texts (25% korting, 2 voor 3.99, 1 + 1 gratis), start and end dates and the products in each Bonus group, prices, was prices and Gall & Gall customer-card prices exactly as shown by Albert Heijn, unit prices, Nutri-Score, ingredients, allergens and nutrition, and the stores in a city with opening days and services, as the shop shows them to a visitor who is not signed in (on 2026-12-05, Bonus week 49 ran 2026-11-30 to 2026-12-06 with \"Alle Old Amsterdam\" at 25% korting; the Bonus group \"Alle Hak 630-720 gram\" held 19 products at 2 voor 3.99; Campina Halfvolle melk 1.5 l read 1.89 EUR, 1.26 EUR per litre, Nutri-Score B; the search \"kaas\" limited to products with a Bonus offer matched 87; Utrecht had 28 Albert Heijn stores) with search with the shop's filters and sorts, one product in full, the Bonus offers of this week or next, one Bonus group's products, the category tree, a category's products, the stores in a city and one store. 8 endpoints, 1 credit each. National online price per market (no store prices); no personal Bonus Box, no reviews.",
+      "tags": "albert-heijn, albertheijn, ah, ah-nl, ah-be, albert-heijn-api, albert-heijn-bonus, ah-bonus, albert-heijn-prices, albert-heijn-stores, bonus, bonus-offers, weekly-offers, netherlands, belgium, dutch-supermarket, dutch-grocery, supermarket, supermarket-prices, grocery, grocery-prices, grocery-api, unit-price, nutri-score, ingredients, allergens, nutrition, gtin, ean, gall-en-gall, etos, member-price, store-locator, opening-hours, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-jumbo",
+      "description": "Jumbo Supermarkten API for Jumbo Supermarkten (jumbo.com, the second-largest supermarket chain in the Netherlands; Dutch, EUR) - online prices with the offer price and offer tags (10% korting, 2e halve prijs, Alleen online) exactly as shown by Jumbo, the full start and end of every promotion and the products in it, unit prices, availability, ingredients, allergens and nutrition, and the stores near a Dutch town with delivery and collection flags and holiday hours, as jumbo.com shows them to a visitor who is not signed in (on 2026-12-05 the search \"melk\" matched 331 products; the offers page listed 165 promotions, 140 weekly and 25 seasonal; \"Campina, Optimel en Vifit\" at 10% korting ran 2 to 27 December with 9 products, a Campina Halfvolle Melk Voordeelpack 4 x 2.4 L at 11.16 EUR with an offer price of 10.04 EUR as shown by Jumbo; Eindhoven had 25 Jumbo stores within 10 km) with search with filters and sorts, one product in full, the current offers, one promotion's products, the category tree, a category's products, the stores near a town and one store. 8 endpoints, 1 credit each. National online price (no store prices); no reviews, no search suggestions, no personal Jumbo Extra's offers.",
+      "tags": "jumbo-supermarkten, jumbo-com, jumbo-supermarkt, jumbo-supermarket, jumbo-supermarkt-api, jumbo-aanbiedingen, jumbo-offers, jumbo-prices, jumbo-stores, netherlands, dutch-supermarket, dutch-grocery, supermarket, supermarket-prices, grocery, grocery-prices, grocery-api, weekly-offers, aanbiedingen, promotions, offer-price, unit-price, ingredients, allergens, nutrition, gtin, ean, store-locator, opening-hours, holiday-hours, home-delivery, click-and-collect, eur, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-jbhifi",
+      "description": "JB Hi-Fi API for JB Hi-Fi (jbhifi.com.au and jbhifi.co.nz, the Australian and New Zealand consumer electronics retailer; AUD or NZD) - prices with GST, the was price only when JB Hi-Fi shows one, promotion and cashback texts exactly as shown by JB Hi-Fi, in stock and on display flags per store (no unit counts), national delivery, click and collect and in-store status, ratings and reviews, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"airpods\" on jbhifi.com.au matched 205 products; Apple AirPods 5 read A$219, in stock at 214 stores; Beats Studio Pro read A$264 with a was price of A$479 as shown by JB Hi-Fi, in stock at 210 stores and on display at 3, 4.45 stars from 134 ratings; 1,614 products were on sale; 218 locations were listed in Australia) with search with sorts and filters, one product in full, store stock by store id or postcode, the store finder, category, brand and deal listings, the site menu, the current catalogues, search box suggestions and reviews. 11 endpoints, 1 credit each; store-stock by postcode and reviews by SKU 2. No unit counts, no member prices.",
+      "tags": "jb-hi-fi, jbhifi, jbhifi-com-au, jbhifi-co-nz, jb-hi-fi-api, jb-hi-fi-prices, jb-hi-fi-stock, jb-hi-fi-store-stock, jb-hi-fi-deals, jb-hi-fi-stores, jb-hi-fi-catalogue, australia, new-zealand, australian-electronics, electronics, consumer-electronics, gaming, tvs, headphones, ecommerce, product-search, product-data, product-prices, was-price, cashback, store-stock, stock-checker, on-display, click-and-collect, store-locator, store-hours, reviews, ratings, search-suggestions, catalogues, aud, nzd, structured-data, json"
+    },
+    {
+      "dir": "scavio-elcorteingles",
+      "description": "El Corte Ingles API for El Corte Ingles (elcorteingles.es, Spain's department store chain, and elcorteingles.pt in Portugal; EUR) - prices with the PVPR (the supplier's recommended retail price) and the discount percent exactly as shown by El Corte Ingles, every variant's availability, home delivery date, in-store stock and pickup flags per store by province (no unit counts), ratings and review text, as each site shows them to a visitor who is not signed in (on 2026-12-05 the search \"funda movil\" on elcorteingles.es matched 136 products; an LG OLED 48-inch TV read 1,149 EUR with a PVPR of 1,899 EUR (39%) as shown by El Corte Ingles, delivery from 2026-12-11, 4.9 stars from 3,714 reviews; a bath towel was in stock at 2 of 7 stores in the Barcelona province, with pickup from 2026-12-07; Madrid province had 25 pickup centres) with search, one product in full, store stock by province or store, the stores, the menu tree, category, brand and discount listings with the site's filters, search box suggestions and reviews (Spain only). 10 endpoints, 1 credit each. Search takes no filters; no unit counts.",
+      "tags": "el-corte-ingles, elcorteingles, elcorteingles-es, elcorteingles-pt, el-corte-ingles-api, el-corte-ingles-prices, el-corte-ingles-stock, el-corte-ingles-stores, hipercor, spain, portugal, spanish-ecommerce, department-store, ecommerce, fashion, electronics, home, beauty, product-search, product-data, product-prices, pvpr, recommended-retail-price, discounts, variants, ean, energy-class, store-stock, store-pickup, click-and-collect, store-locator, delivery-date, reviews, ratings, search-suggestions, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-bigw",
+      "description": "Big W API for Big W (bigw.com.au, the Australian discount department store chain; Australia only, AUD) - what a product costs nationally or in one state, the was price with its date, saving and deal labels exactly as shown by Big W, and the stock status Big W shows at each store (in stock, low stock or out of stock - no unit counts) with pickup and delivery estimates, as bigw.com.au shows them to a visitor who is not signed in (on 2026-12-05 the search \"air fryer\" matched 3,639 products; a Masterclass air fry basket read $3.50 with a was price of $4.50 from 2026-09-14 and the label PRICE DROP as shown by Big W; a Breville Easy Flow kettle read $69 in WA; 1,640 products were on clearance; 178 stores were listed) with search with Big W's filters, search suggestions, one product in full (barcodes, specifications, fulfilment flags, variants), prices for up to 150 products in one call by state, category, brand and deal listings, the category tree, the stores nearest a postcode, suburb or point, and store stock at up to 10 stores. 10 endpoints, 1 credit each; product 2, store-stock 2 (3 with a delivery postcode and no suburb). No unit counts, no review texts.",
+      "tags": "big-w, bigw, bigw-com-au, big-w-api, big-w-prices, big-w-stock, big-w-stock-checker, big-w-store-stock, big-w-clearance, big-w-deals, big-w-stores, australia, australian-retail, discount-department-store, department-store, homewares, appliances, toys, gaming, clothing, ecommerce, product-search, product-data, product-prices, price-by-state, bulk-prices, was-price, price-drop, clearance, deals, store-stock, stock-checker, click-and-collect, store-locator, store-hours, search-suggestions, barcode, ean, marketplace-sellers, aud, structured-data, json"
+    },
+    {
+      "dir": "scavio-goat",
+      "description": "GOAT API for GOAT (goat.com, the sneaker and apparel marketplace; one global catalogue with product text in English, prices in 14 currencies) - what a sneaker or apparel item costs on GOAT per size and condition, as shown by GOAT to a visitor who is not signed in - the lowest ask, the instant-ship lowest price and the last sale for every size x shoe condition x box condition, with GOAT's stock status - next to GOAT's recent sales, which GOAT shows in US dollars in every market (on 2026-12-05 the Air Jordan 4 Retro OG 'Bred' 2026, retail $230, read 36 size and condition rows with 29 in stock, size 10 new with a box in good condition at a $241 lowest ask, $269 instant-ship and a $241 last sale; in Japan a New Balance 990v6 size 10 read JPY 39,930; the search \"jordan 4\" matched 1,040 products) with keyword or style-code search with GOAT's filters (condition, brand, category, product type, gender, color, release year, size, price, instant ship, under retail, collection), 12 a page, sorted popular, newest release or price; one product in full; size prices alone; recent sales, 20 a page; brands and the category tree with GOAT's counts; the products GOAT recommends; GOAT's country and currency list. 8 endpoints, 1 credit each; product 2, countries 0. No sellers (GOAT shows none), no buyer data, no price history.",
+      "tags": "goat, goat-com, goat-api, goat-sneakers, goat-prices, goat-sneaker-prices, goat-lowest-ask, goat-last-sale, goat-recent-sales, goat-size-prices, goat-instant-ship, goat-apparel, goat-brands, sneakers, sneaker-prices, sneaker-resale, sneaker-api, sneaker-data, apparel, streetwear, resale, resale-prices, marketplace, lowest-ask, last-sale, recent-sales, size-prices, shoe-condition, style-code, sku-lookup, release-dates, upcoming-releases, under-retail, multi-currency, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-stockx",
+      "description": "StockX API for StockX (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading cards and electronics; US market only, US dollars) - what a sneaker or other item asks, bids and last sold for on StockX per size, as shown by StockX to a visitor who is not signed in - the lowest ask, the highest bid and the last sale for every size of one size type, with the ask count and lowest ask per shipping speed, the price with StockX's processing fee, and StockX's own annual average, volatility, sales count and price premium, 90-day average and count and 72-hour sales count (on 2026-12-05 the Jordan 4 Retro OG Bred (2026), style id IX8180-001, read 25 men's sizes, US M 10 at a $234 lowest ask, a $225 highest bid and a $234 last sale with 1,197 sales in the year; the search \"jordan 4\" listed StockX's cap of 1,000 results) with keyword or style-id search with StockX's filters (category, brand, gender, condition, color, below retail, available now, Xpress Ship, price range, sizes), 40 a page, sorted featured, most active, lowest ask or release date; one product's catalogue (style id, colorway, retail price, release date, sizes); category and brand listings; StockX's filter tree with its counts and size labels. 6 endpoints, 2 credits each; market 4 with a url key alone. No sellers or buyers (StockX shows none), no sales history list, no markets outside the US.",
+      "tags": "stockx, stockx-com, stockx-api, stockx-prices, stockx-market-data, stockx-lowest-ask, stockx-highest-bid, stockx-last-sale, stockx-size-prices, stockx-sneakers, stockx-apparel, stockx-brands, stockx-categories, sneakers, sneaker-prices, sneaker-resale, sneaker-api, sneaker-data, apparel, streetwear, collectibles, trading-cards, resale, resale-prices, marketplace, lowest-ask, highest-bid, last-sale, size-prices, style-id, sku-lookup, price-premium, below-retail, release-dates, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-ssense",
+      "description": "SSENSE API for SSENSE (ssense.com, the luxury and designer fashion retailer; 36 storefront countries, each in the currency SSENSE shows for it) - what a designer piece costs on SSENSE in a given country, as shown by SSENSE to a visitor who is not signed in - the price, the regular price and the sale price with SSENSE's own price source (full price or markdown) and final-sale flag, and stock per size (on 2026-12-05 the VETEMENTS Black Zip Up 'Hoodie Definition' Hoodie, product 19660831, read USD 655 against a USD 1,310 regular price in the US, a markdown SSENSE shows as 50% off, with five sizes in stock and SSENSE's low-stock number on four; in Britain the same hoodie read GBP 600 against GBP 1,000; the men's sneakers category listed 1,945 products) with keyword search in a department (men, women, everything else), within one designer, one category or the sale, 120 a page, sorted by relevance, price, discount, trending or latest arrivals, filtered by SSENSE's own colours and sizes; one product with style code, per-size SKU, composition, country of origin and garment measurements; one designer's products; one category's products; the sale; every designer with SSENSE's product counts; the category tree with its counts. 7 endpoints, 1 credit each. No reviews (SSENSE has none), no search suggestions, no related products.",
+      "tags": "ssense, ssense-com, ssense-api, ssense-prices, ssense-sale, ssense-sale-prices, ssense-stock, ssense-designers, ssense-categories, ssense-products, luxury-fashion, designer-fashion, designer-clothing, luxury-retail, fashion-api, fashion-data, apparel, sneakers, bags, accessories, menswear, womenswear, sale-prices, markdown, final-sale, stock-by-size, size-availability, style-code, sku-lookup, garment-measurements, multi-country, multi-currency, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-vestiaire",
+      "description": "Vestiaire Collective API for Vestiaire Collective (vestiairecollective.com, the pre-owned luxury fashion resale marketplace; one global catalogue, 16 buyer countries, 12 currencies, 10 site languages) - what a pre-owned designer piece is listed at on Vestiaire Collective, as shown by Vestiaire Collective to a visitor who is not signed in - the price, the seller's own earlier price (struck through on the page, never a retail price), the site's price-drop figure, condition, measurements and the item's authentication line as the page shows it (on 2026-12-05 a Chanel Timeless/Classique leather crossbody bag in good condition, item 74535422, read USD 987 against the seller's earlier USD 1,313 for a buyer in the US and EUR 1,133 against EUR 1,507 for a buyer in Italy; the search \"hermes birkin\" showed 689 sold listings) with keyword search with Vestiaire Collective's own filters (designer, model, category, condition, colour, material, size, item location, seller badge, vintage, price bucket, price drop), sorted by relevance, newest or price; the sold listings the site still shows; one item in full; a seller's public stats and listings; the designer directory; one designer's listings; the category tree with counts; one category's listings; search suggestions. 10 endpoints, 1 credit each; category by catalog page path 2. No price history, no seller reviews (none public), no similar items.",
+      "tags": "vestiaire-collective, vestiaire, vestiairecollective-com, vestiaire-collective-api, vestiaire-api, vestiaire-prices, vestiaire-sold, vestiaire-sold-listings, vestiaire-search, vestiaire-designers, vestiaire-categories, vestiaire-sellers, pre-owned-luxury, preowned-fashion, second-hand-luxury, luxury-resale, resale, resale-prices, designer-bags, designer-fashion, luxury-fashion, handbags, vintage-fashion, sold-listings, condition, price-drop, multi-country, multi-currency, marketplace, fashion-api, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-ebid",
+      "description": "eBid API for eBid (ebid.net, the online auction and buy-now marketplace founded in the UK; 23 country sites and a Europe hub, the translated sites in their own language, one shared listing pool) - what an item is listed at on eBid, as shown by eBid to a visitor without an account - the current or starting bid, the buy-now price, shipping to the site's market, the seller's feedback and eBid's own badges, each price in the seller's currency with eBid's labelled estimate in the site currency (on 2026-12-05 an Australian coin listed in Australian dollars read a buy-now price of AUD 0.50 with eBid's estimate GBP 0.26 on the UK site; the search \"lego\" counted 1,276 live listings and 375 ended listings on the UK site) with keyword search with eBid's filters (category, condition, price, buy-now only, item location, distance from a postcode, seller feedback), 59 a page, 9 sorts; ended listings (an ended listing did not necessarily sell); one listing in full with its bid times and amounts and the sale outcome as eBid shows it; the category tree with live counts; a member's public profile, feedback and live listings; one store; store search and the store directory; the home page lists. 10 endpoints, 1 credit each. No bidder or buyer names, no shipping calculator, no search suggestions.",
+      "tags": "ebid, ebid-net, ebid-api, ebid-auctions, ebid-auction-api, ebid-listings, ebid-search, ebid-ended-listings, ebid-sellers, ebid-feedback, ebid-stores, ebid-categories, online-auctions, auction-api, auction-listings, buy-now, bids, bid-history, ended-listings, seller-feedback, marketplace, collectibles, coins, stamps, multi-country, multi-currency, uk, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-bonanza",
+      "description": "Bonanza API for Bonanza (bonanza.com, the US online marketplace of independent sellers; fixed-price listings with Best Offer, no auctions, prices in US dollars) - what an item is listed at on Bonanza, as shown by Bonanza to a visitor without an account - the price, shipping, the variations and their prices, the seller's booth with Bonanza's own rating, transactions and badges, and the price the seller states on eBay (labelled as the seller's statement) (on 2026-12-05 the search \"nintendo switch\" counted 765 listings; a Terranigma Super Nintendo game in booth RetroGamersUS read USD 29.99, variations USD 29.99 to 36.99, with USD 5.50 shipping to the United States; the search \"pokemon\" showed 61 listings sold in the last year) with keyword and category search, 60 a page plus Featured rows, 5 sorts, price, free-shipping and item-specific filters; listings Bonanza marks as sold in the last year (the price shown, no sale date); the filters with counts; one listing in full; the category list; one category's listings; a seller's booth and its listings; a seller's feedback with the star breakdown; search suggestions; coupons. 10 endpoints, 1 credit each; listing with description 2, booth with profile 2. Optional display currency at Bonanza's own stated rate. No sale dates, no price history, no buyer names.",
+      "tags": "bonanza, bonanza-com, bonanza-api, bonanza-marketplace, bonanza-marketplace-api, bonanza-listings, bonanza-search, bonanza-sold, bonanza-sold-listings, bonanza-booths, bonanza-sellers, bonanza-feedback, bonanza-categories, bonanza-coupons, online-marketplace, fixed-price, best-offer, sold-listings, seller-feedback, item-specifics, coupons, collectibles, video-games, marketplace, us, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-discogs",
+      "description": "Discogs API for Discogs (discogs.com, the music database and record marketplace for vinyl, CDs and cassettes; one global site, visitor figures in US dollars, each offer in the seller's own currency) - what a release is and what it is listed at on the Discogs marketplace, as shown by Discogs to a visitor without an account - the tracklist, formats, labels and catalogue numbers, barcodes and matrix runouts, credits, have / want and rating, the Statistics box of the release page (last sold date, lowest / median / highest sold, as shown by Discogs) and the offers with media and sleeve grade, price, shipping and seller (on 2026-12-05 the UK 7-inch of Rick Astley's Never Gonna Give You Up, release 249504, showed 117 copies for sale from USD 0.65 and a Statistics box of USD 0.45 lowest, USD 2.58 median and USD 11.69 highest sold; the master release of Nirvana's Nevermind counted 893 versions and 3,506 copies for sale) with database search by keywords, type, format, genre, style, country, year and decade, 25 a page; one release; one master release with its first 40 versions; the offers for one release with sort, grade, ships-from and currency filters; one marketplace listing; marketplace search (the first 25 listings with the total); one artist or label with the first 25 of its discography; a seller's storefront; a seller's feedback. 10 endpoints, 1 credit each. No sales history, no price-history chart, no buyer names.",
+      "tags": "discogs, discogs-com, discogs-api, discogs-marketplace, discogs-marketplace-api, discogs-releases, discogs-search, discogs-master-releases, discogs-artists, discogs-labels, discogs-listings, discogs-sellers, discogs-feedback, discogs-statistics, vinyl, vinyl-records, records, cds, cassettes, record-prices, music-database, record-marketplace, tracklists, catalogue-numbers, barcodes, media-condition, seller-feedback, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-whatnot",
+      "description": "Whatnot API for Whatnot (whatnot.com, the live-shopping marketplace where sellers run live auction shows and also list buy-it-now items) - what is listed and on air on Whatnot, as shown by Whatnot to a visitor without an account - each listing's price in the seller's own currency (the starting price of an auction, the buy-it-now price), condition and attributes and the show it is sold in, live and upcoming shows with viewers, categories and tags, a show's shop with its flash sales and giveaways, and sellers' public ratings, reviews, followers and items sold (on 2026-12-05 the search \"charizard\" counted 16,749 buy-it-now and 511 live-auction listings; the Pokemon Cards category had 435 live and 88,691 upcoming shows; the business seller clovrcards showed rating 5 from 31,690 reviews and 126,054 items sold) with listing search by keyword with format, price, condition, category, ship-from and Premier Shop filters and 4 sorts, as a visitor in the US, UK, Canada, Germany, Australia, France, the Netherlands or Austria; one listing; show search, live or upcoming; one category's shows; one show with its shop; the category list; a seller's profile, shop and reviews; seller search. 10 endpoints, 1 credit each; search and listing outside the US 2. First page of every list only. No sold prices, no live bids, no buyer names.",
+      "tags": "whatnot, whatnot-com, whatnot-api, whatnot-live-shopping, whatnot-shows, whatnot-live-shows, whatnot-listings, whatnot-search, whatnot-sellers, whatnot-seller-reviews, whatnot-categories, whatnot-auctions, whatnot-buy-it-now, live-shopping, live-auctions, live-commerce, trading-cards, pokemon-cards, sports-cards, sneakers, collectibles, seller-ratings, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-grailed",
+      "description": "Grailed API for Grailed (grailed.com, the menswear and womenswear resale marketplace for designer, streetwear and vintage clothing; one global storefront, prices in US dollars) - what is listed and what has sold on Grailed, as shown by Grailed to a visitor without an account - each listing's price and earlier prices, size, condition, designers, category and shipping price per buyer region, the sold price and shipping of a sold listing, a seller's rated sales with the price as that feed shows it, and sellers' public ratings, sold counts and badges (on 2026-12-05 the search \"rick owens geobasket\" counted 1,152 listings for sale; the Rick Owens designer page showed 1,320,163 followers and 59,345 listings; the Low-Top Sneakers category had 313,215 listings; the designer directory listed 7,315 designers) with listing search by keyword with designer, category, size, condition, department, market section, ships-from region, badge and price filters and 6 sorts, 40 a page up to 25 pages; one listing; similar listings; a seller's rated sales; a seller's profile stats; a seller's first 30 listings for sale; a designer's page with its first 40 listings; a category's first 40 listings; the designer directory; the category tree with size charts. 10 endpoints, 1 credit each; search pages 6-25 cost 2-5, seller listings by seller id 2. No keyword search of sold listings, no buyer names.",
+      "tags": "grailed, grailed-com, grailed-api, grailed-listings, grailed-search, grailed-sold-listings, grailed-sold-prices, grailed-sellers, grailed-seller-sales, grailed-designers, grailed-categories, grailed-size-charts, menswear, womenswear, designer-clothing, streetwear, vintage-clothing, archive-fashion, resale, pre-owned-fashion, sold-prices, seller-ratings, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-curtsy",
+      "description": "Curtsy API for Curtsy (curtsyapp.com, the US women's fashion resale marketplace, app-first; US listings, prices in US dollars) - what is listed for sale on Curtsy, as shown by Curtsy to a visitor without an account - each listing's price, the price with Curtsy's buyer fee as shown by Curtsy, the retail price as entered on the listing, shipping, size, condition, brand, badges and price drops, the listings Curtsy shows as similar, and a seller's closet, public stats and reviews, with sellers identified by id only (on 2026-12-05 the brand directory listed 5,086 brands; the category tree had 14 top-level categories and 498 categories in all; Curtsy showed 10 trending searches) with listing search by keyword with category, brand, size, color, price, new-with-tags, free-shipping, occasion, formality, length and sleeve filters and 5 sorts, 24 a page up to 100 pages; one listing with optional comments; similar listings; a brand's, a category's or an editorial collection's listings; a seller's closet; a seller's reviews; the brand directory; the category tree; search suggestions; trending searches. 12 endpoints, 1 credit each; product with comments 2. No sold listings or sold prices, no seller names.",
+      "tags": "curtsy, curtsyapp, curtsy-api, curtsy-listings, curtsy-search, curtsy-closet, curtsy-sellers, curtsy-seller-reviews, curtsy-brands, curtsy-categories, curtsy-collections, curtsy-trending, womens-fashion, womens-clothing, resale, pre-owned-fashion, secondhand-clothing, seller-reviews, marketplace, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-reverb",
+      "description": "Reverb API for Reverb (reverb.com, the music gear marketplace for guitars, pedals, amps, synths, drums and pro audio, new, used and vintage; one global store, prices in the buyer's currency - USD, GBP, EUR, JPY, AUD or CAD - for a buyer in one shipping country) - what is listed for sale on Reverb and what Reverb's Price Guide shows, as shown by Reverb to a visitor without an account - each listing's price, sale price, condition, specs, shipping to the buyer's country and shop, the estimated value Reverb's Price Guide shows (low / middle / high now and 30 days ago), its dated completed sales (date, condition, item price) and monthly sales with the average price, shops with their rating and return windows, seller feedback and product reviews, with private shops identified by storefront slug and id only (on 2026-12-05 the Boss DS-1 Distortion Price Guide entry showed an estimated value of USD 42-52 in Mint and USD 30-40 in Good condition, 10,534 completed US sales and 52 sales in November 2026 at an average of USD 38.09; Reverb's brand directory listed 995 makes) with listing search by keywords, condition, make, category, price, year, seller location, deals and sold listings, 4 sorts, 60 a page up to 166 pages; one listing; one catalog product and its live listings; Price Guide search, estimated value, completed sales and monthly history; one shop, its live or sold listings and its owner's feedback; product reviews; search suggestions; the brand directory; the category tree. 15 endpoints, 1 credit each; listing, shop and seller feedback 2, product reviews by slug 2. No buyer or reviewer names, no sale dates on sold listings.",
+      "tags": "reverb, reverb-com, reverb-api, reverb-price-guide, reverb-price-guide-api, reverb-marketplace, reverb-listings, reverb-search, reverb-sold-listings, reverb-shops, reverb-seller-feedback, reverb-reviews, reverb-brands, reverb-categories, music-gear, used-gear, vintage-gear, guitars, electric-guitars, bass-guitars, guitar-pedals, effects-pedals, amps, synths, keyboards, drums, pro-audio, estimated-value, completed-sales, gear-prices, marketplace, multi-currency, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-shopify",
+      "description": "Shopify store API for any store built on Shopify, read by its domain (public storefronts only - no store-owner access, no Admin API, not affiliated with Shopify) - the catalog a store shows to a visitor without an account, as shown by the store - each product's title, vendor, type, tags, price range and compare-at prices in the currency the store answered in, its variants with price, compare-at price, availability true or false, SKU, barcode and weight, the store's collections, its own product search, its search-box suggestions and the products it recommends with a product, priced for one country when the store runs that country as a market (on 2026-12-06 www.leatherman.com listed 124 published products and 74 collections and answered in USD; totalcards.net answered in GBP and store.wizardtower.com in CAD) with the store's identity, primary currency and ship-to countries; the newest products, up to 250 a page; one product by handle or link; the store's collections; one collection's products in the store's default order or one of 8 sorts; the store's product search with 7 sorts, an availability filter and a price range; search suggestions; product recommendations. 8 endpoints, 1 credit each. No stock counts, no reviews, no order or customer data.",
+      "tags": "shopify, shopify-api, shopify-store-api, shopify-stores, shopify-storefront, shopify-store-data, shopify-products, shopify-product-data, shopify-catalog, shopify-collections, shopify-search, shopify-prices, shopify-variants, shopify-recommendations, any-shopify-store, online-stores, product-catalog, product-data, compare-at-price, multi-currency, markets, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-hottopic",
+      "description": "Hot Topic API for Hot Topic and BoxLunch (hottopic.com and boxlunch.com, the US pop culture, band merch and fandom retailers of one company; brand hottopic or boxlunch, US store, USD) - what an item costs and where it can be picked up, as shown by Hot Topic or BoxLunch - each item's price, the struck list price shown next to it, a \"From\" flag, the site's own promotion text and rating, every size and color variant with its list price and availability word, a pre-order's ships-by window, and per store near a US ZIP whether it can be picked up today (In Stock or Low Stock, with the ready time), shipped to that store or is unavailable (on 2026-12-06 a Hot Topic search for funko listed 1,410 results; the Dungeons & Dragons Hell Creature Hoodie showed USD 23.60 with a struck USD 58.99 and the promotion text \"60% Off\"; one item was available for pickup today at 16 of the 19 Hot Topic stores within 50 miles of ZIP 11234) with keyword search and category pages, up to 120 a page, in the site's six sorts with license, band, size, gender, product type, color, rating, brand or silhouette, clearance and price filters and pickup at one store; the site menu; search suggestions; stores near a ZIP or a point with hours and business phone (Hot Topic US and Canada, BoxLunch US); the newest reviews with the rating breakdown. 8 endpoints, 1 credit each. No unit counts, no loyalty prices, no reviewer names.",
+      "tags": "hot-topic, hottopic, hot-topic-api, hot-topic-store, hot-topic-prices, hot-topic-products, hot-topic-store-stock, hot-topic-stores, hot-topic-reviews, boxlunch, boxlunch-api, boxlunch-prices, boxlunch-store-stock, pop-culture-merch, band-merch, band-tees, fandom-merch, licensed-merch, funko, funko-pop, anime-merch, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-spencers",
+      "description": "Spirit Halloween and Spencer's API for Spirit Halloween and Spencer's (spirithalloween.com and spencersonline.com, the US Halloween costume and decor store and the US gift and pop culture store of one company; brand spencers or spirithalloween, US store, USD, prices national) - what an item costs and where it can be picked up, as shown by Spencer's or Spirit Halloween - each item's price and the original price shown with it, a sale flag, the site's own promotion text, rating and review count, the online units the site lists, every color and size with its own price and ship-to-me units, and for a US ZIP or a city the 10 nearest stores with whether the item can be picked up there and the exact units per variant at one store (on 2026-12-06 Spencer's 16 Inch Black Base Magma Lava Lamp showed USD 49.99 and could be picked up at all 8 stores the store picker listed near ZIP 33101, with 9 units at the nearest; the Spirit Halloween menu held 11 sections and 753 category links) with keyword search and category, sale and clearance pages, 24 or 48 a page, in the site's six sorts with size, license, color, gender, product type and in-stock filters; the site menu; search suggestions; stores near a ZIP, by state or by city with hours and business phone (Spencer's US and Canada; Spirit Halloween's seasonal stores); reviews, 6 a page up to page 10, with the rating breakdown. 8 endpoints, 1 credit each. Spirit Halloween store pickup only while its Halloween stores are open; no reviewer names.",
+      "tags": "spirit-halloween, spirithalloween, spirit-halloween-api, spirit-halloween-costumes, spirit-halloween-prices, spirit-halloween-stores, spencers, spencers-gifts, spencers-api, spencers-gifts-api, spencers-prices, spencers-store-stock, spencers-stores, spencers-reviews, halloween-costumes, halloween-decor, costumes, inflatables, animatronics, lava-lamps, band-merch, pop-culture-merch, gifts, clearance, store-pickup, store-stock, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-partycity",
+      "description": "Party City API for Party City (partycity.com, the US party supply store - today an online store, US only, USD, with pickup at franchise stores and Party City at Staples shop-in-shops) - what party supplies cost and where an item can be picked up, as shown by Party City - each product's price, the store's own struck-through compare-at price where one is shown, online availability, every variant with its SKU (Party City's item number), UPC where listed, price and availability, and for one variant the franchise stores Party City lists for pickup with the site's own availability text, address and business phone (on 2026-12-06 a search for birthday balloons in the Birthday Party occasion listed 695 results, Modern Birthday Latex Balloons, 15ct showed USD 6, and one variant of a 34in number balloon was listed for pickup at 5 franchise stores, 4 of them \"Pickup available, usually ready within 2 hours\") with keyword search, 24 a page, sorted by relevance or price with occasion, theme, character, color, material and in-stock filters and facet counts; search suggestions; the 208 published collections with product counts and one collection's products in its own order or one of 8 sorts; Party City at Staples and franchise locations near a ZIP, by state or by city with weekly hours, services and business phone; a product's rating summary and first 5 reviews; the site's current promotions with their own terms and dates. 9 endpoints, 1 credit each. No unit counts, no store prices, no reviewer names.",
+      "tags": "party-city, partycity, party-city-api, party-city-prices, party-city-products, party-city-store-pickup, party-city-stores, party-city-reviews, party-city-deals, party-city-at-staples, party-supplies, party-supplies-api, balloons, latex-balloons, foil-balloons, number-balloons, party-plates, party-decorations, birthday-party-supplies, costumes, halloween-costumes, store-pickup, store-locator, product-data, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-fivebelow",
+      "description": "Five Below API for Five Below (fivebelow.com, the US discount store; US only, USD, prices national) - what an item costs and how many units one Five Below store and the online ship center hold, as shown by Five Below - each product's price, the site's own clearance flag and multi-buy sticker text, online availability, every variant with its SKU (Five Below's item number), UPC, color or style, size, price, order limit and release date, and for one store the exact units per SKU at that store and at the ship center that serves online orders (on 2026-12-06 a search for headphones listed 137 results, the Bluetooth Elite Wireless Headphones With Mic showed USD 8 in 17 colors, and store 8116 in Astoria, NY held 9 units of the black one against 84 at the ship center) with keyword search, 24 a page, with facet counts; category pages, 24 a page, in the page's own five sorts, clearance included; the site's category map (650 paths); search-box suggestions and trending searches; the store directory by state and city with address, weekly hours and business phone; one store with coordinates, holiday hours, services and pickup and same-day delivery flags. 8 endpoints, 1 credit each. One store per stock call; no store prices, no stores near a ZIP, no reviews.",
+      "tags": "five-below, fivebelow, five-below-api, five-below-store-stock, five-below-stock-checker, five-below-inventory, five-below-prices, five-below-products, five-below-stores, five-below-clearance, discount-store, variety-store, tech-accessories, headphones, toys, candy, room-decor, beauty, party-supplies, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-familydollar",
+      "description": "Family Dollar API for Family Dollar (familydollar.com, the US variety store chain; US only, USD) - what an item costs and how many units one Family Dollar store holds, as shown by Family Dollar - each item's online price from one national online price list, the list and sale price during a sale, unit price text, case price, case pack and order minimum, UPCs, clearance, new, SNAP and in-store-only flags, rating and review count, the online stock answer, and for one store the exact units on hand with Family Dollar's own status, the store list and promo price the product page received for that store, and ship-to-store units, whole cases and estimated date from the distribution center Family Dollar names (on 2026-12-06 a search for paper towels listed 36 items, 1 of them in stock online; Snuggle Crystals Morning Breeze, 4/11.5oz showed USD 4 online, and store 23635 in Abilene, TX held 3 units, LIMITED_STOCK, with a store list price of USD 4.20 and a promo price of USD 3.78 as the page received them) with keyword search and category pages, 48 a page, in the site's five sorts with category, sale or clearance, brand, price point, rating, in-store-only, price range and facet filters; the category tree; the 12 nearest stores to a US ZIP with hours, EBT, WIC, ATM and propane flags; the store directory by state and city; the 8 newest reviews with the rating breakdown; the digital coupon list; a store's weekly ad with its price text and dates. 11 endpoints, 1 credit each. Weekly ad prices are regional; no reviewer names, no search suggestions.",
+      "tags": "family-dollar, familydollar, family-dollar-api, family-dollar-store-stock, family-dollar-stock-checker, family-dollar-inventory, family-dollar-prices, family-dollar-products, family-dollar-weekly-ad, family-dollar-coupons, family-dollar-stores, family-dollar-reviews, family-dollar-clearance, variety-store, dollar-store, household-essentials, paper-towels, laundry-care, cleaning-supplies, case-packs, weekly-ad, digital-coupons, store-stock, store-inventory, store-locator, product-data, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-officedepot",
+      "description": "Office Depot API for Office Depot and OfficeMax (officedepot.com, the US office supply retailer; Office Depot and OfficeMax share one online store; US only, USD) - what an item costs online at Office Depot, as shown to a visitor who is not signed in - the price, the regular price and Office Depot's own savings figure with its end date, the unit, bulk price tiers, the subscription price, the online quantity, the delivery promise, same-day delivery, store pickup, delivery-only, walk-in-only, clearance and overstock flags, manufacturer number, UPC, specifications, variants and related item numbers, rating and review count (on 2026-12-06 Boise X-9 copy paper, 10 reams, item 196517, showed USD 48.99 with a regular price of USD 71.89, Office Depot's own savings figure of USD 22.90 through 12/26/26, a subscription price of USD 46.54 and 9,762 available online; a search for stapler listed 120 items; Electronics with the On Sale refinement listed 283) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 3 refinements (brand, availability, On Sale, Clearance, Pickup & Save or any facet) and the category's own tree; an item's rating breakdown, its 4 newest written reviews and its photo reviews; search-box suggestions with categories; one Office Depot or OfficeMax store by store number with address, hours, phone and services. 6 endpoints, 1 credit each. No store stock, store prices or store search by ZIP; no reviewer names; business contract prices not covered.",
+      "tags": "office-depot, officedepot, office-depot-api, office-depot-product-data, office-depot-prices, office-depot-products, office-depot-reviews, office-depot-stores, office-depot-clearance, officemax, officemax-api, officemax-prices, office-supplies, office-supplies-prices, copy-paper, ink-and-toner, staplers, school-supplies, office-electronics, bulk-pricing, product-search, product-data, product-reviews, upc, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-quill",
+      "description": "Quill API for Quill (quill.com, the US online office supply retailer; US only, USD, online only - no stores) - what an item costs online at Quill, as shown to a visitor who is not signed in - the price, the struck-through was price and percent-off text as shown, the selling unit and the site's own per-unit price, quantity price tiers, the subscribe + save offer, availability, the delivery estimate, free shipping and returns terms, rating and review count, key and full specifications, item and model numbers, and the compatible printers of ink and toner (on 2026-12-06 Quill Brand copy paper, 10 reams, item 200885, showed USD 72.99 per carton, USD 7.30 a ream, a subscribe + save price of USD 69.34, in stock, 4.6 stars from 4,354 reviews; a search for copy paper listed 2,005 items; the Hot Deals page listed 1,671 deals) with keyword search and category pages, 24 a page up to page 100, in the site's five sorts with up to 5 refinements (brand, category, delivery speed, price range, rating or any facet); the first page of Quill's Hot Deals with the deal price as shown there; an item's reviews, 10 a page in four sorts, with the rating breakdown; search-box suggestions with top products. 6 endpoints, 1 credit each. No stores, no Rewards+ or business account prices, no reviewer names.",
+      "tags": "quill, quill-com, quill-api, quill-office-supplies, quill-office-supplies-api, quill-product-data, quill-prices, quill-products, quill-reviews, quill-deals, quill-hot-deals, office-supplies, office-supplies-api, office-supplies-prices, copy-paper, ink-and-toner, toner-cartridges, compatible-printers, school-supplies, breakroom-supplies, quantity-pricing, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-tjmaxx",
+      "description": "T.J. Maxx API for T.J. Maxx (tjmaxx.tjx.com, the online store of the US off-price retailer TJ Maxx; US only, USD, online assortment only) - what an item costs online at T.J. Maxx and how many units the site shows as available online, as shown by T.J. Maxx - the price and its type (regular or marked down), the clearance flag, the struck-through original price, the Compare At price as shown by T.J. Maxx with the site's own explanation of it, the page's own savings line verbatim, the exact online units per SKU and in total, colors, sizes, the shipping surcharge, details, breadcrumbs and images (on 2026-12-06 an Estate by Hudson Valley Lighting table lamp, style 1001204350, showed USD 119.99, a Compare At price of USD 225 as shown by T.J. Maxx and 22 units online; a search for throw blanket listed 816 items; the clearance category listed 13,889) with keyword search and category pages (clearance, new arrivals and every menu category), up to 180 a page, in the site's six sorts with category, size, color and price refinements; the main menu; the brand behind a tile whose brand the grid hides; the store directory of 1,374 US stores (Puerto Rico included) filtered by state, city, ZIP start and store features; one store with hours, features, coordinates and the stores near it. 7 endpoints, 1 credit each. No store prices, store stock or pickup; no stores near a ZIP by distance; no reviews.",
+      "tags": "tj-maxx, tjmaxx, t-j-maxx, tj-maxx-api, tjmaxx-api, tj-maxx-product-data, tjmaxx-product-data, tj-maxx-prices, tj-maxx-products, tj-maxx-clearance, tj-maxx-new-arrivals, tj-maxx-stores, tj-maxx-store-locator, compare-at-price, off-price, off-price-retail, designer-brands, apparel, home-decor, clearance, online-stock, product-search, product-data, store-locator, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-albertsons",
+      "description": "Grocery data API for Albertsons, Safeway, Vons, Jewel-Osco and 8 more Albertsons Companies banners (Pavilions, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen; one banner param, Safeway by default; US only, USD) - what an item costs at one store, as shown by the banner's site to a visitor who is not signed in - the price, the regular price, unit prices, the Club Card, Member or Sale price with the site's own label, text and end date, UPC, aisle and shelf, the units shown for delivery, pickup and in store, SNAP eligibility, nutrition, ingredients, allergens, the rating and the first page of reviews (on 2026-12-06 Oatly Full Fat Oatmilk 64 oz, product 960536091, showed USD 4.99 as a Club Card Price ending 2026-12-29 against a regular USD 5.99 at Safeway's default store, 39 units in store; Nature Valley Oats n Honey granola bars showed a USD 2.99 Club Card Price at Safeway store 1635, Aisle 5) with a department's own product carousels at the store you name, up to 14 products each with the carousel's total, and the department's aisles; the departments menu; the banner's grocery stores near a US ZIP with hours, holiday hours, services and the business phone; the current weekly ad of the banner's default store and its division, each item as the ad prints it with its valid dates (Vons SoCal, 205 items); search box suggestions. 6 endpoints, 1 credit each. Product prices are the banner's default store's; no keyword search, deals listings or coupons; no reviewer names.",
+      "tags": "safeway, safeway-grocery-data, safeway-prices, safeway-weekly-ad, safeway-club-card-price, albertsons, albertsons-api, albertsons-prices, albertsons-weekly-ad, albertsons-companies, vons, vons-prices, vons-weekly-ad, jewel-osco, jewel-osco-prices, jewel-osco-weekly-ad, acme-markets, shaws, star-market, tom-thumb, randalls, pavilions, carrs, haggen, club-card-price, member-price, grocery, grocery-prices, store-prices, price-per-store, weekly-ad, store-locator, nutrition, ingredients, allergens, upc, aisle-location, product-data, us-grocery, structured-data, json"
+    },
+    {
+      "dir": "scavio-skatewarehouse",
+      "description": "Skate Warehouse API for Skate Warehouse (skatewarehouse.com, the US online skate shop; US only, USD, online only) - what a skateboard part, deck, shoe or piece of clothing costs at Skate Warehouse and whether each size is in stock, as shown by Skate Warehouse - the price, the struck-through MSRP and the site's own You Save line, sale badge and deal line as shown, every SKU with its size, color, price, GTIN-13 and the site's In Stock value exactly as shown (\"Yes\", a number or \"6+\"), the brand, style number, season, description bullets, the rating, the star distribution and the product's reviews (on 2026-12-06 an Independent Stage 11 Standard Truck in Silver, code INELSTR, showed USD 20.95 for the 7.75 inch truck up to USD 30.95 for the 9 inch, each size \"6+\" in stock as shown; the clearance shoes category SALESHOE listed 34 items, an Adidas Campus ADV at USD 40.00 with a struck-through MSRP of USD 100.00 and the badge \"Clearance -60%\") with keyword search and category, brand and clearance listings, 20, 50 or 100 a page, in five sorts with the site's own filters (brand, size, color, price range, new, clearance, best seller and type filters such as wheel durometer or sole type) and their counts; every review of one product; 149 brands; the category menu. 6 endpoints, 1 credit each. No store prices or store stock; no search suggestions; no reviewer names.",
+      "tags": "skate-warehouse, skatewarehouse, skate-warehouse-api, skatewarehouse-api, skate-warehouse-product-data, skate-warehouse-prices, skate-warehouse-clearance, skateboard, skateboarding, skateboard-parts, skateboard-decks, complete-skateboards, skateboard-trucks, skateboard-wheels, skateboard-bearings, griptape, skate-shoes, skate-clothing, skate-shop, msrp, in-stock, gtin, product-search, product-data, product-reviews, us-retail, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-booksamillion",
+      "description": "Books-A-Million API for Books-A-Million (booksamillion.com, the US bookstore chain; US only, USD) - what a book costs at Books-A-Million online and in its stores, and how many copies each store near a ZIP has on hand, as shown by Books-A-Million - our price, online price, in-store price, the Millionaire's Club member price, the retail price and the site's own savings figures as shown, ISBN-13, ISBN-10, UPC, format, publisher, dates, dimensions, pages, other formats and subject paths, the exact units on hand per store within 50 miles of a US ZIP with the store's address, hours, phone and distance (on 2026-12-06 Frank Herbert's Dune Saga 6-Book Boxed Set, ISBN 9780593201886, showed an online price of USD 89.60 and an in-store price of USD 112.00 against a retail price of USD 112.00, \"Save 20%\" as shown; Dune, ISBN 9780441172719, showed 3, 4, 3 and 3 copies on hand at four stores near Orlando ZIP 32801 and 0 at a fifth) with keyword, title, author or ISBN search, 20 a page, in five sorts with the site's own filters (product type, subject, author, format, series, price range, age range, language, new releases, available in stores) and their counts; bargain books; stores near a ZIP; bestseller, coming soon and curated lists; customer reviews 10 a page with the rating summary. 7 endpoints, 1 credit each. No 2nd & Charles, no search suggestions, no reviewer names.",
+      "tags": "books-a-million, booksamillion, booksamillion-com, books-a-million-api, booksamillion-api, bam-books, bam, books-a-million-prices, books-a-million-book-prices, books-a-million-store-stock, books-a-million-stock-checker, books-a-million-in-store-availability, books-a-million-stores, books-a-million-bestsellers, books-a-million-bargain-books, books-a-million-reviews, millionaires-club, book-prices, book-data, isbn-lookup, isbn-13, isbn-10, book-search, bestseller-lists, bargain-books, bookstore, bookstore-locator, store-stock, store-inventory, units-on-hand, us-retail, usd, product-data, structured-data, json"
+    },
+    {
+      "dir": "scavio-disneystore",
+      "description": "Disney Store API for Disney Store (disneystore.com, shopDisney; the US store only, USD) - what an item costs on Disney Store and whether it can be ordered online, as shown by Disney Store - the price, the struck original price shown next to it, a price range's high end, the site's own badges (Limited Time Offer, New, Low Stock, Sold Out) and callouts (DAILY DEAL), the date the shown price ends (a sale's end date when the site gives one), the online stock word and flags (in stock, low stock, sold out, pre-order, back-order with the in-stock date), the most one order may hold and the promotions that apply, every size or color with its variant id and price, details, features, images, the rating and the newest reviews with the rating breakdown (on 2026-12-06 the Stitch Gingerbread Plush, pid 415131166349, showed USD 18.89 with a struck USD 26.99 and a price end date of 2026-12-07 07:59 UTC as shown; the Sorcerer Mickey Mouse Pullover Sweatshirt for Adults showed USD 69.99 in six sizes, size M \"In Stock\" with at most 20 per order) with keyword search and category, character, brand, franchise, movie and sale listings, up to 48 a page, in the site's four sorts with product type, character, franchise, movie or show, gender, age, size, brand, toys by age and department filters, an on-sale switch and a price band; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, no unit counts, no store stock, no reviews past the newest 8, no reviewer names.",
+      "tags": "disney-store, disneystore, disneystore-com, shopdisney, shop-disney, disney-store-api, shopdisney-api, disney-store-prices, disney-store-sale, disney-store-search, disney-store-reviews, disney-merchandise, disney-merch, disney-plush, disney-toys, disney-collectibles, disney-pins, disney-clothing, disney-costumes, star-wars-merchandise, marvel-merchandise, pixar-merchandise, loungefly, spirit-jersey, sale-end-date, pre-order, back-order, low-stock, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-buildabear",
+      "description": "Build-A-Bear API for Build-A-Bear Workshop (buildabear.com, the US store; USD) - what a stuffed animal, outfit or gift set costs on Build-A-Bear and which workshops near a place have it, as shown by Build-A-Bear - the price, a struck list price when one is shown, the site's own badges (Online Exclusive, Sold Out) and promotion text (Build-Your-Gift for $30!), the online stock words and flags, whether it can be picked up in a workshop, the order limits, UPC, color, friend height, the parts and prices of a gift set, the average rating, breadcrumbs, the page's FAQs and images (on 2026-12-06 the Disney Stitch Plush, pid 028682, showed USD 42 \"In Stock\" with in-store pickup, and 13 of the 15 workshops within 30 miles of New York ZIP 10001 listed it as in stock; the Moodicorn Unicorn Plush Gift Set, pid 35078_35060, showed USD 49.50 \"Sold Out\" with its two parts at USD 36 and USD 13.50) with keyword search and category, character, collection, new-arrival and sale listings, up to 48 a page, in the site's six sorts with the site's own filters (stuffed animal type, character, collection, size, color, occasion, interest and more) and price bands; workshops near a US ZIP or a point within 15, 30 or 50 miles with address, phone, hours as the site lists them and the build party flag; search box suggestions; the site menu. 7 endpoints, 1 credit each. US store only, workshop availability is yes or no (no unit counts), reviews are not available.",
+      "tags": "build-a-bear, buildabear, buildabear-com, build-a-bear-workshop, build-a-bear-api, buildabear-api, build-a-bear-prices, build-a-bear-sale, build-a-bear-search, build-a-bear-stock, build-a-bear-store-availability, build-a-bear-store-locator, build-a-bear-workshop-hours, build-a-bear-gift-sets, stuffed-animals, plush, teddy-bears, plush-clothing, plush-accessories, gift-sets, store-availability, store-locator, in-store-pickup, toy-prices, toys, gifts, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-hallmark",
+      "description": "Hallmark API for Hallmark (hallmark.com, the US store; USD) - what a Keepsake Ornament, card or gift costs on Hallmark, how many units the site says are available online, and what the Hallmark stores near a place show for it, as shown by Hallmark - the price, a struck price and the site's own discount percent when one is shown, the stock words (In Stock, Pre-Order, Only 2 left), the exact units available online as the site's own figure, the site's labels (Continuing Series, SALE, Keepsake), the delivery estimate, pickup options, final sale and pre-order flags, specs, package size, the average rating and review count (on 2026-12-06 the Sweet Decade 2026 Ornament, item 5QXR8102, showed USD 19.99 \"In Stock\" with 19,800 units available online as the site's own figure and \"Arrives 12/14-12/16\"; near Kansas City ZIP 64108 one store showed \"Ships to store 12/14-12/16\", two \"Call for availability\" and five \"In stock\") with keyword search and category, collection, theme, sale and pre-order listings, up to 99 a page, in the site's eight sorts with the site's own filters and their counts (occasion, recipient, character, collection, theme, feature, Keepsake year, ornament series and more) and price bands; Hallmark stores (most are independently owned Gold Crown stores) near a US ZIP or a point, 8 a page, with address, business phone, hours and pickup flags; each store's status for one item as the store picker shows it; product reviews 4 a page in four sorts; search box suggestions; the site menu. 8 endpoints, 1 credit each. US store only, no per-store unit counts, no member pricing, no reviewer names.",
+      "tags": "hallmark, hallmark-com, hallmark-api, hallmark-ornaments, hallmark-ornaments-api, keepsake-ornaments, hallmark-keepsake-ornaments, keepsake-ornament-api, hallmark-keepsake, hallmark-prices, hallmark-sale, hallmark-search, hallmark-stock, hallmark-online-stock, hallmark-store-availability, hallmark-store-locator, hallmark-gold-crown-stores, hallmark-store-hours, hallmark-reviews, hallmark-cards, christmas-ornaments, ornament-series, greeting-cards, gifts, pre-order, store-availability, store-locator, in-store-pickup, product-search, product-data, product-reviews, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-entertainmentearth",
+      "description": "Entertainment Earth API for Entertainment Earth (entertainmentearth.com, the US online store for action figures, vinyl figures and collectibles; USD) - what an item costs on Entertainment Earth and when a pre-order is estimated to arrive, as shown by Entertainment Earth - the price, a struck price when one is shown, the site's own stock words (In Stock, Sold Out, Estimated to Arrive in February 2027), the pre-order arrival month exactly as shown (never a day), low-stock words (Just 1 Left), tile ribbons (Hot Off The Truck, New Pre-Orders), the free US shipping flag, UPC, company, theme, product type, character, collection, studio, age, country of origin and package size (on 2026-12-06 the Godzilla ULTIMATES! Wave 09 King Ghidorah (Minus Zero) Action Figure, item SUP82734Z, showed USD 195 \"Estimated to Arrive in February 2027\") with keyword search and theme, product type, company, character, collection and shop listings, 60, 99 or 198 a page, in the site's seven sorts with the site's own filters and their counts (theme, product type, company, character, collection, ETA month, price band, special feature) and an in-stock or pre-order switch; the site's A-Z lists of companies, themes, product types and characters with item counts; the deals page and the discounted Not Mint listing; the Drop Zone launch calendar; search box suggestions. 7 endpoints, 1 credit each. US store only, no reviews, no stores.",
+      "tags": "entertainment-earth, entertainmentearth, entertainmentearth-com, entertainment-earth-api, entertainment-earth-prices, entertainment-earth-pre-orders, entertainment-earth-search, entertainment-earth-stock, entertainment-earth-deals, entertainment-earth-not-mint, entertainment-earth-drop-zone, action-figures, action-figure-pre-orders, vinyl-figures, funko-pop, star-wars-black-series, marvel-legends, collectibles, toys, pre-order, pre-order-arrival, launch-calendar, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-journeys",
+      "description": "Journeys API for Journeys and Journeys Kidz (journeys.com, the US shoe store; USD) - what a pair costs at Journeys and how many units of one size the Journeys stores near a US ZIP code hold, as shown by Journeys - the price, the list price shown next to it, the site's own sale flag and badges, the site's own stock quantity and times-bought figures for a style exactly as its grid gives them, every size with its SKU, size id, UPC, price and the site's own in-stock, warehouse and on-order unit figures, and for one size the exact units at each nearby store the site's own pickup check shows, with pickup and ship-to-store flags, address, published phone and hours (on 2026-12-06 the Vans Old Skool Skate Shoe in Black, style 498066, showed USD 74.99 in 21 sizes, and the site's pickup check for size Mens 8/Womens 9.5 near Atlanta ZIP 30301 listed 20 stores, nearest first, each with its own unit count) with keyword search, category pages and brand pages, 48 a page, in the site's five sorts with the site's own filters and their counts (brand, brand style, gender, six size systems, color, price band, product type, style, ways to shop); the store directory by state (Journeys, Journeys Kidz, SHI by Journeys and Underground by Journeys stores) and one store's page with weekly hours; search box suggestions; a product's review rollup with fit, comfort and quality breakdowns and its 5 newest reviews. 9 endpoints, 1 credit each. US store only, no reviewer names, no review paging.",
+      "tags": "journeys, journeys-com, journeys-shoes, journeys-api, journeys-shoes-api, journeys-kidz, journeys-store-stock, journeys-stock-checker, journeys-inventory, journeys-prices, journeys-sale, journeys-search, journeys-stores, journeys-store-locator, journeys-store-hours, journeys-reviews, shi-by-journeys, underground-by-journeys, shoes, sneakers, skate-shoes, boots, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-pacsun",
+      "description": "PacSun API for PacSun (pacsun.com, the US store; USD) - what a piece costs at PacSun and whether the PacSun stores near a US ZIP code show one size as available for pickup, as shown by PacSun - the price, the struck-through list price shown beside it, the site's own sale flag, its promotion lines and product tags exactly as shown, the site's own like count, every size of a color with its variant id and the site's own in-stock flag, and for one size the status the site's own pickup check shows at each nearby store (Available, Out of Stock), with address, published phone and hours (on 2026-12-06 the Pacsun Parallel Applique Striped Fleece Hoodie, product 0193519271044, showed USD 67.96 beside a list price of USD 84.95 in 5 sizes, and the site's pickup check for size MED near Chicago ZIP 60601 listed 8 stores, nearest first, one of them reading Available) with keyword search, category pages, brand pages and the sale pages, up to 48 a page, in the site's five sorts with the site's own filters (brand, size, color, gender, style, special offer); the stores near a ZIP code or a point within the store finder's own radius choices and one store's page with weekly hours and its in-store pickup line; search box suggestions. 9 endpoints, 1 credit each. US store only, USD only, store stock is a status (no unit counts), no reviews.",
+      "tags": "pacsun, pacsun-com, pacsun-api, pacific-sunwear, pacsun-prices, pacsun-search, pacsun-store-stock, pacsun-stock-checker, pacsun-in-store-pickup, pacsun-stores, pacsun-store-locator, pacsun-store-hours, pacsun-sale, pacsun-brands, fear-of-god-essentials, streetwear, apparel, graphic-tees, hoodies, jeans, store-stock, in-store-pickup, store-locator, product-search, product-data, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-rackroomshoes",
+      "description": "Rack Room Shoes API for Rack Room Shoes and Off Broadway Shoe Warehouse (rackroomshoes.com, one US store; USD) - what a pair costs at Rack Room Shoes and the stock figure of one size at one store or at the stores nearest a US ZIP code, as shown by Rack Room Shoes - the price, the compare price shown next to it, the site's own sale, best seller, new arrival and online only tags, every size with its 12-digit variant code, width, size conversion, UPC, price and the site's own pickup, ship and expedited flags, and for one size the site's own exact stock level and status (inStock, lowStock, outOfStock) at each store checked, with address, published phone and pickup flag (on 2026-12-06 the Nike Womens Court Vision Low Sneaker, product 402698, showed USD 59.97 beside a compare price of USD 84.99 in 10 sizes, and size 7 read 1 unit at two of the 4 stores nearest Raleigh ZIP 27601 and 0 at the other two) with keyword search, category pages, the On Sale page and brand pages, 30 or 90 a page, in the site's seven sorts with the site's own filters and their counts (gender, brand, category, color, women's, men's and kids' sizes, style, feature, width, availability, price band, rating, material, heel height); the stores near a ZIP code or a point (Rack Room Shoes and Off Broadway Shoe Warehouse) with weekly and special hours; a product's review rollup and its 10 newest reviews. 8 endpoints, 1 credit each; store stock by ZIP ceil((stores checked + 1) / 5). US store only, no reviewer names, no review paging, no search suggestions.",
+      "tags": "rack-room-shoes, rackroomshoes, rack-room-shoes-com, rack-room-shoes-api, off-broadway-shoes, off-broadway-shoe-warehouse, rack-room-shoes-store-stock, rack-room-shoes-stock-checker, rack-room-shoes-inventory, rack-room-shoes-prices, rack-room-shoes-sale, rack-room-shoes-search, rack-room-shoes-brands, rack-room-shoes-stores, rack-room-shoes-store-locator, rack-room-shoes-store-hours, rack-room-shoes-reviews, shoes, sneakers, boots, sandals, kids-shoes, footwear, store-stock, store-inventory, in-store-pickup, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-scheels",
+      "description": "Scheels API for Scheels (scheels.com, one US store; USD) - what an item costs at Scheels and how many units of each size and color the site itself shows at each Scheels store and online, as shown by Scheels - the price of every variant with the list price the site gives before a sale, the site's own on sale flag, the site's EXACT online units and online in-stock flag, and per variant the site's EXACT units, in-stock flag and low-stock flag at each Scheels store (filter by store number, state or the stores nearest a US ZIP code), with SKU, UPC, color, size and width (on 2026-12-07 the Men's Carhartt Washed Duck Insulated Active Jacket, product 35481-104050, showed USD 129.99 to 139.99 in 24 variants, and the Carhartt Brown 2XLarge, SKU 19277618041, read 3,934 units online, 12 at the Fargo store and 3 at Grand Forks) plus specifications, features, the states the site does not ship to and the site's own ships-from-vendor flag; keyword search, category pages (optionally one brand within a category) and brand pages, the FIRST 24 items only in the site's four sorts (most popular, newest, price low to high, price high to low) with the site's own On Sale refinement, total count, price ranges, regular prices, rating, review count and badge; every Scheels store by state or nearest a ZIP code with address, published phone and weekly hours; a product's review rollup with rating dimensions and up to 63 reviews and comments from one visit; the site's own search box suggestions. 8 endpoints, 1 credit each. US store only, page 1 only, no facet filters beyond sort and on sale, no reviewer names, no review paging, no product questions and answers.",
+      "tags": "scheels, scheels-com, scheels-api, scheels-store-stock, scheels-stock-checker, scheels-inventory, scheels-prices, scheels-sale, scheels-search, scheels-brands, scheels-categories, scheels-stores, scheels-store-locator, scheels-store-hours, scheels-reviews, scheels-search-suggestions, sporting-goods, outdoor-gear, hunting, fishing, camping, apparel, footwear, coolers, drinkware, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-farmandfleet",
+      "description": "Blain's Farm & Fleet API for Blain's Farm & Fleet (farmandfleet.com, one US store; USD; stores in Wisconsin, Illinois, Iowa and Michigan) - what an item costs at Farm & Fleet and how many units Blain's itself shows on hand at one store, with the aisle, as shown by Blain's Farm & Fleet - the price as shown with the site's own label (Today's Price, Clearance), regular price, the was price and the site's own savings words next to a sale price, promotional prices with the site's own start and end times, the site's EXACT online units and online status, and at one store the site's EXACT units on hand, units offered for store pickup, the aisle, the site's not-carried flag, the store it names as nearest with stock and the incoming stock it lists (on 2026-12-07 the Men's Mid Chore Waterproof Insulated Rubber Boots by The Original Muck Boot Company, Blain number 725537, showed $124.99 labeled Today's Price with 56 units online, and 2 units on hand in aisle B10 at the Madison, WI store 22); keyword search, category pages and the site's Today's Deals page by its own Current Offers (clearance, on sale, rewards offer, special offer, free shipping), 60 items per page up to page 200, in the site's six sorts with the site's own filters and their counts (category, brand, current offers, size, price range, color, rating, gender and more), Blain number, manufacturer item number, rating, review count and the site's own best seller, new, clearance and sponsored flags; one product with GTIN, specifications, key attributes, promotions, every size or color as its own Blain number, the 10 newest reviews the page carries and the site's own popularity figures exactly as shown (for example 5+ in carts now); every store (45) by state or nearest a US ZIP code with address, published phone and the store's weekly hours. 6 endpoints, 2 credits each. US store only, no review paging, no reviewer names, no search suggestions, no questions and answers; a price the page hides is never returned.",
+      "tags": "blains-farm-and-fleet, blains, farm-and-fleet, farmandfleet, farmandfleet-com, farm-and-fleet-api, blains-farm-and-fleet-api, farm-and-fleet-store-stock, farm-and-fleet-stock-checker, farm-and-fleet-inventory, farm-and-fleet-aisle, farm-and-fleet-prices, farm-and-fleet-deals, farm-and-fleet-clearance, farm-and-fleet-search, farm-and-fleet-stores, farm-and-fleet-store-locator, farm-and-fleet-store-hours, farm-store, farm-supply, pet-food, animal-feed, work-boots, outdoor-power-equipment, automotive, hardware, store-stock, store-inventory, store-locator, product-search, product-data, gtin, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-tackledirect",
+      "description": "TackleDirect API for TackleDirect (tackledirect.com, the US online fishing tackle store; one US store; USD) - what a rod, reel, line, lure or hook costs at TackleDirect, as shown by TackleDirect - the grid's Our Price, the struck-through MSRP, the price range of a group whose models differ, the site's own on-sale flag and sale percent figure, and on the product page the price with the site's own label (Now), the Was price, the site's own '% Off' text, MSRP and 'You save' text, with the site's own stock code and words (In-Stock, Available at its vendors, Pre-Order), in-stock and purchasable flags (on 2026-12-07 the OTI Raptor Lure Hooks 10/0 - 3 Pack, SKU OTI-5106-10, showed $4.49 labeled Now, Was $8.99 and '50% Off'); keyword search or a browse of the whole store by filters, 50 a page up to page 200, in the site's seven sorts with the site's own filters and their counts (brand, tackle type, price, rating, sale percent off, classification, target species, fishing location, special and more), the items on sale and closeouts as search filters, SKU, child SKUs, free shipping, new flag, rating and the site's own labels (Best Sellers); one product by link or SKU with UPC, MPN, GTIN, rating and count, the Prop 65 text and breadcrumbs; every model of a group page (rods in several lengths and powers, line in several tests) with its SKU, price and availability; the review rollup with the 1-5 star breakdown, the recommend share and the first 10 reviews with pros and cons; search box suggestions. 5 endpoints, 1 credit each. US store only, no unit counts, no category endpoint, no stores, no review paging, no reviewer names, no member prices.",
+      "tags": "tackledirect, tackle-direct, tackledirect-com, tackledirect-api, tackle-direct-api, tackledirect-prices, tackledirect-sale, tackledirect-closeout, tackledirect-reviews, tackledirect-search, fishing-tackle, fishing-tackle-prices, fishing-gear, fishing-rods, fishing-reels, fishing-line, fishing-lures, fishing-hooks, terminal-tackle, saltwater-fishing, freshwater-fishing, fly-fishing, outdoor, product-search, product-data, product-reviews, search-suggestions, upc, gtin, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-adidas",
+      "description": "adidas API for adidas (adidas.com, the US store; USD) - what an adidas article costs on adidas.com today and how many units adidas itself shows per size online and at one adidas store, as shown by adidas - the standard price, the sale price and the site's own sale percentage text, the current price, discount text and the site's own on-sale and outlet flags, every size with its SKU and GTIN, the site's status and online units per size (exact below 15; where adidas caps the figure it is returned as the text 15+, never as a number), and adidas' own EXACT units of one size at one store (on 2026-12-07 the Samba OG Shoes, article B75806, read $100 with 14 of 28 sizes at 15+ online, size M 11.5 / W 12.5 at 4 units online, and size M 7 / W 8 at 2 units, Low on Stock, at the adidas Outlet Store Commerce, Citadel Outlets near Los Angeles); keyword search with the term and match pass the site reports, category pages and the site's own Sale page, 48 items per page, in relevance order or the site's four sorts (price low to high, price high to low, newest, top sellers) with the site's own filters and their counts (size, gender, color, category, sport, collection, discount, price range and more), article and model numbers, rating, rating count, badges, colors and sizes; one product with model number, color, category, sport, materials, badges, the site's own promo callouts, orderable and max order quantity, the site's own launch flags (flash sale, waiting room, special launch) and every other color with its standard price; reviews newest or most helpful first, 1 to 10 per call with offset paging, with rating, title, text, date, recommended, verified purchaser and incentivized flags and helpful votes; up to 20 adidas stores nearest a US ZIP code or a point with address, published phone, the site's own distance in km, hours and features. 8 endpoints, 2 credits each. US store only, no member or app-only prices, no reviewer names, no review summary, no search suggestions.",
+      "tags": "adidas, adidas-com, adidas-api, adidas-product-api, adidas-product-data, adidas-prices, adidas-sale, adidas-deals, adidas-stock, adidas-stock-checker, adidas-store-stock, adidas-size-availability, adidas-inventory, adidas-stores, adidas-store-locator, adidas-reviews, adidas-samba, adidas-gazelle, adidas-originals, adidas-running, adidas-sneakers, adidas-outlet, sneakers, sportswear, athletic-shoes, size-availability, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, gtin, us-retail, usd, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-coach",
+      "description": "Coach API for Coach (coach.com; US, Canada in English or French, Australia) and Kate Spade Outlet (katespadeoutlet.com, US), picked with `brand` - what a Coach or Kate Spade Outlet handbag, wallet or shoe costs today and how many units the site itself shows online and at each store, as shown by the brand's site - the price today, the comparable price the site shows beside it and its own discount percentage, the site's sale, final-sale and clearance flags and its promotion text as shown, every color with its price, every size and color with its UPC, Coach's own EXACT online units per color and per size, and EXACT units of one variant at each store near a US ZIP code, 5 stores per page with the store's status (on 2026-12-07 the Tabby Shoulder Bag 26 in Brass/Ballet Pink, CCX04-B4BAT, read $475 with 3,239 units online and 6 units at the Hudson Yards store in New York; a Kate Spade Outlet Juliette Mini Crossbody Bag read $59 beside a comparable $279, 79% as shown, with 1,625 units online); keyword search at the site's own page size in 4 sorts (relevance, price high to low, price low to high, top rated) and category pages up to 48 per page, both with the site's own filters and counts (category, color, size, bag size, material, collection, discount, gender); the store's navigation tree; one product with rating, details, colors and variants; a style's reviews by UPC, up to 100 per call, with the rating histogram and the site's own review property histograms; Coach stores near a US ZIP code with address, published phone and hours; search box suggestions. 9 endpoints, 1 credit per call for Coach, 2 for Kate Spade Outlet. Canada and Australia cover search, product and inventory only; no reviewer names, no review summary, no member or early-access prices.",
+      "tags": "coach, coach-com, coach-api, coach-handbags, coach-bags, coach-prices, coach-sale, coach-stock, coach-stock-checker, coach-store-stock, coach-inventory, coach-stores, coach-store-locator, coach-reviews, coach-tabby, coach-canada, coach-australia, kate-spade-outlet, kate-spade-outlet-api, katespadeoutlet, kate-spade-outlet-prices, kate-spade-outlet-stock, handbags, handbag-prices, leather-goods, wallets, accessories, size-availability, store-stock, store-inventory, store-locator, product-search, product-data, product-reviews, upc, us-retail, usd, cad, aud, ecommerce, structured-data, json"
+    },
+    {
+      "dir": "scavio-crocs",
+      "description": "Crocs API for Crocs (crocs.com and 11 of its country storefronts - Canada in English or French, the UK, Germany, France, the Netherlands, Finland, the pan-European crocs.eu, Japan, South Korea, Australia and Singapore; 13 storefront-languages, each in its own currency) - what a Crocs clog, sandal, slipper or Jibbitz charm costs on the brand's own store today and how many units Crocs itself shows online for every color and size, as shown by Crocs - the price today and the site's own list price beside it, the top of the product's price span, the on-sale flag, badges, the site's own discount percentage on listings, every color with its hex code, and every color and size with its UPC, price, Crocs' own EXACT online units, orderable flag, back-in-stock alert flag and coming-soon date (on 2026-12-07 the Classic Clog, product 10001, read $30 in 9 of its 24 colors and $49.99 in 7, beside a list price of $49.99, as shown, with 315 color and size variants and 21,837 units online for Black in size M7W9; on crocs.de the Classic Cozzzy Slipper read 44.99 EUR in Black beside 49.99 EUR, with 71 units online in size 36-37); keyword search and US category pages, 24 items per page up to 42 pages, in 6 sorts (recommended, price low to high, price high to low, newest, best sellers, top rated) with the site's own filters and their counts (style, size, color, Jibbitz compatibility, Jibbitz theme) and a price range; the site's rating summary and rating count. 3 endpoints, 1 credit each. Category is US only; no store locator, no store stock, no review text, no search suggestions, no gender filter.",
+      "tags": "crocs, crocs-com, crocs-api, crocs-product-api, crocs-product-data, crocs-prices, crocs-sale, crocs-stock, crocs-stock-checker, crocs-size-stock, crocs-size-availability, crocs-inventory, crocs-clogs, crocs-classic-clog, crocs-jibbitz, jibbitz, crocs-sandals, crocs-slippers, crocs-canada, crocs-uk, crocs-germany, crocs-france, crocs-netherlands, crocs-finland, crocs-europe, crocs-japan, crocs-korea, crocs-australia, crocs-singapore, clogs, footwear, shoes, size-availability, product-search, product-data, upc, ecommerce, usd, cad, gbp, eur, jpy, krw, aud, sgd, structured-data, json"
+    },
+    {
+      "dir": "scavio-onrunning",
+      "description": "On running shoes API for On (on.com, the running shoe and sportswear brand's own store; product pages in 7 markets - the US, Germany, Japan, the UK, Canada in French, South Korea and Australia - each in its own currency and language; listings, search and stores on the US store) - what an On Cloud shoe or piece of apparel costs on the brand's own store today and how many units On itself shows online for every size, as shown by On - the price today, the site's own was price and discount percentage where it shows a discount, every size with its EAN and On's own EXACT online units, every color of the style with its price and availability, the style's facts, scales (cushioning, responsiveness, stability), materials, technologies and country of origin, and the site's own flags for members-only, early-access, app-only, retail-only, coming-soon, last-season and subscription items (on 2026-12-07 the LightSpray Cloudmonster 3 Hyper in White | Cherrywood read $280 in each of its 6 colors, with 21 sizes and 39 units online in size W9.5 / M8; on the German store the Cloud 6 in Navy | Black read 160 EUR with 228 units online in size 43); US listing pages (shoes, apparel, accessories, trail-running, shoes/cloudmonster, mens/shoes or the whole shop) in 4 sorts (featured, price low to high, price high to low, newest) with the site's own filter boxes (gender, size, product model, activity, cushioning, conditions, color, technology, terrain and more; one value per filter, no counts on the page), the site's own page size (55 or 24 items) up to 18 pages; what the site's own navigation search box shows for the words typed (its top 6 products, the site's total count of matching styles and up to 8 suggested searches - no paging, sort or filters); On's own stores worldwide (60, in 5 regions) with address, opening hours and map link. 4 endpoints, 1 credit each. Search, category and stores are US only; no reviews, no store stock, no store phone numbers.",
+      "tags": "on-running, onrunning, on-running-api, on-running-shoes, on-running-shoes-api, on-cloud, on-cloud-shoes, on-cloudmonster, on-cloudsurfer, on-cloud-6, on-cloudrunner, on-cloudultra, on-running-prices, on-running-sale, on-running-stock, on-running-size-stock, on-running-stock-checker, on-running-inventory, on-running-stores, on-running-store-locator, on-com, on-running-germany, on-running-japan, on-running-uk, on-running-canada, on-running-korea, on-running-australia, running-shoes, trail-running-shoes, sportswear, footwear, shoes, size-availability, product-search, product-data, ean, ecommerce, usd, eur, jpy, gbp, cad, krw, aud, structured-data, json"
+    },
+    {
+      "dir": "scavio-underarmour",
+      "description": "Under Armour API for Under Armour (underarmour.com, the sportswear brand's own store; the US store for every endpoint and the German store underarmour.de, in German and EUR, for search and product) - what an Under Armour hoodie, shoe or piece of gear costs on the brand's own store today and how many units Under Armour itself shows online for every color, size and length, as shown by Under Armour - the price today and the site's own list price, the site's own promotion callouts with their end date as written, badges, and every SKU with its UPC, color, size, length, price, list price, Under Armour's own EXACT online units, orderable and preorder flags and the site's per-order limit, plus every color with its colorway, hex code and prices, sizes, lengths, features, specs, care, the site's feature icons and the rating summary (on 2026-12-07 the UA Rival Fleece Men's Hoodie, style 1379861, read $22.78 in Marine OD Green / White beside a list price of $60, as shown, with 9 colors, 59 SKUs and 399 units online in size SM; on underarmour.de the UA Icon Fleece women's hoodie read 65 EUR in Ultimate Black / White with 56 units online in size M); keyword search, 24 items per page with paging, in 2 sorts on the US store (now trending, price low to high) with the site's own refinement boxes and their counts (gender, product type, category, sport, color, size, size range, fit, team, collection, age group, features and more) as filters, up to 3 at a time, standing in for category pages; the first 10 reviews of a product with the site's own rating average, total, distribution, recommendation counts, secondary averages (size, comfort) and question and answer counts; Under Armour's own store directory by country and region, and one store with address, the store's published phone, weekly and special hours, coordinates, store type and in-store pickup flag. 5 endpoints, 1 credit each. Search on the German store keeps the site's own order with no filters; reviews, stores and store are US only; no category pages, store stock, ZIP store finder, search suggestions, reviews past the first 10 or reviewer names.",
+      "tags": "under-armour, underarmour, under-armour-api, underarmour-api, under-armour-product-data, under-armour-prices, under-armour-sale, under-armour-stock, under-armour-stock-checker, under-armour-size-stock, under-armour-inventory, under-armour-hoodies, under-armour-shoes, under-armour-reviews, under-armour-stores, under-armour-store-locator, under-armour-factory-house, under-armour-brand-house, ua-rival-fleece, ua-icon-fleece, under-armour-germany, underarmour-de, sportswear, athletic-apparel, activewear, hoodies, size-availability, product-search, product-data, upc, product-reviews, store-hours, ecommerce, usd, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-yeti",
+      "description": "YETI API for YETI (yeti.com and yeti.ca, the cooler and drinkware brand's own store; the US store in English or Spanish, USD, and the Canadian store in English or French, CAD, for search, category, product, variant and suggestions; reviews and stores on the US store) - what a YETI cooler, tumbler, bottle, bag or gift set costs on the brand's own store today and whether each color and size is in stock, as shown by YETI - the price today and the struck list price the site shows next to it, a price the site writes as text (\"Starting at $270\"), the site's own badges and promotion callouts as written, UPC (US store), breadcrumbs, features, every color and size with the site's selectable flag and its own out-of-stock note, and for one color and size the site's own stock status and message (\"In Stock\", \"Out of Stock\", \"Custom Only\"), back-in-stock alert flag, order quantity limits and specs (capacity, dimensions, empty weight); YETI shows no unit counts (on 2026-12-07 the Rambler 30 oz Tumbler with MagSlider lid, pid 21071503813, read $30 beside a list price of $40 with the site's \"25% Off\" badge, as shown, 14 colors and 29 color and size pairs, and in Black it read \"Out of Stock\" with a back-in-stock alert; on yeti.ca in French the Rambler 769 ml water bottle read 50 CAD); keyword search and category pages (/coolers/hard-coolers, /drinkware/tumblers, /bags/backpacks), 32 items per page with paging, in 5 sorts (best matches, price low to high, price high to low, best selling, newest) with the site's own filters and their counts (product type, product family, size, color, features, collections and more) and a price range; what the search box suggests for a few words (related searches, the site's result count, top products without prices); the newest 8 reviews of a product with the site's own totals, average, star distribution and recommendation counts; YETI's own 28 stores (27 in the US and Calgary) and one store with address, published phone, weekly hours, parking note and coordinates. 7 endpoints, 1 credit each. Reviews and stores are US only; older reviews, unit counts, dealer stock and YETI's other country stores are not offered.",
+      "tags": "yeti, yeti-api, yeti-com, yeti-ca, yeti-product-data, yeti-prices, yeti-sale, yeti-stock, yeti-stock-checker, yeti-in-stock, yeti-cooler, yeti-coolers, yeti-cooler-prices, yeti-tumbler, yeti-tumblers, yeti-rambler, yeti-tundra, yeti-hopper, yeti-roadie, yeti-bottle, yeti-backpack, yeti-gift-sets, yeti-reviews, yeti-stores, yeti-store-locator, yeti-canada, coolers, drinkware, tumblers, water-bottles, outdoor-gear, product-search, product-data, upc, stock-status, product-reviews, store-hours, ecommerce, usd, cad, structured-data, json"
+    },
+    {
+      "dir": "scavio-sharkninja",
+      "description": "SharkNinja API for SharkNinja (sharkninja.com and its stores in Canada, the UK, Germany, France, Poland and Mexico, where Shark and Ninja are sold on one site; each store in its own currency and language - USD, CAD in English or French, GBP, EUR in German, EUR in French, PLN in Polish, MXN in Spanish - for search, category, product, variant and suggestions; reviews on the US store) - what a Shark vacuum or a Ninja air fryer, blender, ice cream maker or grill costs on the brand's own store today and whether each color is in stock, as shown by SharkNinja - the price today and the struck price the site shows next to it, a price range where the site shows one, the site's own badges and promotion texts as written, breadcrumbs, what is in the box, every color with its own price, and for one color the site's own stock flag and message (\"Out of Stock\"), the back-in-stock date exactly as it shows it, its low-stock, discontinued and coming-soon flags, the most one order may hold, warranty and product details; SharkNinja shows no unit counts, UPCs or store stock (on 2026-12-07 the Ninja 6.5-QT Air Fryer Pro, AF181, read $119.99 beside a struck price of $179.99 with the site's \"Sale\" badge, as shown, in 2 colors, and in Stone Gold, AF181SD, it read $179.99, \"Out of Stock\", back in stock \"Mon Dec 07 2026\"; on sharkninja.de the Ninja Dual Zone air fryer DZ300EU read 129.99 EUR beside 199.99 EUR); keyword search and category pages (/vacuums-air-care/vacuum-cleaners, /kitchen/small-kitchen-appliances), 16 items per page with paging and the site's total, in the sorts each store offers (best match, price low to high, price high to low, top sellers, highest rated, most popular), with the site's own brand filter (Shark or Ninja) and its other filters (category, product type, color, collection, features and more, no per-option counts) and a price range; what the search box suggests for a few words (top products with their price text, categories and popular searches); the 8 reviews a product page lists, and on the US store the site's own review totals, average, star distribution, recommendation counts, sub-rating averages, question and answer counts, the first 8 reviews and up to 50 reviews with photos, with the site's own incentivized and verified-buyer badges and SharkNinja's own replies. 6 endpoints, 1 credit each. Reviews are US only; unit counts, UPCs, store stock, later review pages and SharkNinja's other country stores are not offered.",
+      "tags": "sharkninja, sharkninja-api, shark-ninja, sharkninja-com, sharkninja-product-data, sharkninja-prices, sharkninja-sale, sharkninja-stock, sharkninja-stock-checker, sharkninja-in-stock, sharkninja-reviews, shark, shark-vacuum, shark-vacuums, shark-robot-vacuum, shark-hair-dryer, shark-flexstyle, ninja, ninja-kitchen, ninja-air-fryer, ninja-air-fryers, ninja-air-fryer-prices, ninja-creami, ninja-blender, ninja-blast, ninja-slushi, ninja-coffee-maker, ninja-grill, ninja-foodi, sharkninja-canada, sharkninja-uk, sharkninja-de, sharkninja-fr, sharkninja-pl, sharkninja-mx, home-appliances, kitchen-appliances, vacuums, air-fryers, product-search, product-data, stock-status, back-in-stock, product-reviews, ecommerce, usd, cad, gbp, eur, pln, mxn, structured-data, json"
+    },
+    {
+      "dir": "scavio-titleist",
+      "description": "Titleist API for Titleist (titleist.com, the golf ball and golf club brand's own store, and its own stores in Canada, the UK, Germany, Japan and Korea; each store in its own currency and language - USD, CAD, GBP, EUR in German, JPY in Japanese, KRW in Korean - for search, category, product, variant and suggestions; the club fitting locator in the US, Canada and the UK) - what Titleist golf balls (Pro V1, Pro V1x, AVX, Tour Soft, Velocity, TruFeel), drivers, irons, wedges, gloves and gear cost on the brand's own store today and whether each color, play number, hand or size is in stock online, as shown by Titleist - the price with the unit the site writes after it (/dozen, /Iron), the site's own badges and promotion callouts with their fine print as written, Team Titleist members-only items flagged with the price text kept, every color, play number, hand and size with the site's own availability flags and words (\"Out of Stock Online\"), the shipping estimate as written, the product family, and for clubs the build choices (hand, loft, shaft maker, shaft model) with the upcharge the site shows for each, never added into a price; Titleist shows no unit counts (on 2026-12-07 the Pro V1, product 005PV1T, read $58 /dozen with the site's \"$5 Off - #1 Gift in Golf\" badge, in stock, \"Orders are estimated to ship within 3 business days\", while play number 12 in White read $59 and \"Out of Stock Online\"; the GTS2 Driver read $699 for its default build, with some shafts at \"(+$375)\" as shown; on titleist.co.jp the Pro V1 read 7,370 JPY per dozen); keyword search, 12 items per page, and category pages (/golf-balls/, /golf-clubs/golf-drivers/, /golf-gear/golf-gloves/), 24 items per page, with paging, in the sorts each store offers (featured, best sellers, newest, price), with the site's own filters and their counts (ball feel, flight, short game spin, family, color and more) and a price band; what the search box suggests for a few words (top products with their price text); club fitting centers, fitting partners, fitting events and retail partners near a ZIP or postal code with business name, address, distance, coordinates, fitting features, the website or booking page the locator lists, and event dates; contacts are never returned. 6 endpoints, 1 credit each. Fitters in the US, Canada and the UK only; unit counts, reviews, stores, images and Titleist's other country stores are not offered.",
+      "tags": "titleist, titleist-api, titleist-com, titleist-product-data, titleist-prices, titleist-golf-balls, titleist-golf-ball-prices, titleist-stock, titleist-in-stock, pro-v1, pro-v1x, pro-v1-price, pro-v1x-price, pro-v1-left-dot, pro-v1x-left-dash, avx, tour-soft, velocity, trufeel, play-numbers, titleist-clubs, titleist-drivers, titleist-irons, titleist-wedges, titleist-gloves, titleist-fitting, titleist-club-fitting, titleist-fitter-locator, golf-club-fitting, titleist-canada, titleist-uk, titleist-germany, titleist-japan, titleist-korea, golf, golf-balls, golf-clubs, golf-equipment, product-search, product-data, stock-status, ecommerce, usd, cad, gbp, eur, jpy, krw, structured-data, json"
     }
   ],
   "groups": [
