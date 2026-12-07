@@ -136,6 +136,7 @@ GET https://api.scavio.dev/customsearch/v1?key=$SCAVIO_API_KEY&cx=anything&q=cof
 - `cx` is accepted and ignored: results come from the whole web. Reproduce a site-list engine with `siteSearch` (enforced on the returned results, so a page can hold fewer than `num` items) or `site:` operators in `q`.
 - Image search, `sort`, `rights` and other parameters it cannot honour return `400` naming the parameter, instead of being silently ignored. Errors use Google's `{"error": {"code", "message", "errors", "status"}}` envelope.
 - 1 credit per request. Paging stops at 100 results (`start + num <= 100`), as on Custom Search.
+- Google serves many result links as `google.com/goto` redirects, so `items[].link` is often a redirect; `displayLink` always names the real site. Add `resolve_goto=true` only when the exact page URLs are needed: the request takes about 2 minutes (at most about 4, so set a 300 second timeout) and costs 1 more credit per link resolved.
 
 Google's own Python client works unchanged apart from the endpoint and key:
 
