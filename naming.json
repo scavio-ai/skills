@@ -3395,6 +3395,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-underarmour",
+      "slug": "under-armour-api",
+      "name": "under-armour-api",
+      "display": "Under Armour API (underarmour) - Prices, Exact Online Stock per Size, Reviews, Stores",
+      "query": "under armour",
+      "reused": "no",
+      "platform": "Under Armour",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4812,6 +4824,11 @@
       "dir": "scavio-onrunning",
       "description": "On running shoes API for On (on.com, the running shoe and sportswear brand's own store; product pages in 7 markets - the US, Germany, Japan, the UK, Canada in French, South Korea and Australia - each in its own currency and language; listings, search and stores on the US store) - what an On Cloud shoe or piece of apparel costs on the brand's own store today and how many units On itself shows online for every size, as shown by On - the price today, the site's own was price and discount percentage where it shows a discount, every size with its EAN and On's own EXACT online units, every color of the style with its price and availability, the style's facts, scales (cushioning, responsiveness, stability), materials, technologies and country of origin, and the site's own flags for members-only, early-access, app-only, retail-only, coming-soon, last-season and subscription items (on 2026-12-07 the LightSpray Cloudmonster 3 Hyper in White | Cherrywood read $280 in each of its 6 colors, with 21 sizes and 39 units online in size W9.5 / M8; on the German store the Cloud 6 in Navy | Black read 160 EUR with 228 units online in size 43); US listing pages (shoes, apparel, accessories, trail-running, shoes/cloudmonster, mens/shoes or the whole shop) in 4 sorts (featured, price low to high, price high to low, newest) with the site's own filter boxes (gender, size, product model, activity, cushioning, conditions, color, technology, terrain and more; one value per filter, no counts on the page), the site's own page size (55 or 24 items) up to 18 pages; what the site's own navigation search box shows for the words typed (its top 6 products, the site's total count of matching styles and up to 8 suggested searches - no paging, sort or filters); On's own stores worldwide (60, in 5 regions) with address, opening hours and map link. 4 endpoints, 1 credit each. Search, category and stores are US only; no reviews, no store stock, no store phone numbers.",
       "tags": "on-running, onrunning, on-running-api, on-running-shoes, on-running-shoes-api, on-cloud, on-cloud-shoes, on-cloudmonster, on-cloudsurfer, on-cloud-6, on-cloudrunner, on-cloudultra, on-running-prices, on-running-sale, on-running-stock, on-running-size-stock, on-running-stock-checker, on-running-inventory, on-running-stores, on-running-store-locator, on-com, on-running-germany, on-running-japan, on-running-uk, on-running-canada, on-running-korea, on-running-australia, running-shoes, trail-running-shoes, sportswear, footwear, shoes, size-availability, product-search, product-data, ean, ecommerce, usd, eur, jpy, gbp, cad, krw, aud, structured-data, json"
+    },
+    {
+      "dir": "scavio-underarmour",
+      "description": "Under Armour API for Under Armour (underarmour.com, the sportswear brand's own store; the US store for every endpoint and the German store underarmour.de, in German and EUR, for search and product) - what an Under Armour hoodie, shoe or piece of gear costs on the brand's own store today and how many units Under Armour itself shows online for every color, size and length, as shown by Under Armour - the price today and the site's own list price, the site's own promotion callouts with their end date as written, badges, and every SKU with its UPC, color, size, length, price, list price, Under Armour's own EXACT online units, orderable and preorder flags and the site's per-order limit, plus every color with its colorway, hex code and prices, sizes, lengths, features, specs, care, the site's feature icons and the rating summary (on 2026-12-07 the UA Rival Fleece Men's Hoodie, style 1379861, read $22.78 in Marine OD Green / White beside a list price of $60, as shown, with 9 colors, 59 SKUs and 399 units online in size SM; on underarmour.de the UA Icon Fleece women's hoodie read 65 EUR in Ultimate Black / White with 56 units online in size M); keyword search, 24 items per page with paging, in 2 sorts on the US store (now trending, price low to high) with the site's own refinement boxes and their counts (gender, product type, category, sport, color, size, size range, fit, team, collection, age group, features and more) as filters, up to 3 at a time, standing in for category pages; the first 10 reviews of a product with the site's own rating average, total, distribution, recommendation counts, secondary averages (size, comfort) and question and answer counts; Under Armour's own store directory by country and region, and one store with address, the store's published phone, weekly and special hours, coordinates, store type and in-store pickup flag. 5 endpoints, 1 credit each. Search on the German store keeps the site's own order with no filters; reviews, stores and store are US only; no category pages, store stock, ZIP store finder, search suggestions, reviews past the first 10 or reviewer names.",
+      "tags": "under-armour, underarmour, under-armour-api, underarmour-api, under-armour-product-data, under-armour-prices, under-armour-sale, under-armour-stock, under-armour-stock-checker, under-armour-size-stock, under-armour-inventory, under-armour-hoodies, under-armour-shoes, under-armour-reviews, under-armour-stores, under-armour-store-locator, under-armour-factory-house, under-armour-brand-house, ua-rival-fleece, ua-icon-fleece, under-armour-germany, underarmour-de, sportswear, athletic-apparel, activewear, hoodies, size-availability, product-search, product-data, upc, product-reviews, store-hours, ecommerce, usd, eur, structured-data, json"
     }
   ],
   "groups": [

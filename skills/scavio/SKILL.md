@@ -250,6 +250,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Trendyol | [trendyol-api](references/trendyol-api.md) | 12 | 1 |
 | TrueCar | [truecar-api](references/truecar-api.md) | 9 | 1 |
 | Ulta Beauty | [ulta-beauty-api](references/ulta-beauty-api.md) | 4 | 1 |
+| Under Armour | [under-armour-api](references/under-armour-api.md) | 5 | 1 |
 | Uniqlo | [uniqlo-api](references/uniqlo-api.md) | 12 | 1; store stock by product 2; prices 1 per market |
 | Veepee marketplace | [veepee-api](references/veepee-api.md) | 4 | 1 |
 | Vestiaire Collective | [vestiaire-collective-api](references/vestiaire-collective-api.md) | 10 | 1; category by path 2 |
