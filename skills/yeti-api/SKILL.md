@@ -24,7 +24,7 @@ Read YETI (yeti.com and yeti.ca), the cooler and drinkware brand's own store: ke
 
 Eight limits shape every answer, so say them plainly:
 - **1 credit per call.** Every endpoint in every market is 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
-- **Speed.** Reviews usually take 20 to 75 s: allow a client timeout of 180 s on reviews. Search and category usually take 2 to 10 s but can reach about 25 s: allow 180 s on them too, as measured. Product, variant, suggestions and stores usually take 2 to 10 s.
+- **Speed.** Reviews usually take 20 to 75 s: allow a client timeout of 180 s on reviews. Search and category usually take 2 to 25 s, up to about 95 s with a retry: allow 180 s on them too. Product, variant, suggestions and stores usually take 2 to 10 s.
 - **Prices are as shown by YETI**, in the store's own currency. `price` is the price an item sells at today and `list_price` the struck list price the site shows next to it (`null` when none is shown). `badges` (e.g. "25% Off") and `promotions` are the site's own labels and callouts, as written. Scavio computes no saving.
 - **Stock is a status, never a count.** `/variant` returns the site's own `availability_status` and `availability_messages` ("In Stock", "Out of Stock", "Custom Only"), `notify_me` (a back-in-stock alert) and `custom_only`. YETI shows no unit counts anywhere, so none are returned. `max_order_quantity` is the most one order may hold as the site sets it, not stock.
 - **Product shows one variant.** `/product` returns the price, list price, UPC and stock word of the color and size the page shows (`selected`), plus every color and size with the site's `selectable` flag and its own note (e.g. "Color Stag Red is Out Of Stock"). For another color or size, call `/variant`.
@@ -377,7 +377,7 @@ Prices are numbers in the store's currency. `total` is the count YETI shows; the
 - `404` means not found, and it is charged: an unknown product, a color and size the site does not offer, a category path the site does not have, a filter value YETI did not apply to the page, or a store id not in the list. Take pids, master ids, option values, paths, filter values and store ids from a previous answer on the same store rather than guessing them.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=yeti-api).
 - `502` and `503` mean the store could not be read right now. They are not charged; a `503` carries `Retry-After`. Scavio already retries a failed attempt once before answering.
-- Reviews usually take 20 to 75 s, and search and category can reach about 25 s: allow a client timeout of 180 s on reviews, search and category before treating a call as failed.
+- Reviews usually take 20 to 75 s, and search and category up to about 95 s with a retry: allow a client timeout of 180 s on reviews, search and category before treating a call as failed.
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
 ## SDKs
