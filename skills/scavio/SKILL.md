@@ -241,6 +241,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | T.J. Maxx | [tj-maxx-api](references/tj-maxx-api.md) | 7 | 1 |
 | TackleDirect | [tackledirect-fishing-tackle-prices](references/tackledirect-fishing-tackle-prices.md) | 5 | 1 |
 | Target | [target-product-data](references/target-product-data.md) | 5 | 1 |
+| TaylorMade | [taylormade-api](references/taylormade-api.md) | 5 | 1 |
 | TCGplayer | [tcgplayer-api](references/tcgplayer-api.md) | 13 | 1 |
 | Terabyteshop | [terabyte-api](references/terabyte-api.md) | 9 | 1 |
 | Tesco | [tesco-grocery-prices-api](references/tesco-grocery-prices-api.md) | 7 | gb 2, ie 1 |
