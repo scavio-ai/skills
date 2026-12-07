@@ -66,6 +66,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Argos | [argos-stock-checker-api](references/argos-stock-checker-api.md) | 10 | 2 |
 | Asda | [asda-grocery-prices-api](references/asda-grocery-prices-api.md) | 8 | 1 |
 | Ashley Furniture | [ashley-furniture-api](references/ashley-furniture-api.md) | 6 | 2; search and product 1 on ca, ph, sa and tr |
+| ASICS (UK + EU) | [asics-running-shoes-api](references/asics-running-shoes-api.md) | 4 | 2 |
 | ASOS | [asos-api](references/asos-api.md) | 11 | 1 |
 | Atacadao | [atacadao-api](references/atacadao-api.md) | 10 | 1 |
 | Autotrader | [autotrader-api](references/autotrader-api.md) | 5 | 2 |
