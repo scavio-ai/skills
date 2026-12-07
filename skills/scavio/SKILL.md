@@ -146,6 +146,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | H&M | [hm-api](references/hm-api.md) | 9 | 1; product 2 |
 | Hallmark | [hallmark-ornaments-api](references/hallmark-ornaments-api.md) | 8 | 1 |
 | Harbor Freight | [harbor-freight-api](references/harbor-freight-api.md) | 7 | 1 |
+| Harley-Davidson | [harley-davidson-api](references/harley-davidson-api.md) | 3 | 1 |
 | HEB | [heb-grocery-data](references/heb-grocery-data.md) | 3 | 2 |
 | HEMA | [hema-store-stock-api](references/hema-store-stock-api.md) | 13 | 1 |
 | Home Depot | [home-depot-product-data](references/home-depot-product-data.md) | 11 | US 2 (shipping 4); Canada 1 |

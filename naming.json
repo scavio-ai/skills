@@ -3455,6 +3455,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-harleydavidson",
+      "slug": "harley-davidson-api",
+      "name": "harley-davidson-api",
+      "display": "Harley-Davidson API (harley-davidson.com) - Motorcycle Parts, Riding Gear and Clothing Prices, Online Stock by Size",
+      "query": "harley davidson",
+      "reused": "no",
+      "platform": "Harley-Davidson",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4897,6 +4909,11 @@
       "dir": "scavio-taylormade",
       "description": "TaylorMade API for TaylorMade (taylormadegolf.com, the golf club and golf ball brand's own US store in USD, and taylormadegolf.co.uk, its UK store in GBP, for search, category and product; reviews and search suggestions on the US store) - what TaylorMade drivers, fairways, irons, wedges, putters (Spider), golf balls and gear cost on the brand's own store today, as shown by TaylorMade - the price and the struck price the site shows next to it, its own badges and promotion texts as written, the site's stock text for the product, the stock choices (hand, shaft, flex, loft, color, size) with the site's own selectable flag, the custom-build choices (shaft, grip, weights, length and more) with the upcharge the site shows next to each, never added into a price, the loyalty points a purchase earns and the rating line; a price the store hides (\"See Price in Cart\") is flagged and never returned, and neither is a member price (on 2026-12-07 the Qi4D LS Driver, product DW-TC438, read $649.99, \"In Stock\", rated 4.8 from 120 ratings, with some custom shafts at \"+$420.00\" as shown; the Qi Irons read $899.99 with $999.99 struck and the site's \"SALE\" badge; on the UK store the Kalea Gold Spider S Putter read 249.00 GBP); keyword search and category pages (/drivers/, /irons/, /putters/), 24 items per page with paging and the site's total, in the site's own order or its price sorts, with the site's own filters (family, player type, hand, flex, color, size, sale) and a price band; the first 8 reviews of a product with the site's totals, average, star distribution and recommendation counts, never a reviewer name; what the search box suggests for 3 or more characters (products and searches, no prices). 5 endpoints, 1 credit each; usually 5 to 70 s, allow 180 s. Unit counts, stock per variant, stores, the fitting locator, later reviews and TaylorMade's other country stores are not offered.",
       "tags": "taylormade, taylormade-api, taylormade-golf, taylormadegolf-com, taylormade-product-data, taylormade-prices, taylormade-golf-prices, taylormade-sale, taylormade-stock, taylormade-in-stock, taylormade-reviews, taylormade-drivers, taylormade-driver, taylormade-irons, taylormade-fairway-woods, taylormade-wedges, taylormade-putters, taylormade-golf-balls, taylormade-gloves, taylormade-uk, spider-putter, spider-tour, spider-tour-x, spider-zt, qi4d, qi4d-driver, qi4d-ls, qi-max-irons, qi-irons, sim2, kalea, tp5, custom-golf-clubs, shaft-upcharge, golf, golf-balls, golf-clubs, golf-drivers, golf-irons, putters, golf-equipment, product-search, product-data, product-reviews, stock-status, ecommerce, usd, gbp, structured-data, json"
+    },
+    {
+      "dir": "scavio-harleydavidson",
+      "description": "Harley-Davidson API for Harley-Davidson's own online store (harley-davidson.com; riding gear, clothing, motorcycle parts and accessories, on the US storefront in USD, the Canadian one in CAD in English or French and the German one in EUR in German) - what a Harley-Davidson jacket, pair of gloves, seat or other part costs on the brand's own store today, as shown by Harley-Davidson - the price and the higher price the site shows next to a sale price, its own badges as written, every size, fit and color of a product with its own price (larger sizes can cost more), the site's own available quantity online where it gives one (none for a size offered for dealer pickup only), the low-stock figure and order limit, backorder and preorder flags with the ship text as written, the delivery methods of each size, the shipping and dealer pickup estimates as written, materials, specs and the rating summary (on 2026-12-07 the Men's Swingarm 3-in-1 Leather Jacket, product 98045-19VM, read $625 in sizes S to XL and $680 in larger and tall sizes, with 13 units online in tall 2XL and no online figure for 7 of its 13 sizes, which are offered for dealer pickup only; the Men's Metropolitan Leather Gloves read $63 with $90 next to it and the site's \"Sale\" badge; on the German storefront a pair of chore gloves read 75 EUR); keyword or part number search and category lists (mens-motorcycle-gloves, passenger-seats, parts), 48 items per page with paging and the site's total, by relevance, price or average rating, with the site's own filters and their counts (size, color, price range, features, collection, badges). 3 endpoints, 1 credit each; usually 1 to 6 s, allow 120 s. Motorcycles, dealers, dealer stock, which motorcycles a part fits, review text, images and Harley-Davidson's other country storefronts are not offered.",
+      "tags": "harley-davidson, harley-davidson-api, harleydavidson, harley, harley-davidson-com, harley-davidson-product-data, harley-davidson-prices, harley-davidson-parts, harley-davidson-parts-prices, harley-parts, harley-davidson-accessories, harley-davidson-part-number, harley-davidson-clothing, harley-davidson-apparel, harley-davidson-motorclothes, harley-davidson-jacket, harley-davidson-leather-jacket, harley-davidson-gloves, harley-davidson-riding-gear, harley-davidson-seats, harley-davidson-sale, harley-davidson-stock, harley-davidson-in-stock, harley-davidson-canada, harley-davidson-germany, screamin-eagle, willie-g, motorcycle, motorcycle-parts, motorcycle-accessories, motorcycle-gear, motorcycle-jackets, motorcycle-gloves, motorcycle-seats, riding-gear, product-search, product-data, size-stock, online-stock, ecommerce, usd, cad, eur, structured-data, json"
     }
   ],
   "groups": [
