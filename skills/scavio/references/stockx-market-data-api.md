@@ -1,4 +1,4 @@
-# StockX Market Data API - Lowest Ask, Highest Bid, Last Sale by Size
+# StockX Market Data API - Prices, Lowest Ask, Highest Bid, Last Sale by Size
 
 Read StockX (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading cards and electronics): search by keywords or style id, one product's catalogue, the per-size numbers of one product, category and brand listings, and StockX's filter tree. All 6 endpoints return structured JSON and cost 2 credits each; market costs 4 when it is given a url key alone.
 

@@ -2968,7 +2968,7 @@
       "dir": "scavio-stockx",
       "slug": "stockx-market-data-api",
       "name": "stockx-market-data-api",
-      "display": "StockX Market Data API - Lowest Ask, Highest Bid, Last Sale by Size",
+      "display": "StockX Market Data API - Prices, Lowest Ask, Highest Bid, Last Sale by Size",
       "query": "stockx",
       "reused": "no",
       "platform": "StockX",
