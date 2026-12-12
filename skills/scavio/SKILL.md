@@ -290,6 +290,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Whole Foods Market | [whole-foods-grocery-data](references/whole-foods-grocery-data.md) | 7 | 1 |
 | Williams-Sonoma | [williams-sonoma-api](references/williams-sonoma-api.md) | 12 | 1; search and category 5 |
 | Woolworths Australia | [woolworths-grocery-prices-api](references/woolworths-grocery-prices-api.md) | 10 | 1; category and specials 2, store-stock 2 (3 with a postcode) |
+| Woot (daily deals: electronics, home, tools, sports, grocery, clearance) | [woot-deals-api](references/woot-deals-api.md) | 5 | 1 |
 | YesStyle | [yesstyle-api](references/yesstyle-api.md) | 9 | search, category, brand, deals, product 2; product with variants 3; reviews, suggestions, brands, markets 1 |
 | YETI | [yeti-api](references/yeti-api.md) | 7 | 1 |
 | Zappos | [zappos-api](references/zappos-api.md) | 7 | 1 |

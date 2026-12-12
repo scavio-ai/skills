@@ -3743,6 +3743,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-woot",
+      "slug": "woot-deals-api",
+      "name": "woot-deals-api",
+      "display": "Woot Deals API (woot.com) - Daily Deals, Offers, Sales Events, Clearance, Prices",
+      "query": "woot deals",
+      "reused": "no",
+      "platform": "Woot (daily deals: electronics, home, tools, sports, grocery, clearance)",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5305,6 +5317,11 @@
       "dir": "scavio-lululemon",
       "description": "lululemon API for lululemon's own online shop (shop.lululemon.com for the US in English and Canada in English or French, www.lululemon.com.au for Australia; yoga and running clothing, leggings, joggers, jackets, shoes and bags, each store in its own currency) - what a lululemon item costs today as shown by lululemon, the price it asks now and the higher list price it shows beside a sale price such as a We Made Too Much markdown, and for one product every size and color with its own price, final-sale flag and the site's own online availability with its own low-stock words (no unit counts), materials, care, fabric, features and fit text, its other lengths, the rating with its fit rating and the first reviews the page shows (on 2026-12-12 the US lululemon Align High-Rise Pant 25 inch read 49 to 98 USD beside list prices of 98 to 118, in 47 colors and 11 sizes, 87 of its 460 size and color options available, 3.99 stars from 22,852 reviews with the fit rated True to size; the women's leggings listing counted 98 items, sorted by price low to high the first at 39 USD beside 118). Keyword search 20 a page with the site's total and its spelling correction; one listing by id or link 40 a page with the site's total, its refinements as listing ids with counts and breadcrumbs; five sorts on both; the main menu with every listing id. 4 endpoints, 1 credit each; usually 2 to 12 s, allow 60 s. No search filters, reviews past the first ones, store list or store stock, back-in-stock, Like New or other country sites.",
       "tags": "lululemon, lululemon-api, lululemon-athletica, shop-lululemon, lululemon-prices, lululemon-search, lululemon-leggings, lululemon-align, lululemon-we-made-too-much, lululemon-sale, lululemon-sizes, lululemon-reviews, lululemon-product-data, lululemon-belt-bag, lululemon-canada, lululemon-australia, leggings, yoga-pants, activewear, athleisure, running-clothes, yoga-clothes, joggers, belt-bags, clothing, apparel, fashion, sizes, sku, product-search, category-listing, product-reviews, product-data, ecommerce, usd, cad, aud, structured-data, json"
+    },
+    {
+      "dir": "scavio-woot",
+      "description": "Woot API for Woot (www.woot.com, the Amazon-owned daily deals shop in the US; electronics, computers, home and kitchen, tools and garden, sports and outdoors, grocery and household, plus clearance; USD) - what a Woot deal costs today as shown by Woot, the price it asks now and the price Woot labels Reference Price beside it with the site's own discount text, and for one offer every item (color, size or model) with its ASIN, SKU, price, warranty and the Amazon rating summary Woot shows, the per-customer limit and the site's own quantity figures as shown (capped figures, not stock counts), condition, shipping with the estimated delivery, sold-out state, time left, features and specs (on 2026-12-12 an offer of 6 cans of Dove Men+Care Invisible Dry spray read 19.99 USD beside a Reference Price of 26.99 with the text 26% off, a limit of 1, condition New, 5 days left - OR - until sold out and Standard delivery Dec 29 - Dec 31; the Electronics headphones listing sorted by Discount % counted 95 offers, the first at 5.99 USD beside 37.99; Clearance counted 3,526 offers). One sale (event) with every offer in it; the first 24 Clearance offers with the site's total and the featured deal; one category or subcategory listing 12 a page in five sorts with the site's total; a category's sales running now with its featured deal and subcategories. 5 endpoints, 1 credit each; offer, event and clearance usually 2 to 18 s, allow 60 s; category and events usually 8 to 40 s, allow 150 s. No keyword search (Woot has none), clearance paging, the Shirt shop's listings, sales stats, forum or Q&A, or ordering.",
+      "tags": "woot, woot-api, woot-com, woot-deals, woot-deals-api, woot-daily-deal, woot-deal-of-the-day, woot-offers, woot-events, woot-clearance, woot-sellout, woot-electronics, woot-computers, woot-home, woot-tools, woot-sport, woot-grocery, woot-refurbished, shirt-woot, daily-deals, deal-of-the-day, clearance, refurbished, electronics, computers, home-and-kitchen, tools, sports-outdoors, grocery, asin, sku, category-listing, product-data, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
