@@ -3527,6 +3527,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-ilva",
+      "slug": "ilva-api",
+      "name": "ilva-api",
+      "display": "ILVA API (ilva.dk, ilva.se) - Furniture Delivery Box Dimensions and Weights, Prices, Article Number Lookup",
+      "query": "ilva api",
+      "reused": "no",
+      "platform": "ILVA (Denmark + Sweden)",
+      "group": "Commerce",
+      "endpoints": "1",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -4999,6 +5011,11 @@
       "dir": "scavio-asics",
       "description": "ASICS running shoes API for ASICS' own online stores in the UK and five EU countries (asics.com; gb in GBP in English, and Germany, France, Italy, Spain and the Netherlands in EUR, each in its own language). The US storefront is not available, and an agent must not present a UK or EU price as the US price. What a GEL-KAYANO, GEL-NIMBUS, NOVABLAST or any ASICS running, tennis, trail or SportStyle shoe, top or cap costs on the brand's own store today, as shown by ASICS, and which sizes are in stock - every size with its EAN and the site's in-stock flag, the site's online stock of the color over all its sizes, the other colors with their ids, surface, cushioning, support, heel drop, weight and features (on 2026-12-07 the men's GEL-KAYANO 33 in Black/Black, product 1011C167-001, read 170 GBP in the UK with 17 of 18 sizes in stock and 3,107 units online over all sizes, and 190 EUR in Germany); keyword search and category lists, 24 items per page, one per color, with the site's total, by popularity, newest or price, and the site's filter values with counts (to read, not to filter by); the categories of the shop menu (150 in the UK). Members-only and app-only products are flagged and have no price. 4 endpoints, 2 credits each; usually 2 to 20 s, allow 120 s. Ratings and reviews, filtering, search suggestions, the outlet, units per size, stores, store stock, other countries, price history and checkout are not offered.",
       "tags": "asics, asics-api, asics-com, asics-shoes, asics-running-shoes, asics-running-shoes-api, asics-trainers, asics-sneakers, asics-product-data, asics-prices, asics-price, asics-uk, asics-europe, asics-germany, asics-france, asics-italy, asics-spain, asics-netherlands, asics-gel-kayano, asics-gel-kayano-14, asics-gel-nimbus, asics-novablast, asics-superblast, asics-metaspeed, asics-gel-cumulus, asics-gt-2000, asics-gel-1130, asics-gel-nyc, asics-sportstyle, asics-tennis-shoes, asics-trail-running-shoes, asics-volleyball-shoes, asics-padel-shoes, asics-kids-shoes, asics-mens-running-shoes, asics-womens-running-shoes, asics-clothing, asics-sizes, asics-in-stock, asics-stock, asics-ean, gel-kayano, gel-nimbus, novablast, running-shoes, running-shoe-prices, trainers, sneakers, sportswear, ean-lookup, heel-drop, size-availability, online-stock, product-search, product-data, ecommerce, uk-retail, eu-retail, gbp, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-ilva",
+      "description": "ILVA API for ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK). One product by its product link or by ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se, full like 1080583-5642948877 or the base number 1080583), with the delivery boxes of the chosen variant - how many packages it ships in and each box's label (A, B, C), width, height and length in cm and weight in kg - for van and trailer planning, freight quotes, carrying and assembly planning; plus price, ILVA's own previous price, online availability, every variant with its article number, price and link, the assembled dimensions and weight, images and description, in the store's language (on 2026-12-12 the Eiklund Vitrineskab, article 1080583-5642948877, read 7,799 DKK on ilva.dk in 3 boxes of 17.4, 24.5 and 23.9 kg, the longest 179 cm; the Eiklund Vitrinskåp on ilva.se read 9,999 SEK in 2 boxes). 1 endpoint, 1 credit; not-founds are not charged; usually 2 to 10 s, article-number lookups up to about 18 s, allow 180 s. ILVA Iceland (ilva.is), search, categories, store stock, delivery dates and price history are not offered.",
+      "tags": "ilva, ilva-api, ilva-dk, ilva-se, ilva-denmark, ilva-sweden, ilva-furniture, ilva-mobler, ilva-product-data, ilva-prices, ilva-article-number, ilva-varenummer, ilva-artikelnummer, ilva-packaging, ilva-package-dimensions, ilva-box-dimensions, ilva-delivery-boxes, furniture, furniture-api, danish-furniture, scandinavian-furniture, furniture-dimensions, package-dimensions, box-dimensions, parcel-dimensions, shipping-dimensions, flat-pack, delivery-packages, package-weight, van-planning, trailer-planning, freight-quote, logistics, assembly-planning, home-furnishing, interior, denmark, sweden, dkk, sek, product-data, ecommerce, structured-data, json"
     }
   ],
   "groups": [

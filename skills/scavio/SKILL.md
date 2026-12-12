@@ -155,6 +155,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Hot Topic + BoxLunch | [hot-topic-api](references/hot-topic-api.md) | 8 | 1 |
 | iHerb | [iherb-product-data](references/iherb-product-data.md) | 4 | 2 |
 | IKEA | [ikea-api](references/ikea-api.md) | 12 | 1; compare 1 per market |
+| ILVA (Denmark + Sweden) | [ilva-api](references/ilva-api.md) | 1 | 1 |
 | Instacart | [instacart-api](references/instacart-api.md) | 11 | 1; search 3, cross-search 3-4 |
 | JB Hi-Fi | [jb-hi-fi-prices-api](references/jb-hi-fi-prices-api.md) | 11 | 1; store-stock by postcode and reviews by SKU 2 |
 | JCPenney | [jcpenney-product-data](references/jcpenney-product-data.md) | 11 | 1 |
