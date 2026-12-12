@@ -3659,6 +3659,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-overclockers",
+      "slug": "overclockers-uk-api",
+      "name": "overclockers-uk-api",
+      "display": "Overclockers UK API - Graphics Card, PC Component and Gaming PC Prices, Stock, Specs",
+      "query": "overclockers",
+      "reused": "no",
+      "platform": "Overclockers UK (graphics cards, PC components, gaming PCs)",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5186,6 +5198,11 @@
       "dir": "scavio-msi",
       "description": "MSI Store API for MSI's own US online store (us-store.msi.com; laptops, desktops, monitors, graphics cards, motherboards, PC components, gaming gear, last chance clearance and certified refurbished; US store, USD) - what an MSI gaming laptop, desktop, monitor, graphics card or motherboard costs today as shown by the MSI store, the price it asks now, the price it shows struck through next to it with its offer text and the store's own discount figure, whether the store shows its buy button or Notify Me and its stock line, the category path and key points, and for one product its model number, condition, warranty, the bundle options it offers with the add-on price of each choice and its full specification table, plus the store's own reviews with the star average, per-star counts and aspect scores (on 2026-12-12 the search \"rtx 5070\" sorted price high to low counted 41 products, the PRO DP400 AI 2NVR-024US workstation reading 2,999 USD beside a struck-through 3,499 with the offer text Limited Time Offer and the store's discount of 500; the Stealth GS series listing counted 13 laptops, the Stealth 18 AI Studio at 2,699 beside 3,199.99; the MAG 271QPX QD-OLED monitor read 579.99 USD, In Stock, 3-YEARS Limited Warranty, 5 stars from 18 reviews). Keyword search with up to 100 rows a page and nine sorts; one listing (a product line, a series, deals, last chance clearance or certified refurbished) by path or link with the store's filters; one product by id or link; its reviews 3 a page; what the search box suggests; the store's menu. 6 endpoints, 1 credit each; usually 1 to 5 s, allow 60 s. US store only. No other countries, prices for a chosen set of options, product compare, reviews by star, the PC configurator or rebates.",
       "tags": "msi, msi-store, msi-api, msi-store-api, us-store-msi-com, msi-prices, msi-search, msi-product-data, msi-laptops, msi-gaming-laptops, msi-desktops, msi-monitors, msi-graphics-cards, msi-motherboards, msi-refurbished, msi-clearance, msi-reviews, msi-specs, msi-stock-status, stealth, raider, titan, vector, katana, crosshair, aegis, mag, mpg, gaming-laptops, laptop-prices, gaming-desktops, gaming-monitors, monitors, graphics-cards, gpu-prices, motherboards, pc-components, gaming-gear, refurbished, clearance, product-reviews, product-specs, product-search, search-suggestions, product-data, electronics, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-overclockers",
+      "description": "Overclockers UK API for the Overclockers UK online store (www.overclockers.co.uk; graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking, plus its deals, bundle deals, clearance and refurbished listings; UK store, GBP including VAT) - what a graphics card, CPU, motherboard, gaming PC or monitor costs today as shown by Overclockers UK, the price it asks now and the price it shows struck through next to it with the store's own badges (Save 5%, Offer, Top Seller, B Grade), its stock line (In Stock, Pre Order, Built To Order, Out of Stock), the star average with its review count, brand, category path and key specification line, and for one product its EAN and manufacturer part number, where the store sells it, the delivery date and standard delivery price it shows, its full specification table and, for a configurable bundle, the part it selects by default in each section (on 2026-12-12 the graphics cards listing counted 506 products, the Asus Radeon RX 9070 XT Prime OC at 899.99 GBP beside a struck-through 949.99 with the badges Save 5% and Top Seller, 4.9 stars from 14 reviews; the search \"rtx 5070\" counted 147 products; the MSI GeForce RTX 5070 Ventus 2X OC read 859.99 GBP, In Stock, standard delivery 3.99 GBP in 5 to 8 days, 5 stars from 5 reviews). Keyword search and listings with 40 rows a page, the store's eight sorts, its refinements (brand, availability, rating, labels, specifications), a price range and promotions; one product by code or link; what the search box suggests; the store's menu of about 1,100 paths. 5 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. UK store only. No review text, configurator choices or prices, or other countries.",
+      "tags": "overclockers, overclockers-uk, overclockers-api, overclockers-uk-api, ocuk, overclockers-co-uk, overclockers-prices, overclockers-search, overclockers-product-data, overclockers-deals, overclockers-clearance, overclockers-stock-status, overclockers-specs, graphics-cards, gpu-prices, rtx-5070, rtx-5080, rtx-5090, radeon, geforce, processors, cpu-prices, motherboards, memory, ssd, pc-components, pc-parts, gaming-pcs, gaming-laptops, laptops, monitors, peripherals, water-cooling, pc-cooling, networking, bundle-deals, refurbished, clearance, uk-prices, product-specs, product-ratings, product-search, search-suggestions, product-data, electronics, ecommerce, uk, gbp, structured-data, json"
     }
   ],
   "groups": [
