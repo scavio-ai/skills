@@ -3707,6 +3707,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-scan",
+      "slug": "scan-co-uk-api",
+      "name": "scan-co-uk-api",
+      "display": "Scan.co.uk API - Scan Computers Graphics Card, PC Parts and Gaming PC Prices, Stock, Specs",
+      "query": "scan.co.uk",
+      "reused": "no",
+      "platform": "Scan Computers (scan.co.uk: graphics cards, PC components, gaming PCs)",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5254,6 +5266,11 @@
       "dir": "scavio-americaneagle",
       "description": "American Eagle & Aerie API for American Eagle's own online store (www.ae.com, one store for American Eagle and Aerie, with OFFLINE by Aerie; jeans, clothing, intimates, activewear, pajamas and gifts; the US store in English, Canada in English or French and Mexico in Spanish or English, each in its own currency) - what an American Eagle or Aerie item costs today as shown by American Eagle, the price it asks now and the higher list price it shows beside a sale price, the site's own labels and offer texts, and for one product (one color of a style) every size with its own price and the site's own online stock level as shown (available, Only a Few Left Online or Sold Out; no unit counts), the style's other colors, details, materials, fit notes and breadcrumbs (on 2026-12-12 the US AE Slim Jean in Midnight Blue read 35.97 USD beside a list price of 59.95 with the label High Stretch, 40 sizes from 26 X 28 to 44 X 32, one shown as Only a Few Left Online and one as Sold Out, in 6 colors; the Aerie women's clothing listing (tops, bottoms and dresses) counted 1,233 items, sorted by price low to high the first at 11.98 USD beside 29.95). One listing by id or link with its first 30 items and the site's total, its filters with counts (category, size, color, price, brand) and five sorts (featured, price low to high, price high to low, new arrivals, online exclusives); the main menu of either brand with every listing id. 3 endpoints, 1 credit each; usually 2 to 12 s, allow 60 s. No keyword search, search suggestions, store pickup or store stock, reviews, the international store or items past the first 30 of a listing.",
       "tags": "american-eagle, american-eagle-api, american-eagle-outfitters, ae-com, aerie, aerie-api, offline-by-aerie, american-eagle-jeans, american-eagle-prices, american-eagle-sale, american-eagle-clearance, american-eagle-product-data, american-eagle-sizes, american-eagle-stock, american-eagle-canada, american-eagle-mexico, aerie-prices, aerie-leggings, aerie-activewear, aerie-pajamas, aerie-clearance, jeans, denim, leggings, activewear, intimates, pajamas, clothing, apparel, fashion, sizes, sku, category-listing, product-data, ecommerce, usd, cad, mxn, structured-data, json"
+    },
+    {
+      "dir": "scavio-scan",
+      "description": "Scan API for the Scan Computers online store (www.scan.co.uk, the UK PC components and computer shop; graphics cards, processors, motherboards, memory, storage, Scan 3XS gaming PCs, laptops, monitors, peripherals and pro audio, plus its Today Only offers page; UK store, GBP including VAT) - what a graphics card, CPU, motherboard, gaming PC or laptop costs today as shown by Scan, the price it asks now and the price it shows struck through next to it with its own Was or RRP label, its stock line (In stock, Low stock, Pre order, Due 20th Dec) and the store's in-stock flag, the delivery day it shows, the star average with its review count, brand, key specifications and the store's tags, and for one product its manufacturer part number and barcode, condition, delivery cut-off line, delivery and in-store pickup choices with their prices, model variants with their prices, the full specification table, warranty terms and the items frequently bought together (on 2026-12-12 the GeForce RTX 5070 graphics cards listing counted 28 products, the MSI GeForce RTX 5070 12GB Gaming Trio OC at 879.98 GBP beside a Was price of 899.99, In stock, delivery Tomorrow, 13 Dec, 5 stars from 10 reviews; the ASUS Prime GeForce RTX 5070 OC Edition 12GB, LN156892, read 879.98 GBP, In stock, free delivery, 4.7 stars from 27 reviews, 33 specification rows and a 36-month warranty). Keyword search (a keyword, an LN code or a model number) and any listing by path or link, where the store returns every match on one page and Scavio applies the store's own sort menu (featured, price, name, brand), brand, in-stock and price narrowing and paging up to 100 rows a page over that full list; one product by LN code or link; what the search box suggests. 4 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. UK store only. No review text, Q&A, ex-VAT prices, popularity, stock or discount sorts, brand-shop pages or other countries.",
+      "tags": "scan, scan-co-uk, scan-co-uk-api, scan-computers, scan-uk, scan-api, scan-3xs, 3xs-systems, scan-prices, scan-search, scan-product-data, scan-stock, scan-deals, scan-today-only, scan-specs, graphics-cards, gpu-prices, rtx-5070, rtx-5060, rtx-5080, geforce, radeon, processors, cpu-prices, motherboards, memory, ssd, pc-components, pc-parts, gaming-pcs, custom-pcs, laptops, gaming-laptops, monitors, peripherals, pro-audio, uk-prices, product-specs, product-ratings, product-search, search-suggestions, product-data, electronics, ecommerce, uk, gbp, structured-data, json"
     }
   ],
   "groups": [
