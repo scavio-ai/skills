@@ -14,7 +14,7 @@ ILVA Iceland (ilva.is) is a different site and is not offered: a link to it is a
 **The job this skill is for: what boxes an ILVA product arrives in, and what it costs.** Before a buyer picks up a sideboard in a van or a trailer, books a freight quote or plans who carries what up the stairs, they need the size and weight of every box, not only the assembled size. `packaging.packages` lists them one entry per box, as ILVA shows them on the product page, next to the price, availability, variants and assembled `dimensions`.
 
 Seven limits shape every answer, so say them plainly:
-- **1 credit per call.** `credits_used` in the response is the truth. A not-found (`404`), a refused input (`400`) and a failed call (`502`, `503`) are not charged.
+- **1 credit per call.** `credits_used` in the response is the truth. Failed calls (`502`, `503`) and refused inputs (`400`) are not charged; a not-found (`404`) is charged.
 - **Speed.** Usually 2 to 10 s; an article-number lookup can take up to about 18 s. Allow a client timeout of 180 s.
 - **Boxes belong to one variant.** The variant is the link's `?variant=`, the article number's variant, else the product's first variant. Another color or finish can ship in other boxes or list them in another order: for its boxes, send that variant's `article_number` or `url` from `variants[]`.
 - **A box's `length` is its long side.** It is ILVA's Dybde (ilva.dk) or Djup (ilva.se). `width` is Bredde / Bredd and `height` is Højde / Höjd.
@@ -157,7 +157,7 @@ The link had no `?variant=`, so the first variant is shown and `notes` says the 
 
 The Swedish store sells its own model under its own article number (1080587 here, 1080583 on ilva.dk) and its own boxes. Never carry a price, an article number or a box from one store to the other.
 
-A link or an article number that ILVA does not have is an uncharged `404`.
+A link or an article number that ILVA does not have is a charged `404` (1 credit).
 
 ### Python
 
@@ -220,7 +220,7 @@ Prices are numbers in the store's currency (7799 is 7,799 DKK). `previous_price`
 - `400` means a missing or invalid parameter, and it is not charged: neither or both of `url` and `article_number`; a link that is not an ilva.dk or ilva.se product link (ilva.is included); a `?variant=` that is not a number; an article number not shaped like `1080583-5642948877` or `1080583`; a `country` other than `dk` or `se`, or one that does not match the link's store.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is not charged: no product at that link, a `?variant=` the product does not have, or an article number the store does not carry. Check the store: an ilva.dk article number is not found on ilva.se.
+- `404` means not found, and it is charged (1 credit): no product at that link, a `?variant=` the product does not have, or an article number the store does not carry. Check the store: an ilva.dk article number is not found on ilva.se.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=ilva-api).
 - `502` and `503` mean ILVA could not be read right now. They are not charged; a `503` carries `Retry-After`. Wait before trying again.
 - A `200` with `packaging` or `dimensions` `null` is an answer, not a failure: `warnings` says the page shows no such section. Do not retry it.

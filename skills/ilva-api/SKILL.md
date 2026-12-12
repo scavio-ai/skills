@@ -1,6 +1,6 @@
 ---
 name: ilva-api
-description: ILVA API for ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK). One product by its product link or by ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se, full like 1080583-5642948877 or the base number 1080583), with the delivery boxes of the chosen variant - how many packages it ships in and each box's label (A, B, C), width, height and length in cm and weight in kg - for van and trailer planning, freight quotes, carrying and assembly planning; plus price, ILVA's own previous price, online availability, every variant with its article number, price and link, the assembled dimensions and weight, images and description, in the store's language (on 2026-12-12 the Eiklund Vitrineskab, article 1080583-5642948877, read 7,799 DKK on ilva.dk in 3 boxes of 17.4, 24.5 and 23.9 kg, the longest 179 cm; the Eiklund Vitrinskåp on ilva.se read 9,999 SEK in 2 boxes). 1 endpoint, 1 credit; not-founds are not charged; usually 2 to 10 s, article-number lookups up to about 18 s, allow 180 s. ILVA Iceland (ilva.is), search, categories, store stock, delivery dates and price history are not offered.
+description: ILVA API for ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK). One product by its product link or by ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se, full like 1080583-5642948877 or the base number 1080583), with the delivery boxes of the chosen variant - how many packages it ships in and each box's label (A, B, C), width, height and length in cm and weight in kg - for van and trailer planning, freight quotes, carrying and assembly planning; plus price, ILVA's own previous price, online availability, every variant with its article number, price and link, the assembled dimensions and weight, images and description, in the store's language (on 2026-12-12 the Eiklund Vitrineskab, article 1080583-5642948877, read 7,799 DKK on ilva.dk in 3 boxes of 17.4, 24.5 and 23.9 kg, the longest 179 cm; the Eiklund Vitrinskåp on ilva.se read 9,999 SEK in 2 boxes). 1 endpoint, 1 credit, a not-found included; usually 2 to 10 s, article-number lookups up to about 18 s, allow 180 s. ILVA Iceland (ilva.is), search, categories, store stock, delivery dates and price history are not offered.
 version: 1.0.0
 tags: ilva, ilva-api, ilva-dk, ilva-se, ilva-denmark, ilva-sweden, ilva-furniture, ilva-mobler, ilva-product-data, ilva-prices, ilva-article-number, ilva-varenummer, ilva-artikelnummer, ilva-packaging, ilva-package-dimensions, ilva-box-dimensions, ilva-delivery-boxes, furniture, furniture-api, danish-furniture, scandinavian-furniture, furniture-dimensions, package-dimensions, box-dimensions, parcel-dimensions, shipping-dimensions, flat-pack, delivery-packages, package-weight, van-planning, trailer-planning, freight-quote, logistics, assembly-planning, home-furnishing, interior, denmark, sweden, dkk, sek, product-data, ecommerce, structured-data, json
 metadata:
@@ -31,7 +31,7 @@ ILVA Iceland (ilva.is) is a different site and is not offered: a link to it is a
 **The job this skill is for: what boxes an ILVA product arrives in, and what it costs.** Before a buyer picks up a sideboard in a van or a trailer, books a freight quote or plans who carries what up the stairs, they need the size and weight of every box, not only the assembled size. `packaging.packages` lists them one entry per box, as ILVA shows them on the product page, next to the price, availability, variants and assembled `dimensions`.
 
 Seven limits shape every answer, so say them plainly:
-- **1 credit per call.** `credits_used` in the response is the truth. A not-found (`404`), a refused input (`400`) and a failed call (`502`, `503`) are not charged.
+- **1 credit per call.** `credits_used` in the response is the truth. Failed calls (`502`, `503`) and refused inputs (`400`) are not charged; a not-found (`404`) is charged.
 - **Speed.** Usually 2 to 10 s; an article-number lookup can take up to about 18 s. Allow a client timeout of 180 s.
 - **Boxes belong to one variant.** The variant is the link's `?variant=`, the article number's variant, else the product's first variant. Another color or finish can ship in other boxes or list them in another order: for its boxes, send that variant's `article_number` or `url` from `variants[]`.
 - **A box's `length` is its long side.** It is ILVA's Dybde (ilva.dk) or Djup (ilva.se). `width` is Bredde / Bredd and `height` is Højde / Höjd.
@@ -174,7 +174,7 @@ The link had no `?variant=`, so the first variant is shown and `notes` says the 
 
 The Swedish store sells its own model under its own article number (1080587 here, 1080583 on ilva.dk) and its own boxes. Never carry a price, an article number or a box from one store to the other.
 
-A link or an article number that ILVA does not have is an uncharged `404`.
+A link or an article number that ILVA does not have is a charged `404` (1 credit).
 
 ### Python
 
@@ -237,7 +237,7 @@ Prices are numbers in the store's currency (7799 is 7,799 DKK). `previous_price`
 - `400` means a missing or invalid parameter, and it is not charged: neither or both of `url` and `article_number`; a link that is not an ilva.dk or ilva.se product link (ilva.is included); a `?variant=` that is not a number; an article number not shaped like `1080583-5642948877` or `1080583`; a `country` other than `dk` or `se`, or one that does not match the link's store.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is not charged: no product at that link, a `?variant=` the product does not have, or an article number the store does not carry. Check the store: an ilva.dk article number is not found on ilva.se.
+- `404` means not found, and it is charged (1 credit): no product at that link, a `?variant=` the product does not have, or an article number the store does not carry. Check the store: an ilva.dk article number is not found on ilva.se.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=ilva-api).
 - `502` and `503` mean ILVA could not be read right now. They are not charged; a `503` carries `Retry-After`. Wait before trying again.
 - A `200` with `packaging` or `dimensions` `null` is an answer, not a failure: `warnings` says the page shows no such section. Do not retry it.
