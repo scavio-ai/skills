@@ -3671,6 +3671,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-michaelkors",
+      "slug": "michael-kors-api",
+      "name": "michael-kors-api",
+      "display": "Michael Kors API - Handbag, Watch and Outlet Prices, Colors, Sizes",
+      "query": "michael kors",
+      "reused": "no",
+      "platform": "Michael Kors (handbags, watches, shoes, clothing, outlet)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5203,6 +5215,11 @@
       "dir": "scavio-overclockers",
       "description": "Overclockers UK API for the Overclockers UK online store (www.overclockers.co.uk; graphics cards, processors, motherboards, memory, storage, gaming PCs, laptops, monitors, peripherals, cooling and networking, plus its deals, bundle deals, clearance and refurbished listings; UK store, GBP including VAT) - what a graphics card, CPU, motherboard, gaming PC or monitor costs today as shown by Overclockers UK, the price it asks now and the price it shows struck through next to it with the store's own badges (Save 5%, Offer, Top Seller, B Grade), its stock line (In Stock, Pre Order, Built To Order, Out of Stock), the star average with its review count, brand, category path and key specification line, and for one product its EAN and manufacturer part number, where the store sells it, the delivery date and standard delivery price it shows, its full specification table and, for a configurable bundle, the part it selects by default in each section (on 2026-12-12 the graphics cards listing counted 506 products, the Asus Radeon RX 9070 XT Prime OC at 899.99 GBP beside a struck-through 949.99 with the badges Save 5% and Top Seller, 4.9 stars from 14 reviews; the search \"rtx 5070\" counted 147 products; the MSI GeForce RTX 5070 Ventus 2X OC read 859.99 GBP, In Stock, standard delivery 3.99 GBP in 5 to 8 days, 5 stars from 5 reviews). Keyword search and listings with 40 rows a page, the store's eight sorts, its refinements (brand, availability, rating, labels, specifications), a price range and promotions; one product by code or link; what the search box suggests; the store's menu of about 1,100 paths. 5 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. UK store only. No review text, configurator choices or prices, or other countries.",
       "tags": "overclockers, overclockers-uk, overclockers-api, overclockers-uk-api, ocuk, overclockers-co-uk, overclockers-prices, overclockers-search, overclockers-product-data, overclockers-deals, overclockers-clearance, overclockers-stock-status, overclockers-specs, graphics-cards, gpu-prices, rtx-5070, rtx-5080, rtx-5090, radeon, geforce, processors, cpu-prices, motherboards, memory, ssd, pc-components, pc-parts, gaming-pcs, gaming-laptops, laptops, monitors, peripherals, water-cooling, pc-cooling, networking, bundle-deals, refurbished, clearance, uk-prices, product-specs, product-ratings, product-search, search-suggestions, product-data, electronics, ecommerce, uk, gbp, structured-data, json"
+    },
+    {
+      "dir": "scavio-michaelkors",
+      "description": "Michael Kors API for Michael Kors' own online shops (michaelkors.com in the US in English or Spanish and in Canada in English or French, michaelkors.co.uk, michaelkors.de and michaelkors.fr; handbags, wallets, watches, jewelry, shoes, clothing and the outlet section, each shop in its own language and currency) - what a Michael Kors handbag, watch or pair of shoes costs today as shown by Michael Kors, the price it shows now (a range when colors or sizes differ) and the price it shows struck through, the site's own discount text and offer callouts, the line it names (Michael Kors Collection, MICHAEL Michael Kors, Michael Kors Outlet) and the other colors of each style, and for one product every color and size with the site's selectable and in-stock flags, the UPC once a variant is picked, the site's discount figure, its availability flags, the item's details (materials, measurements), images and the review rating with its count (on 2026-12-12 the US search \"crossbody\" counted 255 items, the Bryant Medium Signature Logo Camera Crossbody Bag at 47.99 to 189.50 USD beside a struck-through 189.50 with the text Up to 74% OFF; the Voyager Large Color-Block Signature Logo Tote Bag from the outlet read 95.20 USD beside 398.00 with a discount of 76% as the site shows it, available online, 4.8 stars from 937 reviews). Keyword search in all five countries and category listings on the US and Canada shops, 12 rows a page by default and up to 48, the shop's own sorts, its filters with counts (color, category, size, gender, bag group and more) and a price range; one product by id or link, with color and size to pick one variant. 3 endpoints, 1 credit each; usually 2 to 10 s (the gb, de and fr shops up to 20 s), allow 60 s. No store stock, store locator, review text, search suggestions, category tree or other countries.",
+      "tags": "michael-kors, michael-kors-api, michaelkors, michaelkors-com, michael-kors-outlet, michael-kors-handbags, michael-kors-bags, michael-kors-purses, michael-kors-watches, michael-kors-shoes, michael-kors-wallets, michael-kors-prices, michael-kors-sale, michael-kors-search, michael-kors-product-data, michael-kors-canada, michael-kors-uk, michael-kors-germany, michael-kors-france, michael-michael-kors, michael-kors-collection, jet-set, voyager, crossbody-bags, tote-bags, shoulder-bags, handbags, wallets, watches, jewelry, shoes, clothing, designer-handbags, outlet, colors, sizes, upc, product-ratings, product-search, product-data, fashion, ecommerce, usd, cad, gbp, eur, structured-data, json"
     }
   ],
   "groups": [

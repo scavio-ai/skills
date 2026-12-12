@@ -189,6 +189,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Mercari | [mercari-api](references/mercari-api.md) | 11 | 1 |
 | Mercato | [mercato-grocery-api](references/mercato-grocery-api.md) | 11 | 1 |
 | METRO / Makro | [metro-makro-api](references/metro-makro-api.md) | 8 | 1 |
+| Michael Kors (handbags, watches, shoes, clothing, outlet) | [michael-kors-api](references/michael-kors-api.md) | 3 | 1 |
 | Michaels | [michaels-craft-prices-api](references/michaels-craft-prices-api.md) | 11 | 2; category or deals with a /shop/ link or path 4 |
 | Micro Center | [micro-center-api](references/micro-center-api.md) | 3 | 2; stores 1 |
 | Microsoft Store (Surface, Xbox hardware) | [microsoft-store-api](references/microsoft-store-api.md) | 3 | 1 |
