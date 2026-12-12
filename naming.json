@@ -3683,6 +3683,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-jellycat",
+      "slug": "jellycat-api",
+      "name": "jellycat-api",
+      "display": "Jellycat API - Plush Toy Prices, Sizes, Stock Flags, Reviews",
+      "query": "jellycat",
+      "reused": "no",
+      "platform": "Jellycat (soft toys and plush: Bashful bunnies, Amuseables, baby, books, gifts)",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5220,6 +5232,11 @@
       "dir": "scavio-michaelkors",
       "description": "Michael Kors API for Michael Kors' own online shops (michaelkors.com in the US in English or Spanish and in Canada in English or French, michaelkors.co.uk, michaelkors.de and michaelkors.fr; handbags, wallets, watches, jewelry, shoes, clothing and the outlet section, each shop in its own language and currency) - what a Michael Kors handbag, watch or pair of shoes costs today as shown by Michael Kors, the price it shows now (a range when colors or sizes differ) and the price it shows struck through, the site's own discount text and offer callouts, the line it names (Michael Kors Collection, MICHAEL Michael Kors, Michael Kors Outlet) and the other colors of each style, and for one product every color and size with the site's selectable and in-stock flags, the UPC once a variant is picked, the site's discount figure, its availability flags, the item's details (materials, measurements), images and the review rating with its count (on 2026-12-12 the US search \"crossbody\" counted 255 items, the Bryant Medium Signature Logo Camera Crossbody Bag at 47.99 to 189.50 USD beside a struck-through 189.50 with the text Up to 74% OFF; the Voyager Large Color-Block Signature Logo Tote Bag from the outlet read 95.20 USD beside 398.00 with a discount of 76% as the site shows it, available online, 4.8 stars from 937 reviews). Keyword search in all five countries and category listings on the US and Canada shops, 12 rows a page by default and up to 48, the shop's own sorts, its filters with counts (color, category, size, gender, bag group and more) and a price range; one product by id or link, with color and size to pick one variant. 3 endpoints, 1 credit each; usually 2 to 10 s (the gb, de and fr shops up to 20 s), allow 60 s. No store stock, store locator, review text, search suggestions, category tree or other countries.",
       "tags": "michael-kors, michael-kors-api, michaelkors, michaelkors-com, michael-kors-outlet, michael-kors-handbags, michael-kors-bags, michael-kors-purses, michael-kors-watches, michael-kors-shoes, michael-kors-wallets, michael-kors-prices, michael-kors-sale, michael-kors-search, michael-kors-product-data, michael-kors-canada, michael-kors-uk, michael-kors-germany, michael-kors-france, michael-michael-kors, michael-kors-collection, jet-set, voyager, crossbody-bags, tote-bags, shoulder-bags, handbags, wallets, watches, jewelry, shoes, clothing, designer-handbags, outlet, colors, sizes, upc, product-ratings, product-search, product-data, fashion, ecommerce, usd, cad, gbp, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-jellycat",
+      "description": "Jellycat API for Jellycat's own online stores (us.jellycat.com, which also serves Canada, jellycat.com in the UK, eu.jellycat.com in English, de.jellycat.com, fr.jellycat.com and kr.jellycat.com, each with its own catalog, language and currency; soft toys and plush such as Bashful bunnies, bears and dragons, Amuseables, baby toys, bags and books) - what a Jellycat soft toy costs today as shown by Jellycat, the price or price range across sizes and the store's own struck-through and recommended prices when it shows them, the button each card shows (Add to Bag, Out of Stock or the store's Retired label, as shown), and for one product every size with its SKU, its size options, the store's own status, dimensions, sitting height and release date, the SKU, GTIN, price and stock flags of the size the page shows first, the product facts the store lists (materials, filling, age, care, safety), images, the rating and its reviews with stars, title, text and date (never reviewer names) (on 2026-12-12 the US search \"bunny\" counted 498 results, the Bashful Silver Bunny at 23.00 to 300.00 USD with the store's Add to Bag button; its page showed the Medium size at 33.00 USD, SKU BAS3BS, GTIN 670983073997, in stock, six sizes from Small to Giant, 5 stars from 80 reviews; the Large size read 43.00 USD with the store's in-stock flag false). Keyword search 16 cards a page with the store's total, any listing by path or link 24 cards a page, the store's menu, one product by id or link, the price, codes and stock flag of one size, and the reviews 5 a page; sorts by price and name. 6 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. No search suggestions, store stock, store locator, personalisation choices, other sorts or a separate Canada store.",
+      "tags": "jellycat, jellycat-api, jellycat-com, us-jellycat-com, jellycat-us, jellycat-uk, jellycat-eu, jellycat-germany, jellycat-france, jellycat-korea, jellycat-canada, jellycat-prices, jellycat-search, jellycat-product-data, jellycat-sizes, jellycat-reviews, jellycat-bunny, jellycat-bashful, bashful-bunny, jellycat-amuseables, amuseables, jellycat-bears, bartholomew-bear, jellycat-baby, jellycat-books, jellycat-gifts, plush, plush-toys, soft-toys, stuffed-animals, baby-gifts, toys, gtin, sku, product-reviews, product-search, product-data, ecommerce, usd, gbp, eur, krw, structured-data, json"
     }
   ],
   "groups": [
