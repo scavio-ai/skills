@@ -3539,6 +3539,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1; category 2 on us"
+    },
+    {
+      "dir": "scavio-subito",
+      "slug": "subito-it-api",
+      "name": "subito-it-api",
+      "display": "Subito.it API - Italy Classifieds (Annunci) Search, Ads, Categories, Shops",
+      "query": "subito",
+      "reused": "no",
+      "platform": "Subito.it",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5016,6 +5028,11 @@
       "dir": "scavio-pokemoncenter",
       "description": "Pokémon Center API for Pokémon Center's own online stores (pokemoncenter.com; the US in USD, Canada in CAD, the UK in GBP, Australia in AUD, New Zealand in NZD and Germany in EUR, in German or English) - the current price and availability of Pokémon TCG elite trainer boxes, booster packs, boxed sets and tins, plush, figures, pins, clothing and home items as shown by Pokémon Center, with release dates and pre-order status and what is in stock now. Keyword search and category pages, 32 items per page with the store's total and its in-stock count, in five sorts (relevance, price low to high, price high to low, newest, best sellers) and the store's own filters (category, Pokémon, type, region, gender, size, legendary, mythical, starter, fossil, in stock, price band); the store's main menu of categories; one product with price and list price as shown, the store's availability word (AVAILABLE, OUT_OF_STOCK, NOT_AVAILABLE), quantity limit per order, release date, pre-order, the store's own new, back in stock, limited edition and final sale flags, and each size or color with its own price and availability (on 2026-12-12 the Pikachu 30th Celebration Plush Key Chain, id 72-10815-101, read 16.99 USD in the US, AVAILABLE with a limit of 3, and 19.99 EUR in Germany; the US trading card game category held 1,013 items, 163 of them in stock). 4 endpoints, 1 credit each, a category on the US store 2; usually 5 to 20 s, allow 120 s. When the store holds visitors in a queue the answer is an uncharged 503 that says to try again later. Pokémon Center Japan, unit counts, reviews, search suggestions and stores are not offered.",
       "tags": "pokemon-center, pokemon-center-api, pokemoncenter, pokemoncenter-com, pokemon-center-prices, pokemon-center-price, pokemon-center-product-data, pokemon-center-in-stock, pokemon-center-availability, pokemon-center-new-releases, pokemon-center-release-dates, pokemon-center-pre-order, pokemon-center-us, pokemon-center-canada, pokemon-center-uk, pokemon-center-australia, pokemon-center-new-zealand, pokemon-center-germany, pokemon-center-original, pokemon-tcg, pokemon-tcg-prices, pokemon-cards, pokemon-trading-card-game, pokemon-elite-trainer-box, pokemon-booster-packs, pokemon-booster-bundle, pokemon-boxed-sets, pokemon-tins, pokemon-plush, pokemon-figures, pokemon-pins, pokemon-clothing, pokemon-merchandise, pokemon-gifts, pikachu, pikachu-plush, eevee, eevee-plush, charizard, trading-card-game, plush, figures, collectibles, toys, release-dates, pre-order, availability, product-search, product-data, ecommerce, usd, cad, gbp, aud, nzd, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-subito",
+      "description": "Subito.it API for Subito (subito.it, Italy's largest classifieds site for goods, cars, homes and rentals, and jobs; Italy only, EUR, values in Italian as Subito gives them) - ads with the asking price as shown by Subito, ad type, category, condition, place down to the town, date, photos and every attribute Subito lists (make, model, year, mileage and power on cars; rooms, size, floor and energy class on homes; the stated pay on job ads), plus Subito's own shipping options and costs and the payment-on-Subito flag on one ad (on 2026-12-12 the search \"golf\" in Auto in the province of Milano, sorted by price, held 470 ads, the first a 2008 Volkswagen Golf 1.6 at 900 EUR from a business seller; a three-room flat for rent in Milano asked 1,950 EUR a month; \"iphone 13\" across Italy held 9,090 ads). Search by keyword, category or group, ad type (for sale, wanted, free, rent, holiday rent) and place (all of Italy, a region, a province, a town), in Subito's sorts (newest, relevance, price, and year, mileage, power or length on cars), with shippable-only, urgent-only, title-only and a price band, 30 ads a page; one ad in full by id or link; Subito's 43 categories with the ad type each is listed under; and a business's shop with its ads, category filter, two sorts and opening hours. 4 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. Private sellers come back as a Subito user id only, never a name or contact details, and phone numbers and emails typed into ads are replaced. No radius search, category-specific filters, seller ratings, user profiles, promoted showcase ads or other countries.",
+      "tags": "subito, subito-it, subito-api, subito-it-api, subito-annunci, subito-annunci-api, subito-search, subito-ads, subito-listings, subito-shops, subito-negozi, subito-auto, subito-immobili, subito-lavoro, annunci, annunci-api, annunci-gratuiti, negozi-e-aziende, tuttosubito, italy, italia, italian-classifieds, classifieds, classifieds-api, classified-ads, second-hand, usato, used-goods, used-cars, auto-usate, motori, real-estate, immobili, rentals, affitto, case-vacanza, jobs, offerte-lavoro, marketplace, asking-price, eur, structured-data, json"
     }
   ],
   "groups": [
