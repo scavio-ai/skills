@@ -274,6 +274,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Tractor Supply | [tractor-supply-prices-api](references/tractor-supply-prices-api.md) | 12 | 1; product 2 on a store's first lookup, store-prices 1 per 5 lookups (25 new stores 11) |
 | Trendyol | [trendyol-api](references/trendyol-api.md) | 12 | 1 |
 | TrueCar | [truecar-api](references/truecar-api.md) | 9 | 1 |
+| UGG (boots, slippers, sandals, shoes, clothing) | [ugg-api](references/ugg-api.md) | 3 | 2 |
 | Ulta Beauty | [ulta-beauty-api](references/ulta-beauty-api.md) | 4 | 1 |
 | Under Armour | [under-armour-api](references/under-armour-api.md) | 5 | 1 |
 | Uniqlo | [uniqlo-api](references/uniqlo-api.md) | 12 | 1; store stock by product 2; prices 1 per market |

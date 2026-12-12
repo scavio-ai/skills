@@ -3755,6 +3755,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-ugg",
+      "slug": "ugg-api",
+      "name": "ugg-api",
+      "display": "UGG API - Boot and Slipper Prices, Colors, Sizes, Stock Status",
+      "query": "ugg",
+      "reused": "no",
+      "platform": "UGG (boots, slippers, sandals, shoes, clothing)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "2"
     }
   ],
   "frontmatter": [
@@ -5322,6 +5334,11 @@
       "dir": "scavio-woot",
       "description": "Woot API for Woot (www.woot.com, the Amazon-owned daily deals shop in the US; electronics, computers, home and kitchen, tools and garden, sports and outdoors, grocery and household, plus clearance; USD) - what a Woot deal costs today as shown by Woot, the price it asks now and the price Woot labels Reference Price beside it with the site's own discount text, and for one offer every item (color, size or model) with its ASIN, SKU, price, warranty and the Amazon rating summary Woot shows, the per-customer limit and the site's own quantity figures as shown (capped figures, not stock counts), condition, shipping with the estimated delivery, sold-out state, time left, features and specs (on 2026-12-12 an offer of 6 cans of Dove Men+Care Invisible Dry spray read 19.99 USD beside a Reference Price of 26.99 with the text 26% off, a limit of 1, condition New, 5 days left - OR - until sold out and Standard delivery Dec 29 - Dec 31; the Electronics headphones listing sorted by Discount % counted 95 offers, the first at 5.99 USD beside 37.99; Clearance counted 3,526 offers). One sale (event) with every offer in it; the first 24 Clearance offers with the site's total and the featured deal; one category or subcategory listing 12 a page in five sorts with the site's total; a category's sales running now with its featured deal and subcategories. 5 endpoints, 1 credit each; offer, event and clearance usually 2 to 18 s, allow 60 s; category and events usually 8 to 40 s, allow 150 s. No keyword search (Woot has none), clearance paging, the Shirt shop's listings, sales stats, forum or Q&A, or ordering.",
       "tags": "woot, woot-api, woot-com, woot-deals, woot-deals-api, woot-daily-deal, woot-deal-of-the-day, woot-offers, woot-events, woot-clearance, woot-sellout, woot-electronics, woot-computers, woot-home, woot-tools, woot-sport, woot-grocery, woot-refurbished, shirt-woot, daily-deals, deal-of-the-day, clearance, refurbished, electronics, computers, home-and-kitchen, tools, sports-outdoors, grocery, asin, sku, category-listing, product-data, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-ugg",
+      "description": "UGG API for UGG's own US shop (www.ugg.com; boots, slippers, sandals, shoes and clothing for women, men and kids; USD) - what an UGG boot or slipper costs today as shown by UGG, the price it shows now (a range on some listing tiles) and the higher price it shows struck through during a sale with the site's own percent-off label, the site's badge (bestseller, new markdown, sale exclusive, collaboration) and its UGG Rewards member exclusive flag, the colors of each style, and for one product in one color every size with its status as shown (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), the colors with their availability, the widths, description, features, details, fit note and item number (on 2026-12-12 the search \"slippers\" counted 134 items, the Elea Slip-On at 89.99 USD beside a struck-through 130 with the label 31% off; the women's slippers listing counted 49 tiles, one per color of a style; the Men's Ascot read 120 USD in Chestnut with 12 sizes in stock or on backorder, sizes 7, 15 and 16 on backorder with the text Estimated Shipping Dec 29 to Jan 13). Keyword search and one listing by id or link, 36 tiles a page, in the site's own order or sorted by price or rating, with the site's total; one product by id or link, with a color code to read another color. 3 endpoints, 2 credits each; usually 5 to 15 s, allow 60 s. No ratings or reviews, store locator, store stock, filters, other countries or ordering.",
+      "tags": "ugg, ugg-api, ugg-com, ugg-boots, ugg-slippers, ugg-sandals, ugg-shoes, ugg-clothing, ugg-prices, ugg-sale, ugg-search, ugg-sizes, ugg-colors, ugg-product-data, ugg-classic-mini, ugg-tasman, ugg-tazz, ugg-ascot, ugg-women, ugg-men, ugg-kids, sheepskin-boots, boots, slippers, sandals, clogs, footwear, shoes, clothing, sizes, colors, widths, product-search, category-listing, product-data, fashion, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
