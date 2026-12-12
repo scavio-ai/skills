@@ -3623,6 +3623,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-dyson",
+      "slug": "dyson-api",
+      "name": "dyson-api",
+      "display": "Dyson API - Vacuum, Hair Care and Air Purifier Prices, Stock Status, Spare Parts",
+      "query": "dyson",
+      "reused": "no",
+      "platform": "Dyson (vacuums, hair care, air purifiers, spare parts)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5135,6 +5147,11 @@
       "dir": "scavio-adorama",
       "description": "Adorama API for Adorama (adorama.com, the New York photo, video, audio and electronics store; US store, USD) - what a camera, a lens, a microphone, a light or a used camera body costs today as shown by Adorama, the price it shows now and the higher list price beside it, its sale end date, the total of its mail-in rebates and its badge, Adorama's own stock status and wording (In Stock, Backordered with its ships-in text, Pre Order Now with its date), its flags for pickup at its New York City store, used items with their grade range and unit count, refurbished and pre-order flags, rating and review count, and for one product every color, kit or used unit with its own grade, price and stock, UPC, what is in the box, highlights, Adorama's review summary with its star breakdown, its Q&A counts and up to the 30 newest review texts (on 2026-12-12 the search \"sony a7 iv\" with the Sony E lens mount filter, sorted price low to high, counted 94 items, 73 new and 21 used; the Sony Alpha a7 IV, SKU ISOA7M4, read 1,998 USD beside a list price of 2,498 with a sale price ending 2026-12-28 04:59 UTC and 850 USD in mail-in rebates, In Stock, 4.8 stars from 296 reviews; the category Audio/Microphones counted 2,139 new items). Keyword search with Adorama's total and its new / used split, condition new or used, a category, its filters with counts and six sorts; one category by path or link with its subcategories; one product by SKU or page link. 3 endpoints, 1 credit each; search usually 3 to 20 s, allow 180 s; category and product usually 2 to 10 s, allow 120 s. US store only. No search suggestions, full specification tables, refurbished condition filter or other countries.",
       "tags": "adorama, adorama-api, adorama-com, adorama-prices, adorama-search, adorama-product-data, adorama-used, adorama-used-cameras, adorama-in-stock, adorama-stock-status, adorama-rebates, adorama-reviews, adorama-categories, cameras, camera-prices, mirrorless-cameras, dslr, lenses, lens-prices, camera-kits, used-cameras, used-lenses, used-gear, refurbished, open-box, microphones, pro-audio, lighting, pro-video, drones, electronics, rebates, pre-order, stock-status, product-reviews, product-search, product-data, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-dyson",
+      "description": "Dyson API for Dyson's own online shops (dyson.com and its country shops; vacuums, hair care, air purifiers, fans and heaters, lighting, refurbished machines, accessories and spare parts; 17 countries - the US, the UK, Canada in English or French, Ireland, Germany, France, Italy, Spain, the Netherlands, Belgium in French or Dutch, Switzerland in German, French or Italian, Austria, Denmark, Sweden, Norway, Finland and Portugal, each in its own language and currency) - what a Dyson machine, accessory or spare part costs today as shown by Dyson, the price it asks now, the price it shows struck through next to it and its own savings text, its stock status and stock band code, new and discontinued flags, highlights, the star rating with its count and 1-5 star split, warranty text and the shop's offer text, and for one product what is in the box, the other versions, accessories and spare parts Dyson links to it (on 2026-12-12 the US search \"cordless vacuum\" for machines, biggest discount first, counted 160 items; the Dyson V15 Detect, code 626417-01, read 599.99 USD beside a struck-through 849.99 with the savings text $250.00, in stock, 4.5 stars from 29,688 ratings; the UK search \"hair dryer\" counted 461 items in GBP; the Dyson Big Ball Turbine read 249 EUR beside 299 in Germany). Keyword search or a whole category by filters, up to 48 items a page with the site's total, eight sorts and the site's filters with counts (type, category, color, compatibility); one product by Dyson code or product link. 2 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. No search suggestions, review text, store stock, prices or stock of linked items, or other countries.",
+      "tags": "dyson, dyson-api, dyson-com, dyson-prices, dyson-search, dyson-product-data, dyson-stock-status, dyson-spare-parts, dyson-accessories, dyson-refurbished, dyson-uk, dyson-canada, dyson-germany, dyson-france, dyson-europe, vacuums, cordless-vacuums, stick-vacuums, robot-vacuums, wet-dry-vacuums, hair-care, hair-dryers, hair-stylers, air-purifiers, fans, heaters, humidifiers, lighting, spare-parts, accessories, refurbished, home-appliances, product-ratings, product-search, product-data, ecommerce, usd, gbp, cad, eur, chf, dkk, sek, nok, structured-data, json"
     }
   ],
   "groups": [

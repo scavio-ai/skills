@@ -125,6 +125,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Dollar Tree | [dollar-tree-bulk-prices-api](references/dollar-tree-bulk-prices-api.md) | 10 | 1; stores 5 |
 | Douglas | [douglas-beauty-api](references/douglas-beauty-api.md) | 10 | 1 (Italy 2); variant EANs +1 each |
 | Drogasil + Droga Raia | [drogasil-droga-raia-api](references/drogasil-droga-raia-api.md) | 11 | 1 |
+| Dyson (vacuums, hair care, air purifiers, spare parts) | [dyson-api](references/dyson-api.md) | 2 | 1 |
 | eBay | [ebay-product-data](references/ebay-product-data.md) | 3 | 1 |
 | eBid | [ebid-auction-api](references/ebid-auction-api.md) | 10 | 1 |
 | Edmunds | [edmunds-api](references/edmunds-api.md) | 8 | 2 |
