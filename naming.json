@@ -3575,6 +3575,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-microsoftstore",
+      "slug": "microsoft-store-api",
+      "name": "microsoft-store-api",
+      "display": "Microsoft Store API - Surface and Xbox Hardware Prices, Configurations, Stock",
+      "query": "microsoft store",
+      "reused": "no",
+      "platform": "Microsoft Store (Surface, Xbox hardware)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5067,6 +5079,11 @@
       "dir": "scavio-victoriassecret",
       "description": "Victoria's Secret API for Victoria's Secret and PINK (victoriassecret.com; the US store in USD, Canada in CAD, Germany in EUR), picked with brand - what a Victoria's Secret or PINK bra, pajama set, hoodie, body mist or fragrance costs today as shown by Victoria's Secret, in every style, color and size - the price asked now and the original price shown beside a sale price, the site's status and availability per size, each size's online stock figure as the site's data carries it, the site's own badges and callouts, band and cup sizes, description, fabric and images, plus rating and review count on search and listing rows (on 2026-12-12 the PINK search \"hoodie\" counted 168 items in the US and 442 in Canada, and a Campus Fleece Shrunken Full-Zip Hoodie read 29.99 USD beside 59.95 with a 4.89 rating from 127 reviews; the High-Shine Lightly Lined Full-Coverage Bra, id 5000000002, ran 24.99 to 43.99 USD over 9 styles, one size showing 114 units online). Keyword search, 100 items a page with the site's total, its filters with counts and five sorts; one product by id or link; a listing such as push-up bras, new arrivals or sale, by id or link, in sections with totals and up to 100 items each, the site's filters and seven sorts; the brand's main menu on the US store with the listing ids; the 15 nearest Victoria's Secret and PINK stores to a US ZIP code, city or point with address, published phone, hours and services. 5 endpoints, 1 credit each; usually 2 to 10 s, allow 60 s. Models' names and measurements are never returned. No review text, UK store, store stock, delivery dates or menus for Canada and Germany.",
       "tags": "victorias-secret, victorias-secret-api, victoriassecret, victoriassecret-com, victoria-secret, victorias-secret-pink, pink, pink-api, pink-victorias-secret, victorias-secret-prices, victorias-secret-sale, victorias-secret-product-data, victorias-secret-search, victorias-secret-sizes, victorias-secret-bras, victorias-secret-pajamas, victorias-secret-beauty, victorias-secret-fragrance, victorias-secret-body-mist, victorias-secret-stores, victorias-secret-store-locator, victorias-secret-canada, victorias-secret-germany, pink-hoodie, pink-sweatpants, body-by-victoria, bombshell, bra-sizes, band-and-cup-sizes, intimates, sleepwear, loungewear, activewear, beauty, fragrance, fashion, size-availability, online-stock, store-locator, product-search, product-data, ecommerce, usd, cad, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-microsoftstore",
+      "description": "Microsoft Store API for the hardware side of the Microsoft Store (microsoft.com; Surface, Xbox consoles, controllers and accessories; 13 storefronts - the US, Canada in English or French, the UK, Ireland, Germany, France, Italy, Spain, the Netherlands, Australia, New Zealand and Japan, each in its own language and currency) - what a Surface, an Xbox console, a controller or an accessory costs today as shown by the Microsoft Store, the price asked now and the original price it shows struck through, the site's own badge, in-stock and pre-order flags, and for Surface and Xbox consoles every configuration (processor, color, memory, storage) with its own price, stock flag, pre-order release date and the site's stock code (on 2026-12-12 the US search \"xbox controller\" counted 37 items and the XBOX Wireless Controller, id 8xn59crbsqgz, read 49.06 USD beside 64.99 with the badge \"Save up to $17.69\"; the XBOX Series X, id 8wj714n3rbtl, listed 3 versions at 749.99 to 799.99 USD, all out of stock; the Surface Pro 13-inch (12th Edition) ran 1,160 to 2,545 GBP over 18 configurations in the UK and 1,265 to 2,849 EUR in Germany). Keyword search, about 90 items a page with the site's total, its filters with counts and four sorts; one product by id or link; what the store's search box suggests (products and search terms). 3 endpoints, 1 credit each; usually 2 to 10 s, allow 60 s. Hardware only - apps, games and subscriptions are not offered. No reviews (the store shows none), trade-in values, delivery dates, or sale and category pages.",
+      "tags": "microsoft-store, microsoft-store-api, microsoftstore, microsoft-com-store, microsoft-store-hardware, microsoft-store-prices, microsoft-store-search, microsoft-store-product-data, microsoft-store-suggestions, microsoft-hardware, surface, surface-api, surface-pro, surface-laptop, surface-prices, surface-configurations, surface-keyboard, xbox, xbox-api, xbox-series-x, xbox-series-s, xbox-console-prices, xbox-controller, xbox-elite-controller, xbox-accessories, certified-refurbished, microsoft-store-uk, microsoft-store-canada, microsoft-store-germany, microsoft-store-france, microsoft-store-japan, microsoft-store-australia, laptops, tablets, game-consoles, controllers, pc-accessories, electronics, pre-order, configurations, product-search, product-data, ecommerce, usd, cad, gbp, eur, aud, nzd, jpy, structured-data, json"
     }
   ],
   "groups": [
