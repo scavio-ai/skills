@@ -63,6 +63,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
 | Allegro | [allegro-api](references/allegro-api.md) | 7 | 2 |
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |
+| American Eagle & Aerie (jeans, clothing, intimates, activewear) | [american-eagle-api](references/american-eagle-api.md) | 3 | 1 |
 | Ankorstore | [ankorstore-api](references/ankorstore-api.md) | 5 | search and category 5; product, brand and categories 1 |
 | Argos | [argos-stock-checker-api](references/argos-stock-checker-api.md) | 10 | 2 |
 | Asda | [asda-grocery-prices-api](references/asda-grocery-prices-api.md) | 8 | 1 |

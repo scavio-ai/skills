@@ -3695,6 +3695,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-americaneagle",
+      "slug": "american-eagle-api",
+      "name": "american-eagle-api",
+      "display": "American Eagle & Aerie API - Jeans and Clothing Prices, Sizes, Stock Levels",
+      "query": "american eagle",
+      "reused": "no",
+      "platform": "American Eagle & Aerie (jeans, clothing, intimates, activewear)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5237,6 +5249,11 @@
       "dir": "scavio-jellycat",
       "description": "Jellycat API for Jellycat's own online stores (us.jellycat.com, which also serves Canada, jellycat.com in the UK, eu.jellycat.com in English, de.jellycat.com, fr.jellycat.com and kr.jellycat.com, each with its own catalog, language and currency; soft toys and plush such as Bashful bunnies, bears and dragons, Amuseables, baby toys, bags and books) - what a Jellycat soft toy costs today as shown by Jellycat, the price or price range across sizes and the store's own struck-through and recommended prices when it shows them, the button each card shows (Add to Bag, Out of Stock or the store's Retired label, as shown), and for one product every size with its SKU, its size options, the store's own status, dimensions, sitting height and release date, the SKU, GTIN, price and stock flags of the size the page shows first, the product facts the store lists (materials, filling, age, care, safety), images, the rating and its reviews with stars, title, text and date (never reviewer names) (on 2026-12-12 the US search \"bunny\" counted 498 results, the Bashful Silver Bunny at 23.00 to 300.00 USD with the store's Add to Bag button; its page showed the Medium size at 33.00 USD, SKU BAS3BS, GTIN 670983073997, in stock, six sizes from Small to Giant, 5 stars from 80 reviews; the Large size read 43.00 USD with the store's in-stock flag false). Keyword search 16 cards a page with the store's total, any listing by path or link 24 cards a page, the store's menu, one product by id or link, the price, codes and stock flag of one size, and the reviews 5 a page; sorts by price and name. 6 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. No search suggestions, store stock, store locator, personalisation choices, other sorts or a separate Canada store.",
       "tags": "jellycat, jellycat-api, jellycat-com, us-jellycat-com, jellycat-us, jellycat-uk, jellycat-eu, jellycat-germany, jellycat-france, jellycat-korea, jellycat-canada, jellycat-prices, jellycat-search, jellycat-product-data, jellycat-sizes, jellycat-reviews, jellycat-bunny, jellycat-bashful, bashful-bunny, jellycat-amuseables, amuseables, jellycat-bears, bartholomew-bear, jellycat-baby, jellycat-books, jellycat-gifts, plush, plush-toys, soft-toys, stuffed-animals, baby-gifts, toys, gtin, sku, product-reviews, product-search, product-data, ecommerce, usd, gbp, eur, krw, structured-data, json"
+    },
+    {
+      "dir": "scavio-americaneagle",
+      "description": "American Eagle & Aerie API for American Eagle's own online store (www.ae.com, one store for American Eagle and Aerie, with OFFLINE by Aerie; jeans, clothing, intimates, activewear, pajamas and gifts; the US store in English, Canada in English or French and Mexico in Spanish or English, each in its own currency) - what an American Eagle or Aerie item costs today as shown by American Eagle, the price it asks now and the higher list price it shows beside a sale price, the site's own labels and offer texts, and for one product (one color of a style) every size with its own price and the site's own online stock level as shown (available, Only a Few Left Online or Sold Out; no unit counts), the style's other colors, details, materials, fit notes and breadcrumbs (on 2026-12-12 the US AE Slim Jean in Midnight Blue read 35.97 USD beside a list price of 59.95 with the label High Stretch, 40 sizes from 26 X 28 to 44 X 32, one shown as Only a Few Left Online and one as Sold Out, in 6 colors; the Aerie women's clothing listing (tops, bottoms and dresses) counted 1,233 items, sorted by price low to high the first at 11.98 USD beside 29.95). One listing by id or link with its first 30 items and the site's total, its filters with counts (category, size, color, price, brand) and five sorts (featured, price low to high, price high to low, new arrivals, online exclusives); the main menu of either brand with every listing id. 3 endpoints, 1 credit each; usually 2 to 12 s, allow 60 s. No keyword search, search suggestions, store pickup or store stock, reviews, the international store or items past the first 30 of a listing.",
+      "tags": "american-eagle, american-eagle-api, american-eagle-outfitters, ae-com, aerie, aerie-api, offline-by-aerie, american-eagle-jeans, american-eagle-prices, american-eagle-sale, american-eagle-clearance, american-eagle-product-data, american-eagle-sizes, american-eagle-stock, american-eagle-canada, american-eagle-mexico, aerie-prices, aerie-leggings, aerie-activewear, aerie-pajamas, aerie-clearance, jeans, denim, leggings, activewear, intimates, pajamas, clothing, apparel, fashion, sizes, sku, category-listing, product-data, ecommerce, usd, cad, mxn, structured-data, json"
     }
   ],
   "groups": [
