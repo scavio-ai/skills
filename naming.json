@@ -3719,6 +3719,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-lg",
+      "slug": "lg-com-api",
+      "name": "lg-com-api",
+      "display": "LG.com API - LG TV, Appliance, Monitor and Laptop Prices, Stock Status, Specs",
+      "query": "lg.com",
+      "reused": "no",
+      "platform": "LG (lg.com US shop: TVs, appliances, monitors, laptops)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5271,6 +5283,11 @@
       "dir": "scavio-scan",
       "description": "Scan API for the Scan Computers online store (www.scan.co.uk, the UK PC components and computer shop; graphics cards, processors, motherboards, memory, storage, Scan 3XS gaming PCs, laptops, monitors, peripherals and pro audio, plus its Today Only offers page; UK store, GBP including VAT) - what a graphics card, CPU, motherboard, gaming PC or laptop costs today as shown by Scan, the price it asks now and the price it shows struck through next to it with its own Was or RRP label, its stock line (In stock, Low stock, Pre order, Due 20th Dec) and the store's in-stock flag, the delivery day it shows, the star average with its review count, brand, key specifications and the store's tags, and for one product its manufacturer part number and barcode, condition, delivery cut-off line, delivery and in-store pickup choices with their prices, model variants with their prices, the full specification table, warranty terms and the items frequently bought together (on 2026-12-12 the GeForce RTX 5070 graphics cards listing counted 28 products, the MSI GeForce RTX 5070 12GB Gaming Trio OC at 879.98 GBP beside a Was price of 899.99, In stock, delivery Tomorrow, 13 Dec, 5 stars from 10 reviews; the ASUS Prime GeForce RTX 5070 OC Edition 12GB, LN156892, read 879.98 GBP, In stock, free delivery, 4.7 stars from 27 reviews, 33 specification rows and a 36-month warranty). Keyword search (a keyword, an LN code or a model number) and any listing by path or link, where the store returns every match on one page and Scavio applies the store's own sort menu (featured, price, name, brand), brand, in-stock and price narrowing and paging up to 100 rows a page over that full list; one product by LN code or link; what the search box suggests. 4 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. UK store only. No review text, Q&A, ex-VAT prices, popularity, stock or discount sorts, brand-shop pages or other countries.",
       "tags": "scan, scan-co-uk, scan-co-uk-api, scan-computers, scan-uk, scan-api, scan-3xs, 3xs-systems, scan-prices, scan-search, scan-product-data, scan-stock, scan-deals, scan-today-only, scan-specs, graphics-cards, gpu-prices, rtx-5070, rtx-5060, rtx-5080, geforce, radeon, processors, cpu-prices, motherboards, memory, ssd, pc-components, pc-parts, gaming-pcs, custom-pcs, laptops, gaming-laptops, monitors, peripherals, pro-audio, uk-prices, product-specs, product-ratings, product-search, search-suggestions, product-data, electronics, ecommerce, uk, gbp, structured-data, json"
+    },
+    {
+      "dir": "scavio-lg",
+      "description": "LG API for LG's own US online shop (www.lg.com/us; TVs, monitors, laptops, home appliances such as refrigerators, washers, dryers, dishwashers and air conditioners, audio and smart home; the US shop only, USD) - what an LG TV, appliance, monitor or laptop costs today as shown by LG, the price it asks now with the MSRP figure and the discount it shows, whether LG sells it online itself, another seller on its site does or LG points to retailers, LG's own stock code (shown without a ZIP code) with its backorder and in-transit flags, and for one product the model's other sizes or colors with their own prices and in-stock flags, the add-on services LG offers with it by type (extended protection, installation, haul-away, TV setup) with their prices, the outlet price when shown, the items inside a set or bundle, key features, specs and the rating with its review count (on 2026-12-12 the LG 48 inch Class C6 OLED evo 4K TV, OLED48C6PUA, read 1,199.99 USD, in stock, with the label Black Friday Price, in 6 sizes from 42 to 83 inches at 1,099.99 to 3,499.99, extended protection from 99.99 for one year, 4.64 stars from 765 reviews; the monitors listing showed its first 48 items, the first the 39 inch UltraGear evo GX9 OLED gaming monitor at 1,599.99 USD). One listing by path or link with its first 48 items in LG's own order (name, SKU, price, availability) and its sub-listings; LG's main menu with every listing path. 3 endpoints, 1 credit each; usually 2 to 11 s, allow 60 s. No keyword search, listing paging, sorts or filters, review texts, store or ZIP stock, or other countries.",
+      "tags": "lg, lg-com, lg-com-api, lg-api, lg-electronics, lg-us, lg-tv, lg-tv-prices, lg-oled, lg-oled-tv, lg-qned, lg-monitors, lg-ultragear, lg-ultrafine, lg-ultrawide, lg-gram, lg-laptops, lg-appliances, lg-refrigerators, lg-washers, lg-dryers, lg-dishwashers, lg-air-conditioners, lg-soundbars, lg-prices, lg-product-data, lg-specs, lg-stock, oled-tv, 4k-tv, tvs, monitors, gaming-monitors, laptops, home-appliances, refrigerators, washers, dryers, dishwashers, soundbars, product-specs, category-listing, product-data, electronics, appliances, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
