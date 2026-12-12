@@ -71,6 +71,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Atacadao | [atacadao-api](references/atacadao-api.md) | 10 | 1 |
 | Autotrader | [autotrader-api](references/autotrader-api.md) | 5 | 2 |
 | AutoZone | [autozone-api](references/autozone-api.md) | 12 | 1; br search, product and store-stock 2 |
+| B&H Photo (cameras, lenses, audio) | [bh-photo-api](references/bh-photo-api.md) | 2 | 2 |
 | B-Stock | [b-stock-api](references/b-stock-api.md) | 4 | 1 |
 | Barnes & Noble | [barnes-and-noble-api](references/barnes-and-noble-api.md) | 10 | 1 |
 | Bath & Body Works | [bath-and-body-works-api](references/bath-and-body-works-api.md) | 10 | 1 |

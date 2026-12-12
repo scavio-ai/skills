@@ -3599,6 +3599,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-bhphoto",
+      "slug": "bh-photo-api",
+      "name": "bh-photo-api",
+      "display": "B&H Photo API - Camera, Lens and Audio Prices, Stock Status, Specs",
+      "query": "b&h photo",
+      "reused": "no",
+      "platform": "B&H Photo (cameras, lenses, audio)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "2"
     }
   ],
   "frontmatter": [
@@ -5101,6 +5113,11 @@
       "dir": "scavio-playstationdirect",
       "description": "PlayStation Direct API for PlayStation Direct (direct.playstation.com, Sony's own US online store; USD) - what a PS5 console, a DualSense controller, a headset, an accessory, a game or Certified Refurbished hardware costs today as shown by PlayStation Direct, the price it asks now and, during a promotion, the regular price it shows beside it with the promotion's start and end dates, the store's own stock status (in stock, out of stock, coming soon) with its low-stock flag, pre-order and release date, purchasable, the per-order limit, sign-in-to-buy and PlayStation Plus flags, the store's badge (DEAL, EXCLUSIVE, COMING_SOON), category path and compatibility notices (on 2026-12-12 the search \"controller\" with the DEAL badge, sorted price low to high, counted 38 items, the PlayStation VR2 Sense Controller Charging Station reading 19.99 USD beside a regular 49.99; the DualSense Edge wireless controller, id 1000035016, read 169 USD beside a regular 199 with a promotion ending 2026-12-14, in stock, limit 5 per order; the DualSense Wireless Controller, id 1000039935, read 74 USD, out of stock; with no keyword the whole store listed 205 items). Keyword search or the whole store, up to 100 items a page with the store's total, its five sorts and its filters with counts (playable device, featured games, genre, age rating, several values each), plus category and badge filters; up to 100 products by code in one call, or one by its page link. 2 endpoints, 1 credit each; usually 2 to 15 s, allow 60 s. On busy release days, when the store holds visitors in its waiting room, the answer is an uncharged 503 that says to try again later. US store only. No reviews, search suggestions, stores, other countries or color variants.",
       "tags": "playstation-direct, playstation-direct-api, playstationdirect, direct-playstation-com, playstation-direct-prices, playstation-direct-search, playstation-direct-product-data, playstation-direct-in-stock, playstation-direct-stock-status, playstation-direct-pre-order, playstation-direct-release-dates, sony-playstation, ps5, ps5-api, ps5-console, ps5-prices, ps5-accessories, ps5-console-covers, ps5-games, dualsense, dualsense-edge, dualsense-controller, playstation-vr2, psvr2, certified-refurbished, playstation-plus, game-consoles, controllers, headsets, video-games, electronics, pre-order, release-dates, stock-status, product-search, product-data, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-bhphoto",
+      "description": "B&H Photo API for B&H Photo (bhphotovideo.com, the New York camera, audio and electronics store; US store, USD) - what a camera, a lens, a microphone, a light, a memory card or a computer costs today as shown by B&H Photo, the price it shows now and the higher price it shows struck through beside it, its own savings labels with the amounts it prints, the site's stock status and stock message, rating and review count, the lowest used, open-box and refurbished offer, mail-in rebates, and for one product every configuration and kit option with its own price and stock, full specifications with UPC, what is in the box, protection plan prices, the per-order limit, the site's delivery estimate and pickup status at its New York City store (on 2026-12-12 the search \"sony a7 iv\" sorted price low to high counted 21 items, the Sony a7 IV Mirrorless Camera, id 1667800, reading 1,998 USD beside a struck-through 2,498 with the label Holiday Savings 500, in stock, 4.6 stars from 501 reviews, a used one from 1,637.95; its kit options ran 2,024 to 4,346 USD; \"mirrorless camera\" in stock only counted 896 items). Keyword search, 28 items a page with the site's total, its nine sorts and its filters with counts (category, brand, savings and stock incl. in stock only, rating, the category's own specs; one filter per search); one product by its B&H number or page link. 2 endpoints, 2 credits each; usually 4 to 12 s, allow 90 s. US store only. No review text, category pages, used or open-box item pages, price-band filter, more than one filter per search or other countries.",
+      "tags": "b-and-h-photo, bh-photo, bh-photo-api, bhphoto, bhphotovideo, bhphotovideo-com, b-and-h-photo-video, bh-photo-prices, bh-photo-search, bh-photo-product-data, bh-photo-in-stock, bh-photo-stock-status, bh-photo-used, bh-photo-open-box, bh-photo-refurbished, bh-photo-rebates, bh-photo-specs, cameras, camera-prices, mirrorless-cameras, dslr, lenses, lens-prices, camera-kits, pro-audio, microphones, lighting, pro-video, drones, memory-cards, computers, electronics, used-cameras, open-box, refurbished, rebates, specifications, upc, protection-plans, stock-status, product-search, product-data, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
