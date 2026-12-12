@@ -3611,6 +3611,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-adorama",
+      "slug": "adorama-api",
+      "name": "adorama-api",
+      "display": "Adorama API - Camera, Lens, Audio and Used Gear Prices, Stock Status, Reviews",
+      "query": "adorama",
+      "reused": "no",
+      "platform": "Adorama (cameras, lenses, audio, used gear)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5118,6 +5130,11 @@
       "dir": "scavio-bhphoto",
       "description": "B&H Photo API for B&H Photo (bhphotovideo.com, the New York camera, audio and electronics store; US store, USD) - what a camera, a lens, a microphone, a light, a memory card or a computer costs today as shown by B&H Photo, the price it shows now and the higher price it shows struck through beside it, its own savings labels with the amounts it prints, the site's stock status and stock message, rating and review count, the lowest used, open-box and refurbished offer, mail-in rebates, and for one product every configuration and kit option with its own price and stock, full specifications with UPC, what is in the box, protection plan prices, the per-order limit, the site's delivery estimate and pickup status at its New York City store (on 2026-12-12 the search \"sony a7 iv\" sorted price low to high counted 21 items, the Sony a7 IV Mirrorless Camera, id 1667800, reading 1,998 USD beside a struck-through 2,498 with the label Holiday Savings 500, in stock, 4.6 stars from 501 reviews, a used one from 1,637.95; its kit options ran 2,024 to 4,346 USD; \"mirrorless camera\" in stock only counted 896 items). Keyword search, 28 items a page with the site's total, its nine sorts and its filters with counts (category, brand, savings and stock incl. in stock only, rating, the category's own specs; one filter per search); one product by its B&H number or page link. 2 endpoints, 2 credits each; usually 4 to 12 s, allow 90 s. US store only. No review text, category pages, used or open-box item pages, price-band filter, more than one filter per search or other countries.",
       "tags": "b-and-h-photo, bh-photo, bh-photo-api, bhphoto, bhphotovideo, bhphotovideo-com, b-and-h-photo-video, bh-photo-prices, bh-photo-search, bh-photo-product-data, bh-photo-in-stock, bh-photo-stock-status, bh-photo-used, bh-photo-open-box, bh-photo-refurbished, bh-photo-rebates, bh-photo-specs, cameras, camera-prices, mirrorless-cameras, dslr, lenses, lens-prices, camera-kits, pro-audio, microphones, lighting, pro-video, drones, memory-cards, computers, electronics, used-cameras, open-box, refurbished, rebates, specifications, upc, protection-plans, stock-status, product-search, product-data, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-adorama",
+      "description": "Adorama API for Adorama (adorama.com, the New York photo, video, audio and electronics store; US store, USD) - what a camera, a lens, a microphone, a light or a used camera body costs today as shown by Adorama, the price it shows now and the higher list price beside it, its sale end date, the total of its mail-in rebates and its badge, Adorama's own stock status and wording (In Stock, Backordered with its ships-in text, Pre Order Now with its date), its flags for pickup at its New York City store, used items with their grade range and unit count, refurbished and pre-order flags, rating and review count, and for one product every color, kit or used unit with its own grade, price and stock, UPC, what is in the box, highlights, Adorama's review summary with its star breakdown, its Q&A counts and up to the 30 newest review texts (on 2026-12-12 the search \"sony a7 iv\" with the Sony E lens mount filter, sorted price low to high, counted 94 items, 73 new and 21 used; the Sony Alpha a7 IV, SKU ISOA7M4, read 1,998 USD beside a list price of 2,498 with a sale price ending 2026-12-28 04:59 UTC and 850 USD in mail-in rebates, In Stock, 4.8 stars from 296 reviews; the category Audio/Microphones counted 2,139 new items). Keyword search with Adorama's total and its new / used split, condition new or used, a category, its filters with counts and six sorts; one category by path or link with its subcategories; one product by SKU or page link. 3 endpoints, 1 credit each; search usually 3 to 20 s, allow 180 s; category and product usually 2 to 10 s, allow 120 s. US store only. No search suggestions, full specification tables, refurbished condition filter or other countries.",
+      "tags": "adorama, adorama-api, adorama-com, adorama-prices, adorama-search, adorama-product-data, adorama-used, adorama-used-cameras, adorama-in-stock, adorama-stock-status, adorama-rebates, adorama-reviews, adorama-categories, cameras, camera-prices, mirrorless-cameras, dslr, lenses, lens-prices, camera-kits, used-cameras, used-lenses, used-gear, refurbished, open-box, microphones, pro-audio, lighting, pro-video, drones, electronics, rebates, pre-order, stock-status, product-reviews, product-search, product-data, ecommerce, usd, structured-data, json"
     }
   ],
   "groups": [
