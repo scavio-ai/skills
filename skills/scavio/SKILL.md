@@ -168,6 +168,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Kohl's | [kohls-product-data](references/kohls-product-data.md) | 9 | 2; stores 1 |
 | Kroger | [kroger-grocery-data](references/kroger-grocery-data.md) | 8 | 1; search and product 2, store prices 3 |
 | L.L.Bean | [llbean-api](references/llbean-api.md) | 11 | 1 |
+| Lenovo (laptops, desktops, tablets, displays, accessories) | [lenovo-api](references/lenovo-api.md) | 3 | 1 |
 | Leroy Merlin | [leroy-merlin-api](references/leroy-merlin-api.md) | 13 | 1 in br; it 1-2, ro 1, es/pt/pl 2, fr 5 |
 | Liquidation.com | [liquidation-com-api](references/liquidation-com-api.md) | 4 | 1 |
 | Lojas Renner | [lojas-renner-api](references/lojas-renner-api.md) | 7 | 1 |
