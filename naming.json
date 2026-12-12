@@ -3563,6 +3563,18 @@
       "group": "Commerce",
       "endpoints": "5",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-victoriassecret",
+      "slug": "victorias-secret-api",
+      "name": "victorias-secret-api",
+      "display": "Victoria's Secret API - Victoria's Secret and PINK Prices, Sizes, Online Stock, Stores",
+      "query": "victorias secret",
+      "reused": "no",
+      "platform": "Victoria's Secret and PINK",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5050,6 +5062,11 @@
       "dir": "scavio-wallapop",
       "description": "Wallapop API for Wallapop (wallapop.com, the second-hand marketplace of Spain, Italy and Portugal; EUR, text in the language of each site as Wallapop gives it) - second-hand listings with the asking price as shown by Wallapop, condition, brand, model, every attribute the listing gives (size, colour, storage; year, km, engine and gearbox on cars), categories, photos, city and postal code, the reserved and sold flags, views and favourites as shown, and Wallapop's own delivery options with their cost and delivery days (on 2026-12-12 the search \"iphone 13\" within 30 km of Sevilla, newest first, opened on an iPhone 13 Pro Max 512GB at 350 EUR; an iPhone 13 128 GB \"Como nuevo\" in Sevilla asked 350 EUR, with delivery to a carrier office at 2.59 EUR or to the door at 3.75 EUR in 3 to 7 days). Search by keyword, category and subcategory, around a main city or a latitude and longitude with a distance in km, in Wallapop's sorts (relevance, newest, closest, price low or high), with a price band, condition, shippable-only and a posted-within filter, 40 listings a page with a next_page cursor; one listing in full by slug, id or link; Wallapop's category tree with the ids to search by; a seller's listings and a seller's reviews (rating, comment, date, buy or sell, shipped) by user id. 5 endpoints, 1 credit each; usually 1 to 8 s, allow 60 s. Sellers come back as a Wallapop user id with the site's own top-profile and professional flags (a professional seller keeps the shop name Wallapop shows), reviewers never, and phone numbers and emails typed into listings and reviews are replaced. No total counts, seller profiles, saved searches, chat or sold prices.",
       "tags": "wallapop, wallapop-api, wallapop-search, wallapop-listings, wallapop-items, wallapop-sellers, wallapop-reviews, wallapop-categories, wallapop-spain, wallapop-italy, wallapop-portugal, wallapop-es, wallapop-it, wallapop-pt, segunda-mano, second-hand, used-goods, usato, usados, classifieds, classifieds-api, marketplace, second-hand-marketplace, spain, espana, italy, italia, portugal, used-cars, coches-segunda-mano, asking-price, seller-reviews, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-victoriassecret",
+      "description": "Victoria's Secret API for Victoria's Secret and PINK (victoriassecret.com; the US store in USD, Canada in CAD, Germany in EUR), picked with brand - what a Victoria's Secret or PINK bra, pajama set, hoodie, body mist or fragrance costs today as shown by Victoria's Secret, in every style, color and size - the price asked now and the original price shown beside a sale price, the site's status and availability per size, each size's online stock figure as the site's data carries it, the site's own badges and callouts, band and cup sizes, description, fabric and images, plus rating and review count on search and listing rows (on 2026-12-12 the PINK search \"hoodie\" counted 168 items in the US and 442 in Canada, and a Campus Fleece Shrunken Full-Zip Hoodie read 29.99 USD beside 59.95 with a 4.89 rating from 127 reviews; the High-Shine Lightly Lined Full-Coverage Bra, id 5000000002, ran 24.99 to 43.99 USD over 9 styles, one size showing 114 units online). Keyword search, 100 items a page with the site's total, its filters with counts and five sorts; one product by id or link; a listing such as push-up bras, new arrivals or sale, by id or link, in sections with totals and up to 100 items each, the site's filters and seven sorts; the brand's main menu on the US store with the listing ids; the 15 nearest Victoria's Secret and PINK stores to a US ZIP code, city or point with address, published phone, hours and services. 5 endpoints, 1 credit each; usually 2 to 10 s, allow 60 s. Models' names and measurements are never returned. No review text, UK store, store stock, delivery dates or menus for Canada and Germany.",
+      "tags": "victorias-secret, victorias-secret-api, victoriassecret, victoriassecret-com, victoria-secret, victorias-secret-pink, pink, pink-api, pink-victorias-secret, victorias-secret-prices, victorias-secret-sale, victorias-secret-product-data, victorias-secret-search, victorias-secret-sizes, victorias-secret-bras, victorias-secret-pajamas, victorias-secret-beauty, victorias-secret-fragrance, victorias-secret-body-mist, victorias-secret-stores, victorias-secret-store-locator, victorias-secret-canada, victorias-secret-germany, pink-hoodie, pink-sweatpants, body-by-victoria, bombshell, bra-sizes, band-and-cup-sizes, intimates, sleepwear, loungewear, activewear, beauty, fragrance, fashion, size-availability, online-stock, store-locator, product-search, product-data, ecommerce, usd, cad, eur, structured-data, json"
     }
   ],
   "groups": [
