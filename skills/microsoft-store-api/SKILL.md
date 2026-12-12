@@ -304,7 +304,7 @@ Prices are numbers in the storefront's currency; `price_text` keeps the site's o
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

@@ -295,7 +295,7 @@ Prices are numbers in USD. `id` is Revolve's style number, the input for `/produ
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

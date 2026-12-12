@@ -364,7 +364,7 @@ Prices are numbers in GBP including VAT; `price_text` and `was_price_text` are t
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

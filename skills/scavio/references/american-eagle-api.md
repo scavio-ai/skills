@@ -288,7 +288,7 @@ Prices are numbers in the answer's `currency`. A product `id` is one color of a 
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

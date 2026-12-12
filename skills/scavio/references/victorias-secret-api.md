@@ -351,7 +351,7 @@ Prices are numbers in the market's currency; `price_text` keeps the site's own f
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

@@ -334,7 +334,7 @@ Prices are numbers in the store's currency. `total` is the store's count and `in
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

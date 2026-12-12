@@ -256,7 +256,7 @@ Prices are numbers in USD; `price_text` and `list_price_text` are the store's ow
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

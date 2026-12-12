@@ -309,7 +309,7 @@ Prices are numbers in the shop's currency; the `_text` fields are the site's own
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

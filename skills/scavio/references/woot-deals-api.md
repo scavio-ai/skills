@@ -343,7 +343,7 @@ Prices are numbers in USD. `price` is the lowest price over an offer's items and
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

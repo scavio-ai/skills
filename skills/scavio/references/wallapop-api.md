@@ -389,7 +389,7 @@ Prices are numbers in EUR. Dates are UTC. `method` on a delivery option is Walla
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

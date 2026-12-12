@@ -305,7 +305,7 @@ Prices are numbers in USD. `id` on a tile is the product id for `/product` and `
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

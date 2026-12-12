@@ -312,7 +312,7 @@ Prices are numbers in USD. `sku` is the key for `/product`. `new_item_price` is 
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

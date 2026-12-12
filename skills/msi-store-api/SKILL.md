@@ -398,7 +398,7 @@ Prices are numbers in USD; `price_text`, `was_price_text` and `price_add_text` a
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 

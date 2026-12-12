@@ -276,7 +276,7 @@ Prices are numbers in USD. `item_code` is the number the site labels "B&H #"; `i
 ## SDKs
 
 ```bash
-pip install scavio==0.125.0
+pip install scavio==0.126.0
 npm install scavio@0.126.0
 ```
 
