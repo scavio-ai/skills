@@ -3781,6 +3781,18 @@
       "credits": "2"
     },
     {
+      "dir": "scavio-asus",
+      "slug": "asus-store-api",
+      "name": "asus-store-api",
+      "display": "ASUS Store API - Laptop, Gaming Laptop and Monitor Prices, Configurations, Stock Status",
+      "query": "asus store",
+      "reused": "no",
+      "platform": "ASUS Store (laptops, monitors, desktops, handhelds, components; us, ca, gb, au, de)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
+    },
+    {
       "dir": "scavio-ilva",
       "slug": "ilva-api",
       "name": "ilva-api",
@@ -5368,6 +5380,11 @@
       "dir": "scavio-revolve",
       "description": "Revolve API for REVOLVE's own US online store (www.revolve.com; women's and men's clothing, dresses, shoes, bags, designer brands and sale; USD) - what a Revolve dress, top or pair of shoes costs today as shown by Revolve, the price it shows now and the earlier price it shows struck through during a sale with the site's own price text, the brand, the department, the color and the style's other colors, the sizes the page lists in stock when the page shows them, and for one product every size with its own price and the site's sold-out, last-one, pre-order and final-sale flags, the estimated delivery window shown, the details list, the size the model wears and the product measurements (on 2026-12-12 the search \"maxi dress\" counted 886 items over 18 pages, the Amanda Uprichard Saladana Maxi Dress at 118 USD beside a struck-through 187; the sale listing Sale - All Sale Items sorted by price low to high counted 50,212 items, the first at $5 (FINAL SALE) beside $49; the LA FUORI Botanical Symphony Printed Bodycon Dress, style LFUO-WD76, read 504 USD beside 592 with sizes XS to L sold out, XL marked as the last one and the delivery window Dec 14 - Dec 16). Keyword search and one listing (a designer page, a sale page or a top-level listing such as dresses) by link or path, 50 rows a page with the site's total and page count, in the site's own order or sorted by newest, popular, price or designer; one product by style number or link. 3 endpoints, 2 credits each; usually 5 to 25 s, allow 60 s. No ratings or reviews, store stock, search suggestions, filters, other countries or ordering.",
       "tags": "revolve, revolve-api, revolve-com, revolve-clothing, revolve-dresses, revolve-shoes, revolve-bags, revolve-sale, revolve-designers, revolve-prices, revolve-search, revolve-sizes, revolve-product-data, revolve-style-number, designer-clothing, designer-brands, dresses, maxi-dress, mini-dress, tops, jeans, swimwear, shoes, bags, womens-clothing, mens-clothing, sale, final-sale, sizes, colors, product-search, category-listing, product-data, fashion, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-asus",
+      "description": "ASUS Store API for ASUS's own online store in five markets (laptops, displays and desktops, handhelds, motherboards and components, networking, accessories; the US in USD, Canada in CAD, the UK in GBP, Australia in AUD and Germany in EUR, each its own store with its own prices and text) - what an ASUS or ROG laptop, monitor, desktop, handheld or component costs today as shown by ASUS, the price it asks now and, when ASUS shows one, the higher regular price with the site's own discount wording, a starting-at flag, the store's own stock state (in stock, out of stock, pre-order, choose options), the card's New and Deal flags, colors and spec bullets, and for one store product its SKU, brand, price, regular price, stock state and, for configurable products, the options and every configuration with its SKU, price, regular price and whether the store offers it now (on 2026-12-12 the US store's Laptops - For Gaming listing counted 29 items over 3 pages, the newest first, the ASUS TUF Gaming F16 (2026) at 2,399.99 USD in stock, and the ROG Strix SCAR 18 (2026) listed three times, once per configuration, at 4,299.99, 4,999.99 and 5,299.99 USD, the last two out of stock; that TUF Gaming F16, SKU 90NR0K11-M000Y0, read 2,399.99 USD in stock as a single configuration). One category or subcategory, 12 items a page, pages 1 to 5, in the store's default order or by price (not in the UK), with the store's total, the subcategories with counts and the store's categories; one store product by its link. 2 endpoints, 1 credit each; product usually 3 to 12 s, allow 60 s; category usually 12 to 40 s, allow 180 s. No keyword search, most-popular or rating sorts, filters, reviews or ratings, pages past 5, other countries or ordering.",
+      "tags": "asus, asus-api, asus-store, asus-store-api, asus-eshop, asus-laptops, asus-gaming-laptops, asus-rog, rog-laptops, rog-strix, rog-zephyrus, asus-tuf-gaming, asus-zenbook, asus-vivobook, asus-monitors, asus-desktops, asus-handhelds, asus-motherboards, asus-components, asus-networking, asus-accessories, asus-prices, asus-configurations, asus-sku, laptops, gaming-laptops, monitors, desktops, handhelds, motherboards, graphics-cards, routers, computer-hardware, electronics, category-listing, product-data, configurations, stock-status, ecommerce, usd, cad, gbp, aud, eur, structured-data, json"
     },
     {
       "dir": "scavio-ilva",

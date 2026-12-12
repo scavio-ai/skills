@@ -70,6 +70,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Ashley Furniture | [ashley-furniture-api](references/ashley-furniture-api.md) | 6 | 2; search and product 1 on ca, ph, sa and tr |
 | ASICS (UK + EU) | [asics-running-shoes-api](references/asics-running-shoes-api.md) | 4 | 2 |
 | ASOS | [asos-api](references/asos-api.md) | 11 | 1 |
+| ASUS Store (laptops, monitors, desktops, handhelds, components; us, ca, gb, au, de) | [asus-store-api](references/asus-store-api.md) | 2 | 1 |
 | Atacadao | [atacadao-api](references/atacadao-api.md) | 10 | 1 |
 | Autotrader | [autotrader-api](references/autotrader-api.md) | 5 | 2 |
 | AutoZone | [autozone-api](references/autozone-api.md) | 12 | 1; br search, product and store-stock 2 |
