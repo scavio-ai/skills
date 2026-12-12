@@ -235,6 +235,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |
 | Reverb | [reverb-price-guide-api](references/reverb-price-guide-api.md) | 15 | 1; listing, shop, seller feedback 2; product reviews by slug 2 |
+| Revolve (designer clothing, dresses, shoes) | [revolve-api](references/revolve-api.md) | 3 | 2 |
 | Riachuelo | [riachuelo-api](references/riachuelo-api.md) | 4 | 1 |
 | RockAuto | [rockauto-parts-api](references/rockauto-parts-api.md) | 11 | 1 |
 | RONA | [rona-api](references/rona-api.md) | 9 | prices, categories, stores, store 1; search, deals 2-3; category 1-3; product, stock 3 |

@@ -3769,6 +3769,18 @@
       "credits": "2"
     },
     {
+      "dir": "scavio-revolve",
+      "slug": "revolve-api",
+      "name": "revolve-api",
+      "display": "Revolve API (revolve.com) - Designer Clothing, Dress and Shoe Prices, Sale Prices, Sizes",
+      "query": "revolve",
+      "reused": "no",
+      "platform": "Revolve (designer clothing, dresses, shoes)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "2"
+    },
+    {
       "dir": "scavio-ilva",
       "slug": "ilva-api",
       "name": "ilva-api",
@@ -5351,6 +5363,11 @@
       "dir": "scavio-ugg",
       "description": "UGG API for UGG's own US shop (www.ugg.com; boots, slippers, sandals, shoes and clothing for women, men and kids; USD) - what an UGG boot or slipper costs today as shown by UGG, the price it shows now (a range on some listing tiles) and the higher price it shows struck through during a sale with the site's own percent-off label, the site's badge (bestseller, new markdown, sale exclusive, collaboration) and its UGG Rewards member exclusive flag, the colors of each style, and for one product in one color every size with its status as shown (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), the colors with their availability, the widths, description, features, details, fit note and item number (on 2026-12-12 the search \"slippers\" counted 134 items, the Elea Slip-On at 89.99 USD beside a struck-through 130 with the label 31% off; the women's slippers listing counted 49 tiles, one per color of a style; the Men's Ascot read 120 USD in Chestnut with 12 sizes in stock or on backorder, sizes 7, 15 and 16 on backorder with the text Estimated Shipping Dec 29 to Jan 13). Keyword search and one listing by id or link, 36 tiles a page, in the site's own order or sorted by price or rating, with the site's total; one product by id or link, with a color code to read another color. 3 endpoints, 2 credits each; usually 5 to 15 s, allow 60 s. No ratings or reviews, store locator, store stock, filters, other countries or ordering.",
       "tags": "ugg, ugg-api, ugg-com, ugg-boots, ugg-slippers, ugg-sandals, ugg-shoes, ugg-clothing, ugg-prices, ugg-sale, ugg-search, ugg-sizes, ugg-colors, ugg-product-data, ugg-classic-mini, ugg-tasman, ugg-tazz, ugg-ascot, ugg-women, ugg-men, ugg-kids, sheepskin-boots, boots, slippers, sandals, clogs, footwear, shoes, clothing, sizes, colors, widths, product-search, category-listing, product-data, fashion, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-revolve",
+      "description": "Revolve API for REVOLVE's own US online store (www.revolve.com; women's and men's clothing, dresses, shoes, bags, designer brands and sale; USD) - what a Revolve dress, top or pair of shoes costs today as shown by Revolve, the price it shows now and the earlier price it shows struck through during a sale with the site's own price text, the brand, the department, the color and the style's other colors, the sizes the page lists in stock when the page shows them, and for one product every size with its own price and the site's sold-out, last-one, pre-order and final-sale flags, the estimated delivery window shown, the details list, the size the model wears and the product measurements (on 2026-12-12 the search \"maxi dress\" counted 886 items over 18 pages, the Amanda Uprichard Saladana Maxi Dress at 118 USD beside a struck-through 187; the sale listing Sale - All Sale Items sorted by price low to high counted 50,212 items, the first at $5 (FINAL SALE) beside $49; the LA FUORI Botanical Symphony Printed Bodycon Dress, style LFUO-WD76, read 504 USD beside 592 with sizes XS to L sold out, XL marked as the last one and the delivery window Dec 14 - Dec 16). Keyword search and one listing (a designer page, a sale page or a top-level listing such as dresses) by link or path, 50 rows a page with the site's total and page count, in the site's own order or sorted by newest, popular, price or designer; one product by style number or link. 3 endpoints, 2 credits each; usually 5 to 25 s, allow 60 s. No ratings or reviews, store stock, search suggestions, filters, other countries or ordering.",
+      "tags": "revolve, revolve-api, revolve-com, revolve-clothing, revolve-dresses, revolve-shoes, revolve-bags, revolve-sale, revolve-designers, revolve-prices, revolve-search, revolve-sizes, revolve-product-data, revolve-style-number, designer-clothing, designer-brands, dresses, maxi-dress, mini-dress, tops, jeans, swimwear, shoes, bags, womens-clothing, mens-clothing, sale, final-sale, sizes, colors, product-search, category-listing, product-data, fashion, ecommerce, usd, structured-data, json"
     },
     {
       "dir": "scavio-ilva",
