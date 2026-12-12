@@ -268,6 +268,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Vevor | [vevor-api](references/vevor-api.md) | 11 | 1; prices 3 |
 | Vinted | [vinted-api](references/vinted-api.md) | 9 | 1 |
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |
+| Wallapop | [wallapop-api](references/wallapop-api.md) | 5 | 1 |
 | Walmart | [walmart-product-data](references/walmart-product-data.md) | 8 | 1; 2 for walmart.com.mx search/category or store-targeted search/product |
 | Wayfair | [wayfair-api](references/wayfair-api.md) | 4 | 1 |
 | Whatnot | [whatnot-api](references/whatnot-api.md) | 10 | 1; search and listing outside the US 2 |

@@ -3551,6 +3551,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-wallapop",
+      "slug": "wallapop-api",
+      "name": "wallapop-api",
+      "display": "Wallapop API - Spain, Italy, Portugal Second-Hand Listings, Items, Sellers",
+      "query": "wallapop",
+      "reused": "no",
+      "platform": "Wallapop",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5033,6 +5045,11 @@
       "dir": "scavio-subito",
       "description": "Subito.it API for Subito (subito.it, Italy's largest classifieds site for goods, cars, homes and rentals, and jobs; Italy only, EUR, values in Italian as Subito gives them) - ads with the asking price as shown by Subito, ad type, category, condition, place down to the town, date, photos and every attribute Subito lists (make, model, year, mileage and power on cars; rooms, size, floor and energy class on homes; the stated pay on job ads), plus Subito's own shipping options and costs and the payment-on-Subito flag on one ad (on 2026-12-12 the search \"golf\" in Auto in the province of Milano, sorted by price, held 470 ads, the first a 2008 Volkswagen Golf 1.6 at 900 EUR from a business seller; a three-room flat for rent in Milano asked 1,950 EUR a month; \"iphone 13\" across Italy held 9,090 ads). Search by keyword, category or group, ad type (for sale, wanted, free, rent, holiday rent) and place (all of Italy, a region, a province, a town), in Subito's sorts (newest, relevance, price, and year, mileage, power or length on cars), with shippable-only, urgent-only, title-only and a price band, 30 ads a page; one ad in full by id or link; Subito's 43 categories with the ad type each is listed under; and a business's shop with its ads, category filter, two sorts and opening hours. 4 endpoints, 1 credit each; usually 2 to 8 s, allow 60 s. Private sellers come back as a Subito user id only, never a name or contact details, and phone numbers and emails typed into ads are replaced. No radius search, category-specific filters, seller ratings, user profiles, promoted showcase ads or other countries.",
       "tags": "subito, subito-it, subito-api, subito-it-api, subito-annunci, subito-annunci-api, subito-search, subito-ads, subito-listings, subito-shops, subito-negozi, subito-auto, subito-immobili, subito-lavoro, annunci, annunci-api, annunci-gratuiti, negozi-e-aziende, tuttosubito, italy, italia, italian-classifieds, classifieds, classifieds-api, classified-ads, second-hand, usato, used-goods, used-cars, auto-usate, motori, real-estate, immobili, rentals, affitto, case-vacanza, jobs, offerte-lavoro, marketplace, asking-price, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-wallapop",
+      "description": "Wallapop API for Wallapop (wallapop.com, the second-hand marketplace of Spain, Italy and Portugal; EUR, text in the language of each site as Wallapop gives it) - second-hand listings with the asking price as shown by Wallapop, condition, brand, model, every attribute the listing gives (size, colour, storage; year, km, engine and gearbox on cars), categories, photos, city and postal code, the reserved and sold flags, views and favourites as shown, and Wallapop's own delivery options with their cost and delivery days (on 2026-12-12 the search \"iphone 13\" within 30 km of Sevilla, newest first, opened on an iPhone 13 Pro Max 512GB at 350 EUR; an iPhone 13 128 GB \"Como nuevo\" in Sevilla asked 350 EUR, with delivery to a carrier office at 2.59 EUR or to the door at 3.75 EUR in 3 to 7 days). Search by keyword, category and subcategory, around a main city or a latitude and longitude with a distance in km, in Wallapop's sorts (relevance, newest, closest, price low or high), with a price band, condition, shippable-only and a posted-within filter, 40 listings a page with a next_page cursor; one listing in full by slug, id or link; Wallapop's category tree with the ids to search by; a seller's listings and a seller's reviews (rating, comment, date, buy or sell, shipped) by user id. 5 endpoints, 1 credit each; usually 1 to 8 s, allow 60 s. Sellers come back as a Wallapop user id with the site's own top-profile and professional flags (a professional seller keeps the shop name Wallapop shows), reviewers never, and phone numbers and emails typed into listings and reviews are replaced. No total counts, seller profiles, saved searches, chat or sold prices.",
+      "tags": "wallapop, wallapop-api, wallapop-search, wallapop-listings, wallapop-items, wallapop-sellers, wallapop-reviews, wallapop-categories, wallapop-spain, wallapop-italy, wallapop-portugal, wallapop-es, wallapop-it, wallapop-pt, segunda-mano, second-hand, used-goods, usato, usados, classifieds, classifieds-api, marketplace, second-hand-marketplace, spain, espana, italy, italia, portugal, used-cars, coches-segunda-mano, asking-price, seller-reviews, eur, structured-data, json"
     }
   ],
   "groups": [
