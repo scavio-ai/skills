@@ -3767,6 +3767,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-ilva",
+      "slug": "ilva-api",
+      "name": "ilva-api",
+      "display": "ILVA API (ilva.dk, ilva.se) - Furniture Delivery Box Dimensions and Weights, Prices, Article Number Lookup",
+      "query": "ilva api",
+      "reused": "no",
+      "platform": "ILVA (Denmark + Sweden)",
+      "group": "Commerce",
+      "endpoints": "1",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5339,6 +5351,11 @@
       "dir": "scavio-ugg",
       "description": "UGG API for UGG's own US shop (www.ugg.com; boots, slippers, sandals, shoes and clothing for women, men and kids; USD) - what an UGG boot or slipper costs today as shown by UGG, the price it shows now (a range on some listing tiles) and the higher price it shows struck through during a sale with the site's own percent-off label, the site's badge (bestseller, new markdown, sale exclusive, collaboration) and its UGG Rewards member exclusive flag, the colors of each style, and for one product in one color every size with its status as shown (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), the colors with their availability, the widths, description, features, details, fit note and item number (on 2026-12-12 the search \"slippers\" counted 134 items, the Elea Slip-On at 89.99 USD beside a struck-through 130 with the label 31% off; the women's slippers listing counted 49 tiles, one per color of a style; the Men's Ascot read 120 USD in Chestnut with 12 sizes in stock or on backorder, sizes 7, 15 and 16 on backorder with the text Estimated Shipping Dec 29 to Jan 13). Keyword search and one listing by id or link, 36 tiles a page, in the site's own order or sorted by price or rating, with the site's total; one product by id or link, with a color code to read another color. 3 endpoints, 2 credits each; usually 5 to 15 s, allow 60 s. No ratings or reviews, store locator, store stock, filters, other countries or ordering.",
       "tags": "ugg, ugg-api, ugg-com, ugg-boots, ugg-slippers, ugg-sandals, ugg-shoes, ugg-clothing, ugg-prices, ugg-sale, ugg-search, ugg-sizes, ugg-colors, ugg-product-data, ugg-classic-mini, ugg-tasman, ugg-tazz, ugg-ascot, ugg-women, ugg-men, ugg-kids, sheepskin-boots, boots, slippers, sandals, clogs, footwear, shoes, clothing, sizes, colors, widths, product-search, category-listing, product-data, fashion, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-ilva",
+      "description": "ILVA API for ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK). One product by its product link or by ILVA's article number (Varenummer on ilva.dk, Artikelnummer on ilva.se, full like 1080583-5642948877 or the base number 1080583), with the delivery boxes of the chosen variant - how many packages it ships in and each box's label (A, B, C), width, height and length in cm and weight in kg - for van and trailer planning, freight quotes, carrying and assembly planning; plus price, ILVA's own previous price, online availability, every variant with its article number, price and link, the assembled dimensions and weight, images and description, in the store's language (on 2026-12-12 the Eiklund Vitrineskab, article 1080583-5642948877, read 7,799 DKK on ilva.dk in 3 boxes of 17.4, 24.5 and 23.9 kg, the longest 179 cm; the Eiklund Vitrinskåp on ilva.se read 9,999 SEK in 2 boxes). 1 endpoint, 1 credit, a not-found included; usually 2 to 10 s, article-number lookups up to about 18 s, allow 180 s. ILVA Iceland (ilva.is), search, categories, store stock, delivery dates and price history are not offered.",
+      "tags": "ilva, ilva-api, ilva-dk, ilva-se, ilva-denmark, ilva-sweden, ilva-furniture, ilva-mobler, ilva-product-data, ilva-prices, ilva-article-number, ilva-varenummer, ilva-artikelnummer, ilva-packaging, ilva-package-dimensions, ilva-box-dimensions, ilva-delivery-boxes, furniture, furniture-api, danish-furniture, scandinavian-furniture, furniture-dimensions, package-dimensions, box-dimensions, parcel-dimensions, shipping-dimensions, flat-pack, delivery-packages, package-weight, van-planning, trailer-planning, freight-quote, logistics, assembly-planning, home-furnishing, interior, denmark, sweden, dkk, sek, product-data, ecommerce, structured-data, json"
     }
   ],
   "groups": [
