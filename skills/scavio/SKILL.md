@@ -194,6 +194,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Microsoft Store (Surface, Xbox hardware) | [microsoft-store-api](references/microsoft-store-api.md) | 3 | 1 |
 | Mouser Electronics | [mouser-api](references/mouser-api.md) | 4 | 2 |
 | MSC Industrial Supply | [msc-industrial-api](references/msc-industrial-api.md) | 5 | 5 |
+| MSI Store (laptops, desktops, monitors, graphics cards, components) | [msi-store-api](references/msi-store-api.md) | 6 | 1 |
 | Natura | [natura-api](references/natura-api.md) | 7 | 1 |
 | Nellis Auction | [nellis-auction-api](references/nellis-auction-api.md) | 4 | 1 |
 | Netshoes | [netshoes-api](references/netshoes-api.md) | 11 | 1 |
