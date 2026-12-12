@@ -3731,6 +3731,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-lululemon",
+      "slug": "lululemon-api",
+      "name": "lululemon-api",
+      "display": "lululemon API - Search, Leggings and Activewear Prices, Sizes, Availability, Reviews",
+      "query": "lululemon",
+      "reused": "no",
+      "platform": "lululemon (yoga and running clothing, leggings, shoes, bags)",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5288,6 +5300,11 @@
       "dir": "scavio-lg",
       "description": "LG API for LG's own US online shop (www.lg.com/us; TVs, monitors, laptops, home appliances such as refrigerators, washers, dryers, dishwashers and air conditioners, audio and smart home; the US shop only, USD) - what an LG TV, appliance, monitor or laptop costs today as shown by LG, the price it asks now with the MSRP figure and the discount it shows, whether LG sells it online itself, another seller on its site does or LG points to retailers, LG's own stock code (shown without a ZIP code) with its backorder and in-transit flags, and for one product the model's other sizes or colors with their own prices and in-stock flags, the add-on services LG offers with it by type (extended protection, installation, haul-away, TV setup) with their prices, the outlet price when shown, the items inside a set or bundle, key features, specs and the rating with its review count (on 2026-12-12 the LG 48 inch Class C6 OLED evo 4K TV, OLED48C6PUA, read 1,199.99 USD, in stock, with the label Black Friday Price, in 6 sizes from 42 to 83 inches at 1,099.99 to 3,499.99, extended protection from 99.99 for one year, 4.64 stars from 765 reviews; the monitors listing showed its first 48 items, the first the 39 inch UltraGear evo GX9 OLED gaming monitor at 1,599.99 USD). One listing by path or link with its first 48 items in LG's own order (name, SKU, price, availability) and its sub-listings; LG's main menu with every listing path. 3 endpoints, 1 credit each; usually 2 to 11 s, allow 60 s. No keyword search, listing paging, sorts or filters, review texts, store or ZIP stock, or other countries.",
       "tags": "lg, lg-com, lg-com-api, lg-api, lg-electronics, lg-us, lg-tv, lg-tv-prices, lg-oled, lg-oled-tv, lg-qned, lg-monitors, lg-ultragear, lg-ultrafine, lg-ultrawide, lg-gram, lg-laptops, lg-appliances, lg-refrigerators, lg-washers, lg-dryers, lg-dishwashers, lg-air-conditioners, lg-soundbars, lg-prices, lg-product-data, lg-specs, lg-stock, oled-tv, 4k-tv, tvs, monitors, gaming-monitors, laptops, home-appliances, refrigerators, washers, dryers, dishwashers, soundbars, product-specs, category-listing, product-data, electronics, appliances, ecommerce, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-lululemon",
+      "description": "lululemon API for lululemon's own online shop (shop.lululemon.com for the US in English and Canada in English or French, www.lululemon.com.au for Australia; yoga and running clothing, leggings, joggers, jackets, shoes and bags, each store in its own currency) - what a lululemon item costs today as shown by lululemon, the price it asks now and the higher list price it shows beside a sale price such as a We Made Too Much markdown, and for one product every size and color with its own price, final-sale flag and the site's own online availability with its own low-stock words (no unit counts), materials, care, fabric, features and fit text, its other lengths, the rating with its fit rating and the first reviews the page shows (on 2026-12-12 the US lululemon Align High-Rise Pant 25 inch read 49 to 98 USD beside list prices of 98 to 118, in 47 colors and 11 sizes, 87 of its 460 size and color options available, 3.99 stars from 22,852 reviews with the fit rated True to size; the women's leggings listing counted 98 items, sorted by price low to high the first at 39 USD beside 118). Keyword search 20 a page with the site's total and its spelling correction; one listing by id or link 40 a page with the site's total, its refinements as listing ids with counts and breadcrumbs; five sorts on both; the main menu with every listing id. 4 endpoints, 1 credit each; usually 2 to 12 s, allow 60 s. No search filters, reviews past the first ones, store list or store stock, back-in-stock, Like New or other country sites.",
+      "tags": "lululemon, lululemon-api, lululemon-athletica, shop-lululemon, lululemon-prices, lululemon-search, lululemon-leggings, lululemon-align, lululemon-we-made-too-much, lululemon-sale, lululemon-sizes, lululemon-reviews, lululemon-product-data, lululemon-belt-bag, lululemon-canada, lululemon-australia, leggings, yoga-pants, activewear, athleisure, running-clothes, yoga-clothes, joggers, belt-bags, clothing, apparel, fashion, sizes, sku, product-search, category-listing, product-reviews, product-data, ecommerce, usd, cad, aud, structured-data, json"
     }
   ],
   "groups": [
