@@ -3899,6 +3899,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-canon",
+      "slug": "canon-store-api",
+      "name": "canon-store-api",
+      "display": "Canon USA Store API (usa.canon.com) - Camera, Lens, Printer and Ink Prices, Stock Shown, Offers",
+      "query": "canon store",
+      "reused": "no",
+      "platform": "Canon USA Store (usa.canon.com: cameras, lenses, printers, ink and paper, scanners, refurbished; US, USD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5526,6 +5538,11 @@
       "dir": "scavio-verizon",
       "description": "Verizon API for Verizon's own US online device shop (smartphones, basic phones, smartwatches, tablets, hotspots, certified pre-owned phones and accessories), www.verizon.com in USD - what a phone, smartwatch, tablet or accessory costs at Verizon today as Verizon shows it, the full retail price, the monthly device payment price with its term and down payment, and Verizon's own promotion lines as written (trade-in, bill credit, deal, buy more save more) with the buying paths they apply to (new customer, add a line, upgrade) and their line and plan conditions; for one device every SKU (color, capacity, condition) with its UPC, full retail price, monthly device payment price per term, the monthly price shown with an offer and the offer it needs, Verizon's own payment disclosure as written, in stock, units shown as available online, back-order and pre-order flags, ship date and store-pickup flag, with rating, review count, release date, specs, box contents and category path (on 2026-12-13 the smartphones category in its featured order counted 129 phones over 6 pages by Verizon's figure, Samsung 49, Apple 37, Motorola 19 and Google 17; the Samsung Galaxy Z Fold8 read a full retail price of 1,899.99 USD and a monthly device payment price of 52.77 USD for 36 months with 0 down, 4.86 stars from 1,980 reviews; its product page listed 6 SKUs in Graphite, Cream and Lavender at 256 GB and 512 GB, 1,899.99 and 2,099.99 USD full retail, terms of 12, 24, 36 and 48 months, 1,926 units shown as available for Graphite 256 GB and 6 promotion lines). Category listings, 24 products a page, in the shop's featured order, for every brand or one brand, with Verizon's total, page count and brand counts; one product by slug or link. 2 endpoints, 1 credit each; usually 3 to 25 s, allow 90 s. No keyword search, sorting, review texts, images, store stock, prepaid prices, the business shop or ordering.",
       "tags": "verizon, verizon-api, verizon-com, verizon-shop, verizon-phones, verizon-phone-prices, verizon-device-prices, verizon-category, verizon-product-data, verizon-smartphones, verizon-iphone, verizon-galaxy, verizon-pixel, verizon-smartwatches, verizon-tablets, verizon-hotspots, verizon-accessories, verizon-certified-pre-owned, verizon-promotions, verizon-trade-in, device-payment, monthly-device-payment, full-retail-price, smartphones, phones, smartwatches, tablets, hotspots, phone-accessories, electronics, product-data, category-listing, promotions, units-available, upc, specs, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-canon",
+      "description": "Canon USA Store API for the Canon USA Store, Canon U.S.A.'s own US online store (mirrorless cameras, lenses, printers, ink and toner, photo paper, scanners and refurbished items), www.usa.canon.com in USD - what a Canon camera, lens, printer, ink cartridge or scanner costs today as shown on the Canon USA store, the price with its own label (Special Price, or As low as for items with options), the struck regular price shown next to it and the store's own offer lines as written (instant savings, free shipping, gift with purchase), with the store's stock flag and label, whether an item is sold online at all, and for one product its rating and review count, the offer terms as written, every option (new or refurbished, color) with its item code, UPC, price, tier prices, stock label, units in stock where the store shows them and per-order limit, plus overview, spec table and box contents (on 2026-12-13 the Mirrorless Cameras category counted 55 products, 48 in stock, over 5 pages of 12 with 15 filters; the EOS R6 Mark III Body read 2,599 USD as a Special Price with a struck regular price of 2,799 USD, In Stock, with the offer lines $200 Instant Savings and FREE Standard Shipping; its product page added 4.17 stars from 6 reviews, UPC 013803385540, a limit of 5 per order, 138 spec rows and 7 box items). Category listings, 12, 24 or 36 products a page, in the store's recommended order or by price or rating, narrowed by the store's own filters and in stock only, with the store's total and page count; one product by slug, link or product id. 2 endpoints, 1 credit each; usually 5 to 60 s, allow 180 s. No keyword search, review texts, images, store stock, other countries or ordering.",
+      "tags": "canon, canon-store, canon-store-api, canon-usa, canon-usa-store, usa-canon-com, canon-api, canon-shop, canon-prices, canon-category, canon-product-data, canon-cameras, canon-camera-prices, canon-eos, canon-eos-r, canon-mirrorless-cameras, canon-lenses, canon-rf-lenses, canon-printers, canon-printer-prices, canon-megatank, canon-ink, canon-toner, canon-photo-paper, canon-scanners, canon-imageformula, canon-refurbished, canon-offers, canon-instant-savings, cameras, mirrorless-cameras, camera-lenses, printers, ink-and-toner, photo-paper, scanners, refurbished-cameras, electronics, product-data, category-listing, upc, specs, us, usd, structured-data, json"
     }
   ],
   "groups": [
