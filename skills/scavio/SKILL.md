@@ -301,6 +301,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Vestiaire Collective | [vestiaire-collective-api](references/vestiaire-collective-api.md) | 10 | 1; category by path 2 |
 | Vevor | [vevor-api](references/vevor-api.md) | 11 | 1; prices 3 |
 | Victoria's Secret and PINK | [victorias-secret-api](references/victorias-secret-api.md) | 5 | 1 |
+| vidaXL (vidaxl.co.uk: online home, garden and furniture store; gb in GBP, ie in EUR, au in AUD, ae in AED) | [vidaxl-api](references/vidaxl-api.md) | 3 | 1 |
 | Vinted | [vinted-api](references/vinted-api.md) | 9 | 1 |
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |
 | Wallapop | [wallapop-api](references/wallapop-api.md) | 5 | 1 |

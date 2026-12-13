@@ -4007,6 +4007,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-vidaxl",
+      "slug": "vidaxl-api",
+      "name": "vidaxl-api",
+      "display": "vidaXL API (vidaxl.co.uk, vidaxl.ie, vidaxl.com.au, vidaxl.ae) - Furniture, Home and Garden Prices in GBP, EUR, AUD and AED, 30-Day Lowest Price, EAN Lookup, Variants",
+      "query": "vidaxl",
+      "reused": "no",
+      "platform": "vidaXL (vidaxl.co.uk: online home, garden and furniture store; gb in GBP, ie in EUR, au in AUD, ae in AED)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5679,6 +5691,11 @@
       "dir": "scavio-theworks",
       "description": "The Works API for The Works (www.theworks.co.uk), the UK books, toys, games, jigsaws, stationery and crafts store, an in-store retailer with 500+ stores in the UK and Ireland whose site shows the range and its prices, in GBP - what an item costs at The Works today as the site shows it - search by keywords (a title, author, brand, kind of item or EAN / ISBN) or list one category (e.g. Jigsaw Puzzles, Fiction Books, Art Paper) by path, id or link, up to 100 items a page, in the site's own order or by best selling, new arrivals, name or price, narrowed by category, price band or the site's own filters (brand, multi-buy offer, product type, genre, age, number of pieces) with their counts, each item with its EAN, name, price, RRP or was price and \"Save\" line as shown, a multi-buy badge flag, the site's in-stock flag, stars and review count; one item by EAN / ISBN, ISBN-10, item number or link with the format and authors of a book, brand, price, RRP, was price and \"Save\" line as shown, the multi-buy offers the page names, the site's in-stock flag and stock line, stars and review count, the Product Information list, the category trail and images; The Works stores within 15 to 300 miles of a latitude and longitude, nearest first, with address, postcode, coordinates, the distance shown and the week's opening hours (on 2026-12-13 the search notebook counted 104 items over 6 pages of 20, from a Works Essentials Shorthand Notebook at 1.50 GBP with 4.6 stars from 24 reviews to a casebound A3 sketchbook at 10 GBP; the Jigsaw Puzzles category counted 243 items, its Offer filter listing 2 for £12 Jigsaw Puzzles on 85 items and 2 for £16 Jigsaw Puzzles on 76; the Teatime Trouble 1000 Piece Jigsaw Puzzle, EAN 5052089426665, read 9 GBP beside a was price of 12 GBP with the offer 2 for £16 Jigsaw Puzzles; 14 stores lay within 15 miles of central Leeds, the nearest in the Merrion Centre). 4 endpoints, 1 credit each; usually 1 to 8 s, allow 45 s. No stock per store, store search by postcode or town, review texts, other countries or ordering.",
       "tags": "theworks, the-works, the-works-uk, the-works-uk-api, theworks-co-uk, theworks-api, the-works-books, the-works-toys, the-works-jigsaws, the-works-stationery, the-works-crafts, the-works-search, the-works-category, the-works-product, the-works-ean, the-works-isbn, the-works-prices, the-works-rrp, the-works-was-price, the-works-multi-buy, the-works-offers, the-works-stores, the-works-store-finder, the-works-opening-hours, uk-books, uk-toys, jigsaw-puzzles, stationery, arts-and-crafts, ean-lookup, isbn-lookup, store-finder, opening-hours, gb, gbp, structured-data, json"
+    },
+    {
+      "dir": "scavio-vidaxl",
+      "description": "vidaXL API for vidaXL, the online home, garden and furniture store, on its four English storefronts - vidaxl.co.uk in GBP (the default), vidaxl.ie in EUR, vidaxl.com.au in AUD and en.vidaxl.ae in AED, each with its own range and prices - what an item costs on vidaXL today as the site shows it - search by keywords (a kind of item, a material, a colour, a size or an EAN) or list one category (e.g. Sofas, Pots & Planters, Furniture) by id or link, 30 items a page, in the site's own order or by best sellers, price, newest or name, narrowed by a category, a price range or the site's own filters (colour, material, brand, type, quantity, shape, style) with their counts, each item with its EAN, SKU, name, price, the \"lowest price in the last 30 days\" figure and the site's labels (e.g. New lower price, Less than 3 left) as shown, the variation chips, every colour swatch with its own EAN and price, and the category trail; one item by EAN or link with SKU, brand, colour, price, the 30-day lowest price and \"You save\" line as printed, the tax line, the site's product status and labels, condition, the delivery time and return period the page states, the Specifications list, the category trail and every variant (colour, size, quantity in package) with its own EAN and stock status (on 2026-12-13 the search planter counted 535 items over 18 pages of 30 on vidaxl.co.uk, a stainless steel garden planter showing 45.48 GBP with a 30-day lowest price of 47.71 GBP and the label New lower price; the Sofas category listed 26 items, its Colour filter counting Grey 22 and Black 16; the black 2-Seater Folding Sofa Bed, EAN 8721364635661, read 203.99 GBP Incl. VAT with the label Less than 3 left, delivery in 3 to 7 days, 30 days to return and 3 colour variants, each in stock; on vidaxl.ie the pink 3-piece velvet sofa set read 318.99 EUR with 8 variants, and on vidaxl.com.au a weathering steel planter 83.99 AUD Incl. GST with 70 variants). 3 endpoints, 1 credit each; usually 3 to 15 s, allow 60 s. No ratings or reviews (the site shows none), a price for every variant in one call, the US store, other-language storefronts or ordering.",
+      "tags": "vidaxl, vidaxl-api, vidaxl-co-uk, vidaxl-uk, vidaxl-ie, vidaxl-ireland, vidaxl-com-au, vidaxl-australia, vidaxl-ae, vidaxl-uae, vidaxl-search, vidaxl-category, vidaxl-product, vidaxl-ean, vidaxl-prices, vidaxl-furniture, vidaxl-garden, vidaxl-home, vidaxl-variants, vidaxl-filters, furniture-prices, garden-furniture, home-and-garden, sofas, planters, ean-lookup, lowest-price-30-days, product-variants, category-listings, product-data, gb, ie, au, ae, gbp, eur, aud, aed, structured-data, json"
     }
   ],
   "groups": [
