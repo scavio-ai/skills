@@ -3911,6 +3911,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-brother",
+      "slug": "brother-store-api",
+      "name": "brother-store-api",
+      "display": "Brother USA Store API (brother-usa.com) - Printer, Toner, Label Maker and Sewing Machine Prices, Stock Units",
+      "query": "brother store",
+      "reused": "no",
+      "platform": "Brother USA Store (brother-usa.com: printers, ink and toner, label makers, sewing and crafting machines, refurbished; US, USD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5543,6 +5555,11 @@
       "dir": "scavio-canon",
       "description": "Canon USA Store API for the Canon USA Store, Canon U.S.A.'s own US online store (mirrorless cameras, lenses, printers, ink and toner, photo paper, scanners and refurbished items), www.usa.canon.com in USD - what a Canon camera, lens, printer, ink cartridge or scanner costs today as shown on the Canon USA store, the price with its own label (Special Price, or As low as for items with options), the struck regular price shown next to it and the store's own offer lines as written (instant savings, free shipping, gift with purchase), with the store's stock flag and label, whether an item is sold online at all, and for one product its rating and review count, the offer terms as written, every option (new or refurbished, color) with its item code, UPC, price, tier prices, stock label, units in stock where the store shows them and per-order limit, plus overview, spec table and box contents (on 2026-12-13 the Mirrorless Cameras category counted 55 products, 48 in stock, over 5 pages of 12 with 15 filters; the EOS R6 Mark III Body read 2,599 USD as a Special Price with a struck regular price of 2,799 USD, In Stock, with the offer lines $200 Instant Savings and FREE Standard Shipping; its product page added 4.17 stars from 6 reviews, UPC 013803385540, a limit of 5 per order, 138 spec rows and 7 box items). Category listings, 12, 24 or 36 products a page, in the store's recommended order or by price or rating, narrowed by the store's own filters and in stock only, with the store's total and page count; one product by slug, link or product id. 2 endpoints, 1 credit each; usually 5 to 60 s, allow 180 s. No keyword search, review texts, images, store stock, other countries or ordering.",
       "tags": "canon, canon-store, canon-store-api, canon-usa, canon-usa-store, usa-canon-com, canon-api, canon-shop, canon-prices, canon-category, canon-product-data, canon-cameras, canon-camera-prices, canon-eos, canon-eos-r, canon-mirrorless-cameras, canon-lenses, canon-rf-lenses, canon-printers, canon-printer-prices, canon-megatank, canon-ink, canon-toner, canon-photo-paper, canon-scanners, canon-imageformula, canon-refurbished, canon-offers, canon-instant-savings, cameras, mirrorless-cameras, camera-lenses, printers, ink-and-toner, photo-paper, scanners, refurbished-cameras, electronics, product-data, category-listing, upc, specs, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-brother",
+      "description": "Brother USA Store API for the Brother USA Store, Brother International's own US online store (printers, ink and toner, label makers and label printers, scanners, sewing and embroidery machines, cutting and crafting machines, supplies and refurbished items), www.brother-usa.com in USD - what a Brother printer, toner or ink cartridge, label maker or sewing machine costs today as shown on the Brother USA store, the price shown with the list price it replaces where a promotional price applies, the store's tier prices and its own promotion lines as written, whether an item is sold online and orderable, its condition (New or Refurbished) and its options with their own prices, and for one product the store's stock level and units available to sell exactly as its data holds them, backorder and preorder flags, order quantity rules, every option with its id, list price and orderable flag, highlights, spec table and box contents (on 2026-12-13 the Laser Printers category counted 302 products over 21 pages of 15 with 9 filters, 242 New and 60 Refurbished; the refurbished MFC-L2807DW read 139.99 USD with a struck list price of 219.99 USD, orderable; its product page showed 193 units available to sell, 76 spec rows and the New option listed without an online price). Category listings, 15 products a page, in the store's recommended order or by price, narrowed by the store's own filters, with the store's total and page count; one product by product id or link. 2 endpoints, 1 credit each; usually 2 to 15 s, allow 60 s. No keyword search, ratings or reviews, images, store stock, other countries or ordering.",
+      "tags": "brother, brother-store, brother-store-api, brother-usa, brother-usa-store, brother-usa-com, brother-api, brother-shop, brother-prices, brother-category, brother-product-data, brother-printers, brother-printer-prices, brother-laser-printers, brother-inkjet-printers, brother-all-in-one, brother-mfc, brother-hl, brother-toner, brother-ink, brother-drum, brother-label-makers, brother-p-touch, brother-label-printers, brother-scanners, brother-sewing-machines, brother-embroidery-machines, brother-cutting-machines, brother-refurbished, brother-outlet, brother-promotions, printers, laser-printers, ink-and-toner, toner, label-makers, sewing-machines, embroidery-machines, refurbished-printers, electronics, product-data, category-listing, stock-units, specs, us, usd, structured-data, json"
     }
   ],
   "groups": [
