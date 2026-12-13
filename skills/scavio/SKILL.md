@@ -255,6 +255,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
 | Skate Warehouse | [skate-warehouse-api](references/skate-warehouse-api.md) | 6 | 1 |
 | Space NK | [space-nk-api](references/space-nk-api.md) | 9 | 1; search, category, brand with full=true up to 5 |
+| SparkFun (sparkfun.com: development boards, sensors, GNSS / RTK, kits, parts; US, USD) | [sparkfun-api](references/sparkfun-api.md) | 3 | 1 |
 | Spec's | [specs-liquor-prices](references/specs-liquor-prices.md) | 3 | 5 |
 | Spirit Halloween + Spencer's | [spirit-halloween-spencers-api](references/spirit-halloween-spencers-api.md) | 8 | 1 |
 | SportChek | [sportchek-api](references/sportchek-api.md) | 8 | 1 |
