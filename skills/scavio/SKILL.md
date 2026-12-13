@@ -229,6 +229,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | PetSmart | [petsmart-product-data](references/petsmart-product-data.md) | 6 | 1 |
 | Petz | [petz-api](references/petz-api.md) | 7 | 1 |
 | Pichau | [pichau-api](references/pichau-api.md) | 11 | 1 |
+| PiShop (pishop.us + pishop.ca: Raspberry Pi boards, kits, accessories; US USD, Canada CAD) | [pishop-api](references/pishop-api.md) | 3 | 1 |
 | PlayStation Direct (PS5 hardware, games) | [playstation-direct-api](references/playstation-direct-api.md) | 2 | 1 |
 | Pokémon Center | [pokemon-center-api](references/pokemon-center-api.md) | 4 | 1; category 2 on us |
 | Poshmark | [poshmark-api](references/poshmark-api.md) | 15 | 1 |
