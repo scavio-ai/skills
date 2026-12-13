@@ -3983,6 +3983,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-waterstones",
+      "slug": "waterstones-api",
+      "name": "waterstones-api",
+      "display": "Waterstones API (waterstones.com) - UK Book Prices, ISBN Lookup, Signed and Special Editions, Bookshop Finder and Opening Times",
+      "query": "waterstones",
+      "reused": "no",
+      "platform": "Waterstones (waterstones.com: UK bookseller, books, signed and exclusive editions and its bookshops; gb in GBP)",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5645,6 +5657,11 @@
       "dir": "scavio-onbuy",
       "description": "OnBuy API for OnBuy (www.onbuy.com), a UK online marketplace where business sellers list their products (home and garden, electronics, toys and games, clothing, jewellery and more), in the United Kingdom storefront in GBP and the Ireland storefront in EUR - what a product costs on OnBuy today as the site shows it - search by keywords, one category or one brand's page, 60 products a page in the site's own order or by price, narrowed by the site's own filters (condition, price, stars, delivery time, Hot, brand, category and features) with their counts, each product with its id, OnBuy product code, name, brand, link, image, price, was price and saving label as shown, condition, delivery label, stars, badges and category path; one product by id or link with its GTIN, category path, the buy box (stock label, price, delivery, returns, the selling store), the condition tabs with their \"from\" prices, every seller the site lists for the condition with price, delivery, estimated delivery, total, returns, warranty and the store's stars, options and the rating breakdown (on 2026-12-13 the search kettle answered the site's \"600+\" label, the most it lists for one request (10 pages of 60) and not a count, with a 1.8L fast-boil kettle at 13.05 GBP with free delivery and a 2-litre glass kettle at 14.49 GBP next to a was price of 28.98 GBP and the site's \"50% off!\" label; the Headphones category's Brand filter counted Sony 253, JBL 106 and Bose 96; the Sony DualSense Midnight Black controller, GTIN 0711719827399, read 74.48 GBP in the buy box, In stock with free delivery, from 3 sellers with totals of 74.48 to 77.62 GBP, rated 5 from 24 ratings). 4 endpoints, 1 credit each; usually 1 to 5 s, allow 30 s. No review texts, seller store pages, search suggestions, other storefronts or ordering.",
       "tags": "onbuy, onbuy-api, onbuy-com, onbuy-marketplace, onbuy-uk, onbuy-ireland, onbuy-search, onbuy-category, onbuy-brand, onbuy-product, onbuy-product-data, onbuy-prices, onbuy-was-price, onbuy-sellers, onbuy-offers, onbuy-gtin, onbuy-filters, uk-marketplace, ireland-marketplace, online-marketplace, marketplace-sellers, seller-offers, product-search, category-listings, brand-pages, was-price, saving-label, gtin, product-matching, product-data, gb, ie, gbp, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-waterstones",
+      "description": "Waterstones API for Waterstones (www.waterstones.com), the UK bookseller (books, signed and exclusive editions, stationery, games and gifts, and its bookshops), in GBP - what a book costs at Waterstones today as the site shows it - search by keywords, title, author, subject or ISBN, one category (e.g. Science Fiction) or one collection (e.g. Signed & Special Editions), 24 items a page and up to 100 pages, sorted by relevance, bestselling, price, rating or publication date and narrowed by the site's own filters (format, category, publisher, price, stars, age, language, edition type), each item with its ISBN, product id, title, authors, format, price and RRP as shown, the card's stock label and stars; one item by ISBN-13, ISBN-10 or link with its contributors and their roles, publisher, publication date, pages, language, dimensions, weight, price, RRP and \"Save\" line as shown, availability and dispatch labels, stars and review count, and category paths; the 10 Waterstones bookshops nearest a town, city or postcode with the distance in miles, or the A-Z shop directory, and one bookshop with its address, coordinates, facilities and opening times with the site's notes for special days (on 2026-12-13 the search dune answered the site's \"2400 items\" label, the most it lists for one listing (100 pages of 24) and not a count, with Dune in paperback at 10.99 GBP and The Great Dune Trilogy in hardback at 35 GBP, In stock online; the Signed & Special Editions collection ran to 21 pages, with Strange Pictures in paperback at 8.49 GBP beside an RRP of 9.99 GBP; Dune, ISBN 9780340960196, read 10.99 GBP, Available, usually dispatched within 6 days, 4.5 stars from 36 reviews; the nearest shop to Leeds was Waterstones Leeds on Albion Street, 0.2 miles away). 5 endpoints, 1 credit each; usually 3 to 20 s, allow 60 s. No stock per shop, author pages, review texts, other countries or ordering.",
+      "tags": "waterstones, waterstones-api, waterstones-com, waterstones-books, waterstones-search, waterstones-isbn, waterstones-product, waterstones-category, waterstones-collections, waterstones-signed-editions, waterstones-special-editions, waterstones-prices, waterstones-rrp, waterstones-bookshops, waterstones-shop-finder, waterstones-opening-times, uk-bookseller, uk-books, book-prices, book-search, isbn-lookup, book-data, signed-editions, exclusive-editions, bookshop-finder, opening-times, gb, gbp, structured-data, json"
     }
   ],
   "groups": [

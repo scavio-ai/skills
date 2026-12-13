@@ -304,6 +304,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Walgreens | [walgreens-product-data](references/walgreens-product-data.md) | 4 | 2; stock 4 |
 | Wallapop | [wallapop-api](references/wallapop-api.md) | 5 | 1 |
 | Walmart | [walmart-product-data](references/walmart-product-data.md) | 8 | 1; 2 for walmart.com.mx search/category or store-targeted search/product |
+| Waterstones (waterstones.com: UK bookseller, books, signed and exclusive editions and its bookshops; gb in GBP) | [waterstones-api](references/waterstones-api.md) | 5 | 1 |
 | Wayfair | [wayfair-api](references/wayfair-api.md) | 4 | 1 |
 | Whatnot | [whatnot-api](references/whatnot-api.md) | 10 | 1; search and listing outside the US 2 |
 | Whole Foods Market | [whole-foods-grocery-data](references/whole-foods-grocery-data.md) | 7 | 1 |
