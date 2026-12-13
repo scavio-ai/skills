@@ -4031,6 +4031,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-costway",
+      "slug": "costway-api",
+      "name": "costway-api",
+      "display": "Costway API (costway.com, costway.ca) - Furniture, Home and Outdoor Prices in USD and CAD, Search, SKU, Specs, Shipping",
+      "query": "costway",
+      "reused": "no",
+      "platform": "Costway (costway.com + costway.ca: online home, furniture, appliance, outdoor and baby store; us in USD, ca in CAD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5713,6 +5725,11 @@
       "dir": "scavio-hmv",
       "description": "HMV API for HMV (hmv.com), the UK music, film and pop-culture retailer, prices in GBP - what an item costs on HMV today as the site shows it - search by keywords (a title, an artist, a film or a kind of item) or list one HMV listing page by path or link (an artist page, the music pre-orders list, a promotion list such as coloured vinyl), 24 items a page, sorted by relevance, price, release date or best sellers, each item with its name, artist, format (vinyl, CD, 4K Ultra HD Blu-ray, Blu-ray, DVD, merchandise), price, availability, release date where the card shows one, the countries it ships to and the offer badge as shown, with the \"Was\" price only where the badge prints one; one item by link or path with price, availability (pre-orders included), release date and label, barcode, the Details list, the alternative formats with their prices, the track listing by disc and images (on 2026-12-13 the search star wars counted 460 items over 20 pages of 24, the 4K Ultra HD Blu-ray of Return of the Jedi showing 19.99 GBP with the badge 3 For £50 4K Ultra HD; the All Music Pre-Orders list counted 1,857 items; Knebworth 1996 by Oasis on vinyl read 34.99 GBP, in stock, barcode 5051961098013, shipping to 6 countries, with the CD album at 11.99 GBP and a track listing over 3 discs). 3 endpoints, 1 credit each; usually 3 to 9 s, allow 45 s. No filters, store finder, review texts or per-destination prices.",
       "tags": "hmv, hmv-api, hmv-com, hmv-uk, hmv-search, hmv-category, hmv-product, hmv-prices, hmv-vinyl, hmv-cd, hmv-4k, hmv-blu-ray, hmv-pre-orders, hmv-exclusive, vinyl-prices, cd-prices, 4k-blu-ray, blu-ray, dvd, coloured-vinyl, music-pre-orders, track-listing, barcode-lookup, pop-culture-merchandise, music-retail, film-retail, artist-pages, product-data, gb, uk, gbp, structured-data, json"
+    },
+    {
+      "dir": "scavio-costway",
+      "description": "Costway API for Costway, the online home, furniture, appliance, outdoor and baby store, on two storefronts - costway.com in USD (the default) and costway.ca in CAD, each with its own listings and prices - what an item costs on Costway today as the site shows it - search by keywords (a kind of item, a room, a material or a product name), 48 items a page on costway.com and 36 on costway.ca, up to 200 pages, sorted by relevance, price, rating or best sellers, each item with its name, link, price, the compare figure (\"Comp. Value\" on costway.com) and the saving line as printed, the card's tags (Clearance, New Arrivals, Bestseller), offer line, limited time offer badge, stock line, \"sold recently\" line, free shipping and 2-Day Delivery flags, colour swatch count, size line and review count; one item by link or page name with SKU, item number, brand, price, compare figure and saving line as printed, the sale label, the coupon line and code, availability, rating and review count, shipping terms (free shipping, handling and transit days), return terms, the option selectors (colour, set or size) with the values offered, the Specifications table, the category path and the main image (on 2026-12-13 the search office chair on costway.com counted 85 pages of 48, the 500 LBS Ergonomic Big and Tall Office Chair showing 194.99 USD with Comp. Value 199.99 USD, the line \"Save $5.00 (2%)\" and \"Only 9 left in stock - order soon\" as printed; the Criss Cross Home Office Chair with Airbag Lumbar Support read 119.99 USD, in stock, SKU JV14775, free shipping with 0 to 1 handling days and 2 to 5 transit days, 30-day free returns by mail, 3 colours, not yet reviewed). 2 endpoints, 1 credit each; usually 2 to 9 s, allow 45 s. No category listings, filters, review texts, other-language storefronts or the UK store.",
+      "tags": "costway, costway-api, costway-com, costway-ca, costway-canada, costway-search, costway-product, costway-prices, costway-furniture, costway-home, costway-outdoor, costway-appliances, costway-baby, costway-office-chair, costway-clearance, costway-sku, furniture-prices, home-furniture, office-chairs, patio-furniture, home-appliances, baby-gear, product-specifications, shipping-terms, return-terms, product-options, product-data, us, ca, usd, cad, structured-data, json"
     }
   ],
   "groups": [
