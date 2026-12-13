@@ -4019,6 +4019,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-hmv",
+      "slug": "hmv-api",
+      "name": "hmv-api",
+      "display": "HMV API (hmv.com) - UK Vinyl, CD, 4K Blu-ray and Merch Prices in GBP, Pre-Orders, Track Listings, Barcodes",
+      "query": "hmv",
+      "reused": "no",
+      "platform": "HMV (hmv.com: UK music, film and pop-culture retailer; gb in GBP)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5696,6 +5708,11 @@
       "dir": "scavio-vidaxl",
       "description": "vidaXL API for vidaXL, the online home, garden and furniture store, on its four English storefronts - vidaxl.co.uk in GBP (the default), vidaxl.ie in EUR, vidaxl.com.au in AUD and en.vidaxl.ae in AED, each with its own range and prices - what an item costs on vidaXL today as the site shows it - search by keywords (a kind of item, a material, a colour, a size or an EAN) or list one category (e.g. Sofas, Pots & Planters, Furniture) by id or link, 30 items a page, in the site's own order or by best sellers, price, newest or name, narrowed by a category, a price range or the site's own filters (colour, material, brand, type, quantity, shape, style) with their counts, each item with its EAN, SKU, name, price, the \"lowest price in the last 30 days\" figure and the site's labels (e.g. New lower price, Less than 3 left) as shown, the variation chips, every colour swatch with its own EAN and price, and the category trail; one item by EAN or link with SKU, brand, colour, price, the 30-day lowest price and \"You save\" line as printed, the tax line, the site's product status and labels, condition, the delivery time and return period the page states, the Specifications list, the category trail and every variant (colour, size, quantity in package) with its own EAN and stock status (on 2026-12-13 the search planter counted 535 items over 18 pages of 30 on vidaxl.co.uk, a stainless steel garden planter showing 45.48 GBP with a 30-day lowest price of 47.71 GBP and the label New lower price; the Sofas category listed 26 items, its Colour filter counting Grey 22 and Black 16; the black 2-Seater Folding Sofa Bed, EAN 8721364635661, read 203.99 GBP Incl. VAT with the label Less than 3 left, delivery in 3 to 7 days, 30 days to return and 3 colour variants, each in stock; on vidaxl.ie the pink 3-piece velvet sofa set read 318.99 EUR with 8 variants, and on vidaxl.com.au a weathering steel planter 83.99 AUD Incl. GST with 70 variants). 3 endpoints, 1 credit each; usually 3 to 15 s, allow 60 s. No ratings or reviews (the site shows none), a price for every variant in one call, the US store, other-language storefronts or ordering.",
       "tags": "vidaxl, vidaxl-api, vidaxl-co-uk, vidaxl-uk, vidaxl-ie, vidaxl-ireland, vidaxl-com-au, vidaxl-australia, vidaxl-ae, vidaxl-uae, vidaxl-search, vidaxl-category, vidaxl-product, vidaxl-ean, vidaxl-prices, vidaxl-furniture, vidaxl-garden, vidaxl-home, vidaxl-variants, vidaxl-filters, furniture-prices, garden-furniture, home-and-garden, sofas, planters, ean-lookup, lowest-price-30-days, product-variants, category-listings, product-data, gb, ie, au, ae, gbp, eur, aud, aed, structured-data, json"
+    },
+    {
+      "dir": "scavio-hmv",
+      "description": "HMV API for HMV (hmv.com), the UK music, film and pop-culture retailer, prices in GBP - what an item costs on HMV today as the site shows it - search by keywords (a title, an artist, a film or a kind of item) or list one HMV listing page by path or link (an artist page, the music pre-orders list, a promotion list such as coloured vinyl), 24 items a page, sorted by relevance, price, release date or best sellers, each item with its name, artist, format (vinyl, CD, 4K Ultra HD Blu-ray, Blu-ray, DVD, merchandise), price, availability, release date where the card shows one, the countries it ships to and the offer badge as shown, with the \"Was\" price only where the badge prints one; one item by link or path with price, availability (pre-orders included), release date and label, barcode, the Details list, the alternative formats with their prices, the track listing by disc and images (on 2026-12-13 the search star wars counted 460 items over 20 pages of 24, the 4K Ultra HD Blu-ray of Return of the Jedi showing 19.99 GBP with the badge 3 For £50 4K Ultra HD; the All Music Pre-Orders list counted 1,857 items; Knebworth 1996 by Oasis on vinyl read 34.99 GBP, in stock, barcode 5051961098013, shipping to 6 countries, with the CD album at 11.99 GBP and a track listing over 3 discs). 3 endpoints, 1 credit each; usually 3 to 9 s, allow 45 s. No filters, store finder, review texts or per-destination prices.",
+      "tags": "hmv, hmv-api, hmv-com, hmv-uk, hmv-search, hmv-category, hmv-product, hmv-prices, hmv-vinyl, hmv-cd, hmv-4k, hmv-blu-ray, hmv-pre-orders, hmv-exclusive, vinyl-prices, cd-prices, 4k-blu-ray, blu-ray, dvd, coloured-vinyl, music-pre-orders, track-listing, barcode-lookup, pop-culture-merchandise, music-retail, film-retail, artist-pages, product-data, gb, uk, gbp, structured-data, json"
     }
   ],
   "groups": [
