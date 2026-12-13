@@ -243,6 +243,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | QVC + HSN | [qvc-hsn-api](references/qvc-hsn-api.md) | 10 | 1 |
 | Rack Room Shoes | [rack-room-shoes-api](references/rack-room-shoes-api.md) | 8 | 1; store stock by ZIP ceil((stores checked + 1) / 5) |
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
+| Razer Store (razer.com: gaming mice, keyboards, headsets, laptops, chairs, accessories; us, ca, gb, eu, au, sg, ap, hk) | [razer-store-api](references/razer-store-api.md) | 1 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |
 | Reverb | [reverb-price-guide-api](references/reverb-price-guide-api.md) | 15 | 1; listing, shop, seller feedback 2; product reviews by slug 2 |
 | Revolve (designer clothing, dresses, shoes) | [revolve-api](references/revolve-api.md) | 3 | 2 |

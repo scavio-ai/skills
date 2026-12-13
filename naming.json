@@ -3959,6 +3959,18 @@
       "group": "Commerce",
       "endpoints": "1",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-razer",
+      "slug": "razer-store-api",
+      "name": "razer-store-api",
+      "display": "Razer Store API (razer.com) - Gaming Mouse, Keyboard, Headset and Laptop Prices, Sale Prices, Every Variant, Stock Status",
+      "query": "razer store",
+      "reused": "no",
+      "platform": "Razer Store (razer.com: gaming mice, keyboards, headsets, laptops, chairs, accessories; us, ca, gb, eu, au, sg, ap, hk)",
+      "group": "Commerce",
+      "endpoints": "1",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5611,6 +5623,11 @@
       "dir": "scavio-samsung",
       "description": "Samsung US Store API for the Samsung US Store, Samsung's own US online store (Galaxy phones, tablets and watches, TVs, monitors, home appliances such as refrigerators and washers, portable SSDs and memory, mobile accessories), www.samsung.com/us in USD - what a Samsung phone, tablet, watch, TV, monitor or appliance costs today as listed on samsung.com/us, by its product link: the model code, name, price and the store's MSRP as listed, the store's stock flag, availability and price-valid-until date, the store's delivery text, badge, key features, rating value and review count, the store's public sales banners as its own offer text with their dates, breadcrumb, the option names with their values, and every model the page lists (colour, storage, carrier, screen size and other options) with its own model code, link, price, MSRP, stock flag and delivery text; model_code picks another model on the same page, and an older link Samsung now sends to a newer model answers that model with redirected true (on 2026-12-13 the Galaxy S26 Ultra buy page answered the 512GB Unlocked in Cobalt Violet, SM-S948UZVEXAA, at 1299.99 USD with an MSRP of 1599.99 USD, shown in stock, rated 4.8 from 20,034 reviews, and listed 45 models over 6 colours, 4 carriers and 3 storage sizes from 1199.99 to 1699.99 USD; the 75-inch Neo QLED QN90H TV page read 1499.99 USD with 17 models across 4 model options and 7 sizes; the Galaxy S25 Ultra buy link opened the S26 Ultra page). One product by its link or the path after /us/. 1 endpoint, 1 credit; usually 2 to 10 s, allow 45 s. No keyword search, category listings, review texts, trade-in values, financing figures, stock counts, other countries, the business store or ordering.",
       "tags": "samsung, samsung-store, samsung-store-api, samsung-us-store, samsung-com, samsung-api, samsung-shop, samsung-prices, samsung-msrp, samsung-product, samsung-product-data, samsung-model-code, samsung-galaxy, galaxy-phones, galaxy-s26, galaxy-s26-ultra, galaxy-tab, galaxy-watch, samsung-tv, samsung-tv-prices, samsung-neo-qled, samsung-oled-tv, samsung-monitors, samsung-odyssey, samsung-appliances, samsung-refrigerators, samsung-washers, samsung-ssd, samsung-portable-ssd, samsung-accessories, samsung-variants, samsung-banners, smartphones, tablets, smartwatches, tvs, monitors, home-appliances, electronics, electronics-prices, msrp, product-data, variants, stock-flag, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-razer",
+      "description": "Razer Store API for the Razer Store, Razer's own online store (gaming mice, keyboards, headsets, laptops, chairs and accessories), www.razer.com in the US store and seven English storefronts - what a Razer mouse, keyboard, headset, laptop or chair costs today as shown on razer.com, by its product link: the product code and name, and for the variant the link or SKU names its SKU, name and own link, the price as shown, the store's regular price shown beside a sale price, the store's low and high price for the product, the stock status (in stock, low stock, out of stock or pre-order with the ship date as shown), the store's badge and offer line, option values, category, summary, key features, specifications, delivery options as listed with their cost, a free-shipping flag and the average rating, plus every variant the page lists (colour, edition, layout, size, configuration or bundle) with its own SKU, link, price, regular price, stock status and rating; sku picks another variant, and country picks the storefront: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), ap (Asia-Pacific, NZD) or hk (HKD), each with its own prices and SKUs (on 2026-12-13 the Razer Viper V3 Pro answered the Black variant, RZ01-05120100-R3U1, at 129.99 USD with a regular price of 159.99 USD, in stock with free standard shipping, rated 4.93, and listed 7 variants from 129.99 to 219.98 USD; the Huntsman V3 Pro keyboard read 189.99 GBP with a regular price of 249.99 GBP in the UK storefront, shown out of stock, across 18 variants, and 272.99 CAD with a regular price of 359.99 CAD in the Canada storefront; the Basilisk V3 Pro 35K read 227.95 AUD in the Australia storefront). One product by its link or path. 1 endpoint, 1 credit; usually 2 to 10 s, allow 45 s. No keyword search, category listings, review counts or texts, stock counts, member prices, non-English storefronts or ordering.",
+      "tags": "razer, razer-store, razer-store-api, razer-com, razer-api, razer-shop, razer-prices, razer-sale-prices, razer-product, razer-product-data, razer-sku, razer-variants, razer-stock-status, razer-pre-order, razer-mouse, razer-gaming-mice, razer-viper, razer-deathadder, razer-basilisk, razer-keyboard, razer-gaming-keyboards, razer-huntsman, razer-headset, razer-blackshark, razer-laptop, razer-blade, razer-chair, razer-iskur, razer-accessories, razer-uk, razer-canada, razer-europe, razer-australia, gaming-mice, gaming-keyboards, gaming-headsets, gaming-laptops, gaming-chairs, gaming-peripherals, gaming-gear-prices, product-data, variants, stock-status, multi-country, us, ca, gb, eu, au, sg, nz, hk, usd, cad, gbp, eur, aud, sgd, nzd, hkd, structured-data, json"
     }
   ],
   "groups": [
