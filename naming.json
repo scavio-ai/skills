@@ -3971,6 +3971,18 @@
       "group": "Commerce",
       "endpoints": "1",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-onbuy",
+      "slug": "onbuy-api",
+      "name": "onbuy-api",
+      "display": "OnBuy API (onbuy.com) - UK Marketplace Search, Category and Brand Listings, Every Seller's Price, GTIN, GBP and EUR",
+      "query": "onbuy",
+      "reused": "no",
+      "platform": "OnBuy (onbuy.com: UK online marketplace of business sellers; gb in GBP, ie in EUR)",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5628,6 +5640,11 @@
       "dir": "scavio-razer",
       "description": "Razer Store API for the Razer Store, Razer's own online store (gaming mice, keyboards, headsets, laptops, chairs and accessories), www.razer.com in the US store and seven English storefronts - what a Razer mouse, keyboard, headset, laptop or chair costs today as shown on razer.com, by its product link: the product code and name, and for the variant the link or SKU names its SKU, name and own link, the price as shown, the store's regular price shown beside a sale price, the store's low and high price for the product, the stock status (in stock, low stock, out of stock or pre-order with the ship date as shown), the store's badge and offer line, option values, category, summary, key features, specifications, delivery options as listed with their cost, a free-shipping flag and the average rating, plus every variant the page lists (colour, edition, layout, size, configuration or bundle) with its own SKU, link, price, regular price, stock status and rating; sku picks another variant, and country picks the storefront: us (USD, the default), ca (CAD), gb (GBP), eu (EUR), au (AUD), sg (SGD), ap (Asia-Pacific, NZD) or hk (HKD), each with its own prices and SKUs (on 2026-12-13 the Razer Viper V3 Pro answered the Black variant, RZ01-05120100-R3U1, at 129.99 USD with a regular price of 159.99 USD, in stock with free standard shipping, rated 4.93, and listed 7 variants from 129.99 to 219.98 USD; the Huntsman V3 Pro keyboard read 189.99 GBP with a regular price of 249.99 GBP in the UK storefront, shown out of stock, across 18 variants, and 272.99 CAD with a regular price of 359.99 CAD in the Canada storefront; the Basilisk V3 Pro 35K read 227.95 AUD in the Australia storefront). One product by its link or path. 1 endpoint, 1 credit; usually 2 to 10 s, allow 45 s. No keyword search, category listings, review counts or texts, stock counts, member prices, non-English storefronts or ordering.",
       "tags": "razer, razer-store, razer-store-api, razer-com, razer-api, razer-shop, razer-prices, razer-sale-prices, razer-product, razer-product-data, razer-sku, razer-variants, razer-stock-status, razer-pre-order, razer-mouse, razer-gaming-mice, razer-viper, razer-deathadder, razer-basilisk, razer-keyboard, razer-gaming-keyboards, razer-huntsman, razer-headset, razer-blackshark, razer-laptop, razer-blade, razer-chair, razer-iskur, razer-accessories, razer-uk, razer-canada, razer-europe, razer-australia, gaming-mice, gaming-keyboards, gaming-headsets, gaming-laptops, gaming-chairs, gaming-peripherals, gaming-gear-prices, product-data, variants, stock-status, multi-country, us, ca, gb, eu, au, sg, nz, hk, usd, cad, gbp, eur, aud, sgd, nzd, hkd, structured-data, json"
+    },
+    {
+      "dir": "scavio-onbuy",
+      "description": "OnBuy API for OnBuy (www.onbuy.com), a UK online marketplace where business sellers list their products (home and garden, electronics, toys and games, clothing, jewellery and more), in the United Kingdom storefront in GBP and the Ireland storefront in EUR - what a product costs on OnBuy today as the site shows it - search by keywords, one category or one brand's page, 60 products a page in the site's own order or by price, narrowed by the site's own filters (condition, price, stars, delivery time, Hot, brand, category and features) with their counts, each product with its id, OnBuy product code, name, brand, link, image, price, was price and saving label as shown, condition, delivery label, stars, badges and category path; one product by id or link with its GTIN, category path, the buy box (stock label, price, delivery, returns, the selling store), the condition tabs with their \"from\" prices, every seller the site lists for the condition with price, delivery, estimated delivery, total, returns, warranty and the store's stars, options and the rating breakdown (on 2026-12-13 the search kettle answered the site's \"600+\" label, the most it lists for one request (10 pages of 60) and not a count, with a 1.8L fast-boil kettle at 13.05 GBP with free delivery and a 2-litre glass kettle at 14.49 GBP next to a was price of 28.98 GBP and the site's \"50% off!\" label; the Headphones category's Brand filter counted Sony 253, JBL 106 and Bose 96; the Sony DualSense Midnight Black controller, GTIN 0711719827399, read 74.48 GBP in the buy box, In stock with free delivery, from 3 sellers with totals of 74.48 to 77.62 GBP, rated 5 from 24 ratings). 4 endpoints, 1 credit each; usually 1 to 5 s, allow 30 s. No review texts, seller store pages, search suggestions, other storefronts or ordering.",
+      "tags": "onbuy, onbuy-api, onbuy-com, onbuy-marketplace, onbuy-uk, onbuy-ireland, onbuy-search, onbuy-category, onbuy-brand, onbuy-product, onbuy-product-data, onbuy-prices, onbuy-was-price, onbuy-sellers, onbuy-offers, onbuy-gtin, onbuy-filters, uk-marketplace, ireland-marketplace, online-marketplace, marketplace-sellers, seller-offers, product-search, category-listings, brand-pages, was-price, saving-label, gtin, product-matching, product-data, gb, ie, gbp, eur, structured-data, json"
     }
   ],
   "groups": [

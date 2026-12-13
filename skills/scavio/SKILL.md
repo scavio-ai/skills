@@ -224,6 +224,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Office Depot | [office-depot-product-data](references/office-depot-product-data.md) | 6 | 1 |
 | OLX | [olx-api](references/olx-api.md) | 9 | 1 |
 | On | [on-running-shoes-api](references/on-running-shoes-api.md) | 4 | 1 |
+| OnBuy (onbuy.com: UK online marketplace of business sellers; gb in GBP, ie in EUR) | [onbuy-api](references/onbuy-api.md) | 4 | 1 |
 | OTTO | [otto-de-api](references/otto-de-api.md) | 9 | 1; product 2 |
 | Overclockers UK (graphics cards, PC components, gaming PCs) | [overclockers-uk-api](references/overclockers-uk-api.md) | 5 | 1 |
 | PacSun | [pacsun-api](references/pacsun-api.md) | 9 | 1 |
