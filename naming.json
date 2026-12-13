@@ -3923,6 +3923,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-antonline",
+      "slug": "antonline-api",
+      "name": "antonline-api",
+      "display": "ANTOnline API (antonline.com) - Graphics Card, Laptop and Electronics Prices, MSRP, GTIN, Specs",
+      "query": "antonline",
+      "reused": "no",
+      "platform": "ANTOnline (antonline.com: graphics cards, computers, monitors, consoles, networking; US, USD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5560,6 +5572,11 @@
       "dir": "scavio-brother",
       "description": "Brother USA Store API for the Brother USA Store, Brother International's own US online store (printers, ink and toner, label makers and label printers, scanners, sewing and embroidery machines, cutting and crafting machines, supplies and refurbished items), www.brother-usa.com in USD - what a Brother printer, toner or ink cartridge, label maker or sewing machine costs today as shown on the Brother USA store, the price shown with the list price it replaces where a promotional price applies, the store's tier prices and its own promotion lines as written, whether an item is sold online and orderable, its condition (New or Refurbished) and its options with their own prices, and for one product the store's stock level and units available to sell exactly as its data holds them, backorder and preorder flags, order quantity rules, every option with its id, list price and orderable flag, highlights, spec table and box contents (on 2026-12-13 the Laser Printers category counted 302 products over 21 pages of 15 with 9 filters, 242 New and 60 Refurbished; the refurbished MFC-L2807DW read 139.99 USD with a struck list price of 219.99 USD, orderable; its product page showed 193 units available to sell, 76 spec rows and the New option listed without an online price). Category listings, 15 products a page, in the store's recommended order or by price, narrowed by the store's own filters, with the store's total and page count; one product by product id or link. 2 endpoints, 1 credit each; usually 2 to 15 s, allow 60 s. No keyword search, ratings or reviews, images, store stock, other countries or ordering.",
       "tags": "brother, brother-store, brother-store-api, brother-usa, brother-usa-store, brother-usa-com, brother-api, brother-shop, brother-prices, brother-category, brother-product-data, brother-printers, brother-printer-prices, brother-laser-printers, brother-inkjet-printers, brother-all-in-one, brother-mfc, brother-hl, brother-toner, brother-ink, brother-drum, brother-label-makers, brother-p-touch, brother-label-printers, brother-scanners, brother-sewing-machines, brother-embroidery-machines, brother-cutting-machines, brother-refurbished, brother-outlet, brother-promotions, printers, laser-printers, ink-and-toner, toner, label-makers, sewing-machines, embroidery-machines, refurbished-printers, electronics, product-data, category-listing, stock-units, specs, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-antonline",
+      "description": "ANTOnline API for ANTOnline (www.antonline.com), a US online electronics store (graphics cards, laptops and desktops, monitors, consoles, networking, audio and more), in USD - what a product costs on ANTOnline today as the store shows it, the price next to the struck MSRP and the \"Save\" amount exactly as the store prints them, availability, bullet points and badges for every product on a search page, and for one product the MPN, GTIN and UPC to match it to the same item elsewhere, its condition, stock and shipping labels, the date the page gives its price, the spec table by group, images and category path (on 2026-12-13 the search rtx 5070 counted 22 products over 2 pages of 20 with 53 filters; the HyperX OMEN 15.3-inch gaming laptop with a GeForce RTX 5070 read 1449.99 USD next to a struck MSRP of 2389 USD and a printed Save amount of 939.01 USD; its product page gave MPN CS3N8UA#ABA, GTIN 199764375414, In Stock, Free Ground Shipping and 121 spec rows in 17 groups). Search by keywords, a category path or a listing link, 20, 40, 60 or 80 products a page, in the store's own order or by price, narrowed by brand and the store's own filters, with the store's total and page count; one product by link, or by inventory id with its brand. 2 endpoints, 1 credit each; search usually 3 to 35 s, allow 180 s; product usually 3 to 10 s, allow 60 s. No ratings or reviews, search suggestions, bundles, shipping estimates, other countries or ordering.",
+      "tags": "antonline, antonline-api, antonline-com, ant-online, antonline-prices, antonline-search, antonline-product, antonline-product-data, antonline-msrp, antonline-specs, antonline-graphics-cards, antonline-gpu-prices, antonline-laptops, antonline-gaming-laptops, antonline-desktops, antonline-monitors, antonline-networking, antonline-consoles, antonline-electronics, graphics-cards, gpu-prices, laptops, gaming-laptops, desktops, monitors, networking, consoles, electronics, electronics-prices, msrp, gtin, mpn, upc, product-matching, spec-comparison, specs, product-data, product-search, us, usd, structured-data, json"
     }
   ],
   "groups": [
