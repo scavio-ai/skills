@@ -3887,6 +3887,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-verizon",
+      "slug": "verizon-api",
+      "name": "verizon-api",
+      "display": "Verizon API (verizon.com) - Phone, Smartwatch and Tablet Prices, Device Payments, Promotions",
+      "query": "verizon",
+      "reused": "no",
+      "platform": "Verizon (verizon.com online device shop: smartphones, smartwatches, tablets, hotspots, accessories; US, USD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5509,6 +5521,11 @@
       "dir": "scavio-hpstore",
       "description": "HP Store API for HP's own US online store (laptops, desktops, printers, ink and toner, monitors and accessories, business and gaming PCs), www.hp.com/us-en/shop in USD - what an HP laptop, desktop, printer, ink cartridge or monitor costs today as shown by the HP Store, the public price shown to any visitor, the struck regular price shown next to it and the store's own instant-savings line, the store's stock line as shown (In Stock, Limited Stock, Hurry, last few remaining) with its low stock, coming soon and back order flags, the available date and the units left where the store gives a figure, ready to ship or built to order, badges, rating and review count, UPC / GTIN, series, form factor, operating system, key points, the store's offers, ship date and delivery estimate, and for one product its model, warranty line, country of origin and category path (on 2026-12-13 the printers category in its recommended order counted 204 products over 5 pages by the HP Store's figure, the HP OfficeJet Pro 8125 All-in-One first at 109.99 USD beside a regular price of 179.99 with the line Save $70 instantly, In Stock; the HP Color LaserJet Pro MFP 3301fdw read 639 USD with Hurry, last few remaining and 1 unit left shown; the OfficeJet Pro 8125 product page carried UPC 199485544946, 4.2 stars from 1,029 reviews, a 1-Year Standard Warranty line and Ships in 1 business day). Category listings, 48 products a page, in the category's own order or by best selling, price, newest, rating, best deals or name, narrowed by up to 8 of the store's own filters (use, processor, screen size, sale, availability and more) with their counts, with the store's total and page count; one product by slug or link. 2 endpoints, 1 credit each; usually 5 to 45 s, allow 180 s. No keyword search, member, employee or rewards prices, full tech spec sheets, review texts, images, other countries or ordering.",
       "tags": "hp-store, hpstore, hp-store-api, hp-com, hp-shop, hp-store-prices, hp-store-category, hp-store-product-data, hp-laptops, hp-laptop-prices, hp-desktops, hp-printers, hp-printer-prices, hp-ink, hp-toner, ink-and-toner, hp-monitors, hp-accessories, hp-omnibook, hp-envy, hp-officejet, hp-laserjet, hp-deskjet, hp-omen, laptops, desktops, printers, monitors, computers, electronics, product-data, category-listing, stock-status, units-left, instant-savings, upc, gtin, delivery-estimate, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-verizon",
+      "description": "Verizon API for Verizon's own US online device shop (smartphones, basic phones, smartwatches, tablets, hotspots, certified pre-owned phones and accessories), www.verizon.com in USD - what a phone, smartwatch, tablet or accessory costs at Verizon today as Verizon shows it, the full retail price, the monthly device payment price with its term and down payment, and Verizon's own promotion lines as written (trade-in, bill credit, deal, buy more save more) with the buying paths they apply to (new customer, add a line, upgrade) and their line and plan conditions; for one device every SKU (color, capacity, condition) with its UPC, full retail price, monthly device payment price per term, the monthly price shown with an offer and the offer it needs, Verizon's own payment disclosure as written, in stock, units shown as available online, back-order and pre-order flags, ship date and store-pickup flag, with rating, review count, release date, specs, box contents and category path (on 2026-12-13 the smartphones category in its featured order counted 129 phones over 6 pages by Verizon's figure, Samsung 49, Apple 37, Motorola 19 and Google 17; the Samsung Galaxy Z Fold8 read a full retail price of 1,899.99 USD and a monthly device payment price of 52.77 USD for 36 months with 0 down, 4.86 stars from 1,980 reviews; its product page listed 6 SKUs in Graphite, Cream and Lavender at 256 GB and 512 GB, 1,899.99 and 2,099.99 USD full retail, terms of 12, 24, 36 and 48 months, 1,926 units shown as available for Graphite 256 GB and 6 promotion lines). Category listings, 24 products a page, in the shop's featured order, for every brand or one brand, with Verizon's total, page count and brand counts; one product by slug or link. 2 endpoints, 1 credit each; usually 3 to 25 s, allow 90 s. No keyword search, sorting, review texts, images, store stock, prepaid prices, the business shop or ordering.",
+      "tags": "verizon, verizon-api, verizon-com, verizon-shop, verizon-phones, verizon-phone-prices, verizon-device-prices, verizon-category, verizon-product-data, verizon-smartphones, verizon-iphone, verizon-galaxy, verizon-pixel, verizon-smartwatches, verizon-tablets, verizon-hotspots, verizon-accessories, verizon-certified-pre-owned, verizon-promotions, verizon-trade-in, device-payment, monthly-device-payment, full-retail-price, smartphones, phones, smartwatches, tablets, hotspots, phone-accessories, electronics, product-data, category-listing, promotions, units-available, upc, specs, us, usd, structured-data, json"
     }
   ],
   "groups": [

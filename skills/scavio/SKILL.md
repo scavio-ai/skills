@@ -289,6 +289,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Under Armour | [under-armour-api](references/under-armour-api.md) | 5 | 1 |
 | Uniqlo | [uniqlo-api](references/uniqlo-api.md) | 12 | 1; store stock by product 2; prices 1 per market |
 | Veepee marketplace | [veepee-api](references/veepee-api.md) | 4 | 1 |
+| Verizon (verizon.com online device shop: smartphones, smartwatches, tablets, hotspots, accessories; US, USD) | [verizon-api](references/verizon-api.md) | 2 | 1 |
 | Vestiaire Collective | [vestiaire-collective-api](references/vestiaire-collective-api.md) | 10 | 1; category by path 2 |
 | Vevor | [vevor-api](references/vevor-api.md) | 11 | 1; prices 3 |
 | Victoria's Secret and PINK | [victorias-secret-api](references/victorias-secret-api.md) | 5 | 1 |
