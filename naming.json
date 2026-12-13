@@ -3815,6 +3815,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-corsair",
+      "slug": "corsair-api",
+      "name": "corsair-api",
+      "display": "Corsair API (corsair.com) - Gaming Keyboard, Mouse, Headset and PC Component Prices, Stock, Specs",
+      "query": "corsair",
+      "reused": "no",
+      "platform": "Corsair (keyboards, mice, headsets, PC components; us, ca, gb, de, fr, es, it, pl, se, jp)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5407,6 +5419,11 @@
       "dir": "scavio-dell",
       "description": "Dell API for Dell's own online store in seven markets (laptops, desktops, monitors, accessories and the other brands Dell sells; the US in USD, Canada in CAD, the UK in GBP, Germany and France in EUR, Australia in AUD and Japan in JPY, each its own store with its own prices and language) - what a Dell, XPS or Alienware laptop, desktop or monitor costs today as shown by Dell, the price it asks now and, when Dell shows one, the struck-through compare price with Dell's own label for it (Estimated Value in the US store) and the saving Dell shows, the stock state as Dell marks it, the deal flag, key specs, promo text, rating and review count, and for one product page the configurations the page shows with their prices and specs, the number of configurations Dell offers for the model, GTIN and manufacturer part number for accessories and monitors, the tech specs and the newest reviews the page carries, without reviewer names (on 2026-12-13 the US search laptop counted 353 items over 30 pages by Dell's figure, the first the New Dell 14S Laptop at 749.99 USD; the Dell 16 Laptop configuration dc16250_fixed_16 read 899.99 USD beside an Estimated Value of 1,199.98 with a saving of 299.99 shown, in stock, one of 14 configurations Dell offers for the model, rated 4.6 from 1,155 ratings; the US laptop deals page listed 31 items). Store search, 12 items a page, pages 1 to 50, in Dell's relevance order or by price, narrowed by up to 10 of Dell's own filters, with every filter and its counts; one product page by its link; one of Dell's seven US deals pages, up to 36 items. 3 endpoints, 1 credit each; usually 4 to 15 s, allow 60 s. No category pages, deals outside the US, min or max price parameters, reviews beyond the page, other countries or ordering.",
       "tags": "dell, dell-api, dell-com, dell-store, dell-store-api, dell-laptops, dell-desktops, dell-monitors, dell-accessories, dell-prices, dell-deals, dell-search, dell-product-data, dell-configurations, dell-tech-specs, dell-reviews, dell-xps, xps-laptops, alienware, alienware-laptops, dell-pro, dell-pro-max, laptops, laptop-prices, desktops, monitors, docking-stations, pc-accessories, computer-hardware, electronics, product-search, product-data, configurations, tech-specs, stock-status, reviews, ecommerce, usd, cad, gbp, eur, aud, jpy, structured-data, json"
+    },
+    {
+      "dir": "scavio-corsair",
+      "description": "Corsair API for Corsair's own online store in 11 store-languages across 10 countries (keyboards, mice, headsets, PC components and cases, power supplies, cooling, memory and streaming gear, including the Elgato and SCUF items it sells; the US in USD, Canada in CAD in English or French, the UK in GBP, Germany, France, Spain and Italy in EUR, Poland in PLN, Sweden in SEK and Japan in JPY, each in its own currency and language) - what a Corsair keyboard, mouse, headset, power supply or other item costs today as shown by Corsair, the current price, the original price Corsair shows next to it and the discount it shows, Corsair's own stock state, the unit figure in Corsair's own product data exactly as given (0 or below for an item sold on backorder) with the backorder ship dates shown, badges, bundle contents with Corsair's own MSRP and bundle prices, the delivery estimate, and for one product its options and every variant with its SKU, price and stock state, the tech specs and images (on 2026-12-13 the US search keyboard counted 196 items by Corsair's figure; the US gaming-headsets category listed 53 items with 9 filters; the K65 PLUS WIRELESS 75% RGB Mechanical Gaming Keyboard - Cyberpunk 2077 Arasaka White Edition, SKU CH-91D401M-NA, read 149.99 USD beside an original price of 169.99 with a discount of 20 shown, in stock, 72 units in Corsair's data, delivery estimate 3-4 days, 31 tech spec lines). Store search, one page of up to 36 items in Corsair's relevance order; one category, up to 24 items, page 1, in Corsair's featured order, newest, popular or by price, narrowed by up to 6 of Corsair's own filters, with every filter and its counts; one product by its link or SKU. 3 endpoints, 1 credit each; usually 3 to 12 s, allow 60 s. No search paging, sorts or filters, category pages past the first, ratings or reviews, suggestions, store stock, Brazil, Korea or other countries, or ordering.",
+      "tags": "corsair, corsair-api, corsair-com, corsair-store, corsair-store-api, corsair-keyboards, corsair-mice, corsair-headsets, corsair-power-supply, corsair-psu, corsair-cases, corsair-cooling, corsair-memory, corsair-prices, corsair-search, corsair-category, corsair-product-data, corsair-bundles, corsair-tech-specs, corsair-sku, elgato, scuf, gaming-keyboards, mechanical-keyboards, gaming-mice, gaming-headsets, pc-components, pc-cases, power-supplies, cpu-coolers, memory, streaming-gear, pc-gaming, computer-hardware, electronics, product-search, product-data, category-listing, tech-specs, stock-status, backorder, ecommerce, usd, cad, gbp, eur, pln, sek, jpy, structured-data, json"
     }
   ],
   "groups": [

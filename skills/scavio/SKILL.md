@@ -107,6 +107,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Coach and Kate Spade Outlet | [coach-api](references/coach-api.md) | 9 | 1; Kate Spade Outlet 2 |
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
 | Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
+| Corsair (keyboards, mice, headsets, PC components; us, ca, gb, de, fr, es, it, pl, se, jp) | [corsair-api](references/corsair-api.md) | 3 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
 | Crocs | [crocs-api](references/crocs-api.md) | 3 | 1 |
 | Cult Beauty | [cult-beauty-api](references/cult-beauty-api.md) | 7 | 1 |
