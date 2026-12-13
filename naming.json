@@ -3947,6 +3947,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-samsung",
+      "slug": "samsung-store-api",
+      "name": "samsung-store-api",
+      "display": "Samsung US Store API (samsung.com/us) - Galaxy Phone, TV and Appliance Prices, MSRP, Every Model, Stock Flag",
+      "query": "samsung store",
+      "reused": "no",
+      "platform": "Samsung US Store (samsung.com/us: phones, tablets, watches, TVs, monitors, appliances, storage; US, USD)",
+      "group": "Commerce",
+      "endpoints": "1",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5594,6 +5606,11 @@
       "dir": "scavio-canakit",
       "description": "CanaKit API for CanaKit, CanaKit's own online store (Raspberry Pi 5, Pi 500, Pi 4 and Pi Pico boards and kits, Raspberry Pi starter kits and desktop kits, official Raspberry Pi accessories, Arduino boards and kits, electronic kits, cables, breadboards, power supplies and other parts), www.canakit.com - what a Raspberry Pi board, a CanaKit kit or an Arduino part costs today as shown on canakit.com, every product of a category in the store's own order with its price as shown (a \"From\" price flagged, no price where the tile shows none) and the store's badge (BEST SELLER, NEW), or a parent category's subcategories, and for one product its brand, SKU, the price, the store's stock label where it shows one (In Stock), whether an order button is shown, every option the page lists (memory size or kit contents) with its own SKU, price, orderable flag and the store's label where it shows one instead (Sold Out), the option selector linking the sibling pages, bullet features, breadcrumb and related items, in USD or with country ca in CAD, the store's own Canadian prices (on 2026-12-13 the Raspberry Pi 5 category listed 41 products in one answer, 16 tiles without a price and 9 with a \"From\" price, the Raspberry Pi 5 1GB from 45 USD and the 8GB from 175 USD; the CanaKit Raspberry Pi 5 Starter Kit - Turbine Black, badged BEST SELLER, listed 5 options from 149.95 USD for 1GB to 479.95 USD for 16GB, all orderable; the Raspberry Pi 5 16GB page read In Stock at 385 USD board only with a 5-size memory selector; the CanaKit Turbine Case for the Pi 5 - Black read 14.95 USD and 19.95 CAD). Whole category listings in one answer; one product by slug or link. 2 endpoints, 1 credit each; usually 1 to 5 s, allow 30 s. No keyword search, category pages, sorting or filters, stock counts, was or sale prices, reviews, descriptions, images, CAD category prices, other countries or ordering.",
       "tags": "canakit, canakit-api, canakit-com, canakit-store, canakit-prices, canakit-category, canakit-product, canakit-product-data, canakit-sku, canakit-raspberry-pi, canakit-raspberry-pi-5, canakit-pi-5-kit, canakit-starter-kit, canakit-desktop-kit, canakit-arduino, canakit-electronic-kits, canakit-canada, raspberry-pi, raspberry-pi-5, raspberry-pi-5-kit, raspberry-pi-kits, raspberry-pi-prices, raspberry-pi-500, raspberry-pi-pico, raspberry-pi-accessories, raspberry-pi-cases, raspberry-pi-power-supply, arduino, arduino-boards, arduino-kits, electronic-kits, breadboards, single-board-computers, maker, electronics, product-data, category-listing, options, stock-label, multi-country, us, ca, usd, cad, structured-data, json"
+    },
+    {
+      "dir": "scavio-samsung",
+      "description": "Samsung US Store API for the Samsung US Store, Samsung's own US online store (Galaxy phones, tablets and watches, TVs, monitors, home appliances such as refrigerators and washers, portable SSDs and memory, mobile accessories), www.samsung.com/us in USD - what a Samsung phone, tablet, watch, TV, monitor or appliance costs today as listed on samsung.com/us, by its product link: the model code, name, price and the store's MSRP as listed, the store's stock flag, availability and price-valid-until date, the store's delivery text, badge, key features, rating value and review count, the store's public sales banners as its own offer text with their dates, breadcrumb, the option names with their values, and every model the page lists (colour, storage, carrier, screen size and other options) with its own model code, link, price, MSRP, stock flag and delivery text; model_code picks another model on the same page, and an older link Samsung now sends to a newer model answers that model with redirected true (on 2026-12-13 the Galaxy S26 Ultra buy page answered the 512GB Unlocked in Cobalt Violet, SM-S948UZVEXAA, at 1299.99 USD with an MSRP of 1599.99 USD, shown in stock, rated 4.8 from 20,034 reviews, and listed 45 models over 6 colours, 4 carriers and 3 storage sizes from 1199.99 to 1699.99 USD; the 75-inch Neo QLED QN90H TV page read 1499.99 USD with 17 models across 4 model options and 7 sizes; the Galaxy S25 Ultra buy link opened the S26 Ultra page). One product by its link or the path after /us/. 1 endpoint, 1 credit; usually 2 to 10 s, allow 45 s. No keyword search, category listings, review texts, trade-in values, financing figures, stock counts, other countries, the business store or ordering.",
+      "tags": "samsung, samsung-store, samsung-store-api, samsung-us-store, samsung-com, samsung-api, samsung-shop, samsung-prices, samsung-msrp, samsung-product, samsung-product-data, samsung-model-code, samsung-galaxy, galaxy-phones, galaxy-s26, galaxy-s26-ultra, galaxy-tab, galaxy-watch, samsung-tv, samsung-tv-prices, samsung-neo-qled, samsung-oled-tv, samsung-monitors, samsung-odyssey, samsung-appliances, samsung-refrigerators, samsung-washers, samsung-ssd, samsung-portable-ssd, samsung-accessories, samsung-variants, samsung-banners, smartphones, tablets, smartwatches, tvs, monitors, home-appliances, electronics, electronics-prices, msrp, product-data, variants, stock-flag, us, usd, structured-data, json"
     }
   ],
   "groups": [

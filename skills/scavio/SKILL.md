@@ -254,6 +254,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Saks Fifth Avenue | [saks-fifth-avenue-api](references/saks-fifth-avenue-api.md) | 9 | 2 |
 | Sally Beauty | [sally-beauty-api](references/sally-beauty-api.md) | 9 | 1 |
 | Sam's Club | [sams-club-product-data](references/sams-club-product-data.md) | 6 | 2; clubs 1 |
+| Samsung US Store (samsung.com/us: phones, tablets, watches, TVs, monitors, appliances, storage; US, USD) | [samsung-store-api](references/samsung-store-api.md) | 1 | 1 |
 | Scan Computers (scan.co.uk: graphics cards, PC components, gaming PCs) | [scan-co-uk-api](references/scan-co-uk-api.md) | 4 | 1 |
 | Scheels | [scheels-api](references/scheels-api.md) | 8 | 1 |
 | Sephora | [sephora-product-data](references/sephora-product-data.md) | 9 | US 1 (product 2); Canada 1 (product and offers 2) |
