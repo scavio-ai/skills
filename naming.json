@@ -3935,6 +3935,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-canakit",
+      "slug": "canakit-api",
+      "name": "canakit-api",
+      "display": "CanaKit API (canakit.com) - Raspberry Pi Kit, Board and Arduino Prices, Options, Stock Labels, USD and CAD",
+      "query": "canakit",
+      "reused": "no",
+      "platform": "CanaKit (canakit.com: Raspberry Pi kits and boards, Arduino, electronic kits and parts; USD, product also CAD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5577,6 +5589,11 @@
       "dir": "scavio-antonline",
       "description": "ANTOnline API for ANTOnline (www.antonline.com), a US online electronics store (graphics cards, laptops and desktops, monitors, consoles, networking, audio and more), in USD - what a product costs on ANTOnline today as the store shows it, the price next to the struck MSRP and the \"Save\" amount exactly as the store prints them, availability, bullet points and badges for every product on a search page, and for one product the MPN, GTIN and UPC to match it to the same item elsewhere, its condition, stock and shipping labels, the date the page gives its price, the spec table by group, images and category path (on 2026-12-13 the search rtx 5070 counted 22 products over 2 pages of 20 with 53 filters; the HyperX OMEN 15.3-inch gaming laptop with a GeForce RTX 5070 read 1449.99 USD next to a struck MSRP of 2389 USD and a printed Save amount of 939.01 USD; its product page gave MPN CS3N8UA#ABA, GTIN 199764375414, In Stock, Free Ground Shipping and 121 spec rows in 17 groups). Search by keywords, a category path or a listing link, 20, 40, 60 or 80 products a page, in the store's own order or by price, narrowed by brand and the store's own filters, with the store's total and page count; one product by link, or by inventory id with its brand. 2 endpoints, 1 credit each; search usually 3 to 35 s, allow 180 s; product usually 3 to 10 s, allow 60 s. No ratings or reviews, search suggestions, bundles, shipping estimates, other countries or ordering.",
       "tags": "antonline, antonline-api, antonline-com, ant-online, antonline-prices, antonline-search, antonline-product, antonline-product-data, antonline-msrp, antonline-specs, antonline-graphics-cards, antonline-gpu-prices, antonline-laptops, antonline-gaming-laptops, antonline-desktops, antonline-monitors, antonline-networking, antonline-consoles, antonline-electronics, graphics-cards, gpu-prices, laptops, gaming-laptops, desktops, monitors, networking, consoles, electronics, electronics-prices, msrp, gtin, mpn, upc, product-matching, spec-comparison, specs, product-data, product-search, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-canakit",
+      "description": "CanaKit API for CanaKit, CanaKit's own online store (Raspberry Pi 5, Pi 500, Pi 4 and Pi Pico boards and kits, Raspberry Pi starter kits and desktop kits, official Raspberry Pi accessories, Arduino boards and kits, electronic kits, cables, breadboards, power supplies and other parts), www.canakit.com - what a Raspberry Pi board, a CanaKit kit or an Arduino part costs today as shown on canakit.com, every product of a category in the store's own order with its price as shown (a \"From\" price flagged, no price where the tile shows none) and the store's badge (BEST SELLER, NEW), or a parent category's subcategories, and for one product its brand, SKU, the price, the store's stock label where it shows one (In Stock), whether an order button is shown, every option the page lists (memory size or kit contents) with its own SKU, price, orderable flag and the store's label where it shows one instead (Sold Out), the option selector linking the sibling pages, bullet features, breadcrumb and related items, in USD or with country ca in CAD, the store's own Canadian prices (on 2026-12-13 the Raspberry Pi 5 category listed 41 products in one answer, 16 tiles without a price and 9 with a \"From\" price, the Raspberry Pi 5 1GB from 45 USD and the 8GB from 175 USD; the CanaKit Raspberry Pi 5 Starter Kit - Turbine Black, badged BEST SELLER, listed 5 options from 149.95 USD for 1GB to 479.95 USD for 16GB, all orderable; the Raspberry Pi 5 16GB page read In Stock at 385 USD board only with a 5-size memory selector; the CanaKit Turbine Case for the Pi 5 - Black read 14.95 USD and 19.95 CAD). Whole category listings in one answer; one product by slug or link. 2 endpoints, 1 credit each; usually 1 to 5 s, allow 30 s. No keyword search, category pages, sorting or filters, stock counts, was or sale prices, reviews, descriptions, images, CAD category prices, other countries or ordering.",
+      "tags": "canakit, canakit-api, canakit-com, canakit-store, canakit-prices, canakit-category, canakit-product, canakit-product-data, canakit-sku, canakit-raspberry-pi, canakit-raspberry-pi-5, canakit-pi-5-kit, canakit-starter-kit, canakit-desktop-kit, canakit-arduino, canakit-electronic-kits, canakit-canada, raspberry-pi, raspberry-pi-5, raspberry-pi-5-kit, raspberry-pi-kits, raspberry-pi-prices, raspberry-pi-500, raspberry-pi-pico, raspberry-pi-accessories, raspberry-pi-cases, raspberry-pi-power-supply, arduino, arduino-boards, arduino-kits, electronic-kits, breadboards, single-board-computers, maker, electronics, product-data, category-listing, options, stock-label, multi-country, us, ca, usd, cad, structured-data, json"
     }
   ],
   "groups": [

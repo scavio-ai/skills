@@ -97,6 +97,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | C&A Brasil | [cea-brasil-api](references/cea-brasil-api.md) | 11 | 1 |
 | Canada Computers (canadacomputers.com: PC components, graphics cards, laptops, monitors; Canada, en / fr) | [canada-computers-api](references/canada-computers-api.md) | 3 | 1 |
 | Canadian Tire | [canadian-tire-api](references/canadian-tire-api.md) | 6 | 1 |
+| CanaKit (canakit.com: Raspberry Pi kits and boards, Arduino, electronic kits and parts; USD, product also CAD) | [canakit-api](references/canakit-api.md) | 2 | 1 |
 | Canon USA Store (usa.canon.com: cameras, lenses, printers, ink and paper, scanners, refurbished; US, USD) | [canon-store-api](references/canon-store-api.md) | 2 | 1 |
 | CarGurus | [cargurus-api](references/cargurus-api.md) | 8 | 1 |
 | CarMax | [carmax-api](references/carmax-api.md) | 12 | 1 |
