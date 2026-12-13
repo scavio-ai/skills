@@ -116,6 +116,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Dafiti | [dafiti-api](references/dafiti-api.md) | 7 | 1 |
 | Darty | [darty-store-stock-api](references/darty-store-stock-api.md) | 11 | 1; offers 2 |
 | Decathlon | [decathlon-product-data](references/decathlon-product-data.md) | 2 | 2 |
+| Dell (laptops, desktops, monitors, accessories; us, ca, gb, de, fr, au, jp) | [dell-api](references/dell-api.md) | 3 | 1 |
 | Depop | [depop-api](references/depop-api.md) | 14 | 1; product 2 outside the US; nz 5, product 6 |
 | Dermstore | [dermstore-skincare-prices-api](references/dermstore-skincare-prices-api.md) | 7 | 1 |
 | Dick's Sporting Goods | [dicks-sporting-goods-api](references/dicks-sporting-goods-api.md) | 9 | 1; product, reviews 2 |
