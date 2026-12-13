@@ -3875,6 +3875,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-hpstore",
+      "slug": "hp-store-api",
+      "name": "hp-store-api",
+      "display": "HP Store API (hp.com) - Laptop, Desktop, Printer and Ink Prices, Stock Shown, Offers",
+      "query": "hp store",
+      "reused": "no",
+      "platform": "HP Store (hp.com/us-en/shop: laptops, desktops, printers, ink and toner, monitors, accessories; US, USD)",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5492,6 +5504,11 @@
       "dir": "scavio-pishop",
       "description": "PiShop API for PiShop's own online stores for Raspberry Pi boards, kits and accessories (Raspberry Pi 5 and Compute Module boards, Pico boards, HATs, displays, cases, power supplies and other maker parts), www.pishop.us in USD and www.pishop.ca in CAD - what a Raspberry Pi board, kit or accessory costs today as shown by PiShop, the price, the struck regular price shown next to a sale price, whether each listing shows the item in stock or out of stock, and for one product its SKU, MPN, UPC / GTIN, brand and condition, the exact units shown as available to sell and on hand, PiShop's in-stock and purchasable flags, its stock wording and backorder figures, the Essential extras add-ons with their own ids, SKUs and in-stock flags, the spec lists, the category path and the star rating, review count and reviews the page shows, without reviewer names (on 2026-12-13 the US search raspberry pi 5 counted 419 items over 21 pages by PiShop's figure, the Raspberry Pi 5/4GB first at 110 USD out of stock and the Raspberry Pi 5/8GB at 175 USD in stock; the raspberry-pi/pi-boards category in its featured order listed 20 items with a further page and 9 brands to filter on; the Raspberry Pi 5/8GB product page, MPN SC1432, showed 1,173 units available to sell, 6 Essential extras (5 in stock) and a 5-star rating from 2 reviews). Store search and category listings, 20 items a page, in PiShop's relevance or category order or by name, price, newest, best selling or rating, narrowed to items in stock, one brand or (search) one category, with PiShop's total and page count on a search; one product by slug or link. 3 endpoints, 1 credit each; usually 2 to 15 s, allow 60 s. No images, reviews beyond the product page, multi-brand or spec filters, brand pages, the Mexico store, other countries or ordering.",
       "tags": "pishop, pishop-api, pishop-us, pishop-ca, pishop-store, pishop-prices, pishop-search, pishop-category, pishop-product-data, pishop-sku, raspberry-pi, raspberry-pi-5, raspberry-pi-prices, raspberry-pi-pico, raspberry-pi-compute-module, raspberry-pi-hat, raspberry-pi-kits, raspberry-pi-accessories, single-board-computers, development-boards, maker, electronics, product-search, product-data, category-listing, stock-units, add-ons, mpn, gtin, upc, specs, multi-country, usd, cad, structured-data, json"
+    },
+    {
+      "dir": "scavio-hpstore",
+      "description": "HP Store API for HP's own US online store (laptops, desktops, printers, ink and toner, monitors and accessories, business and gaming PCs), www.hp.com/us-en/shop in USD - what an HP laptop, desktop, printer, ink cartridge or monitor costs today as shown by the HP Store, the public price shown to any visitor, the struck regular price shown next to it and the store's own instant-savings line, the store's stock line as shown (In Stock, Limited Stock, Hurry, last few remaining) with its low stock, coming soon and back order flags, the available date and the units left where the store gives a figure, ready to ship or built to order, badges, rating and review count, UPC / GTIN, series, form factor, operating system, key points, the store's offers, ship date and delivery estimate, and for one product its model, warranty line, country of origin and category path (on 2026-12-13 the printers category in its recommended order counted 204 products over 5 pages by the HP Store's figure, the HP OfficeJet Pro 8125 All-in-One first at 109.99 USD beside a regular price of 179.99 with the line Save $70 instantly, In Stock; the HP Color LaserJet Pro MFP 3301fdw read 639 USD with Hurry, last few remaining and 1 unit left shown; the OfficeJet Pro 8125 product page carried UPC 199485544946, 4.2 stars from 1,029 reviews, a 1-Year Standard Warranty line and Ships in 1 business day). Category listings, 48 products a page, in the category's own order or by best selling, price, newest, rating, best deals or name, narrowed by up to 8 of the store's own filters (use, processor, screen size, sale, availability and more) with their counts, with the store's total and page count; one product by slug or link. 2 endpoints, 1 credit each; usually 5 to 45 s, allow 180 s. No keyword search, member, employee or rewards prices, full tech spec sheets, review texts, images, other countries or ordering.",
+      "tags": "hp-store, hpstore, hp-store-api, hp-com, hp-shop, hp-store-prices, hp-store-category, hp-store-product-data, hp-laptops, hp-laptop-prices, hp-desktops, hp-printers, hp-printer-prices, hp-ink, hp-toner, ink-and-toner, hp-monitors, hp-accessories, hp-omnibook, hp-envy, hp-officejet, hp-laserjet, hp-deskjet, hp-omen, laptops, desktops, printers, monitors, computers, electronics, product-data, category-listing, stock-status, units-left, instant-savings, upc, gtin, delivery-estimate, us, usd, structured-data, json"
     }
   ],
   "groups": [
