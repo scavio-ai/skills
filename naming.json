@@ -3839,6 +3839,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-ubiquiti",
+      "slug": "ubiquiti-store-api",
+      "name": "ubiquiti-store-api",
+      "display": "Ubiquiti Store API (store.ui.com) - UniFi Access Point, Switch and Cloud Gateway Prices, Stock Status, Specs",
+      "query": "ubiquiti store",
+      "reused": "no",
+      "platform": "Ubiquiti Store (store.ui.com: UniFi Wi-Fi, switching, cloud gateways, cameras, door access; us, ca, uk, eu, jp, br, mx, sg, tw, me)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1; whole-store search 2"
     }
   ],
   "frontmatter": [
@@ -5441,6 +5453,11 @@
       "dir": "scavio-canadacomputers",
       "description": "Canada Computers API for Canada Computers & Electronics' own online store in Canada (PC components, graphics cards, CPUs, SSDs, laptops, monitors and networking; prices in CAD, store text in English or French) - what a graphics card, CPU, SSD, laptop or monitor costs today as shown by Canada Computers, the price, the struck regular price and the saving it shows, clearance and open box flags, the member deal flag (member prices are shown only after sign-in and are never returned), in-store savings, coupons, promotion text, rating and review count, the online and in-store availability messages as shown, and for one product the saving and sale end shown, the linked open box or new listing with its price, protection plan prices, return and warranty periods, specs, the rating with its star distribution and the units shown online and at each of its 42 stores in Quebec, Ontario, Nova Scotia, Alberta and British Columbia, with store code, address and today's and tomorrow's hours (on 2026-12-13 the search rtx 5070 narrowed to ASUS counted 42 items over 4 pages by Canada Computers' figure; the internal SSDs category 1291 listed 182 items over 16 pages, among them the WD Black SN850X 2TB at 649.99 CAD beside a regular price of 759.99 with a saving of 110 (14%) shown, on clearance; the ASUS Prime GeForce RTX 5070 12GB, id 268300, read 1309.99 CAD, its open box listing 1244.49, 10+ units shown online and units shown at each of the 42 stores, 4 at Montreal). Store search and category listings, 12 items a page, in Canada Computers' best match order or by best selling, rating, price or review count, narrowed by up to 8 of its own filters (in stock at a given store included), a price range or a category, with its total, page count and every filter with its counts; one product by its link or id. 3 endpoints, 1 credit each; usually 2 to 30 s, allow 180 s. No review texts, member prices, delivery estimates, a separate store list, other countries or ordering.",
       "tags": "canada-computers, canadacomputers, canada-computers-api, canadacomputers-api, canadacomputers-com, canada-computers-store, canada-computers-prices, canada-computers-search, canada-computers-category, canada-computers-product-data, canada-computers-store-stock, canada-computers-open-box, canada-computers-clearance, canada-computers-specs, graphics-cards, gpu-prices, cpus, ssds, pc-components, pc-parts, laptops, monitors, networking, computer-hardware, electronics, canada, quebec, ontario, french, product-search, product-data, category-listing, specs, store-stock, open-box, clearance, protection-plans, ecommerce, cad, structured-data, json"
+    },
+    {
+      "dir": "scavio-ubiquiti",
+      "description": "Ubiquiti Store API for the Ubiquiti Store, Ubiquiti's own online store (UniFi Wi-Fi access points, switches, cloud gateways, cameras, door access and accessories) in ten regional stores, each in its own currency (us USD, ca CAD, uk GBP, eu EUR, jp JPY, br BRL, mx MXN, sg SGD, tw TWD, me AED) - what a UniFi access point, switch, gateway or camera costs today as shown by the Ubiquiti Store, the price, the price the store shows with its surcharges included and the surcharge types it names (e.g. Memory, Tariff), the struck regular price where it shows one, the store's own status (available, sold out, coming soon), every variant with its SKU, options, prices and status, the sold-out time and back-in-stock date as shown, the store's quantity offers, headline specs, and for one product the full spec sheet, documents, UI Care add-on prices, accessories, linked products and the other regional stores that list it (on 2026-12-13 the US search u7 pro in all-wifi matched 7 of 41 products searched, the Access Point U7 Pro first at 189 USD and 208 USD with surcharges, Memory named, single unit and 5-pack; the US all-cloud-gateways category listed 14 products in 5 sections, the Cloud Gateway Max NS sold out with a back-in-stock date of 2026-12-30 shown; the U7 Pro product page carried 59 spec lines, UI Care at 30 USD for the single unit and 150 USD for the 5-pack, 3 accessories and 9 other regional stores). Word search over the whole store or one category or section, every product of a category or section with its sections and counts, and one product by slug or link. 3 endpoints; search 2 credits for the whole store, 1 with a category; category and product 1 credit each; usually 3 to 15 s, allow 60 s. No reviews (the store has none), unit counts or store stock, required products, bundle discounts or ordering.",
+      "tags": "ubiquiti, ubiquiti-store, ubiquiti-store-api, ubiquiti-api, store-ui-com, ui-com, unifi, unifi-store, unifi-prices, unifi-access-points, unifi-switches, unifi-cloud-gateways, unifi-dream-machine, unifi-protect-cameras, unifi-access, ubiquiti-prices, ubiquiti-search, ubiquiti-category, ubiquiti-product-data, ubiquiti-specs, ubiquiti-sku, ui-care, wifi-7, access-points, network-switches, poe-switches, routers, gateways, security-cameras, door-access, networking, networking-gear, computer-hardware, electronics, product-search, product-data, category-listing, tech-specs, stock-status, multi-country, multi-currency, usd, cad, gbp, eur, jpy, brl, mxn, sgd, twd, aed, structured-data, json"
     }
   ],
   "groups": [
