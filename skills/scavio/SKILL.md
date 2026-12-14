@@ -510,6 +510,17 @@ Plans, for sizing a job:
 | Startup | $250/mo ($199/mo yearly) | 150,000/mo | 15 |
 | Growth | $500/mo ($399/mo yearly) | 500,000/mo | 50 |
 
+## Batch jobs (many calls at once)
+
+When a job needs more than a few dozen calls (a price check across many SKUs, every product at every store, a list of ids), send them as one batch instead of a loop. Scavio runs the items in the background at the plan's concurrency, retries temporary failures, and keeps results for 7 days. No 429 handling is needed.
+
+- `POST /api/v1/batch` with `{"requests": [{"endpoint": "/api/v1/walmart/product", "body": {"product_id": "13544111159"}, "ref": "sku-1"}]}`, or a `matrix`: `{"endpoint": ..., "body": {...shared fields}, "expand": {"product_id": [...], "store_id": [...]}}` makes one item per combination. Both can be sent together; duplicates are removed. Returns `202` with the batch `id` and `estimated_credits`.
+- `GET /api/v1/batch/{id}?limit=1&include_response=false` - progress: `status`, `succeeded`, `failed`, `skipped`, `queued`, `running`, `credits_used`. Poll every few seconds until `status` is finished and `queued` and `running` are both 0.
+- Then `GET /api/v1/batch/{id}?cursor=...` pages items in input order with each endpoint's full response, or `GET /api/v1/batch/{id}/results` streams every item as one JSON line. `DELETE /api/v1/batch/{id}` cancels; items not started are skipped and never billed.
+- Every item costs exactly what the single call costs, billed when it runs; failed and skipped items, polling and cancelling are free. Put the batch through the cost gate as unit x items, using `estimated_credits`.
+- Items per batch: Free 25, Pay As You Go 2,000, Hobby 1,000, Project 2,000, Bootstrap 5,000, Startup and above 10,000. Batch, Extract, company enrich, ad dossier and Maps geo-grid endpoints cannot be batch items.
+- Docs: [scavio.dev/docs/batch](https://scavio.dev/docs/batch?utm_source=agent-skills&utm_medium=skill&utm_campaign=scavio)
+
 ## Failure handling
 
 - `400` - an invalid or missing parameter. Re-read the reference and fix the body; nothing was billed.
@@ -517,7 +528,7 @@ Plans, for sizing a job:
 - `402` - out of credits. The body carries `credit_balance`, a `message` and `billing_url`. Stop, report the balance and the link; the same key keeps working after a top-up.
 - `404` - the platform had nothing for that id. Normal on some endpoints (the reference says which) and sometimes billed. Skip the item; do not retry it.
 - `410` - the endpoint was retired. Do not retry; the reference names the replacement if there is one.
-- `429` - too many requests in flight for the plan. Scavio limits concurrency, not requests per minute. The body carries `plan`, `concurrency`, `in_flight`, `retry_after` and `docs_url`, and the response sets `Retry-After: 1`. Wait for an in-flight request to finish, retry, and cap the worker pool at the plan's concurrency. Nothing was billed.
+- `429` - too many requests in flight for the plan. Scavio limits concurrency, not requests per minute. The body carries `plan`, `concurrency`, `in_flight`, `retry_after`, `docs_url` and `batch_docs_url`, and the response sets `Retry-After: 1`. Wait for an in-flight request to finish, retry, and cap the worker pool at the plan's concurrency, or send the calls as one batch job. Nothing was billed.
 - `502` / `503` - the platform is temporarily unavailable. Wait a few seconds and retry slowly; the request already spent an internal retry budget. Nothing was billed.
 - If the response has no `data` key, branch on the status code, never on a field inside `data`.
 
@@ -529,7 +540,7 @@ Plans, for sizing a job:
 4. Show the cost gate.
 5. Call the endpoint exactly as the reference shows it, then report the data with `credits_used` and `credits_remaining`.
 
-Multi-platform requests: open each reference, then run the calls sequentially or with at most the plan's concurrency in flight. Retail price comparisons start with Google Shopping for the cross-merchant view, then go per retailer. Ambiguous platform ("get the profile for nike"): ask which platform before spending.
+Multi-platform requests: open each reference, then run the calls sequentially or with at most the plan's concurrency in flight. More than a few dozen calls: send them as one batch job (see Batch jobs). Retail price comparisons start with Google Shopping for the cross-merchant view, then go per retailer. Ambiguous platform ("get the profile for nike"): ask which platform before spending.
 
 ## Other ways to call Scavio
 

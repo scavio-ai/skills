@@ -242,6 +242,19 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - Always name the store (`store.name`) when quoting a price or stock figure; another store can differ.
 - Never fabricate prices, stock or aisle locations. Only return what the API returned, with the product `url`.
 
+## Many items at once (Batch API)
+
+For more than a few dozen calls, such as every item at every store, send one batch job instead of a loop. Scavio runs the items in the background at the plan's concurrency and retries temporary failures; each item costs exactly what the single call costs, and failed or skipped items are free.
+
+```bash
+curl -s -X POST https://api.scavio.dev/api/v1/batch \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"matrix": {"endpoint": "/api/v1/lowes/product", "body": {"zip": "28117"}, "expand": {"item_id": ["5016412045", "<item_id>"], "store_id": ["0595", "<store_id>"]}}}'
+```
+
+The matrix makes one item per combination; a `requests` list of `{"endpoint", "body", "ref"}` items works too. Poll `GET /api/v1/batch/{id}?limit=1&include_response=false` until `queued` and `running` are both 0, then page the items with their full responses or stream them all from `GET /api/v1/batch/{id}/results` (one JSON line per item). Items per batch: Free 25, Pay As You Go 2,000, Hobby 1,000, Project 2,000, Bootstrap 5,000, Startup and above 10,000. Docs: [scavio.dev/docs/batch](https://scavio.dev/docs/batch?utm_source=agent-skills&utm_medium=skill&utm_campaign=lowes-product-data)
+
 ## Failure handling
 
 - `400` means a missing or invalid parameter (both `query` and `category_id`, a `store_id` longer than 4 digits, a ZIP that is not 5 digits, or `page` past 31).

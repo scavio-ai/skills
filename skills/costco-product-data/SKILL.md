@@ -384,6 +384,19 @@ A product with online stock (captured 2026-11-28, item 2007497 for ZIP 47274; a 
 - Multi-warehouse calls cost more: prices at 10 warehouses is 2 credits, availability is 1 per 5 warehouses, gas by `warehouse_ids` on costco.ca is 2 per warehouse. State the spend before fanning out.
 - Never fabricate item numbers, prices, stock, gas prices or coupon terms. Only return what the API returned, and surface the product `url` so the user can verify.
 
+## Many items at once (Batch API)
+
+For more than a few dozen calls, such as warehouse prices for many items, send one batch job instead of a loop. Scavio runs the items in the background at the plan's concurrency and retries temporary failures; each item costs exactly what the single call costs, and failed or skipped items are free.
+
+```bash
+curl -s -X POST https://api.scavio.dev/api/v1/batch \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"matrix": {"endpoint": "/api/v1/costco/prices", "body": {"warehouse_ids": ["1062", "1107"]}, "expand": {"item_id": ["1492456", "100334960"]}}}'
+```
+
+The matrix makes one item per combination; a `requests` list of `{"endpoint", "body", "ref"}` items works too. Poll `GET /api/v1/batch/{id}?limit=1&include_response=false` until `queued` and `running` are both 0, then page the items with their full responses or stream them all from `GET /api/v1/batch/{id}/results` (one JSON line per item). Items per batch: Free 25, Pay As You Go 2,000, Hobby 1,000, Project 2,000, Bootstrap 5,000, Startup and above 10,000. Docs: [scavio.dev/docs/batch](https://scavio.dev/docs/batch?utm_source=agent-skills&utm_medium=skill&utm_campaign=costco-product-data)
+
 ## Failure handling
 
 - `400` means an invalid or missing parameter (no `query`, `in_warehouse` without `warehouse_id`, more than 10 `warehouse_ids`, a us/ca-only filter on another country, an unknown US zip, `zip` on product without `include_online_stock`, or a PO-box-only ZIP such as 05501 for online stock) - fix the body and retry.
