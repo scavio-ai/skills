@@ -153,6 +153,8 @@ On `uk`, `au`, `mx`, `jp`, `kr` and `tw`, sending `warehouse_id`, `brands`, a pr
 
 A product id or product URL is priced as each of its variant item numbers: one row per variant, each carrying `product_id`. Item numbers come back as their own rows, without `product_id`.
 
+Canadian Costco Business Centres (e.g. `595` Scarborough, `1740` Mississauga) price at their own shelf price when passed in `warehouse_ids` with `country: "ca"`, including item numbers sold only at Business Centres. Search and product still show the costco.ca price, so use `/prices` for a Business Centre's price.
+
 ### Availability (`/availability`)
 
 | Parameter | Type | Default | Description |

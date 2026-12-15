@@ -78,10 +78,14 @@ Base URL: `https://api.scavio.dev`. Every data endpoint costs **1 credit**.
 | `query` | string | required | Search keyword (1-500 chars) |
 | `country` | string | `us` | Marketplace, ISO 3166-1 alpha-2 (see below) |
 | `page` | number | `1` | 1-based results page |
+| `min_price` | number | -- | Keep only products priced at or above this (>= 0), in the marketplace currency |
+| `max_price` | number | -- | Keep only products priced at or below this (>= 0), in the marketplace currency |
 | `domain` | string | -- | Deprecated alias for `country` (`com`, `co.uk`, `de`). Translated for you. |
 | `start_page` | number | -- | Deprecated alias for `page` |
 
-No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no price filter, no `zip_code`, no `device`, no `language`, no `currency`. None of those exist on the source site any more, so none are accepted. To narrow a search, use the URLs in `filters[].options[]`, or add the qualifier to `query` ("laptop under 500").
+`min_price` / `max_price` filter the page Amazon returned; they are not sent to Amazon. Same 1 credit, the page can come back shorter, `count` is recounted and `data.removed_by_filters` says how many products were dropped. Products with no price are dropped when a price filter is set. `min_price` above `max_price` is a `400`.
+
+No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no `zip_code`, no `device`, no `language`, no `currency`. None of those exist on the source site any more, so none are accepted. To narrow a search, use the URLs in `filters[].options[]`, the price filters above, or add the qualifier to `query` ("laptop under 500").
 
 ### Product (`/api/v1/amazon/product`)
 
@@ -97,7 +101,12 @@ No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no price filter, n
 |---|---|---|---|
 | `query` | string | required | The 10-character ASIN. Alias: `asin`. |
 | `country` | string | `us` | Marketplace, ISO 3166-1 alpha-2 |
+| `seller` | string | -- | `"amazon"` keeps offers sold by Amazon itself (Amazon.com, Amazon.ca, ...; not Amazon Resale). Any other value keeps the seller with that exact `seller_name` or `seller_id`, case ignored. |
+| `min_price` | number | -- | Keep only offers priced at or above this (>= 0), in the marketplace currency |
+| `max_price` | number | -- | Keep only offers priced at or below this (>= 0), in the marketplace currency |
 | `domain` | string | -- | Deprecated alias for `country` |
+
+`seller`, `min_price` and `max_price` filter the offers Amazon returned; they are not sent to Amazon. Same 1 credit, the list can come back shorter (even empty), `count` is recounted and `data.removed_by_filters` says how many offers were dropped. An empty list after a filter means no offer on this page matched, not that the ASIN has no sellers. Offers with no price are dropped when a price filter is set. `min_price` above `max_price` is a `400`.
 
 **Page 1 only.** The response echoes `page` and `has_more_pages`, but there is no verified source-site parameter to request page 2, so none is exposed. If `has_more_pages` is `true`, say the list is the first page rather than implying it is complete.
 
@@ -136,7 +145,13 @@ curl -s -X POST https://api.scavio.dev/api/v1/amazon/offers \
   -H "Content-Type: application/json" \
   -d '{"asin": "B0GRVFY42Q", "country": "us"}'
 
-# 5. The marketplace list -- free, no key needed
+# 5. Only the offers sold by Amazon itself, at or under 450
+curl -s -X POST https://api.scavio.dev/api/v1/amazon/offers \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"asin": "B0GRVFY42Q", "seller": "amazon", "max_price": 450}'
+
+# 6. The marketplace list -- free, no key needed
 curl -s https://api.scavio.dev/api/v1/amazon/options
 ```
 
@@ -188,7 +203,7 @@ Fields mean the same thing on all three endpoints: `title`, `price` (a number), 
 
 ### Search
 
-`data` is `{ query, page, total_results, total_results_text, count, products[], filters[], related_searches[] }`.
+`data` is `{ query, page, total_results, total_results_text, count, products[], filters[], related_searches[] }`, plus `removed_by_filters` when `min_price` or `max_price` is set.
 
 ```json
 {
@@ -335,7 +350,7 @@ Read these carefully before building on them:
 
 ### Offers
 
-`data` is `{ asin, title, image, rating, reviews_count, note, count, total_offers, has_more_pages, page, offers[] }`.
+`data` is `{ asin, title, image, rating, reviews_count, note, count, total_offers, has_more_pages, page, offers[] }`, plus `removed_by_filters` when `seller`, `min_price` or `max_price` is set.
 
 ```json
 {
@@ -382,7 +397,7 @@ Read these carefully before building on them:
 
 - `price` is the item price and `shipping_price` is separate. The landed cost is `price + shipping_price`; compute it, do not assume `price` includes delivery.
 - `is_buy_box_winner` marks the offer Amazon serves by default. It is not always the cheapest — say which one is which.
-- `count` is the offers on this page; `total_offers` is what the source site reported. They agreed in every observed response, but trust `count` for anything you are about to iterate.
+- `count` is the offers on this page; `total_offers` is what the source site reported. They agreed in every observed unfiltered response, but trust `count` for anything you are about to iterate. With a filter set, `count` is what survived the filter and `total_offers` is still Amazon's figure.
 - `note` is genuine user-facing text explaining an empty or short list. Surface it instead of reporting "no offers found".
 - `price_notice` and `promotion` were `null` in every offer observed so far. Treat a non-null value as a bonus, never a required field.
 - `condition` is Amazon's own wording ("New", "Used - Very Good"). Do not normalize it into a grade you invented.
@@ -402,7 +417,7 @@ Read these carefully before building on them:
 
 ## Failure handling
 
-- `400` — an invalid parameter: an empty or over-500-character `query`, a `country` that is not exactly two letters, or a `/product` or `/offers` call with no ASIN in either `query` or `asin`. Not billed. Fix the request.
+- `400` — an invalid parameter: an empty or over-500-character `query`, a `country` that is not exactly two letters, a negative price or `min_price` above `max_price`, or a `/product` or `/offers` call with no ASIN in either `query` or `asin`. Not billed. Fix the request.
 - `401` — the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` — rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=amazon-product-data).
 - `502` — Amazon data is temporarily unavailable, or the ASIN could not be fetched from that marketplace. **Not billed.** Wait a few seconds and retry once; if it repeats, check the ASIN exists on that `country`'s storefront before retrying again.
