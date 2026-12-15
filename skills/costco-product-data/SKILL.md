@@ -151,6 +151,8 @@ On `uk`, `au`, `mx`, `jp`, `kr` and `tw`, sending `warehouse_id`, `brands`, a pr
 | `warehouse_ids` | string[] | required | 1-10 warehouse numbers. The online price is always included |
 | `country` | string | `us` | `us` or `ca` |
 
+A product id or product URL is priced as each of its variant item numbers: one row per variant, each carrying `product_id`. Item numbers come back as their own rows, without `product_id`.
+
 ### Availability (`/availability`)
 
 | Parameter | Type | Default | Description |

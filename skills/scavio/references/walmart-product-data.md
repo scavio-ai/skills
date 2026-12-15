@@ -97,6 +97,7 @@ So `/search` can cost 2 through either rule, `/category` only through `com.mx`, 
 | `max_price` | number | -- | Maximum price filter |
 | `fulfillment_speed` | string | -- | `today` or `tomorrow` only |
 | `fulfillment_type` | string | -- | `in_store` for in-store pickup |
+| `sold_by_walmart` | boolean | `false` | Only items sold by Walmart itself, no marketplace sellers. `com` and `ca` only (`com.mx` answers 400) |
 | `domain` | string | `com` | `com` (1 credit), `ca` (1 credit), `com.mx` (2 credits) |
 | `delivery_zip` | string | -- | Shopper's 5-digit US ZIP, or Canadian postal code with `domain: "ca"`. Send together with `store_id` |
 | `store_id` | string | -- | Store from `/walmart/stores` on the same domain. Send together with `delivery_zip`. 2 credits; `com` and `ca` only |
@@ -129,6 +130,7 @@ So `/search` can cost 2 through either rule, `/category` only through `com.mx`, 
 | `min_price` | number | -- | Minimum price filter |
 | `max_price` | number | -- | Maximum price filter |
 | `fulfillment_speed` | string | -- | `today` or `tomorrow` only |
+| `sold_by_walmart` | boolean | `false` | Only items sold by Walmart itself, no marketplace sellers. `com` and `ca` only |
 | `domain` | string | `com` | `com` (1 credit), `ca` (1 credit), `com.mx` (2 credits) |
 
 ### Offers (`/offers`)
