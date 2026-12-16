@@ -1,6 +1,6 @@
 ---
 name: 1688-api
-description: 1688.com API for 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY) - what an offer costs per unit at each order-quantity break, its minimum order quantity, every SKU with its stock, units sold, the good-review rate and the supplier's business card (factory or wholesaler, years on the platform, repeat-buyer rate, service scores), as 1688.com shows them to a visitor who is not signed in (on 2026-12-02 the search 保温杯 (thermos cup) sorted by sales hit 1688.com's 2,000-offer cap, the top offer at 9.50 CNY with a minimum order of 1 and 1万+ sold a month; a dress offer from a Dongguan factory read 17 CNY for 1-99 pieces, 16 for 100-199 and 15 from 200, 4,872 in stock across 6 SKUs, 778 sold in the past year, 82.3% good reviews, ships in 2 days) with search (60 offers a page, sort by sales or price, filters for price, minimum order and supplier province or city; Chinese and Traditional Chinese views in CNY, and en, ru, th, pt, es, tr, ja, ko, vi, km and id views with machine-translated titles and prices in USD), one offer in full (in Chinese, CNY) and the reviews shown on an offer page with the offer's review summary and the supplier's business card. 3 endpoints, 1 credit each. Reviews are the first page only with no star per review; no shop pages, search suggestions, category tree or Taobao.
+description: 1688.com API for 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY) - what an offer costs per unit at each order-quantity break, its minimum order quantity, every SKU with its stock, units sold, the good-review rate and the supplier's business card (factory or wholesaler, years on the platform, repeat-buyer rate, service scores), as 1688.com shows them to a visitor who is not signed in (on 2026-12-02 the search 保温杯 (thermos cup) sorted by sales hit 1688.com's 2,000-offer cap, the top offer at 9.50 CNY with a minimum order of 1 and 1万+ sold a month; a dress offer from a Dongguan factory read 17 CNY for 1-99 pieces, 16 for 100-199 and 15 from 200, 4,872 in stock across 6 SKUs, 778 sold in the past year, 82.3% good reviews, ships in 2 days) with search (60 offers a page, sort by sales or price, filters for price, minimum order and supplier province or city; Chinese and Traditional Chinese views in CNY, and en, ru, th, pt, es, tr, ja, ko, vi, km and id views with machine-translated titles and prices in USD), one offer in full (in Chinese, CNY) and the reviews shown on an offer page with the offer's review summary and the supplier's business card. 3 endpoints, 1 credit each (2 for one offer with premium). Reviews are the first page only with no star per review; no shop pages, search suggestions, category tree or Taobao.
 version: 1.0.0
 tags: 1688, 1688-com, 1688-api, 1688-search, 1688-product, 1688-reviews, 1688-wholesale, 1688-suppliers, 1688-factory, alibaba-1688, china-wholesale, china-sourcing, chinese-suppliers, factory-direct, wholesale, wholesale-prices, bulk-prices, price-breaks, quantity-pricing, moq, minimum-order-quantity, sku-stock, sourcing, product-sourcing, supplier-vetting, procurement, dropshipping, yiwu, guangdong, zhejiang, cny, rmb, usd, chinese, product-data, price-monitoring, structured-data, json
 metadata:
@@ -16,7 +16,7 @@ metadata:
 
 # 1688.com API - China Wholesale Search, Price Breaks, MOQ, SKU Stock, Reviews
 
-Read 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY): keyword search, one offer in full with its quantity price breaks and SKU stock, and the reviews shown on an offer page with the supplier's business card. All 3 endpoints return structured JSON and cost 1 credit each.
+Read 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY): keyword search, one offer in full with its quantity price breaks and SKU stock, and the reviews shown on an offer page with the supplier's business card. All 3 endpoints return structured JSON and cost 1 credit each (`/product` costs 2 with `premium: true`).
 
 **The one fact to get right: the search view decides the language and the currency.** `language` zh (the default, the domestic site) and zh-tw answer in CNY; en, ru, th, pt, es, tr, ja, ko, vi, km and id are 1688.com's overseas view, with machine-translated titles and prices converted to USD. The answer's `currency` says which. `/product` and `/product-reviews` are always the domestic page: Chinese text, prices in CNY. Never mix a USD search price with a CNY product price without saying so.
 
@@ -25,7 +25,7 @@ Five limits shape every answer, so say them plainly:
 - **Private prices.** Some suppliers show prices to approved buyers only: then `price_visible` is false, `price_hidden_reason` is private_price and every price is null. Never estimate a hidden price.
 - **Reviews: first page only, no star per review.** `/product-reviews` returns the reviews the offer page itself shows (usually 3 to 7), with no star rating per review: the page's own values disagree, so use the offer's `review_summary` (`good_rate`, `average_star`) for ratings. Reviewer names are not returned.
 - **Search is capped by 1688.com.** It counts and lists up to 2,000 offers per search: 34 pages of 60.
-- **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not. When 1688.com asks for a verification step, the call fails with `502` and is not charged.
+- **Credits.** Every call costs 1 credit, except `/product` with `premium: true`, which costs 2. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not. When 1688.com asks for a verification step, the call fails with `502` and is not charged.
 
 1688.com offers an open-platform API that needs registration and approval. This skill reads the public pages on request instead, with no account.
 
@@ -76,7 +76,7 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | What it returns | Credits |
 |---|---|---|
 | `POST /api/v1/1688/search` | Keyword search, 60 offers a page (up to 34 pages): price, minimum order, monthly and total sales, repeat-buyer rate, service labels, sponsored flag and the supplier summary | 1 |
-| `POST /api/v1/1688/product` | One offer in full by id or link, in Chinese with CNY prices: price breaks, minimum order, total stock, SKU table with stock, specs, pack weights, shipping, services, rating summary and the supplier | 1 |
+| `POST /api/v1/1688/product` | One offer in full by id or link, in Chinese with CNY prices: price breaks, minimum order, total stock, SKU table with stock, specs, pack weights, shipping, services, rating summary and the supplier | 1, or 2 with `premium` |
 | `POST /api/v1/1688/product-reviews` | The reviews shown on one offer page (usually 3 to 7), the offer's review summary and the supplier's business card. Slower: 12 to 21 seconds measured | 1 |
 
 ## Workflow
@@ -99,6 +99,7 @@ Base URL: `https://api.scavio.dev`.
 | `city` | search | Supplier city in Chinese with its 市 suffix (e.g. `义乌市`, `深圳市`) |
 | `offer_id` | product, product-reviews | The offer id (search `items[].product_id`, 6 to 15 digits, e.g. `844959449618`). Send `offer_id` or `url`, not both |
 | `url` | product, product-reviews | A 1688.com offer link (`https://detail.1688.com/offer/<id>.html`), instead of `offer_id` |
+| `premium` | product | `true` fetches the offer with higher reliability for 2 credits instead of 1. Default `false`; use it to resend a request that failed with a `502` |
 
 ## Examples
 
@@ -204,7 +205,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `402` means the balance is out of credits. The body carries `billing_url`.
 - `404` means not found, and it is charged: an offer id 1688.com does not have.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=1688-api).
-- `502` means 1688.com data was temporarily unavailable, or 1688.com asked for a verification step instead of returning the page (the body's `code` says which). It is not charged; try again later. `503` is not charged either and carries `Retry-After`.
+- `502` means 1688.com data was temporarily unavailable, or 1688.com asked for a verification step instead of returning the page (the body's `code` says which). It is not charged; try again. On `/product` you can also resend the request with `premium: true`, which is more reliable and costs 2 credits; tell the user about the extra credit first. `503` is not charged either and carries `Retry-After`.
 - Allow a client timeout of at least 180 seconds (`product-reviews` takes 12 to 21 seconds).
 - If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
 
