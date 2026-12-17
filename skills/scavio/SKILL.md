@@ -179,6 +179,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Jumbo Supermarkten | [jumbo-supermarket-prices-api](references/jumbo-supermarket-prices-api.md) | 8 | 1 |
 | KaBuM! | [kabum-api](references/kabum-api.md) | 7 | 1 |
 | Kelley Blue Book | [kelley-blue-book-api](references/kelley-blue-book-api.md) | 8 | 1 (car value at a chosen ZIP 2 or 6; deep reviews 1 or 5) |
+| Kleinanzeigen (kleinanzeigen.de: Germany's classifieds marketplace; de in EUR) | [kleinanzeigen-api](references/kleinanzeigen-api.md) | 4 | 1 |
 | Kohl's | [kohls-product-data](references/kohls-product-data.md) | 9 | 2; stores 1 |
 | Kroger | [kroger-grocery-data](references/kroger-grocery-data.md) | 8 | 1; search and product 2, store prices 3 |
 | L.L.Bean | [llbean-api](references/llbean-api.md) | 11 | 1 |

@@ -4056,6 +4056,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-kleinanzeigen",
+      "slug": "kleinanzeigen-api",
+      "name": "kleinanzeigen-api",
+      "display": "Kleinanzeigen API - Germany Classifieds Search, Ads, Prices, Categories, Places",
+      "query": "kleinanzeigen",
+      "reused": "no",
+      "platform": "Kleinanzeigen (kleinanzeigen.de: Germany's classifieds marketplace; de in EUR)",
+      "group": "Commerce",
+      "endpoints": "4",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5748,6 +5760,11 @@
       "dir": "scavio-overstock",
       "description": "Overstock API for Overstock (overstock.com), the online furniture, rugs and home store, United States only, prices in USD - what an item costs on Overstock today as the site shows it - read the first page of one Overstock category by link or path (rugs, lighting, sofas, outdoor furniture ...), up to 69 items in the site's own order with the page count the site states, each item with its product id, name, link, price, rating, review count and image; one item by link with brand, SKU, price, the reference price (e.g. MSRP) with the saving and percent only as the site prints them, the sale flag, availability, rating and review count, every option (size, colour, set) with its own price, reference price, status and units available as the site gives them, the specifications, the category path and the images (on 2026-12-13 the Rugs category stated 84 pages, its first page holding 69 items in Best Selling order, the Nourison Sandy Indoor / Outdoor Solid Area Rug showing 21.33 USD with a 4.39 rating over 49 reviews; the Alexander Home Charlotte Modern Ombre Area Rug read 49.71 USD with the reference price MSRP 99 USD as printed, in stock, rated 4.48 over 267 reviews, in 10 sizes from 49.71 to 807.70 USD, the 5' 3\" x 7' 6\" size with 109 units available). 2 endpoints, 1 credit each; usually 3 to 12 s, allow 60 s. No keyword search, category pages after the first, sort, review texts or other countries.",
       "tags": "overstock, overstock-api, overstock-com, overstock-category, overstock-product, overstock-prices, overstock-furniture, overstock-rugs, overstock-home, overstock-lighting, overstock-msrp, overstock-sku, area-rugs, rug-prices, furniture-prices, home-decor, outdoor-furniture, lighting, reference-price, product-options, units-available, product-specifications, category-pages, product-data, us, usd, structured-data, json"
+    },
+    {
+      "dir": "scavio-kleinanzeigen",
+      "description": "Kleinanzeigen API for Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen; Germany only, EUR, values in German as Kleinanzeigen gives them) - ads for goods, cars, homes and jobs with the price as shown on Kleinanzeigen and its price type (VB negotiable, fixed, Zu verschenken given away), the seller's own earlier price as shown, postcode and town, the distance from the chosen place, the date shown, the top-ad, shipping-possible and Direkt kaufen flags, attributes, photos and the seller type (on 2026-12-17 the search \"fahrrad\" within 10 km of Berlin, newest first, stated 21,106 results, its first page holding 27 ads with 2 top ads, the newest a bicycle helmet at 20 EUR in Wedding, 4 km away, from a private seller; a new Winora Sinus R5 e-bike read 3,199 EUR fixed from a business in Schleswig-Holstein, shipping possible). Search by words, a category or both, around a place with a radius of 5 to 200 km, with offered or wanted ads (Gesuche), private or commercial sellers, shipping or pickup, Direkt kaufen and a price band, in Kleinanzeigen's sorts (relevance, newest, price low or high), about 25 ads a page up to page 50; one ad in full by id or link with condition, every attribute of its detail list, the ticked features, the category path, the place down to the state, the description and the shipping line as shown; Kleinanzeigen's category list with ids and ad counts; and the place ids Kleinanzeigen suggests for a town, district or postcode. 4 endpoints, 1 credit each; usually 15 to 25 s, allow 90 s. Private sellers' names are never returned (a user id and seller type only), and phone numbers, emails and IBANs written into ads are replaced. No seller inventory lists, shop pages, saved searches, messages, view counts, a sold or reserved state, facet counts, distance sort or other countries.",
+      "tags": "kleinanzeigen, kleinanzeigen-api, kleinanzeigen-de, kleinanzeigen-search, kleinanzeigen-ads, kleinanzeigen-anzeigen, kleinanzeigen-listings, kleinanzeigen-prices, kleinanzeigen-categories, kleinanzeigen-locations, kleinanzeigen-gesuche, kleinanzeigen-direkt-kaufen, anzeigen, gesuche, gebraucht, gebrauchtwaren, zu-verschenken, verhandlungsbasis, germany, deutschland, german-classifieds, classifieds, classifieds-api, classified-ads, second-hand, used-goods, used-cars, gebrauchtwagen, real-estate, immobilien, jobs, marketplace, asking-price, eur, structured-data, json"
     }
   ],
   "groups": [
