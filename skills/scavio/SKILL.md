@@ -268,6 +268,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Sephora | [sephora-product-data](references/sephora-product-data.md) | 9 | US 1 (product 2); Canada 1 (product and offers 2) |
 | SharkNinja | [sharkninja-api](references/sharkninja-api.md) | 6 | 1 |
 | Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
+| Shoppers Drug Mart (shoppersdrugmart.ca: the Canadian retail and drugstore chain; Canada only, CAD) | [shoppers-drug-mart-api](references/shoppers-drug-mart-api.md) | 3 | 2 |
 | Skate Warehouse | [skate-warehouse-api](references/skate-warehouse-api.md) | 6 | 1 |
 | Space NK | [space-nk-api](references/space-nk-api.md) | 9 | 1; search, category, brand with full=true up to 5 |
 | SparkFun (sparkfun.com: development boards, sensors, GNSS / RTK, kits, parts; US, USD) | [sparkfun-api](references/sparkfun-api.md) | 3 | 1 |
