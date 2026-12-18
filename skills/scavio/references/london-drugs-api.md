@@ -534,7 +534,7 @@ The Scavio MCP server exposes all 4 endpoints as tools: `search_londondrugs`, `g
   "mcpServers": {
     "scavio": {
       "command": "npx",
-      "args": ["-y", "@scavio/mcp-server@0.132.0"],
+      "args": ["-y", "@scavio/mcp-server@0.134.0"],
       "env": {
         "SCAVIO_API_KEY": "sk_live_your_key",
         "SCAVIO_PLATFORMS": "default,londondrugs"

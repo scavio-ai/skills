@@ -432,7 +432,7 @@ The Scavio MCP server exposes both endpoints as tools: `search_trademe` and `get
   "mcpServers": {
     "scavio": {
       "command": "npx",
-      "args": ["-y", "@scavio/mcp-server@0.132.0"],
+      "args": ["-y", "@scavio/mcp-server@0.134.0"],
       "env": {
         "SCAVIO_API_KEY": "sk_live_your_key",
         "SCAVIO_PLATFORMS": "default,trademe"
