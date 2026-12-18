@@ -4068,6 +4068,18 @@
       "group": "Commerce",
       "endpoints": "4",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-tradera",
+      "slug": "tradera-api",
+      "name": "tradera-api",
+      "display": "Tradera API - Sweden Auctions, Sold Prices, Items, Categories",
+      "query": "tradera",
+      "reused": "no",
+      "platform": "Tradera (tradera.com: Sweden's online marketplace for auctions, fixed-price and second-hand items; se in SEK)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -5765,6 +5777,11 @@
       "dir": "scavio-kleinanzeigen",
       "description": "Kleinanzeigen API for Kleinanzeigen (kleinanzeigen.de, Germany's classifieds marketplace, formerly eBay Kleinanzeigen; Germany only, EUR, values in German as Kleinanzeigen gives them) - ads for goods, cars, homes and jobs with the price as shown on Kleinanzeigen and its price type (VB negotiable, fixed, Zu verschenken given away), the seller's own earlier price as shown, postcode and town, the distance from the chosen place, the date shown, the top-ad, shipping-possible and Direkt kaufen flags, attributes, photos and the seller type (on 2026-12-17 the search \"fahrrad\" within 10 km of Berlin, newest first, stated 21,106 results, its first page holding 27 ads with 2 top ads, the newest a bicycle helmet at 20 EUR in Wedding, 4 km away, from a private seller; a new Winora Sinus R5 e-bike read 3,199 EUR fixed from a business in Schleswig-Holstein, shipping possible). Search by words, a category or both, around a place with a radius of 5 to 200 km, with offered or wanted ads (Gesuche), private or commercial sellers, shipping or pickup, Direkt kaufen and a price band, in Kleinanzeigen's sorts (relevance, newest, price low or high), about 25 ads a page up to page 50; one ad in full by id or link with condition, every attribute of its detail list, the ticked features, the category path, the place down to the state, the description and the shipping line as shown; Kleinanzeigen's category list with ids and ad counts; and the place ids Kleinanzeigen suggests for a town, district or postcode. 4 endpoints, 1 credit each; usually 15 to 25 s, allow 90 s. Private sellers' names are never returned (a user id and seller type only), and phone numbers, emails and IBANs written into ads are replaced. No seller inventory lists, shop pages, saved searches, messages, view counts, a sold or reserved state, facet counts, distance sort or other countries.",
       "tags": "kleinanzeigen, kleinanzeigen-api, kleinanzeigen-de, kleinanzeigen-search, kleinanzeigen-ads, kleinanzeigen-anzeigen, kleinanzeigen-listings, kleinanzeigen-prices, kleinanzeigen-categories, kleinanzeigen-locations, kleinanzeigen-gesuche, kleinanzeigen-direkt-kaufen, anzeigen, gesuche, gebraucht, gebrauchtwaren, zu-verschenken, verhandlungsbasis, germany, deutschland, german-classifieds, classifieds, classifieds-api, classified-ads, second-hand, used-goods, used-cars, gebrauchtwagen, real-estate, immobilien, jobs, marketplace, asking-price, eur, structured-data, json"
+    },
+    {
+      "dir": "scavio-tradera",
+      "description": "Tradera API for Tradera (tradera.com, Sweden's online marketplace for auctions, fixed-price and second-hand items; Sweden only, SEK, values in Swedish as Tradera gives them, or Tradera's English site with language en) - auctions, fixed-price and shop items with the current price as shown on Tradera (the leading bid, the opening bid or the fixed price), the bid count, the buy now (Köp nu) price, the end time, a discount and earlier price only where the page shows one, and the price an ended item sold for as shown by Tradera (on 2026-12-18 the search \"klocka\", auctions from company sellers with the most bids first, showed 500+ results, its first page holding 80 auctions from 55 to 8,621 SEK with 28 to 68 bids each; an auction of 830 silver cutlery read 60 bids, a leading bid of 1,420 SEK and a next valid bid of 1,460 SEK with the reserve price reached; a 6 kg lot of LEGO pieces read sold for 1,339 SEK by auction after 34 bids, as shown by Tradera). Search by words, a category or both, with auction, fixed-price or contact-only items, private or company sellers, active, sold or unsold listings, Tradera's pickup county, condition and a price band in SEK, in Tradera's 10 sorts (relevance, ending soon, newest, price, price with shipping, most or fewest bids, popular), 80 items a page up to page 125, with the result count and the filter counts the page shows; one listing in full by id or link with the category path, condition and attributes, quantity, start and end time, time left, visits, opening bid, leading bid, next valid bid, reserve price reached, the active, ended and sold state as Tradera sets it, shipping options with SEK costs and pickup, payment options, the buyer protection fee as shown, the description and the seller; and Tradera's category list with ids. 3 endpoints, 1 credit each; usually 1 to 6 s, allow 60 s. Bidder and buyer data is never returned, and private sellers' names are never returned (a member id, seller type, town and rating only); phone numbers, emails and IBANs written into listings are replaced. No bid history, member or shop item lists, search suggestions, saved searches, messages or other countries.",
+      "tags": "tradera, tradera-api, tradera-com, tradera-search, tradera-auctions, tradera-auktion, tradera-items, tradera-listings, tradera-prices, tradera-sold, tradera-sold-prices, tradera-ended-listings, tradera-categories, tradera-kop-nu, auktion, auktioner, begagnat, second-hand, used-goods, sweden, sverige, swedish-marketplace, online-auctions, auction-api, auction-listings, bids, bid-count, buy-now, fixed-price, ended-listings, sold-listings, marketplace, sek, structured-data, json"
     }
   ],
   "groups": [

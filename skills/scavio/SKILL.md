@@ -293,6 +293,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | TikTok Shop | [tiktok-shop-api](references/tiktok-shop-api.md) | 8 | 1 |
 | Titleist | [titleist-api](references/titleist-api.md) | 6 | 1 |
 | Tractor Supply | [tractor-supply-prices-api](references/tractor-supply-prices-api.md) | 12 | 1; product 2 on a store's first lookup, store-prices 1 per 5 lookups (25 new stores 11) |
+| Tradera (tradera.com: Sweden's online marketplace for auctions, fixed-price and second-hand items; se in SEK) | [tradera-api](references/tradera-api.md) | 3 | 1 |
 | Trendyol | [trendyol-api](references/trendyol-api.md) | 12 | 1 |
 | TrueCar | [truecar-api](references/truecar-api.md) | 9 | 1 |
 | Ubiquiti Store (store.ui.com: UniFi Wi-Fi, switching, cloud gateways, cameras, door access; us, ca, uk, eu, jp, br, mx, sg, tw, me) | [ubiquiti-store-api](references/ubiquiti-store-api.md) | 3 | 1; whole-store search 2 |
