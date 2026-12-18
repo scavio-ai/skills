@@ -78,6 +78,7 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 | `google-news-api` | Headlines by keyword, topic, story or publication |
 | `google-trends-api` | Search interest over time, by region, and related queries |
 | `google-maps-api` | Local business search, place detail, reviews, and a local-SEO geo-grid |
+| `similarweb-traffic-api` | Similarweb's estimate of one website's monthly visits, bounce rate, pages per visit and visit duration, its global, country and category rank with the month before, the traffic channels with the leading channel's share, top countries, audience age and gender, similar sites, search shares and top keywords, the company profile, referring and outgoing sites and display ads (Similarweb, similarweb.com: the website traffic and digital market intelligence platform; any public domain, by domain or link). 1 endpoint, 2 credits. Allow 90 s; every figure is Similarweb's own estimate, never a measured count; the free page shows the leading channel's share only; no other channels' shares, earlier months, ad images or anything behind a Similarweb sign-in |
 
 ### Commerce
 
@@ -475,7 +476,7 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 
 **I need to feed a RAG index or an LLM prompt.** `url-to-markdown-api` converts arbitrary pages to Markdown chunks, and `website-crawler-api` crawls a whole docs site or sitemap to Markdown in one job. For discussion text, `reddit-search-api` returns threaded comments. For video, `youtube-data-api` returns transcripts. For code and issues, `github-api` returns READMEs, releases, and issue threads.
 
-**I need to see what a competitor is doing.** `google-ads-transparency-api`, `meta-ad-library-api`, `tiktok-ad-library-api` and `linkedin-ad-library-api` return the ad creatives a brand is running and when they ran. `g2-software-reviews-api` and `capterra-reviews-api` return their pricing tables and review facets. `glassdoor-salary-data` and `indeed-jobs-api` return what they pay and what they are hiring for.
+**I need to see what a competitor is doing.** `google-ads-transparency-api`, `meta-ad-library-api`, `tiktok-ad-library-api` and `linkedin-ad-library-api` return the ad creatives a brand is running and when they ran. `g2-software-reviews-api` and `capterra-reviews-api` return their pricing tables and review facets. `glassdoor-salary-data` and `indeed-jobs-api` return what they pay and what they are hiring for. `similarweb-traffic-api` returns Similarweb's estimate of their monthly visits, ranks, leading traffic channel, top countries and similar sites.
 
 **I need one install that covers everything.** `scavio`.
 

@@ -44,6 +44,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Google News | [google-news-api](references/google-news-api.md) | 1 | 1 |
 | Google Search | [google-search-api](references/google-search-api.md) | 2 | 1 |
 | Google Trends | [google-trends-api](references/google-trends-api.md) | 2 | 1 |
+| Similarweb (similarweb.com: website traffic estimates; any public domain) | [similarweb-traffic-api](references/similarweb-traffic-api.md) | 1 | 2 |
 
 **Commerce**
 
