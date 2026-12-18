@@ -126,6 +126,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Dell (laptops, desktops, monitors, accessories; us, ca, gb, de, fr, au, jp) | [dell-api](references/dell-api.md) | 3 | 1 |
 | Depop | [depop-api](references/depop-api.md) | 14 | 1; product 2 outside the US; nz 5, product 6 |
 | Dermstore | [dermstore-skincare-prices-api](references/dermstore-skincare-prices-api.md) | 7 | 1 |
+| DHgate (dhgate.com: the cross-border wholesale and retail marketplace; English site, USD for 192 ship-to countries) | [dhgate-api](references/dhgate-api.md) | 3 | 1 |
 | Dick's Sporting Goods | [dicks-sporting-goods-api](references/dicks-sporting-goods-api.md) | 9 | 1; product, reviews 2 |
 | DigiKey | [digikey-api](references/digikey-api.md) | 3 | 2; product by DigiKey part number 4 |
 | Discogs | [discogs-api](references/discogs-api.md) | 10 | 1 |
