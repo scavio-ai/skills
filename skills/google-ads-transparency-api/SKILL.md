@@ -188,6 +188,18 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - **search** - the creative (archived image, rich-media bundle, Google's renderer link, dimensions), advertiser id and name, format, first and last seen dates, how many days it actually ran, plus `total_ads_min` / `total_ads_max` and `next_cursor`. `domain` appears on each row **only** when the query was by domain.
 - **creative** - every size variation of the asset, the impression bucket, the per-region breakdown with first and last shown dates and a per-surface impression split inside each region, the format, Google's category label, and the funder disclosure on political ads. This is the **only** endpoint carrying a creative's history.
 
+## Every ad library in one call
+
+When the question spans platforms ("what ads is this brand running anywhere"), three endpoints query the Meta, TikTok, LinkedIn and Google ad libraries together and return one normalized ad schema (`platform`, `ad_id`, `advertiser`, `creative`, `landing_page`, `first_seen`, `last_seen`, `ran_on`, `regions`, `metrics`, `is_active`, `detail_url`):
+
+| Endpoint | What it returns |
+|---|---|
+| `POST /api/v1/ads/search` | Every ad that mentions a term, from any advertiser (`query`) |
+| `POST /api/v1/ads/dossier` | The ads run by one brand, with a cross-platform summary (`brand`) |
+| `POST /api/v1/ads/advertisers` | A brand's candidate advertiser ids on each platform, ranked, ids only (`brand`) |
+
+`platforms` picks which libraries to ask (`meta`, `tiktok`, `linkedin`, `google`; default all four), `country` is an ISO2 code (default `US`) and `limit` caps ads per platform (default 30, max 100). Each platform that answers is billed its own rate (Meta 1, TikTok 1, Google 1-2, LinkedIn 6); a platform that errors is reported in `platforms[].status` and not billed. Ask only the platforms you need: `{"query": "running shoes", "platforms": ["meta"]}` costs 1 credit.
+
 ## Guardrails
 
 - Every call is 1 credit, including a 100-row page. Budget the walk before starting it.

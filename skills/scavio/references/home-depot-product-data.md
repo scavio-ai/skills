@@ -61,6 +61,7 @@ Base URL: `https://api.scavio.dev`. The cost depends on `country`: **US 2 credit
 | `POST /api/v1/homedepot/stores` | 2 | 1 | Stores near a ZIP, city or address (US) or a postal code, city or latitude / longitude (Canada), with hours |
 | `POST /api/v1/homedepot/availability` | 2 | 1 | One item at one store: the store's price, promotions and stock. US also quotes delivery to a ZIP |
 | `POST /api/v1/homedepot/shipping` | 4 | not available (400, not charged) | US: every delivery option to a ZIP for a quantity |
+| `POST /api/v1/homedepot/clearance` | 2 | not available | US: one store's in-store clearance list, 24 a page, with regular and clearance price, percent off and units at the store |
 | `POST /api/v1/homedepot/category` | -- | 1 | Canada only: one category or collection page, with the search parameters |
 | `POST /api/v1/homedepot/categories` | -- | 1 | Canada only: the department tree and the current event pages |
 | `POST /api/v1/homedepot/stock` | -- | 1 | Canada only: exact units of one item at every store near a postal code or city (no prices) |
@@ -117,6 +118,26 @@ The five Canada-only endpoints default to `country: "ca"` and accept no other va
 | `/stores` | `query` (required: a ZIP code, city or address), `limit` (1-20, default 20, nearest first) |
 | `/availability` | `item_id` (required), `store_id` (pickup stock and the store's price), `zip` (5-digit ZIP to quote delivery to). Pass `store_id`, `zip`, or both; they need not be near each other |
 | `/shipping` | `item_id` (required), `zip` (required), `quantity` (1-999, default 1), `store_id` |
+
+### Store clearance (`/clearance`, US)
+
+One store's in-store clearance list, optionally in one category. Only items with a clearance price at that store come back, so a page can hold fewer than 24. Shelf-only markdowns that Home Depot does not show online are not listed. An unknown `store_id` returns an empty list; a category Home Depot does not recognize is a charged 404.
+
+| Parameter | Type | Default | Notes |
+|---|---|---|---|
+| `store_id` | string | required | Store number from `/stores`; prices and units are that store's |
+| `category_id` | string | -- | The `N-` value of a homedepot.com category URL (`5yc1vZc1xy` for Tools) or the URL itself; omit for every department |
+| `page` | integer | 1 | 24 per page, up to page 50; `total_pages` is in the response |
+| `min_percent_off` | integer | 0 | Keep items at least this percent off; filters the page, same cost |
+| `in_stock_only` | boolean | false | Keep items with at least one unit at the store; filters the page, same cost |
+
+Each product carries `item_id`, `title`, `brand`, `model_number`, `store_sku`, `price` (regular), `clearance_price`, `clearance_dollar_off`, `clearance_percent_off`, `store_quantity`, `in_stock_at_store`, `limited_quantity`, `rating`, `review_count`, `url` and `image`; the page adds `store_name`, `total_results` and `total_pages`.
+
+```bash
+curl -s -X POST https://api.scavio.dev/api/v1/homedepot/clearance \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" -H "Content-Type: application/json" \
+  -d '{"store_id": "1103", "min_percent_off": 50}'
+```
 
 ## Home Depot Canada (`country: "ca"`)
 
