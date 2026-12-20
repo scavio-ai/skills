@@ -38,7 +38,7 @@ OfferUp publishes no public API for reading listings, prices, sellers or categor
 
 OfferUp Inc. is based in Bellevue, Washington, and was founded in 2011. OfferUp's about page says "40M+ active users nationwide" (undated; read November 2026). Quote it with that source, never from the samples.
 
-See also: for the same item's new price use `amazon-product-data` (Amazon) and `walmart-product-data` (Walmart); for sold prices use `mercari-api` (Mercari US, `status: "sold"`) and, for apparel, `poshmark-api`; for live listings elsewhere use `ebay-product-data` (live asks only: eBay sold listings are not available). Same item only: model, storage or edition, and for vehicles year and mileage band, must match in both titles; show each price with its marketplace, metro and date.
+See also: for the same item's new price use `amazon-product-data` (Amazon) and `walmart-product-data` (Walmart); for sold prices use `mercari-api` (Mercari US, `status: "sold"`) and, for apparel, `poshmark-api`; for live listings elsewhere use `ebay-product-data` (live asks, and completed sales with `sold: true`). Same item only: model, storage or edition, and for vehicles year and mileage band, must match in both titles; show each price with its marketplace, metro and date.
 
 ## When to trigger
 

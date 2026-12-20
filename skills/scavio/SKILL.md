@@ -138,7 +138,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Douglas | [douglas-beauty-api](references/douglas-beauty-api.md) | 10 | 1 (Italy 2); variant EANs +1 each |
 | Drogasil + Droga Raia | [drogasil-droga-raia-api](references/drogasil-droga-raia-api.md) | 11 | 1 |
 | Dyson (vacuums, hair care, air purifiers, spare parts) | [dyson-api](references/dyson-api.md) | 2 | 1 |
-| eBay | [ebay-product-data](references/ebay-product-data.md) | 3 | 1 |
+| eBay | [ebay-product-data](references/ebay-product-data.md) | 3 | 1; sold 3 per 20 |
 | eBid | [ebid-auction-api](references/ebid-auction-api.md) | 10 | 1 |
 | Edmunds | [edmunds-api](references/edmunds-api.md) | 8 | 2 |
 | El Corte Ingles | [el-corte-ingles-api](references/el-corte-ingles-api.md) | 10 | 1 |
@@ -268,6 +268,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Scheels | [scheels-api](references/scheels-api.md) | 8 | 1 |
 | Sephora | [sephora-product-data](references/sephora-product-data.md) | 9 | US 1 (product 2); Canada 1 (product and offers 2) |
 | SharkNinja | [sharkninja-api](references/sharkninja-api.md) | 6 | 1 |
+| Shopee | [shopee-api](references/shopee-api.md) | 8 | 1 to 20 |
 | Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
 | Shoppers Drug Mart (shoppersdrugmart.ca: the Canadian retail and drugstore chain; Canada only, CAD) | [shoppers-drug-mart-api](references/shoppers-drug-mart-api.md) | 3 | 2 |
 | Skate Warehouse | [skate-warehouse-api](references/skate-warehouse-api.md) | 6 | 1 |

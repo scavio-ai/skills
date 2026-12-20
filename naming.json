@@ -160,13 +160,13 @@
       "dir": "scavio-ebay",
       "slug": "ebay-product-data",
       "name": "ebay-product-data",
-      "display": "eBay Product Data API - Live Listings, Units Sold, Sellers",
+      "display": "eBay Product Data API - Sold Prices, Live Listings, Sellers",
       "query": "ebay product data api",
       "reused": "no",
       "platform": "eBay",
       "group": "Commerce",
       "endpoints": "3",
-      "credits": "1"
+      "credits": "1; sold 3 per 20"
     },
     {
       "dir": "scavio-etsy",
@@ -4043,8 +4043,7 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
-    }
-,
+    },
     {
       "dir": "scavio-overstock",
       "slug": "overstock-api",
@@ -4140,6 +4139,18 @@
       "group": "Search",
       "endpoints": "1",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-shopee",
+      "slug": "shopee-api",
+      "name": "shopee-api",
+      "display": "Shopee API - Product Search, Prices, SKUs, Reviews, Shops",
+      "query": "shopee api",
+      "reused": "no",
+      "platform": "Shopee",
+      "group": "Commerce",
+      "endpoints": "8",
+      "credits": "1 to 20"
     }
   ],
   "frontmatter": [
@@ -4210,7 +4221,7 @@
     },
     {
       "dir": "scavio-ebay",
-      "description": "eBay product data API: search live listings with price, condition, bids, units sold, watchers, shipping and seller feedback, read one listing in full with item specifics, shipping, returns and auction state, and pull a seller's feedback score, items sold and location. 3 endpoints, 1 credit each. Sold-listing search is currently unavailable.",
+      "description": "eBay product data API: search live listings with price, condition, bids, units sold, watchers, shipping and seller feedback, read one listing in full with item specifics, shipping, returns and auction state, and pull a seller's feedback score, items sold and location. Search sold listings with sold price and sale date up to 90 days back. 3 endpoints, 1 credit each, sold search 3 credits per 20 results.",
       "tags": "ebay, ebay-product-data, live-listings, price-research, resale, ecommerce, marketplace, product-data, seller-profile, price-monitoring, arbitrage, auctions, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
@@ -5867,6 +5878,11 @@
       "dir": "scavio-similarweb",
       "description": "Similarweb traffic API for Similarweb (similarweb.com, the website traffic and digital market intelligence platform; any public domain, one site per call, as Similarweb estimates it on its free public page) - a website's estimated monthly visits with the change on the month before and the months the page charts, bounce rate, pages per visit and average visit duration, its global, country and category rank with the month before, the rank history and the sites ranked next to it, the site's category, description and the company profile Similarweb shows (year founded, employee and revenue ranges, headquarters, industry), the traffic channels in Similarweb's order with the leading channel's share, top countries by share of visits, audience age and gender, similar sites with their affinity, organic and paid search shares with the keyword count and top keywords, social networks, audience interests, technologies, referring and outgoing sites and display ad publishers, each with the totals the page gives (on 2026-12-18, for the month 2026-11, Similarweb estimated walmart.com at 704,038,420 visits, up 21.2% on the month before, a bounce rate of 48.3% and 4.42 pages per visit, and ranked it 44 globally (55 the month before), 14 in the United States and 2 in Marketplace, with Direct the leading channel at 35.1% and the United States at 95.4% of visits among 105 countries; a link to one of rei.com's pages was looked up as rei.com, at 41,965,985 estimated visits and global rank 851). Look up a domain, a subdomain Similarweb estimates on its own, or any link to the site, for competitor and market research, sizing a store or marketplace before selling there, lead scoring and account research, keyword discovery and month-over-month benchmarks. 1 endpoint, 2 credits a call. Usually 2 to 8 s; allow 90 s. Every figure is Similarweb's own estimate, never a measured count; the free page shows the share of the leading traffic channel only, and rows it hides are left out with the totals kept. A domain Similarweb shows no estimate for (unknown to it, or too little traffic) is a charged 404. No shares of the other channels, months before the ones charted, ad images, anything behind a Similarweb sign-in or more than one domain per call.",
       "tags": "similarweb, similarweb-api, similarweb-traffic, similarweb-traffic-api, similarweb-data, similarweb-rank, website-traffic, website-traffic-api, website-traffic-estimates, traffic-estimates, site-traffic, monthly-visits, global-rank, country-rank, category-rank, traffic-sources, traffic-channels, top-countries, audience-demographics, similar-sites, competitor-analysis, competitor-research, market-research, keyword-research, organic-search, paid-search, referring-sites, display-ads, technographics, lead-scoring, account-research, domain-analysis, structured-data, json"
+    },
+    {
+      "dir": "scavio-shopee",
+      "description": "Search Shopee in Singapore, Malaysia, the Philippines, Indonesia, Thailand, Vietnam, Taiwan and Brazil and read products, prices, SKUs with stock, reviews, shops, categories, trending searches and search suggestions as structured JSON. 8 endpoints, from 1 credit; nothing found is free.",
+      "tags": "shopee, ecommerce, marketplace, southeast-asia, singapore, malaysia, philippines, indonesia, thailand, vietnam, taiwan, brazil, product-data, product-search, reviews, seller-data, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [

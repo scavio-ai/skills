@@ -86,6 +86,7 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 | --- | --- |
 | `amazon-product-data` | Keyword search, ASIN detail, and all seller offers with the buy box |
 | `ebay-product-data` | Live and sold listings for comps, plus listing and seller detail |
+| `shopee-api` | Shopee product search with prices, one product, its specs and SKUs with stock yes or no, reviews, shops, categories, trending searches and suggestions in 8 countries: Singapore, Malaysia, the Philippines, Indonesia, Thailand, Vietnam, Taiwan and Brazil |
 | `walmart-product-data` | Search, item detail, reviews, categories, offers, and seller storefronts |
 | `target-product-data` | Search, category browse, TCIN detail, and reviews with store-aware pricing |
 | `home-depot-product-data` | homedepot.com and Home Depot Canada (homedepot.ca): search, item specs, reviews, stores, and per-store prices with exact units and store vs online price in Canada |
