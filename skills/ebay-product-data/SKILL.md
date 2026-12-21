@@ -1,7 +1,7 @@
 ---
 name: ebay-product-data
 description: "eBay product data API: search live listings with price, condition, bids, units sold, watchers, shipping and seller feedback, read one listing in full with item specifics, shipping, returns and auction state, and pull a seller's feedback score, items sold and location. Search sold listings with sold price and sale date up to 90 days back. 3 endpoints, 1 credit each, sold search 3 credits per 20 results."
-version: 1.0.0
+version: 1.1.0
 tags: ebay, ebay-product-data, live-listings, price-research, resale, ecommerce, marketplace, product-data, seller-profile, price-monitoring, arbitrage, auctions, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
   openclaw:
@@ -17,7 +17,7 @@ metadata:
 
 # eBay Product Data API - Sold Prices, Live Listings, Sellers
 
-Search eBay's completed sales and live listings, read a single listing in full, and pull a seller's public profile card. Sold rows carry the sold price and sale date; live rows carry demand signals (units sold, watchers, bids). All endpoints return structured JSON and cost 1 credit each, except sold listings: 3 credits per 20 results, free when nothing is found.
+Search eBay's completed sales and live listings, read a single listing in full, pull a seller's public profile card, and read a seller's feedback page by page. Sold rows carry the sold price and sale date; live rows carry demand signals (units sold, watchers, bids). All endpoints return structured JSON and cost 1 credit each, except sold listings: 3 credits per 20 results, free when nothing is found.
 
 ## When to trigger
 
@@ -29,6 +29,8 @@ Use this skill when the user asks to:
 - Read one eBay listing in full: item specifics, shipping, returns, auction state
 - List everything a particular eBay seller has for sale
 - Look up an eBay seller's feedback score, items sold and location
+- Read what buyers said about an eBay seller: every feedback with rating, comment, item and price, plus positive / neutral / negative counts for 1, 6 and 12 months and the detailed seller ratings
+- Vet a seller before buying or partnering: recent negative and neutral feedback, 12-month positive percentage
 - Compare eBay resale prices against retail (pair with scavio-amazon, scavio-walmart or scavio-target)
 
 ## Setup
@@ -69,6 +71,7 @@ Base URL: `https://api.scavio.dev`. Every endpoint costs **1 credit**, except `s
 | `POST /api/v1/ebay/search` with `sold: true` | 3 per 20 results | Search completed sales: sold price, sale date, shipping, condition, seller |
 | `POST /api/v1/ebay/product` | 1 | One listing in full: images, item specifics, shipping, returns, auction state, seller |
 | `POST /api/v1/ebay/seller` | 1 | Seller profile card: store name, feedback score and percentage, items sold, followers, location, categories |
+| `POST /api/v1/ebay/seller-feedback` | 1 per page | Feedback profile: score, 12-month positive %, 1/6/12-month counts, detailed seller ratings, 25-200 feedback a page |
 
 ## Workflow
 
@@ -77,8 +80,9 @@ Base URL: `https://api.scavio.dev`. Every endpoint costs **1 credit**, except `s
 3. **Read a listing:** call `/ebay/product` with `item_id` (the eBay item number, or a full `ebay.com/itm/...` URL — tracking parameters are discarded).
 4. **List a seller's inventory:** call `/ebay/search` with `seller` set and NO `query`. That is the paginated route through a seller's catalogue.
 5. **Seller reputation:** call `/ebay/seller` with the username as it appears in `ebay.com/usr/<name>`.
+6. **What buyers said:** call `/ebay/seller-feedback` with the same username. Send `include_automated: false` to drop eBay's automated positives, `sort: "recent"` for newest first, and `period` to narrow the window.
 
-Live `/search` paginates with `page`, sold `/search` with `page_token`. `/product` and `/seller` do not paginate.
+Live `/search` and `/seller-feedback` paginate with `page`, sold `/search` with `page_token`. `/product` and `/seller` do not paginate.
 
 ## Parameters
 
@@ -116,6 +120,18 @@ Live `/search` paginates with `page`, sold `/search` with `page_token`. `/produc
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `seller` | string | required | eBay username as in `ebay.com/usr/<name>`, e.g. `red-rock-uk` (1-64 chars) |
+
+### Seller feedback (`/seller-feedback`)
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `seller` | string | required | eBay username as in `ebay.com/usr/<name>` (1-64 chars) |
+| `role` | string | `seller` | `seller` (received as seller), `buyer` (received as buyer), `all` (adds `from_role` per entry) |
+| `sort` | string | `relevant` | `relevant` (eBay's order) or `recent` (newest first) |
+| `period` | string | `all` | `all`, `1m`, `6m`, `12m` |
+| `include_automated` | boolean | `true` | Include eBay's automated positive feedback |
+| `page` | integer >= 1 | `1` | Results page; the response carries `total_pages` and `has_next_page` |
+| `limit` | integer | `25` | ONLY `25`, `50`, `100` or `200`; anything else is an unbilled `400` |
 
 ## Examples
 
@@ -155,6 +171,10 @@ catalogue = requests.post(f"{BASE}/api/v1/ebay/search", headers=HEADERS,
 # 5. That seller's reputation card
 profile = requests.post(f"{BASE}/api/v1/ebay/seller", headers=HEADERS,
     json={"seller": "red-rock-uk"}).json()
+
+# 6. What buyers wrote, newest first, without eBay's automated positives
+feedback = requests.post(f"{BASE}/api/v1/ebay/seller-feedback", headers=HEADERS,
+    json={"seller": "red-rock-uk", "sort": "recent", "include_automated": False, "limit": 200}).json()
 ```
 
 ## Response
@@ -165,6 +185,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - **search with `sold: true`** returns `price` (the sold price), `shipping_cost`, `total_price`, `currency`, `sold_date`, `condition`, `listing_type` and the seller on each row, alongside `count` and `next_page_token`.
 - **product** returns price, condition, images, item specifics, shipping, returns, auction state and seller.
 - **seller** returns store name, feedback score and percentage, items sold, followers, location and categories.
+- **seller-feedback** returns `feedback_score`, `positive_percent_12_months` with `positive_12_months` / `negative_12_months`, `ratings` (positive, neutral, negative for `one_month`, `six_months`, `twelve_months`), `detailed_ratings` (name, average, count), `page`, `total_pages`, `has_next_page`, and `feedback[]`: `rating`, `comment`, `item_title`, `item_id`, `item_url`, `price`, `currency`, `automated`, `from` (masked by eBay, e.g. `p***o`; null on automated feedback), `from_feedback_score`, `verified_purchase`, `when` (eBay's time bucket, not a date).
 
 ## Guardrails
 
@@ -176,6 +197,9 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - There is no "Distance: nearest first" sort. It ranks against a location other than the caller's, so it is deliberately absent. Never recommend it.
 - Live asks are not sale prices. When the user asks what something sold for, use `sold: true`.
 - `sold_date` is null on `ebay.co.uk`. Say so rather than guessing a date.
+- `/seller-feedback` `when` is eBay's bucket ("Past month", "Past 6 months"), not a date. Never present it as an exact date.
+- With `sort: "recent"` most of a big seller's newest feedback is eBay's automated "Order delivered on time with no issues". Use `include_automated: false` before summarising what buyers said.
+- Buyers appear only as eBay masks them (`p***o`). Never try to identify them.
 - Always include the listing URL so the user can verify.
 
 ## Failure handling
@@ -192,3 +216,4 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - [eBay search](https://scavio.dev/docs/ebay-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=ebay-product-data)
 - [eBay product](https://scavio.dev/docs/ebay-product?utm_source=agent-skills&utm_medium=skill&utm_campaign=ebay-product-data)
 - [eBay seller](https://scavio.dev/docs/ebay-seller?utm_source=agent-skills&utm_medium=skill&utm_campaign=ebay-product-data)
+- [eBay seller feedback](https://scavio.dev/docs/ebay-seller-feedback?utm_source=agent-skills&utm_medium=skill&utm_campaign=ebay-product-data)
