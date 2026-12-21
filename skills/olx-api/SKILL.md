@@ -1,8 +1,8 @@
 ---
 name: olx-api
-description: "OLX API for the OLX Europe classifieds sites: olx.pl (Poland), olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz; not OLX Brasil, OLX India or the Dubizzle-run OLX sites. Search ads by keyword or category, sorted by newest or price and filtered by price, condition, private or business seller, OLX delivery, photos, region, city or district with a radius and each category's own filters (rooms, area, year, mileage) listed with values and live counts by the filters endpoint; up to 1,000 results per search, promoted ads interleaved and flagged with their slot; read one ad in full with every parameter, category breadcrumb, photos, location, dates and job salary ranges; read a seller's business flag, business name, member-since date and live ads; look up the category tree, location ids, search suggestions and similar ads. Prices in the site's currency (PLN, RON, EUR, UAH, KZT, UZS), with the seller's original currency kept when the site converts it; data comes in the site's language. Private sellers' names, phone numbers, emails and map positions are never returned. 9 endpoints, 1 credit each. No messaging, seller ratings, view counts or price history. The OLX Partner API manages your own ads only and cannot read other people's ads."
-version: 1.0.0
-tags: olx, olx-api, olx-listings-api, olx-europe, olx-pl, olx-ro, olx-pt, olx-bg, olx-ua, olx-kz, olx-uz, olx-price-monitoring, olx-new-listing-alerts, olx-used-car-data, olx-real-estate-data, olx-partner-api-alternative, olx-poland, olx-romania, olx-portugal, olx-bulgaria, olx-ukraine, olx-kazakhstan, olx-uzbekistan, classifieds, classifieds-api, used-goods, used-cars, real-estate, rentals, jobs, salary-data, price-monitoring, new-listing-alerts, brand-protection, central-europe, eastern-europe, marketplace, multi-country, europe, product-search, langchain, crewai, ai-agents, structured-data, json
+description: OLX API for the OLX Europe classifieds sites, olx.pl (Poland), olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz, and for OLX Brasil (olx.com.br) on search and ad details; not OLX India or the Dubizzle-run OLX sites. Search ads by keyword or category, sorted by newest or price and filtered by price, condition, private or business seller, OLX delivery, photos, region, city or district with a radius and each category's own filters (rooms, area, year, mileage) listed with values and live counts by the filters endpoint; up to 1,000 results per search, promoted ads interleaved and flagged with their slot; read one ad in full with every parameter, category breadcrumb, photos, location, dates and job salary ranges; read a seller's business flag, business name, member-since date and live ads; look up the category tree, location ids, search suggestions and similar ads. On OLX Brasil, search by keyword in one state or all of Brazil and read an ad with its Pix price, the seller's sales count and, on car ads, the FIPE table value next to OLX's price range for comparable cars. Prices in the site's currency (PLN, RON, EUR, UAH, KZT, UZS, BRL), with the seller's original currency kept when the site converts it; data comes in the site's language. Private sellers' names, phone numbers, emails, map positions and Brazilian postcodes are never returned. 9 endpoints, 1 credit each. No messaging, seller ratings, view counts or price history. The OLX Partner API manages your own ads only and cannot read other people's ads.
+version: 1.1.0
+tags: olx, olx-api, olx-listings-api, olx-europe, olx-pl, olx-ro, olx-pt, olx-bg, olx-ua, olx-kz, olx-uz, olx-brasil, olx-com-br, olx-price-monitoring, olx-new-listing-alerts, olx-used-car-data, olx-real-estate-data, olx-partner-api-alternative, olx-poland, olx-romania, olx-portugal, olx-bulgaria, olx-ukraine, olx-kazakhstan, olx-uzbekistan, olx-brazil, classifieds, classifieds-api, used-goods, used-cars, real-estate, rentals, jobs, salary-data, price-monitoring, new-listing-alerts, brand-protection, central-europe, eastern-europe, brazil, brasil, fipe, fipe-table, marketplace, multi-country, europe, product-search, langchain, crewai, ai-agents, structured-data, json
 metadata:
   openclaw:
     requires:
@@ -14,17 +14,19 @@ metadata:
     homepage: https://scavio.dev/docs/olx-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api
 ---
 
-# OLX API - Listings, Ads, Sellers, 7 OLX Europe Markets
+# OLX API - Listings, Ads, Sellers, OLX Europe and OLX Brasil
 
-Read OLX classified ads from the seven OLX Europe sites: olx.pl (Poland), olx.ro (Romania), olx.pt (Portugal), olx.bg (Bulgaria), olx.ua (Ukraine), olx.kz (Kazakhstan) and olx.uz (Uzbekistan). Search by keyword and / or category, sorted by relevance, newest or price, filtered by price, condition, private or business seller, OLX delivery, photos, region, city or district with a radius, and by the category's own filters (rooms, area, year, mileage and the rest), which the filters endpoint lists with their values and live counts. Each ad comes with its price in the site's currency, condition, every parameter, category, location with ids, created / refreshed / valid-to dates, the promoted flag with its slot on the page, the business flag and the OLX delivery flag. Read one ad in full by id or link, a seller's business flag, business name, member-since date and number of live ads, and a seller's live ads. Look up the category tree, location ids for the location filters, the suggestions the search box shows, and the ads OLX recommends next to an ad. All 9 endpoints return structured JSON and cost 1 credit each.
+Read OLX classified ads from the seven OLX Europe sites: olx.pl (Poland), olx.ro (Romania), olx.pt (Portugal), olx.bg (Bulgaria), olx.ua (Ukraine), olx.kz (Kazakhstan) and olx.uz (Uzbekistan), and from OLX Brasil (olx.com.br, `country: "br"`) on `/search` and `/offer`. Search by keyword and / or category, sorted by relevance, newest or price, filtered by price, condition, private or business seller, OLX delivery, photos, region, city or district with a radius, and by the category's own filters (rooms, area, year, mileage and the rest), which the filters endpoint lists with their values and live counts. Each ad comes with its price in the site's currency, condition, every parameter, category, location with ids, created / refreshed / valid-to dates, the promoted flag with its slot on the page, the business flag and the OLX delivery flag. Read one ad in full by id or link, a seller's business flag, business name, member-since date and number of live ads, and a seller's live ads. Look up the category tree, location ids for the location filters, the suggestions the search box shows, and the ads OLX recommends next to an ad. All 9 endpoints return structured JSON and cost 1 credit each.
 
-**Which OLX:** this skill covers OLX Europe only, the seven sites above. OLX Brasil (olx.com.br), OLX India (olx.in), OLX Bosnia (olx.ba), olx.co.id and the Dubizzle-run OLX sites (Pakistan, Egypt, Lebanon) are different companies on different platforms and are not covered. If the user means one of those, say so instead of calling this API.
+**Which OLX:** this skill covers the seven OLX Europe sites above on all 9 endpoints, and OLX Brasil (olx.com.br) on `/search` and `/offer` only. OLX India (olx.in), OLX Bosnia (olx.ba), olx.co.id and the Dubizzle-run OLX sites (Pakistan, Egypt, Lebanon) are different companies on different platforms and are not covered. If the user means one of those, say so instead of calling this API.
 
-Data comes in the site's language exactly as OLX writes it: Polish titles and parameters on olx.pl ("Używane", "Model telefonu"), Romanian on olx.ro, Portuguese on olx.pt, Bulgarian on olx.bg, Ukrainian on olx.ua, and Russian by default on olx.kz and olx.uz (Kazakh or Uzbek with `language`). Quote those values as returned; translate them for the user only in your own words around the data, never inside it.
+**OLX Brasil in short:** search olx.com.br by keyword (required) with sort, a price range in whole reais and a two-letter `state` filter (`sp`, `rj`, `mg`, `df` ...), 50 ads a page up to page 100; read one ad by its ad number or olx.com.br link with the description, price, the Pix price and discount, every attribute, location, the seller's business flag and sales count, and on car ads the FIPE table value next to OLX's own price reference for comparable cars. Data comes in Portuguese, prices in BRL. The other 7 endpoints (seller, seller-ads, filters, categories, locations, suggestions, similar) do not take `br`.
+
+Data comes in the site's language exactly as OLX writes it: Polish titles and parameters on olx.pl ("Używane", "Model telefonu"), Romanian on olx.ro, Portuguese on olx.pt and olx.com.br ("Quilometragem", "Câmbio"), Bulgarian on olx.bg, Ukrainian on olx.ua, and Russian by default on olx.kz and olx.uz (Kazakh or Uzbek with `language`). Quote those values as returned; translate them for the user only in your own words around the data, never inside it.
 
 OLX's own API, the OLX Partner API (developer.olx.pl and its sister portals), is a seller-integration API. Its spec says it lets partners "integrate with local sites by posting, managing adverts and communicating with OLX users via internal messaging system", after an OLX user authorizes the app. The developer.olx.pl FAQ answers the read question directly: "Can I use API to read other people ads? It is not possible - you can manage only your own ads added on your authorized OLX account." This skill reads public OLX ads with one Scavio key instead.
 
-Privacy is built in: private sellers come back as an id only. Seller names, phone numbers, emails, exact map positions, last-seen times and car VINs are never returned, and phone numbers and email addresses written into titles and descriptions are replaced with `[phone removed]` / `[email removed]`. `business_name` is filled for business sellers only.
+Privacy is built in: private sellers come back as an id only. Seller names, phone numbers, emails, exact map positions, last-seen times and car VINs are never returned, and phone numbers and email addresses written into titles and descriptions are replaced with `[phone removed]` / `[email removed]`. `business_name` is filled for business sellers only. On OLX Brasil the same holds: private sellers come back as an id, a business flag and a sales count, and the phone, postcode (CEP), area code and map position are never returned.
 
 See also: for Allegro, Poland's largest marketplace for new goods, use `allegro-api`; for second-hand fashion on Vinted (including vinted.pl and vinted.ro) use `vinted-api`; for eBay listings and sold comps use `ebay-product-data`.
 
@@ -32,12 +34,14 @@ See also: for Allegro, Poland's largest marketplace for new goods, use `allegro-
 
 Use this skill when the user asks to:
 - Search OLX (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz or olx.uz) for an item and get asking prices in PLN, RON, EUR, UAH, KZT or UZS
+- Search OLX Brasil (olx.com.br) classifieds for an item in one Brazilian state or all of Brazil and get asking prices in BRL ("quanto custa um iPhone 13 usado na OLX em SP")
+- Compare a used car's asking price on OLX Brasil with its FIPE table value and with OLX's price range for comparable cars (min, quartiles, median, max)
 - Monitor prices of used goods on OLX: poll a search or a list of ads on a schedule and store price, previous price and status per run
 - Build a new-listing monitor that polls an OLX search sorted by newest and diffs the ad ids against the last run (the user's code sends any notification; this API does not)
 - Analyse the used-car market (make, model, year, mileage, fuel, price) or the rental and property market (rooms, area, price per m², city, district) from OLX ads
 - Track resellers and possible counterfeits of a brand: who lists it, private or business, where, and at what price
 - Research salaries from OLX job ads (salary from / to, period, gross or net)
-- Read one OLX ad in full by link or id: description, every parameter, category, photos, location and status
+- Read one OLX ad in full by link or id: description, every parameter, category, photos, location and status (olx.com.br links too, with the Pix price and the seller's sales count)
 - Check an OLX seller: business or private, business name, member since, how many live ads, and their ads
 - Find the category id, filter keys and values, or location ids to build a precise OLX search
 - Replace the OLX Partner API for reading other people's ads, which it does not allow
@@ -77,19 +81,19 @@ Base URL: `https://api.scavio.dev`. In testing, most calls answered in 1 to 48 s
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/olx/search` | 1 | A page of ads for a keyword and / or category (40 by default, up to 50, plus the promoted ads OLX places on the page), each with `id`, `url`, `title`, `description_snippet`, `price`, `salary`, `condition`, `params`, `category_id`, `location`, `created_at`, `refreshed_at`, `valid_to`, `status`, `is_promoted`, `promoted_position`, `is_highlighted`, `is_business`, `olx_delivery`, `photos`, `seller`. Plus `total`, `total_capped`, `total_pages`, `has_next_page`, `promoted_count` and `applied_filters` |
-| `POST /api/v1/olx/offer` | 1 | One ad by `offer_id` or `url`: title, the full description as plain text, price, salary for jobs, condition, every parameter, `category` with breadcrumb, all photos, location, dates, `status`, `is_active`, `is_promoted`, `olx_delivery`, `is_job`, and the seller (`id`, `is_business`, `business_name`, `member_since`) |
-| `POST /api/v1/olx/seller` | 1 | One seller by `user_id`: `is_business`, `business_name` (business sellers only), `member_since`, `active_ads` and `ads_url` (the seller's page on OLX) |
-| `POST /api/v1/olx/seller-ads` | 1 | One seller's live ads, in the search shape, with the search sorts and filters and an optional `query` |
-| `POST /api/v1/olx/filters` | 1 | The filters a category offers, ready to send to search: `key`, `label`, `type`, `kind` (range or choice), `unit`, `send_as` (the keys to use), suggested `steps`, and for choice filters every value with its label and live ad count. Plus ad counts per region (or per city inside `region_id`) and per category |
-| `POST /api/v1/olx/categories` | 1 | The category tree: `id`, `name`, `parent_id`, `level`, `path`, `url`, `type`, `count` (live ads) and `children`. Top level with direct children, or one category's whole subtree with `parent_id` |
-| `POST /api/v1/olx/locations` | 1 | Cities and districts matching a name, with `city_id`, `district_id` and `region_id` for the search location filters, plus municipality, county and region names |
-| `POST /api/v1/olx/suggestions` | 1 | The suggestions the OLX search box shows for what was typed, each with the category it is most searched in |
-| `POST /api/v1/olx/similar` | 1 | The ads OLX recommends next to one ad (about 30), in the search item shape |
+| `POST /api/v1/olx/search` | 1 | All 8 sites incl. `br`. A page of ads for a keyword and / or category (40 by default, up to 50, plus the promoted ads OLX places on the page), each with `id`, `url`, `title`, `description_snippet`, `price`, `salary`, `condition`, `params`, `category_id`, `location`, `created_at`, `refreshed_at`, `valid_to`, `status`, `is_promoted`, `promoted_position`, `is_highlighted`, `is_business`, `olx_delivery`, `photos`, `seller`. Plus `total`, `total_capped`, `total_pages`, `has_next_page`, `promoted_count` and `applied_filters` |
+| `POST /api/v1/olx/offer` | 1 | All 8 sites incl. `br`. One ad by `offer_id` or `url`: title, the full description as plain text, price, salary for jobs, condition, every parameter, `category` with breadcrumb, all photos, location, dates, `status`, `is_active`, `is_promoted`, `olx_delivery`, `is_job`, and the seller (`id`, `is_business`, `business_name`, `member_since`) |
+| `POST /api/v1/olx/seller` | 1 | Europe only. One seller by `user_id`: `is_business`, `business_name` (business sellers only), `member_since`, `active_ads` and `ads_url` (the seller's page on OLX) |
+| `POST /api/v1/olx/seller-ads` | 1 | Europe only. One seller's live ads, in the search shape, with the search sorts and filters and an optional `query` |
+| `POST /api/v1/olx/filters` | 1 | Europe only. The filters a category offers, ready to send to search: `key`, `label`, `type`, `kind` (range or choice), `unit`, `send_as` (the keys to use), suggested `steps`, and for choice filters every value with its label and live ad count. Plus ad counts per region (or per city inside `region_id`) and per category |
+| `POST /api/v1/olx/categories` | 1 | Europe only. The category tree: `id`, `name`, `parent_id`, `level`, `path`, `url`, `type`, `count` (live ads) and `children`. Top level with direct children, or one category's whole subtree with `parent_id` |
+| `POST /api/v1/olx/locations` | 1 | Europe only. Cities and districts matching a name, with `city_id`, `district_id` and `region_id` for the search location filters, plus municipality, county and region names |
+| `POST /api/v1/olx/suggestions` | 1 | Europe only. The suggestions the OLX search box shows for what was typed, each with the category it is most searched in |
+| `POST /api/v1/olx/similar` | 1 | Europe only. The ads OLX recommends next to one ad (about 30), in the search item shape |
 
 ## Markets
 
-Every endpoint takes `country` (default `pl`). Prices come in the site's currency and labels in its language.
+Every endpoint takes `country` (default `pl`). Prices come in the site's currency and labels in its language. The br shapes are smaller than the Europe ones; see "OLX Brasil (`country: "br"`)" below.
 
 | `country` | Site | Currency | Language | Endpoints |
 |---|---|---|---|---|
@@ -100,8 +104,9 @@ Every endpoint takes `country` (default `pl`). Prices come in the site's currenc
 | `ua` | olx.ua | UAH | Ukrainian (`uk`) | all 9 |
 | `kz` | olx.kz | KZT | Russian (`ru`) by default; Kazakh with `language: "kk"` | 7: not `/filters` or `/similar`; no `olx_delivery` filter |
 | `uz` | olx.uz | UZS | Russian (`ru`) by default; Uzbek with `language: "uz"` | 7: not `/filters` or `/similar`; no `olx_delivery` filter |
+| `br` | olx.com.br | BRL | Portuguese (`pt`) | 2: `/search` and `/offer` only |
 
-`language` is accepted on `/search`, `/seller-ads` and `/offer` for `kz` (`kk` or `ru`) and `uz` (`uz` or `ru`) only; anywhere else it returns `400`. An ad `url` sets the market by itself; if you also send a different `country`, the call returns `400`. Category, region and city ids are per site: look them up with `/categories` and `/locations` for each `country`.
+`language` is accepted on `/search`, `/seller-ads` and `/offer` for `kz` (`kk` or `ru`) and `uz` (`uz` or `ru`) only; anywhere else (including `br`) it returns `400`. An ad `url` sets the market by itself; if you also send a different `country`, the call returns `400`. Category, region and city ids are per site: look them up with `/categories` and `/locations` for each `country`.
 
 **Converted prices.** Some sellers price in another currency. Where the site converts it for display (olx.uz ads priced in y.e., olx.ro ads in EUR, olx.ua ads in USD or EUR), `price.value` and `price.currency` are the converted figure in the site's currency, and `original_value` / `original_currency` keep what the seller entered. On an olx.uz ad page `price.label` can still show the seller's y.e. text ("745 у.е.") while `value` is in UZS.
 
@@ -113,6 +118,7 @@ Every endpoint takes `country` (default `pl`). Prices come in the site's currenc
 4. **Price monitoring:** poll `/offer` for a fixed list of ad ids, or `/search` for a query, on a schedule; store `price.value`, `price.previous_value`, `status` and the time per run and compare runs yourself. A `404` on a tracked ad means it ended or was removed. There is no price history endpoint.
 5. **New-listing monitor:** poll `/search` with `sort: "newest"` and the filters you need, keep the ad ids you have already seen, and treat unseen ids as new. `newest` orders by last refresh, approximately (neighbouring ads can be a few minutes out of order; sort by `refreshed_at` yourself for a strict order), so check `created_at` to tell a new ad from a refreshed old one.
 6. **Check a seller:** `seller.id` from any item feeds `/seller` (business or private, business name, member since, live ad count) and `/seller-ads` (their ads, with the search sorts and filters).
+7. **OLX Brasil:** `/search` with `country: "br"`, a `query` and optionally `state`, `sort` and a price range; then `/offer` with an item's `id` and `country: "br"` for the description, Pix price, seller sales count and, on cars, the FIPE value. Seller and lookup endpoints are Europe only.
 
 ## Parameters
 
@@ -120,14 +126,15 @@ Every endpoint takes `country` (default `pl`). Prices come in the site's currenc
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
-| `query` | string | one of | Search keywords (1-200 chars), in any language. A query with no exact match returns the closest ads, never an empty list |
-| `category_id` | string or integer | one of | Search inside one category: `categories[].id` of `/categories` or an item's `category_id` (e.g. `84` = cars on olx.pl). Send `query`, `category_id` or both |
-| `country` | string | `pl` | `pl`, `ro`, `pt`, `bg`, `ua`, `kz` or `uz` |
+| `query` | string | one of | Search keywords (1-200 chars), in any language. A query with no exact match returns the closest ads, never an empty list. Required on `br` |
+| `category_id` | string or integer | one of | Search inside one category: `categories[].id` of `/categories` or an item's `category_id` (e.g. `84` = cars on olx.pl). Send `query`, `category_id` or both. Not on `br` |
+| `country` | string | `pl` | `pl`, `ro`, `pt`, `bg`, `ua`, `kz`, `uz` or `br` |
+| `state` | string | all of Brazil | `br` only: ads in one Brazilian state by its two-letter code (`sp`, `rj`, `mg`, `ce`, `df` and the other 22). Refused on the other sites |
 | `language` | string | site's | `kz`: `kk` or `ru`; `uz`: `uz` or `ru`. Refused on the other sites |
-| `page` | integer | 1 | 1-based. `page` x `page_size` may not exceed 1,000: OLX serves the first 1,000 results of a search only |
+| `page` | integer | 1 | 1-based. `page` x `page_size` may not exceed 1,000: OLX serves the first 1,000 results of a search only. On `br`: 1-100, 50 ads a page |
 | `page_size` | integer | 40 | Ads per page, 1-50. Promoted ads come on top of these (a page of 40 returned about 52 items) |
 | `sort` | string | `relevance` | `relevance`, `newest` (most recently posted or refreshed first), `price_low_to_high` or `price_high_to_low`. Promoted ads are not sorted |
-| `min_price` / `max_price` | number | none | Price range in the site's currency. `min_price` must not be above `max_price` |
+| `min_price` / `max_price` | number | none | Price range in the site's currency (whole reais on `br`). `min_price` must not be above `max_price` |
 | `condition` | string | all | `new`, `used`, `refurbished` or `damaged`, in categories that have a condition |
 | `seller_type` | string | all | `private` (individuals) or `business` |
 | `olx_delivery` | boolean | false | Only ads that can be bought with OLX delivery (shipped through OLX). Not on `kz` or `uz` |
@@ -139,14 +146,16 @@ Every endpoint takes `country` (default `pl`). Prices come in the site's currenc
 | `filters` | object | none | The category's own filters, keys from `/filters` `send_as`: a range as `filter_float_<name>:from` / `:to` with a number (`filter_float_year:from` 2018, `filter_float_milage:to` 100000), a choice as `filter_enum_<name>` with one value or a list (`filter_enum_rooms` `["two"]`). Up to 20 keys; other keys are refused |
 | `include_promoted` | boolean | true | Keep the promoted ads OLX places on each page; each is flagged `is_promoted` with its slot |
 
+On `br`, search takes only `query` (required), `country`, `page`, `sort`, `min_price`, `max_price` and `state`. Every other field (`category_id`, `page_size`, `condition`, `seller_type`, `olx_delivery`, `with_photos`, `region_id`, `city_id`, `district_id`, `distance_km`, `filters`, `include_promoted`, `language`) is a `400`, not charged. `price_low_to_high` puts the many R$ 1 placeholder ads first: set `min_price` to skip them.
+
 ### Offer (`/offer`)
 
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `offer_id` | string or integer | one of | An OLX ad id: `items[].id` of a search (e.g. `1107557408`) |
-| `url` | string | one of | An OLX ad link on any of the seven sites. Send `offer_id` or `url`, not both |
-| `country` | string | `pl` | Used with `offer_id`; a `url` sets its own market |
-| `language` | string | site's | As on search (`kz` / `uz` only) |
+| `url` | string | one of | An OLX ad link on any of the seven sites or olx.com.br (`br` implied). Send `offer_id` or `url`, not both |
+| `country` | string | `pl` | Used with `offer_id`; a `url` sets its own market. For an OLX Brasil ad number (e.g. `1559427182`, the digits at the end of the link or `items[].id` of a br search) send `country: "br"` |
+| `language` | string | site's | As on search (`kz` / `uz` only; refused on `br`) |
 
 ### Seller (`/seller`)
 
@@ -851,6 +860,113 @@ An olx.uz ad read with `/offer` (captured, other fields trimmed):
 }
 ```
 
+### OLX Brasil (`country: "br"`): search and a car ad with its FIPE value
+
+Search one state, sorted by relevance (50 ads a page):
+
+```bash
+curl -X POST https://api.scavio.dev/api/v1/olx/search \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "iphone 13", "country": "br", "state": "sp"}'
+```
+
+Captured `data` (1 of 50 items shown, the promoted one; params trimmed to 3 of 7 and photos to 1):
+
+```json
+{
+  "query": "iphone 13",
+  "category_id": null,
+  "sort": "relevance",
+  "applied_filters": {"state": "sp"},
+  "total": 2354,
+  "total_capped": false,
+  "page": 1,
+  "page_size": 50,
+  "total_pages": 48,
+  "has_next_page": true,
+  "count": 50,
+  "promoted_count": 1,
+  "items": [
+    {
+      "id": 1548030819,
+      "url": "https://sp.olx.com.br/baixada-santista-e-litoral-sul/celulares/iphone-13-pro-128g-1548030819",
+      "title": "iPhone 13 Pro 128g ",
+      "price": {"value": 2500, "currency": "BRL", "label": "R$ 2.500", "previous_value": null},
+      "condition": "used",
+      "params": [
+        {"key": "electronics_model", "name": "Modelo", "value": "IPHONE 13 PRO"},
+        {"key": "cellphone_storage", "name": "Memória interna", "value": "128GB"},
+        {"key": "electronics_battery_health", "name": "Saúde da bateria", "value": "OK (60% até 79%)"}
+      ],
+      "category_id": 3060,
+      "category": "Celulares e Smartphones",
+      "location": {"city": "São Vicente", "district": "Centro", "state": "SP"},
+      "listed_at": "2026-12-20T18:52:41.000Z",
+      "is_promoted": true,
+      "is_highlighted": true,
+      "is_business": false,
+      "olx_delivery": true,
+      "photo_count": 6,
+      "photos": ["https://img.olx.com.br/images/59/595605699314221.jpg"]
+    }
+  ],
+  "country": "br",
+  "language": "pt",
+  "currency": "BRL"
+}
+```
+
+br search items carry no `seller`; read the ad with `/offer` for the seller's business flag and sales count.
+
+Read one car ad by its ad number:
+
+```bash
+curl -X POST https://api.scavio.dev/api/v1/olx/offer \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"offer_id": "1559427182", "country": "br"}'
+```
+
+Captured `data` (params trimmed to 4 of 32 and photos to 1):
+
+```json
+{
+  "id": 1559427182,
+  "url": "https://www.olx.com.br/autos-e-pecas/carros-vans-e-utilitarios/honda/civic/2014/estado-mg/belo-horizonte-e-regiao",
+  "title": "Honda Civic Sedan LXS 1.8/1.8 Flex 16V Aut. 4P 2014",
+  "description": "Vendo honda civic 13/14\nCarro muito bom de estrutura\nCravado\nTroca considerar tabela\nPassagem por leilao",
+  "price": {"value": 57000, "currency": "BRL", "label": "R$ 57.000", "previous_value": 88890},
+  "pix_price": null,
+  "condition": null,
+  "params": [
+    {"key": "vehicle_model", "name": "Modelo", "value": "Civic Sedan LXS 1.8/1.8 Flex 16V Aut. 4P"},
+    {"key": "regdate", "name": "Ano", "value": "2014"},
+    {"key": "mileage", "name": "Quilometragem", "value": "142000"},
+    {"key": "gearbox", "name": "Câmbio", "value": "Automático"}
+  ],
+  "category": {"id": 2020, "name": "Carros, vans e utilitários", "parent_id": 2000, "parent_name": "Autos"},
+  "location": {"city": "Contagem", "district": "Parque Duval de Barros", "state": "MG"},
+  "listed_at": "2026-12-20T15:37:03.000Z",
+  "is_highlighted": true,
+  "is_business": false,
+  "olx_delivery": false,
+  "seller_pays_shipping": null,
+  "vehicle": {
+    "fipe_price": 67458,
+    "olx_price_reference": {"month": "2026-11", "min": 59000, "p25": 64890, "median": 67900, "p75": 71500, "max": 75900, "count": 19}
+  },
+  "photos": ["https://img.olx.com.br/images/75/755690474660832.jpg"],
+  "video_count": 0,
+  "seller": {"id": 8949952, "is_business": false, "business_name": null, "sales_count": 0, "average_dispatch_time": null},
+  "country": "br",
+  "language": "pt",
+  "currency": "BRL"
+}
+```
+
+The asking price (R$ 57.000, lowered from R$ 88.890) sits below both the FIPE value (`fipe_price` 67458) and the bottom of OLX's November range for 19 comparable cars (`min` 59000, `median` 67900). The description mentions an auction history ("Passagem por leilao"), which is a likely reason. `vehicle` is `null` on ads that are not cars; `pix_price` is `{value, discount_percent}` when the seller offers a Pix discount, else `null`. This is a private seller, so `seller` is an id, the business flag and the sales count only.
+
 ### Python
 
 ```python
@@ -902,6 +1018,8 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - **seller-ads** - `user_id` plus the search fields.
 - **similar** - `offer_id`, `count`, `items[]`, `country`, `language`, `currency`.
 - **offer** - `id`, `url`, `title`, `description`, `price`, `salary`, `condition`, `params[]`, `category` {`id`, `type`, `breadcrumb[]` {`id`, `name`, `url`}}, `location`, `photos[]`, `created_at`, `refreshed_at`, `valid_to`, `status`, `is_active`, `is_business`, `is_promoted`, `is_highlighted`, `olx_delivery`, `is_job`, `seller` {`id`, `is_business`, `business_name`, `member_since`}, `country`, `language`, `currency`.
+- **br search** (`country: "br"`) - the search fields with `page_size` 50; each item has `id`, `url`, `title`, `price` {`value`, `currency` (BRL), `label`, `previous_value`}, `condition`, `params[]` {`key`, `name`, `value`}, `category_id`, `category`, `location` {`city`, `district`, `state`}, `listed_at`, `is_promoted`, `is_highlighted`, `is_business`, `olx_delivery`, `photo_count`, `photos[]`. No `seller`, no `description_snippet`, no ids in `location`.
+- **br offer** - `id`, `url`, `title`, `description`, `price`, `pix_price` {`value`, `discount_percent`} or `null`, `condition`, `params[]`, `category` {`id`, `name`, `parent_id`, `parent_name`}, `location` {`city`, `district`, `state`}, `listed_at`, `is_highlighted`, `is_business`, `olx_delivery`, `seller_pays_shipping`, `vehicle` {`fipe_price`, `olx_price_reference` {`month`, `min`, `p25`, `median`, `p75`, `max`, `count`}} on car ads else `null`, `photos[]`, `video_count`, `seller` {`id`, `is_business`, `business_name` (business sellers only), `sales_count`, `average_dispatch_time`}, `country`, `language`, `currency`.
 - **seller** - `id`, `is_business`, `business_name`, `member_since`, `ads_url`, `active_ads` (`null` on kz and uz for a seller with 1,000 or more ads), `country`, `language`, `currency`.
 - **filters** - `category_id`, `query`, `region_id`, `total`, `filters[]` {`key`, `label`, `type`, `kind` (`range`, `choice`), `unit`, `send_as[]`, `steps[]`, `values[]` {`value`, `label`, `count`}}, `locations` {`type` (`region`, `city`), `items[]` {`id`, `name`, `count`}}, `categories[]` {`id`, `name`, `count`}, `country`, `language`, `currency`.
 - **categories** - `parent_id`, `parent`, `count`, `total_categories`, `categories[]` {`id`, `name`, `parent_id`, `level`, `path`, `url`, `type`, `count`, `children_count`, `children[]`}, `country`, `language`, `currency`.
@@ -910,8 +1028,10 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 
 ## Guardrails
 
-- OLX Europe only: olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz. Never present results as OLX Brasil, OLX India, OLX Bosnia or a Dubizzle-run OLX site.
-- Always give the currency (PLN, RON, EUR, UAH, KZT, UZS) and the site. Never add up or compare prices across sites as if they were one market.
+- Sites: the seven OLX Europe sites (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz) and OLX Brasil (olx.com.br, search and offer only). Never present results as OLX India, OLX Bosnia or a Dubizzle-run OLX site.
+- OLX Brasil rules: `query` is required on br search, and only `page`, `sort`, `min_price`, `max_price` and `state` go with it; `state` exists on br only. Do not call `/seller`, `/seller-ads`, `/filters`, `/categories`, `/locations`, `/suggestions` or `/similar` with `br`. The br search window is 100 pages of 50 ads (`total_capped` past 5,000); narrow with `state` or a price range. Skip the R$ 1 placeholder ads with `min_price` before quoting a cheapest price.
+- FIPE: `vehicle.fipe_price` is the FIPE table value OLX shows for the model, and `olx_price_reference` is OLX's monthly range for comparable ads. Both are reference values, not a valuation of this car; quote them with the month and `count`, and read the description (auction history, damage) before calling a car cheap.
+- Always give the currency (PLN, RON, EUR, UAH, KZT, UZS, BRL) and the site. Never add up or compare prices across sites as if they were one market.
 - Prices are asking prices on live ads, not sale prices. `price` is `null` on some service ads; `type: "free"` (giveaway) and `"exchange"` (swap) ads have `value: 0`, and implausible prices appear (one captured olx.pl search had a phone at 70,000,000 zł). Filter by `type` and a sensible price range before quoting a minimum, average or "cheapest".
 - `previous_value` is the earlier price when the seller lowered it. It is not a price history; for one, poll and store prices yourself.
 - Converted prices: when `original_currency` is set, `value` is the site's conversion and `original_value` / `original_currency` are what the seller asked. Quote both when it matters.
@@ -921,18 +1041,18 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - A nonsense or misspelled query returns the closest ads OLX finds, not an empty list. Check titles before reporting that something is listed.
 - `condition` and every parameter are what the seller chose. Read the description before relying on them.
 - Category filters are per category and per site. Get the keys from `/filters` (`send_as`) and the choice values from `values[].value`; any other key is refused with `400`.
-- Sellers: `is_business` separates business sellers from private individuals; `business_name` is the name OLX shows for a business seller and is `null` for private sellers. OLX shows no seller ratings or reviews, and there are no view counts, so neither is returned. Use seller data to judge a listing or track business resellers, not to profile or contact private persons.
-- Never returned: private sellers' names, phone numbers, emails, exact map positions, last-seen times, profile photos and car VINs. Phone numbers and emails inside ad text come back as `[phone removed]` / `[email removed]`. Do not try to recover them.
+- Sellers: `is_business` separates business sellers from private individuals; `business_name` is the name OLX shows for a business seller and is `null` for private sellers. OLX shows no seller ratings or reviews, and there are no view counts, so neither is returned. Use seller data to judge a listing or track business resellers, not to profile or contact private persons. Never try to identify a buyer or a private seller on any site, including OLX Brasil, from an ad, its photos, its location or its sales count.
+- Never returned: private sellers' names, phone numbers, emails, exact map positions, last-seen times, profile photos and car VINs; on OLX Brasil also the postcode (CEP) and area code. Phone numbers and emails inside ad text come back as `[phone removed]` / `[email removed]`. Do not try to recover them.
 - Not available: messaging, phone reveal, delivery prices or checkout, buying or bidding, price statistics or average prices, price history, view counts, seller ratings and notifications. This API reads ads; it does not post, manage or contact.
 - OLX's terms change over time. Before building a product on OLX data, check OLX's current terms and your local law; this is not legal advice.
 - Never fabricate prices, ads, sellers or counts. Only return what the API returned, with the ad `url`.
 
 ## Failure handling
 
-- `400` means a missing or invalid parameter, and it is not charged: no `query` or `category_id` on search; neither or both of `offer_id` / `url`; a `url` that is not an OLX ad link on one of the seven sites, or one whose site differs from `country`; `language` on a site other than kz / uz, or on an endpoint other than search, seller-ads and offer; `country` `kz` or `uz` on `/filters` or `/similar`; `olx_delivery` on kz or uz; `page` x `page_size` above 1,000; `min_price` above `max_price`; `distance_km` without `city_id`; a `filters` key that is not a `filter_float_` / `filter_enum_` key; a price range sent both as `min_price` / `max_price` and in `filters`; `condition` together with a `filter_enum_state` filter; a `locations` query under 2 letters.
+- `400` means a missing or invalid parameter, and it is not charged: no `query` or `category_id` on search; neither or both of `offer_id` / `url`; a `url` that is not an OLX ad link on one of the seven sites, or one whose site differs from `country`; `language` on a site other than kz / uz, or on an endpoint other than search, seller-ads and offer; `country` `kz` or `uz` on `/filters` or `/similar`; `country` `br` on any endpoint but search and offer; on br search a missing `query` or any field other than `query`, `page`, `sort`, `min_price`, `max_price` and `state`; `state` outside br; `language` on br; `olx_delivery` on kz or uz; `page` x `page_size` above 1,000; `min_price` above `max_price`; `distance_km` without `city_id`; a `filters` key that is not a `filter_float_` / `filter_enum_` key; a price range sent both as `min_price` / `max_price` and in `filters`; `condition` together with a `filter_enum_state` filter; a `locations` query under 2 letters.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means no such ad or seller. An ad that never existed and an ad that has ended answer the same `404` ("does not exist or is no longer active"). Not-founds are charged (1 credit): take ids and links from a previous answer rather than guessing them.
+- `404` means no such ad or seller (on br: "OLX Brazil has no active ad ..."). An ad that never existed and an ad that has ended answer the same `404` ("does not exist or is no longer active"). Not-founds are charged (1 credit): take ids and links from a previous answer rather than guessing them.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api).
 - `502` means OLX was temporarily unavailable or returned an unusable answer. Fetches sometimes fail; retried automatically. It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means OLX is busy: wait the `Retry-After` seconds (5) and send it again. Not charged.
@@ -983,4 +1103,4 @@ The Scavio MCP server exposes all nine endpoints as tools: `search_olx`, `get_ol
 
 ## Docs
 
-Full reference per endpoint: [search](https://scavio.dev/docs/olx-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [offer](https://scavio.dev/docs/olx-offer?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [seller](https://scavio.dev/docs/olx-seller?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [seller ads](https://scavio.dev/docs/olx-seller-ads?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [filters](https://scavio.dev/docs/olx-filters?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [categories](https://scavio.dev/docs/olx-categories?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [locations](https://scavio.dev/docs/olx-locations?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [suggestions](https://scavio.dev/docs/olx-suggestions?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [similar](https://scavio.dev/docs/olx-similar?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api). Overview: [OLX API](https://scavio.dev/olx-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api).
+Full reference per endpoint: [search](https://scavio.dev/docs/olx-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [offer](https://scavio.dev/docs/olx-offer?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [seller](https://scavio.dev/docs/olx-seller?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [seller ads](https://scavio.dev/docs/olx-seller-ads?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [filters](https://scavio.dev/docs/olx-filters?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [categories](https://scavio.dev/docs/olx-categories?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [locations](https://scavio.dev/docs/olx-locations?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [suggestions](https://scavio.dev/docs/olx-suggestions?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api), [similar](https://scavio.dev/docs/olx-similar?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api). Overview: [OLX API](https://scavio.dev/olx-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api). OLX Brasil in Portuguese: [API da OLX Brasil](https://scavio.dev/pt/olx-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=olx-api).
