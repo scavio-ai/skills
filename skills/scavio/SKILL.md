@@ -60,7 +60,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Albert Heijn | [albert-heijn-bonus-prices-api](references/albert-heijn-bonus-prices-api.md) | 8 | 1 |
 | Albertsons (Safeway, Vons, Jewel-Osco) | [safeway-grocery-data](references/safeway-grocery-data.md) | 6 | 1 |
 | ALDI | [aldi-grocery-data](references/aldi-grocery-data.md) | 3 | 1 |
-| Alibaba.com | [alibaba-wholesale-api](references/alibaba-wholesale-api.md) | 7 | 1 |
+| Alibaba.com | [alibaba-wholesale-api](references/alibaba-wholesale-api.md) | 11 | 1 |
 | AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
 | Allegro | [allegro-api](references/allegro-api.md) | 7 | 2 |
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |

@@ -1,8 +1,8 @@
 ---
 name: alibaba-wholesale-api
-description: Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers) - what a product costs per unit at each quantity tier, its minimum order quantity, the lead time per quantity band, the sample price, every variant with its stock and ships-from country, and the supplier's business metrics (years on the platform, verification, rating, response time, on-time delivery, reorder and dispute rates against the industry average), as alibaba.com shows them to a visitor who is not signed in (on 2026-12-02 the search "led strip lights" matched 311,878 products; an IP67 COB LED strip from a 15-year Shenzhen manufacturer read $1.80 a meter from 5 meters, $1.60 from 500 and $1.45 from 1,000, MOQ 5 meters, 25 days lead time up to 5,000 meters, 38,319 sold; that supplier's dispute rate read 0.3% against an industry average of 3.6%) with product search (48 a page, filters for supplier country, Trade Assurance, verified suppliers, price, MOQ, rating, samples and delivery date), one product in full, supplier search, one supplier's company profile, a supplier's product list, category listings with subcategories and search suggestions. Display currency (10) and display language (English plus 15) over one global catalogue; category pages are USD only. 7 endpoints, 1 credit each. No review text, top-ranking or deals pages, or image search.
-version: 1.0.0
-tags: alibaba, alibaba-com, alibaba-api, alibaba-wholesale, alibaba-suppliers, alibaba-supplier-search, alibaba-product-search, alibaba-moq, alibaba-price-tiers, alibaba-categories, b2b-marketplace, wholesale, wholesale-prices, bulk-prices, quantity-pricing, price-tiers, moq, minimum-order-quantity, lead-time, sample-price, fob, manufacturers, factories, trading-companies, supplier-discovery, supplier-vetting, product-sourcing, sourcing, procurement, trade-assurance, verified-supplier, ships-from, china, usd, eur, gbp, product-data, price-monitoring, structured-data, json
+description: Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers) - what a product costs per unit at each quantity tier, its minimum order quantity, the lead time per quantity band, the sample price, every variant with its stock and ships-from country, and the supplier's business metrics (years on the platform, verification, rating, response time, on-time delivery, reorder and dispute rates against the industry average), as alibaba.com shows them to a visitor who is not signed in (on 2026-12-02 the search "led strip lights" matched 311,878 products; an IP67 COB LED strip from a 15-year Shenzhen manufacturer read $1.80 a meter from 5 meters, $1.60 from 500 and $1.45 from 1,000, MOQ 5 meters, 25 days lead time up to 5,000 meters, 38,319 sold; that supplier's dispute rate read 0.3% against an industry average of 3.6%) with product search (48 a page, filters for supplier country, Trade Assurance, verified suppliers, price, MOQ, rating, samples and delivery date), one product in full, the shipping line a US buyer sees for a product, about 100 related products, supplier search, one supplier's company profile, a supplier's product list, category listings with subcategories and search suggestions, plus the buying-request (RFQ) board for sourcing leads, listing open requests for quotation with the quantity, delivery country, when posted, quotes left and buyer badges, and one request in full with its specifications and details (on 2026-12-21 the search "led strip" matched 105 open requests shipping to the US; the newest asked for 2 meters of a 5V side-bending LED strip, 9 quotes left). Display currency (10) and display language (English plus 15) over one global catalogue; category, shipping and related are USD only and shipping is US only. 11 endpoints, 1 credit each. Buyer names and contact details are never returned. No review text, top-ranking or deals pages, or image search.
+version: 1.1.0
+tags: alibaba, alibaba-com, alibaba-api, alibaba-wholesale, alibaba-suppliers, alibaba-supplier-search, alibaba-product-search, alibaba-moq, alibaba-price-tiers, alibaba-categories, alibaba-rfq, alibaba-buying-requests, alibaba-shipping, alibaba-related-products, b2b-marketplace, wholesale, wholesale-prices, bulk-prices, quantity-pricing, price-tiers, moq, minimum-order-quantity, lead-time, sample-price, fob, manufacturers, factories, trading-companies, supplier-discovery, supplier-vetting, product-sourcing, sourcing, procurement, rfq, buying-requests, request-for-quotation, sourcing-leads, buyer-leads, b2b-leads, shipping-cost, shipping-estimate, related-products, similar-products, trade-assurance, verified-supplier, ships-from, china, usd, eur, gbp, product-data, price-monitoring, structured-data, json
 metadata:
   openclaw:
     requires:
@@ -14,16 +14,17 @@ metadata:
     homepage: https://scavio.dev/alibaba-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api
 ---
 
-# Alibaba.com API - B2B Wholesale Products, Quantity Price Tiers, MOQ, Suppliers
+# Alibaba.com API - B2B Wholesale Products, Quantity Price Tiers, MOQ, Suppliers, RFQ
 
-Read Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers): product search, one product in full with its quantity price tiers, supplier search, one supplier's company profile, a supplier's product list, category listings and search suggestions. All 7 endpoints return structured JSON and cost 1 credit each.
+Read Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers): product search, one product in full with its quantity price tiers, the shipping line a US buyer sees for a product, its related products, supplier search, one supplier's company profile, a supplier's product list, category listings, search suggestions, and the buying-request (RFQ) board where buyers ask suppliers for quotes. All 11 endpoints return structured JSON and cost 1 credit each.
 
 **The one fact to get right: a price is a quote per quantity, not one number.** A product carries `price.type` tiers (a unit price per quantity band: `min_quantity` to `max_quantity`, null meaning "and above") or range (a min-max unit price), next to `moq` (the minimum order quantity), `order_multiple` (the quantity must be a multiple of it; 1 means any), `lead_times` (days to ship per quantity band) and `trade_price_type` (e.g. FOB). Measured 2026-12-02: an IP67 COB LED strip read $1.80 a meter for 5-495 meters, $1.60 for 500-995 and $1.45 from 1,000, MOQ 5, ordered in multiples of 5, 25 days lead time up to 5,000 meters. Always quote the quantity band with the price.
 
-Four limits shape every answer, so say them plainly:
+Five limits shape every answer, so say them plainly:
 - **One catalogue, display currency and language.** Suppliers set prices in USD; `currency` (USD, EUR, GBP, CAD, AUD, BRL, INR, JPY, KRW, MXN) converts them for display on search and product, and every `*_usd` field on product keeps the supplier's USD price. `language` (en plus es, fr, de, pt, it, ru, ja, ko, ar, tr, vi, th, id, he, nl) translates titles, spec names and units of the same listings. These are display settings, not separate markets.
-- **Category pages are USD only.** `/category` answers in USD whatever you send; it takes no `currency` or `language`.
+- **Category, shipping and related are USD only.** `/category`, `/shipping` and `/related` answer in USD and take no `currency` or `language`. `/shipping` is the line a buyer in the United States sees; no other destination is offered.
 - **Supplier data is business data.** Company name, location, years, verification, ratings and performance metrics are returned; no contact person, email or phone is.
+- **Buying requests carry no buyer identity.** A request returns what the buyer asks for (product, quantity, delivery country, specifications, details) and the site's buyer badges; the buyer's name and profile are never returned, phone numbers and email addresses typed into a request are removed, and attachments are only counted.
 - **Credits.** Every call costs 1 credit. `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 
 Alibaba.com offers partner APIs that need registration and approval. This skill reads the public pages on request instead, with no account.
@@ -39,6 +40,10 @@ Use this skill when the user asks to:
 - Check a supplier before ordering: years on the platform, verification, rating, response time, on-time dispatch, dispute and reorder rates against the industry average, main markets
 - List one supplier's products, or browse an Alibaba.com category and its subcategories
 - Get Alibaba.com's search suggestions for a product term
+- Find sourcing leads: open buying requests (RFQs) where buyers ask suppliers to quote, by product words, delivery country and how recently they were posted, newest first
+- Read one buying request in full: quantity, ship-to country, quotes left and received, the buyer's specifications and full description
+- See what shipping a product to the United States looks like: method, fee, free shipping and the delivery window
+- Find similar or alternative products to one product (about 100 recommendations with price and MOQ)
 
 ## Setup
 
@@ -81,6 +86,10 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/alibaba/supplier-products` | One supplier's product list, 16 a page, most recently updated first, with the shop's own product groups | 1 |
 | `POST /api/v1/alibaba/category` | One category's products, 40 a page, with its breadcrumb and subcategories (USD only) | 1 |
 | `POST /api/v1/alibaba/suggestions` | Up to 10 search suggestions for the start of a query | 1 |
+| `POST /api/v1/alibaba/shipping` | One product's shipping line as a US buyer sees it: method, fee, free shipping, delivery window and whether it is a guaranteed date or a transit time (US only) | 1 |
+| `POST /api/v1/alibaba/related` | About 100 products Alibaba.com recommends on a product's page: title, image, price, MOQ and badge (no product id or link) | 1 |
+| `POST /api/v1/alibaba/buying-requests` | Open buying requests (RFQs), 20 a page (up to 100 pages): title, quantity, delivery country, when posted, quotes left, attachments flag and buyer badges | 1 |
+| `POST /api/v1/alibaba/buying-request` | One buying request in full: category path, quantity, ship-to country, posted date, quotes left and received, specifications, the full details text and an attachment count | 1 |
 
 ## Workflow
 
@@ -89,6 +98,8 @@ Base URL: `https://api.scavio.dev`.
 3. **Check the supplier.** `/supplier` with the item's `supplier.shop_host` (or `supplier.subdomain`) for the company profile; `/supplier-products` for its full product list.
 4. **Or start from suppliers.** `/suppliers` with `query` lists companies with a few sample products each.
 5. **Browse.** `/category` with a category slug_id (e.g. `Lights-Lighting_39`) or numeric id; walk `subcategories[].category` for the tree.
+6. **US shipping and alternatives.** `/shipping` with a `product_id` for the shipping line a US buyer sees; `/related` with the same `product_id` for about 100 similar products. Related cards carry no product id: `/search` a title to open one.
+7. **Find sourcing leads.** `/buying-requests` (optional `query`, `country`, `posted_within`, `sort: newest`) lists open requests for quotation. Pass an item's `buying_request_id` (or `url`) to `/buying-request` for the specifications and the buyer's full description. A supplier answers a request by quoting on Alibaba.com at the request's `url`.
 
 ## Parameters
 
@@ -98,7 +109,7 @@ Base URL: `https://api.scavio.dev`.
 | `query` | suggestions (required) | The start of a search, 1-100 characters, e.g. `led str` |
 | `language` | search, product | Display language: en (default), es, fr, de, pt, it, ru, ja, ko, ar, tr, vi, th, id, he, nl |
 | `currency` | search, product | Display currency: USD (default), EUR, GBP, CAD, AUD, BRL, INR, JPY, KRW, MXN |
-| `page` | search, suppliers, supplier-products, category | 1-100; `total_pages` says how deep the list goes |
+| `page` | search, suppliers, supplier-products, category, buying-requests | 1-100; `total_pages` says how deep the list goes |
 | `sort` | search | `relevance` (default), `orders` (most ordered in the last 180 days) or `response_rate` (the supplier's response rate) |
 | `supplier_country` | search, suppliers | Supplier location, a two-letter code (CN, IN, VN, US, ...) |
 | `trade_assurance` | search | `true`: suppliers offering Trade Assurance only |
@@ -109,8 +120,14 @@ Base URL: `https://api.scavio.dev`.
 | `min_review_score` | search | Lowest supplier store rating: 4, 4.5 or 5 |
 | `sample_available` | search | `true`: products offered as a (paid) sample order |
 | `delivery_by` | search | Guaranteed delivery by a date: an id from `facets.delivery_by` |
-| `product_id` | product | The numeric product id (`items[].product_id`, e.g. `11000028381310`). Send `product_id` or `url`, not both |
-| `url` | product | A product link on alibaba.com (any language host), instead of `product_id` |
+| `product_id` | product, shipping, related | The numeric product id (`items[].product_id`, e.g. `11000028381310`). Send `product_id` or `url`, not both |
+| `url` | product, shipping, related | A product link on alibaba.com (any language host), instead of `product_id` |
+| `query` | buying-requests | Optional search words in the requests, 1-120 characters (letters, digits, spaces and - ' & + .), e.g. `led strip`. Leave out for every open request |
+| `country` | buying-requests | Only requests shipping to this country, a two-letter code (US, GB, DE, AE, ...) |
+| `posted_within` | buying-requests | Only requests posted in the last `1h`, `3h`, `12h`, `24h`, `3d` or `7d` |
+| `sort` | buying-requests | `relevance` (default) or `newest` |
+| `buying_request_id` | buying-request | `items[].buying_request_id` from buying-requests (starts with `ID1`). Send `buying_request_id` or `url`, not both |
+| `url` | buying-request | The request's link (`items[].url`, `sourcing.alibaba.com/rfq_detail.htm?p=ID1...`), instead of `buying_request_id` |
 | `supplier` | supplier, supplier-products (required) | The supplier's `shop_host` (e.g. `coxo.en.alibaba.com`), its shop name (`subdomain`, e.g. `coxo`) or a link on the shop |
 | `category` | category (required) | A category slug_id (`Lights-Lighting_39`, as `subcategories[].category` gives it), its numeric id (`39`) or a category link |
 
@@ -165,6 +182,86 @@ Request `{"product_id": "11000028381310"}` (abridged):
 
 `/search` with `{"query": "led strip lights"}` matched 311,878 products (100 pages of 48); the first item, from a 3-year verified supplier in China, read $0.69-1.99 with a 1 piece MOQ. `/suppliers` with the same query listed 1,172 suppliers. `/category` with `{"category": "Lights-Lighting_39"}` held 1,118,832 products. `/suggestions` with `{"query": "led str"}` returned 10 phrases, from "led strip profile" to "led strip light outdoor".
 
+### Sourcing leads: open buying requests
+
+`/buying-requests` with `{"query": "led strip", "country": "US", "sort": "newest"}` matched 105 open requests (6 pages of 20). The newest (abridged):
+
+```json
+{
+  "buying_request_id": "ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx",
+  "rfq_number": "1686463446",
+  "title": "5V side-bending LED strip and optional RF lighting kit",
+  "quantity": { "value": 2, "unit": "Meter/Meters" },
+  "delivery_country": "US",
+  "posted": "6 hours before",
+  "quotes_left": 9,
+  "has_attachments": true,
+  "buyer_badges": ["experienced_buyer", "completed_order_via_rfq", "email_confirmed", "typically_replies"],
+  "url": "https://sourcing.alibaba.com/rfq_detail.htm?p=ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx"
+}
+```
+
+`/buying-request` with that `buying_request_id` (abridged; `details` is the buyer's full description, cut here):
+
+```json
+{
+  "rfq_number": "1686463446",
+  "title": "5V side-bending LED strip and optional RF lighting kit",
+  "category_path": [
+    { "name": "Lights & Lighting", "category_id": "39" },
+    { "name": "Landscape Lighting", "category_id": "100010494" },
+    { "name": "LED Strips（old）", "category_id": "100010499" }
+  ],
+  "quantity": { "value": 2, "unit": "Meter/Meters" },
+  "ship_to": "United States",
+  "posted_date": "2026-12-21",
+  "posted_timezone": "U.S. PST",
+  "quotes_left": 9,
+  "quotes_received": 1,
+  "specifications": [
+    { "name": "Product Name", "value": "5V side-bending LED strip and optional RF lighting kit" },
+    { "name": "Category", "value": "LED Strips（old）" },
+    { "name": "Quantity", "value": "2 Meter/Meters" },
+    { "name": "Trade Terms", "value": "FOB" }
+  ],
+  "details": "We’re sourcing LED lighting for an 18-inch wooden wall decoration sold in Canada. ...",
+  "attachment_count": 1
+}
+```
+
+### US shipping and related products
+
+`/shipping` with `{"product_id": "1601691744495"}`:
+
+```json
+{
+  "product_id": "1601691744495",
+  "url": "https://www.alibaba.com/product-detail/_1601691744495.html",
+  "currency": "USD",
+  "ship_to": "US",
+  "method": "Standard",
+  "fee": "FREE shipping",
+  "free_shipping": true,
+  "delivery": "Guaranteed delivery: Dec 30 - Jan 17",
+  "delivery_type": "guaranteed",
+  "freight_rate_only": false
+}
+```
+
+`/related` with `{"product_id": "1601603779705"}` (a manual toothbrush) returned 107 recommendations; the first two:
+
+```json
+{
+  "product_id": "1601603779705",
+  "currency": "USD",
+  "count": 107,
+  "items": [
+    { "title": "Manufacturer Supplier Hotel Toothbrush Customized Oem Big Head Manual Adult Manual Toothbrush With Soft Wave Bristles", "image": "https://s.alicdn.com/@sc04/kf/H3ddc974efc944363b384bf6ecf73fc1f6.jpg_220x220.jpg", "price": { "min": 0.06, "max": 0.07, "text": "$0.06-0.07" }, "moq": "20000 pieces", "badge": "Easy Return" },
+    { "title": "Custom Logo Available Nanometer Toothbrush Collection Hot Sale Manual Toothbrushes Portable Hotel Plastic Builds Toothbrush", "image": "https://s.alicdn.com/@sc04/kf/H95ce110a2ade420284edfac12a34e87a9.jpg_220x220.jpg", "price": { "min": 0.11, "max": 0.11, "text": "$0.11" }, "moq": "30000 pieces", "badge": "Easy Return" }
+  ]
+}
+```
+
 ### Python
 
 ```python
@@ -194,6 +291,19 @@ for t in (p["price"]["tiers"] or []):
 # 3. Its supplier's profile (1 credit)
 s = alibaba("supplier", {"supplier": p["supplier"]["shop_host"]})["data"]
 print(s["company_name"], s["years_on_platform"], (s["performance"] or {}).get("dispute_rate"))
+
+# 4. The product's shipping line for a US buyer (1 credit)
+ship = alibaba("shipping", {"product_id": p["product_id"]})["data"]
+print(ship["method"], ship["fee"], ship["delivery"], ship["freight_rate_only"])
+
+# 5. Sourcing leads: open buying requests shipping to the US, newest first (1 credit)
+rfqs = alibaba("buying-requests", {"query": "led strip", "country": "US", "sort": "newest"})["data"]
+for r in rfqs["items"][:3]:
+    print(r["rfq_number"], r["title"], r["quantity"], r["posted"], r["quotes_left"])
+
+# 6. One request in full (1 credit)
+rfq = alibaba("buying-request", {"buying_request_id": rfqs["items"][0]["buying_request_id"]})["data"]
+print(rfq["ship_to"], rfq["quotes_received"], [(x["name"], x["value"]) for x in rfq["specifications"]])
 ```
 
 ## Response shapes
@@ -207,6 +317,10 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - **supplier-products** - `supplier` {`subdomain`, `shop_host`, `url`, `company_name`, `country`, `verified`, `trade_assurance`}, `currency` (as the shop page shows it; null when its mark is ambiguous), `page`, `page_size` (16), `total`, `total_pages`, `has_more`, `count`, `items[]` {`product_id`, `title`, `url`, `image`, `price`, `price_text`, `unit`, `moq`, `sold_180_days`, `orders`, `ready_to_ship`, `certifications`}, `groups[]` {`id`, `name`, `children`}.
 - **category** - `category_id`, `category`, `name`, `url`, `breadcrumb[]` {`name`, `category`, `category_id`, `url`}, `subcategories[]` (same shape), `currency` (USD), `page`, `page_size` (40), `total`, `total_pages`, `has_more`, `count`, `items[]` {`product_id`, `title`, `url`, `image`, `price`, `promo_price`, `discount_percent`, `moq`, `sold`, `supplier` {`company_name`, `country`, `years`, `trade_assurance`, `rating`, `review_count`, `subdomain`, `shop_host`, `url`}}.
 - **suggestions** - `query`, `count`, `suggestions` (up to 10 phrases).
+- **shipping** - `product_id`, `url`, `currency` (USD), `ship_to` (US), `method` (e.g. Standard, or an ocean-freight line), `fee` (as shown, e.g. FREE shipping), `free_shipping`, `delivery` (as shown, e.g. Guaranteed delivery: Dec 30 - Jan 17, or a transit time), `delivery_type` (`guaranteed` or `transit_time`), `freight_rate_only` (true when the site shows its general sea-freight rate per kg instead of a price for this product, common on made-to-order products).
+- **related** - `product_id`, `url`, `currency` (USD), `count`, `items[]` {`title`, `image`, `price` {`min`, `max`, `text`}, `moq` (text, e.g. "20000 pieces"), `badge` (e.g. Easy Return)}. No product id or link per item: the site shows none.
+- **buying-requests** - `query`, `country`, `posted_within`, `sort`, `page`, `page_size` (20), `total`, `total_pages` (up to 100), `has_more`, `count`, `items[]` {`buying_request_id`, `rfq_number`, `title`, `description_snippet`, `image`, `quantity` {`value`, `unit`}, `delivery_country` (two-letter code), `posted` (as the site shows it, e.g. "6 hours before"), `quotes_left` (quotes the buyer still accepts), `has_attachments`, `buyer_badges` (the site's labels: `email_confirmed`, `experienced_buyer`, `completed_order_via_rfq`, `typically_replies`, ...), `url`}.
+- **buying-request** - `buying_request_id`, `rfq_number`, `url`, `title`, `category_path[]` {`name`, `category_id`}, `quantity` {`value`, `unit`}, `ship_to` (country name), `posted_date` (YYYY-MM-DD), `posted_timezone` (as the site states it, e.g. U.S. PST), `quotes_left`, `quotes_received`, `specifications[]` {`name`, `value`} (the fields as the buyer filled them: product name, category, quantity, trade terms, target price ... as shown), `details` (the buyer's full description), `attachment_count`.
 
 ## Guardrails
 
@@ -215,18 +329,21 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - MOQ and lead time: always state `moq` and `order_multiple` next to a price, and the lead time for the quantity asked about.
 - Stock: `variants.skus[].stock` is per ships-from location; `unlimited` true means the page sets no limit, not a count.
 - Ratings: `rating.scope` says whether a rating is the product's or the supplier store's; say which.
+- Shipping: `fee` and `delivery` are the text a US buyer sees at `fetched_at`, not a booked freight quote; duties and taxes are outside them. When `freight_rate_only` is true, say the site shows only a general sea-freight rate and no price for this product. Say whether `delivery_type` is a guaranteed date or a transit time.
+- Related products: quote a card's price and MOQ as the card shows them; to read one in full, `/search` its title and open the match with `/product`.
+- Buying requests: present them as sourcing leads to quote on through Alibaba.com, at the request's `url`. Never try to identify, locate or contact a buyer outside Alibaba.com, and never piece together who a buyer is from the details text, images or badges. `posted` is relative to `fetched_at`; `posted_date` is in the timezone the site states. `quotes_left` 0 means the request takes no more quotes.
 - Use: keep any use descriptive - comparing suppliers, quotes, MOQs and lead times for a sourcing decision.
 - Links and content: refer to products by title and `product_id` and to suppliers by company name; do not republish the site's photos or product copy, and do not use the answers to copy or rebuild its catalogue or supplier directory.
-- Not covered: review text, top-ranking and deals pages, image search, messaging or contacting suppliers, contact persons, RFQs, ordering and checkout, price history.
+- Not covered: review text, top-ranking and deals pages, image search, messaging or contacting suppliers or buyers, contact persons, buyer names or profiles, posting or quoting on a buying request, attachment files, shipping to destinations other than the United States, ordering and checkout, price history.
 - Terms: Scavio does not store Alibaba.com data: each call fetches the public page data at the moment the request asks for it and returns what it shows as JSON, with no response cache. Alibaba.com's terms restrict systematic retrieval of site content to compile a collection or database without written permission; read the current terms and get your own advice. This is not legal advice.
-- Never fabricate prices, MOQs, lead times, product ids or supplier metrics. Only return what the API returned.
+- Never fabricate prices, MOQs, lead times, shipping fees, product ids, request ids or supplier metrics. Only return what the API returned.
 
 ## Failure handling
 
-- `400` means a missing or invalid parameter, and it is not charged: "send one of product_id or url"; a `language`, `currency`, `sort` or `min_review_score` value not listed; a query with unsupported characters; `page` above 100.
+- `400` means a missing or invalid parameter, and it is not charged: "send one of product_id or url"; a `language`, `currency`, `sort` or `min_review_score` value not listed; a query with unsupported characters; `page` above 100; "send one of buying_request_id or url"; a `posted_within` or buying-requests `sort` value not listed; a `buying_request_id` that does not start with `ID1`; a `url` that is not a `sourcing.alibaba.com/rfq_detail.htm?p=ID1...` link.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is charged: a product id the site does not have (or no longer lists), an unknown shop name, a category id the site does not have. A search with no match answers `200` with `total` 0.
+- `404` means not found, and it is charged: a product id the site does not have (or no longer lists), an unknown shop name, a category id the site does not have, a buying request that does not exist or is no longer open. A search with no match answers `200` with `total` 0; a buying-requests search with no match answers `200` with `count` 0.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api).
 - `502` and `503` mean Alibaba.com data was temporarily unavailable. They are not charged; a `503` carries `Retry-After`.
 - Allow a client timeout of at least 180 seconds.
@@ -235,8 +352,8 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 ## SDKs
 
 ```bash
-pip install scavio==0.117.0
-npm install scavio@0.118.0
+pip install scavio==0.139.0
+npm install scavio@0.138.0
 ```
 
 ```js
@@ -247,20 +364,24 @@ const { data: res } = await scavio.alibaba.search({ query: "led strip lights", s
 const { data: product } = await scavio.alibaba.product({ product_id: "11000028381310", currency: "EUR" });
 const { data: supplier } = await scavio.alibaba.supplier({ supplier: "coxo" });
 const { data: list } = await scavio.alibaba.supplierProducts({ supplier: "chishuo", page: 2 });
+const { data: ship } = await scavio.alibaba.shipping({ product_id: "1601691744495" });
+const { data: related } = await scavio.alibaba.related({ product_id: "1601603779705" });
+const { data: rfqs } = await scavio.alibaba.buyingRequests({ query: "led strip", country: "US", sort: "newest" });
+const { data: rfq } = await scavio.alibaba.buyingRequest({ buying_request_id: "ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx" });
 ```
 
-In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the same methods are `client.alibaba.search(...)`, `product`, `suppliers`, `supplier`, `supplier_products`, `category` and `suggestions`, with the same parameter names as keyword arguments.
+In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the same methods are `client.alibaba.search(...)`, `product`, `suppliers`, `supplier`, `supplier_products`, `category`, `suggestions`, `shipping`, `related`, `buying_requests` and `buying_request`, with the same parameter names as keyword arguments.
 
 ## MCP
 
-The Scavio MCP server exposes all 7 endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_search_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`.
+The Scavio MCP server exposes the 7 catalogue endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_search_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`. Shipping, related and the two buying-request endpoints are on the REST API and the SDKs above.
 
 ```json
 {
   "mcpServers": {
     "scavio": {
       "command": "npx",
-      "args": ["-y", "@scavio/mcp-server@0.119.0"],
+      "args": ["-y", "@scavio/mcp-server@0.141.0"],
       "env": {
         "SCAVIO_API_KEY": "sk_live_your_key",
         "SCAVIO_PLATFORMS": "default,alibaba"
@@ -272,4 +393,4 @@ The Scavio MCP server exposes all 7 endpoints as tools: `search_alibaba`, `get_a
 
 ## Docs
 
-Full reference per endpoint: [search](https://scavio.dev/docs/alibaba-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [product](https://scavio.dev/docs/alibaba-product?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [suppliers](https://scavio.dev/docs/alibaba-suppliers?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [supplier](https://scavio.dev/docs/alibaba-supplier?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [supplier-products](https://scavio.dev/docs/alibaba-supplier-products?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [category](https://scavio.dev/docs/alibaba-category?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [suggestions](https://scavio.dev/docs/alibaba-suggestions?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api). Platform page: [scavio.dev/alibaba-api](https://scavio.dev/alibaba-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api).
+Full reference per endpoint: [search](https://scavio.dev/docs/alibaba-search?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [product](https://scavio.dev/docs/alibaba-product?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [suppliers](https://scavio.dev/docs/alibaba-suppliers?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [supplier](https://scavio.dev/docs/alibaba-supplier?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [supplier-products](https://scavio.dev/docs/alibaba-supplier-products?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [category](https://scavio.dev/docs/alibaba-category?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [suggestions](https://scavio.dev/docs/alibaba-suggestions?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [shipping](https://scavio.dev/docs/alibaba-shipping?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [related](https://scavio.dev/docs/alibaba-related?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [buying-requests](https://scavio.dev/docs/alibaba-buying-requests?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api), [buying-request](https://scavio.dev/docs/alibaba-buying-request?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api). Platform page: [scavio.dev/alibaba-api](https://scavio.dev/alibaba-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=alibaba-wholesale-api).
