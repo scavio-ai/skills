@@ -1,7 +1,7 @@
 ---
 name: alibaba-wholesale-api
 description: Alibaba.com API for Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers) - what a product costs per unit at each quantity tier, its minimum order quantity, the lead time per quantity band, the sample price, every variant with its stock and ships-from country, and the supplier's business metrics (years on the platform, verification, rating, response time, on-time delivery, reorder and dispute rates against the industry average), as alibaba.com shows them to a visitor who is not signed in (on 2026-12-02 the search "led strip lights" matched 311,878 products; an IP67 COB LED strip from a 15-year Shenzhen manufacturer read $1.80 a meter from 5 meters, $1.60 from 500 and $1.45 from 1,000, MOQ 5 meters, 25 days lead time up to 5,000 meters, 38,319 sold; that supplier's dispute rate read 0.3% against an industry average of 3.6%) with product search (48 a page, filters for supplier country, Trade Assurance, verified suppliers, price, MOQ, rating, samples and delivery date), one product in full, the shipping line a US buyer sees for a product, about 100 related products, supplier search, one supplier's company profile, a supplier's product list, category listings with subcategories and search suggestions, plus the buying-request (RFQ) board for sourcing leads, listing open requests for quotation with the quantity, delivery country, when posted, quotes left and buyer badges, and one request in full with its specifications and details (on 2026-12-21 the search "led strip" matched 105 open requests shipping to the US; the newest asked for 2 meters of a 5V side-bending LED strip, 9 quotes left). Display currency (10) and display language (English plus 15) over one global catalogue; category, shipping and related are USD only and shipping is US only. 11 endpoints, 1 credit each. Buyer names and contact details are never returned. No review text, top-ranking or deals pages, or image search.
-version: 1.1.0
+version: 1.1.1
 tags: alibaba, alibaba-com, alibaba-api, alibaba-wholesale, alibaba-suppliers, alibaba-supplier-search, alibaba-product-search, alibaba-moq, alibaba-price-tiers, alibaba-categories, alibaba-rfq, alibaba-buying-requests, alibaba-shipping, alibaba-related-products, b2b-marketplace, wholesale, wholesale-prices, bulk-prices, quantity-pricing, price-tiers, moq, minimum-order-quantity, lead-time, sample-price, fob, manufacturers, factories, trading-companies, supplier-discovery, supplier-vetting, product-sourcing, sourcing, procurement, rfq, buying-requests, request-for-quotation, sourcing-leads, buyer-leads, b2b-leads, shipping-cost, shipping-estimate, related-products, similar-products, trade-assurance, verified-supplier, ships-from, china, usd, eur, gbp, product-data, price-monitoring, structured-data, json
 metadata:
   openclaw:
@@ -191,6 +191,8 @@ Request `{"product_id": "11000028381310"}` (abridged):
   "buying_request_id": "ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx",
   "rfq_number": "1686463446",
   "title": "5V side-bending LED strip and optional RF lighting kit",
+  "description_snippet": "We’re sourcing LED lighting for an 18-inch wooden wall decoration sold in Canada.We want one continuous strip around the back of the round,about 1.22 m per unit,with a single USB-A plug.Customers ...",
+  "image": "https://sc04.alicdn.com/kf/Ac56b902e6b4c4790a1622cc0b9c5e10eY.jpg_140x140.jpg",
   "quantity": { "value": 2, "unit": "Meter/Meters" },
   "delivery_country": "US",
   "posted": "6 hours before",
@@ -374,14 +376,14 @@ In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the sam
 
 ## MCP
 
-The Scavio MCP server exposes the 7 catalogue endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_search_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`. Shipping, related and the two buying-request endpoints are on the REST API and the SDKs above.
+The Scavio MCP server exposes all 11 endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category`, `get_alibaba_search_suggestions`, `get_alibaba_shipping`, `get_alibaba_related_products`, `search_alibaba_buying_requests` and `get_alibaba_buying_request`, with the same parameter names as the REST endpoints. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`.
 
 ```json
 {
   "mcpServers": {
     "scavio": {
       "command": "npx",
-      "args": ["-y", "@scavio/mcp-server@0.141.0"],
+      "args": ["-y", "@scavio/mcp-server@0.142.0"],
       "env": {
         "SCAVIO_API_KEY": "sk_live_your_key",
         "SCAVIO_PLATFORMS": "default,alibaba"

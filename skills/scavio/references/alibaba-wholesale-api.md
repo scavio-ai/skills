@@ -175,6 +175,8 @@ Request `{"product_id": "11000028381310"}` (abridged):
   "buying_request_id": "ID1VgqCSCuuC9axASlReOqEHKvKNUcFsj4BvVlRL8QKfZNZ6Q1zSzroJ9bgasHe8pcx",
   "rfq_number": "1686463446",
   "title": "5V side-bending LED strip and optional RF lighting kit",
+  "description_snippet": "We’re sourcing LED lighting for an 18-inch wooden wall decoration sold in Canada.We want one continuous strip around the back of the round,about 1.22 m per unit,with a single USB-A plug.Customers ...",
+  "image": "https://sc04.alicdn.com/kf/Ac56b902e6b4c4790a1622cc0b9c5e10eY.jpg_140x140.jpg",
   "quantity": { "value": 2, "unit": "Meter/Meters" },
   "delivery_country": "US",
   "posted": "6 hours before",
@@ -358,14 +360,14 @@ In Python (`from scavio import ScavioClient`, `client = ScavioClient()`) the sam
 
 ## MCP
 
-The Scavio MCP server exposes the 7 catalogue endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category` and `get_alibaba_search_suggestions`. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`. Shipping, related and the two buying-request endpoints are on the REST API and the SDKs above.
+The Scavio MCP server exposes all 11 endpoints as tools: `search_alibaba`, `get_alibaba_product`, `search_alibaba_suppliers`, `get_alibaba_supplier`, `get_alibaba_supplier_products`, `get_alibaba_category`, `get_alibaba_search_suggestions`, `get_alibaba_shipping`, `get_alibaba_related_products`, `search_alibaba_buying_requests` and `get_alibaba_buying_request`, with the same parameter names as the REST endpoints. Alibaba.com is opt-in: add `alibaba` to `SCAVIO_PLATFORMS`.
 
 ```json
 {
   "mcpServers": {
     "scavio": {
       "command": "npx",
-      "args": ["-y", "@scavio/mcp-server@0.141.0"],
+      "args": ["-y", "@scavio/mcp-server@0.142.0"],
       "env": {
         "SCAVIO_API_KEY": "sk_live_your_key",
         "SCAVIO_PLATFORMS": "default,alibaba"
