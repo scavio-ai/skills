@@ -1,7 +1,7 @@
 ---
 name: amazon-product-data
 description: "Amazon product data API: keyword search, full product detail by ASIN, and every seller offer on an ASIN with the buy-box winner. Normalized JSON with price, rating, review count, availability, shipping and sellers. 3 endpoints, all 1 credit, 22 marketplaces; no server-side sort."
-version: 3.0.1
+version: 3.1.0
 tags: amazon, amazon-product-data, product-search, asin, price-lookup, offers, buy-box, sellers, ecommerce, retail, competitor-research, agents, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
   openclaw:
@@ -17,7 +17,7 @@ metadata:
 
 # Amazon Product Data API - Search, ASIN Lookup, Offers
 
-Search Amazon by keyword, pull full product detail for an ASIN, and list every seller offering that ASIN including which one holds the buy box. All three endpoints return clean normalized JSON across 22 Amazon marketplaces.
+Search Amazon by keyword, pull full product detail for an ASIN, and list every seller offering that ASIN including which one holds the buy box. Read the Best Sellers and New Releases rankings, walk the category tree, list the products in a category or a seller's storefront, check a seller's ratings, and get Amazon's search suggestions. Every endpoint returns clean normalized JSON.
 
 ## When to trigger
 
@@ -28,6 +28,10 @@ Use this skill when the user asks to:
 - Track a price, check stock, or watch a listing over time
 - Research a marketplace other than the US (Germany, UK, Japan, ...)
 - Mine best sellers rank, sales volume or badges for competitor research
+- See the Best Sellers or New Releases top 100 for a category, or what is trending in a department
+- Find a category's node id, or list the products in a category
+- Check a third-party seller's rating, feedback and storefront before buying or as competitor research
+- Get Amazon's autocomplete suggestions for keyword research or listing titles
 
 ## Three things to read before you call anything
 
@@ -74,6 +78,12 @@ Base URL: `https://api.scavio.dev`. Every data endpoint costs **1 credit**.
 | `POST /api/v1/amazon/search` | 1 | Keyword search: product cards, filters, related searches |
 | `POST /api/v1/amazon/product` | 1 | Full detail for one ASIN |
 | `POST /api/v1/amazon/offers` | 1 | Every seller offer on one ASIN, with the buy-box winner |
+| `POST /api/v1/amazon/bestsellers` | 1 | Best Sellers or New Releases for a category: 50 ranks a page, 2 pages |
+| `POST /api/v1/amazon/categories` | 1 | One level of the category tree, with node ids |
+| `POST /api/v1/amazon/category` | 1 | Products in a category (browse node), paged |
+| `POST /api/v1/amazon/seller` | 1 | A seller's ratings by period, star breakdown, business details, latest 5 feedback (amazon.com only) |
+| `POST /api/v1/amazon/seller-products` | 1 | A seller's storefront, paged |
+| `POST /api/v1/amazon/suggestions` | 1 | Search-box completions for a partial term |
 | `GET /api/v1/amazon/options` | 0 | The marketplace list. No API key, no credit. |
 
 ## Workflow
@@ -82,7 +92,9 @@ Base URL: `https://api.scavio.dev`. Every data endpoint costs **1 credit**.
 2. **Page through:** pass `page: 2`, `page: 3`. One page per call, 1 credit per call. There is no way to fetch several pages in one request.
 3. **Deep-dive:** `POST /amazon/product` with the ASIN for description, features, images, videos, specifications, variants, best sellers rank and structured shipping.
 4. **Compare sellers:** `POST /amazon/offers` with the same ASIN when the user cares about price, condition or who is selling. `has_buy_box` and `other_sellers_count` on the product response tell you whether that call is worth 1 credit.
-5. **Switch marketplace:** set `country` on any of the three.
+5. **Switch marketplace:** set `country` on any endpoint.
+6. **Rankings:** `POST /amazon/bestsellers` with a `category`. Start from `/amazon/categories` (no body = departments) and pass `subcategories[].category` back to either endpoint to go down a level. `node_id` from the same list goes to `/amazon/category` for the full product list of that node.
+7. **Sellers:** take `seller_id` from an offer, then `/amazon/seller` for ratings and feedback and `/amazon/seller-products` for what they sell.
 
 `/product` and `/offers` take the ASIN in `query` (the field every Scavio client has always used) or in `asin` — they are the same parameter, so send one.
 
@@ -127,11 +139,47 @@ No `sort_by`, no `pages`, no `category_id`, no `merchant_id`, no `zip_code`, no 
 
 **Page 1 only.** The response echoes `page` and `has_more_pages`, but there is no verified source-site parameter to request page 2, so none is exposed. If `has_more_pages` is `true`, say the list is the first page rather than implying it is complete.
 
+### Best sellers (`/api/v1/amazon/bestsellers`)
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `category` | string | top level | Department slug (`electronics`) or node id (`502394`), from `subcategories[].category` |
+| `list` | string | `bestsellers` | `bestsellers` or `new_releases` |
+| `page` | integer | `1` | `1` = ranks 1-50, `2` = ranks 51-100. There is no page 3. |
+| `country` | string | `us` | Any marketplace except `cn` |
+
+Each product carries `rank`, `asin`, `title`, `url`, `image`, `price`, `currency`, `rating`, `reviews_count`. **Ranks 1-30 of each page are complete; ranks 31-50 carry `asin`, `url` and `rank` only** and the rest is `null`, because Amazon renders them only as you scroll. Call `/amazon/product` on an ASIN if you need its details; never fill them in. Without a `category`, `products` is empty and `sections` holds the short carousels Amazon shows for a few departments (title, category, ranked products), with every department in `subcategories`.
+
+### Categories (`/api/v1/amazon/categories`)
+
+`category` (optional, same values as above) and `country` (not `cn`). Returns `name`, `path` (the categories above it) and `subcategories[]` with `name`, `category` and `node_id`. A top-level department has a slug `category` and `node_id: null`; below that, `category` and `node_id` are the same number. Node ids differ between marketplaces.
+
+### Category products (`/api/v1/amazon/category`) and seller products (`/api/v1/amazon/seller-products`)
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `node_id` | string | required on `/category` | Browse node id, digits only, from `/amazon/categories` |
+| `seller_id` | string | required on `/seller-products` | Amazon seller id, e.g. `A17MC6HOH9AVE6` (`seller_id` on an offer) |
+| `page` | integer | `1` | 1-based, up to 400. Keep going while `has_next_page` is true. |
+| `country` | string | `us` | Any marketplace except `cn` |
+
+Each row: `position` (on this page), `asin`, `title`, `url`, `image`, `price`, `was_price` (the struck-through price, only when higher), `currency`, `rating`, `reviews_count`, `sales_volume` ("10K+ bought in past month"), `badge`, `is_sponsored`. `total_results_text` is Amazon's own "over 70,000" text, not a count.
+
+### Seller (`/api/v1/amazon/seller`)
+
+`seller_id` (required) and `country` (`us` only; anything else is a `400`). Returns `name`, `business_name`, `business_address` (null when Amazon shows none), `about`, `logo`, `storefront_url`, `positive_percent_12_months`, `ratings` (`last_30_days`, `last_90_days`, `last_12_months`, `lifetime`, each `{rating, count}`), `histogram_12_months` (percent per star) and `recent_feedback` (the latest 5: `rating`, `text`, `date`, `amazon_message`). Buyer names are never returned. A seller with no ratings yet has `null` ratings and an empty feedback list. An unknown id is a `404`.
+
+### Suggestions (`/api/v1/amazon/suggestions`)
+
+`query` (required, 1-100 characters) and `country` (not `cn` or `in`). Returns `suggestions[]` with `pos` and `text`, in Amazon's order, usually 10, in the marketplace's language.
+
 ### Marketplaces
 
 `us` `gb` `de` `fr` `it` `es` `nl` `be` `se` `pl` `tr` `ca` `mx` `br` `jp` `cn` `sg` `in` `au` `ae` `sa` `eg`
 
 `GET /api/v1/amazon/options` returns the same list with labels, needs no API key and costs nothing. Its body is `{ domains, countries, languages, currencies }`: `countries` holds `{value, label}` pairs for the codes above, `domains` the matching `amazon.<suffix>` aliases, and `languages` / `currencies` are **empty arrays** — they are kept only so old parsers do not break, since neither is a request parameter any more.
+
+On best sellers, categories, category, seller, seller products and suggestions, a `country` the endpoint does not serve is a `400` that lists the supported codes, so the silent US fallback below does not apply to them.
 
 `country` must be exactly two letters or the request is a `400`. A two-letter code that is not on the list above does **not** error: it is forwarded to Amazon, which quietly serves the US storefront instead — `country: "zz"` comes back `200` with amazon.com results. The deprecated `domain` alias does the same, so an old caller sending `domain: "uk"` (not a real Amazon suffix — the UK is `co.uk`) also gets the US storefront with no error. Neither case is distinguishable from a real US search once you have the response, so validate the code against `/options` before sending it rather than trusting what comes back.
 
@@ -421,7 +469,7 @@ Read these carefully before building on them:
 
 ## Guardrails
 
-- Every call to `/search`, `/product` and `/offers` costs **1 credit**, including a search that returns nothing. Tell the user before paginating deeply or looping `/product` over a whole results page. `/options` is free.
+- Every data call costs **1 credit**, including a search that returns nothing. Tell the user before paginating deeply or looping `/product` over a whole results page. `/options` is free.
 - Never fabricate a product title, ASIN, price, rating, review count, seller or availability. Only return API data. If a field is `null`, say it is unavailable.
 - **Never claim results are sorted by Amazon.** There is no sort parameter. If you ordered them, say you sorted one page of results locally.
 - Prices are numbers in `currency`, which changes with `country`. Never mix currencies in one comparison and never convert between them — you have no exchange rate.
@@ -429,6 +477,8 @@ Read these carefully before building on them:
 - `position` is Amazon's grid index including ads. Do not present it as "rank 3 of the organic results".
 - Always include the product `url` so the user can verify. For a search card that is the ref-tracked link Amazon serves; it is the real result URL and works as-is.
 - Prices and delivery estimates are point-in-time and vary by marketplace and location. Say when the data was fetched rather than implying it is stable.
+- Best sellers ranks 31-50 come back without title or price. Never present them as missing products, and never invent their details.
+- `/amazon/seller` reports Amazon's own ratings for the seller, not product reviews. Do not describe it as product quality.
 - `/offers` returns page 1 only. If `has_more_pages` is `true`, do not present the list as every seller.
 - For a price comparison across two products, run two searches or two product calls — 2 credits — and present both. Never infer the second from the first.
 
@@ -437,6 +487,7 @@ Read these carefully before building on them:
 - `400` — an invalid parameter: an empty or over-500-character `query`, a `country` that is not exactly two letters, a negative price or `min_price` above `max_price`, or a `/product` or `/offers` call with no ASIN in either `query` or `asin`. Not billed. Fix the request.
 - `401` — the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `429` — rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=amazon-product-data).
+- `404` — on `/amazon/seller`, no seller has that id. Billed 1 credit (it is a real answer). On `/bestsellers` and `/categories`, a `category` Amazon does not have.
 - `502` — Amazon data is temporarily unavailable, or the ASIN could not be fetched from that marketplace. **Not billed.** Wait a few seconds and retry once; if it repeats, check the ASIN exists on that `country`'s storefront before retrying again.
 - `503` — the request never completed (network failure or timeout). **Not billed.** Retry after a short backoff.
 - A `200` with a top-level `warnings` array means the request carried a parameter that no longer exists and was ignored. Read it and fix the caller, because the response is not filtered the way the request implied:
