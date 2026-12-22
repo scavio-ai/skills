@@ -1,7 +1,7 @@
 ---
 name: scavio
-description: "Scavio web data API: one key, structured JSON from 280+ platforms. Google Search, AI Mode, News, Trends, Maps, Shopping, Hotels, Flights, Play Store and Ads Transparency; ChatGPT and Gemini answers; Amazon, eBay, Walmart, Target, Home Depot, Lowe's, Costco, Sam's Club, Kroger, H-E-B, ALDI, Whole Foods Market, Dollar General, Walgreens, CVS, iHerb, Sephora, Ulta Beauty, Nordstrom, PetSmart, Petco, Chewy, Micro Center, Harbor Freight, Menards, Canadian Tire, Decathlon, Spec's, Mercado Libre, AliExpress, Etsy and TikTok Shop; Instagram, TikTok, YouTube, Twitter/X, Reddit, LinkedIn, Facebook, Threads, Pinterest, Twitch, Douyin, Weibo and Kuaishou; Airbnb, Booking.com and Tripadvisor; Indeed, Glassdoor, G2, Capterra, Trustpilot and Yelp; Zillow, Redfin, Realtor.com and Rightmove; Apple App Store; SEC EDGAR, Companies House and GitHub; the Meta, TikTok and LinkedIn ad libraries; URL to Markdown, website crawling and website screenshots. Routes each request to the platform reference, quotes the credit cost before a paid call, and handles 402 and 429. Use when the user wants public data from any of these sites, code that calls Scavio, or a cost estimate."
-version: 1.0.0
+description: "Scavio web data API: one key, structured JSON from 370+ platforms. Google Search, AI Mode, News, Trends, Maps, Shopping, Hotels, Flights, Play Store and Ads Transparency; ChatGPT and Gemini answers; Amazon, eBay, Walmart, Target, Home Depot, Lowe's, Costco, Sam's Club, Kroger, H-E-B, ALDI, Whole Foods Market, Dollar General, Walgreens, CVS, iHerb, Sephora, Ulta Beauty, Nordstrom, PetSmart, Petco, Chewy, Micro Center, Harbor Freight, Menards, Canadian Tire, Decathlon, Spec's, Mercado Libre, AliExpress, Etsy and TikTok Shop; Instagram, TikTok, YouTube, Twitter/X, Reddit, LinkedIn, Facebook, Threads, Pinterest, Twitch, Bluesky, Telegram, Discord, Mastodon, Truth Social, Snapchat, Tumblr, Substack, Medium, Patreon, Product Hunt, Hacker News and Stack Overflow; Douyin, Weibo, Kuaishou, Xiaohongshu, WeChat, Zhihu, Toutiao and Douban; Airbnb, Booking.com and Tripadvisor; Indeed, Glassdoor, G2, Capterra, Trustpilot and Yelp; Zillow, Redfin, Realtor.com and Rightmove; Apple App Store; SEC EDGAR, Companies House and GitHub; the Meta, TikTok and LinkedIn ad libraries; URL to Markdown, website crawling and website screenshots. Routes each request to the platform reference, quotes the credit cost before a paid call, and handles 402 and 429. Use when the user wants public data from any of these sites, code that calls Scavio, or a cost estimate."
+version: 1.1.0
 tags: scavio, web-data-api, scraper-api, serp-api, social-media-api, ecommerce-api, google-search, amazon, instagram, tiktok, youtube, linkedin, reddit, structured-data, json, ai-agents, langchain, crewai, autogen
 metadata:
   openclaw:
@@ -15,9 +15,9 @@ metadata:
     homepage: https://scavio.dev/docs
 ---
 
-# Scavio - One API Key for 78 Web Data Platforms
+# Scavio - One API Key for 370+ Web Data Platforms
 
-Scavio returns public pages from 280+ platforms as structured JSON through one API key. This file is the router. It says which platform reference to read, how every request is shaped, what a call costs, and what to do when one fails. The files under `references/` hold the endpoints, parameters, measured response shapes and the traps for each platform. Open the reference before the first call to a platform in a session, and call from the reference, not from memory.
+Scavio returns public pages from 370+ platforms as structured JSON through one API key. This file is the router. It says which platform reference to read, how every request is shaped, what a call costs, and what to do when one fails. The files under `references/` hold the endpoints, parameters, measured response shapes and the traps for each platform. Open the reference before the first call to a platform in a session, and call from the reference, not from memory.
 
 ## When to trigger
 
@@ -79,7 +79,7 @@ Three endpoints query the Meta, TikTok, LinkedIn and Google ad libraries in one 
 
 ## Request format
 
-- Base URL `https://api.scavio.dev`. Most endpoints are `POST /api/v1/<platform>/<resource>`; the Google verticals built on the v2 engine are `POST /api/v2/...`. The reference gives the exact path, so copy it from there.
+- Base URL `https://api.scavio.dev`. Most endpoints are `POST /api/v1/<platform>/<resource>`; the Google verticals and most TikTok, TikTok Shop, Instagram, YouTube, X, Reddit, Threads, Douyin and Kuaishou endpoints are `POST /api/v2/...`. One platform can have both. The reference gives the exact path, so copy it from there.
 - Every request is a `POST` with a JSON body and the header `Authorization: Bearer $SCAVIO_API_KEY`.
 - Every successful response is the envelope `{ data, response_time, credits_used, credits_remaining }`. A top-level `warnings` array appears only when the request carried a retired parameter.
 - Unknown parameters are ignored, not rejected. A `200` does not prove a parameter was honoured; check the response against what was asked.
@@ -87,7 +87,7 @@ Three endpoints query the Meta, TikTok, LinkedIn and Google ad libraries in one 
 - `GET /api/v1/usage` with the same header returns `plan`, `credit_balance`, `purchased_credits` and `searches_used`, and costs nothing.
 
 ```bash
-curl -s -X POST https://api.scavio.dev/api/v1/reddit/search \
+curl -s -X POST https://api.scavio.dev/api/v2/reddit/search \
   -H "Authorization: Bearer $SCAVIO_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"query": "best mechanical keyboard"}'
@@ -99,7 +99,7 @@ Run this before every paid call. Costs in the references are per call; a loop ov
 
 ```text
 Cost check
-Endpoint: POST /api/v1/<platform>/<resource>
+Endpoint: POST /api/<v1 or v2>/<platform>/<resource>
 Unit: N credits per call (from the reference)
 Calls: how many, and why (pages x items, one per id, ...)
 Total: unit x calls
@@ -110,7 +110,7 @@ Rules:
 - Prefer the cheapest endpoint that fully answers the question. Do not fetch extra pages, replies, transcripts, followers or detail rows the user did not ask for.
 - If the user already asked to run this exact request, the cost line is enough; do not add a redundant confirmation. Ask before widening the paid scope.
 - After the call, report `credits_used` and `credits_remaining` from the response, not the estimate.
-- Billing happens when a request is answered. A `400`, `401`, `402` or `429` is never billed, and neither is a `502` or `503`. Some `404` answers are billed because the lookup did complete; each reference says which. There are no refunds, so never retry in a tight loop.
+- Billing happens when a request is answered. A `400`, `401`, `402` or `429` is never billed, and neither is a `502` or `503`. Some `404` answers on v1 endpoints are billed because the lookup did complete; each reference says which. There are no refunds, so never retry in a tight loop.
 
 Plans, for sizing a job:
 

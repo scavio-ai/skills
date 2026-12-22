@@ -2,11 +2,11 @@
 
 # Scavio Agent Skills
 
-**Give your AI agent live data from 330+ platforms as structured JSON, through one API key**
+**Give your AI agent live data from 370+ platforms as structured JSON, through one API key**
 
-[![Platforms](https://img.shields.io/badge/Platforms-330+-blue?style=flat-square)](https://scavio.dev)
-[![Endpoints](https://img.shields.io/badge/Endpoints-2400+-green?style=flat-square)](https://scavio.dev/docs)
-[![Skills](https://img.shields.io/badge/Skills-345+-orange?style=flat-square)](#skills)
+[![Platforms](https://img.shields.io/badge/Platforms-370+-blue?style=flat-square)](https://scavio.dev)
+[![Endpoints](https://img.shields.io/badge/Endpoints-2500+-green?style=flat-square)](https://scavio.dev/docs)
+[![Skills](https://img.shields.io/badge/Skills-380+-orange?style=flat-square)](#skills)
 [![skills.sh](https://img.shields.io/badge/skills.sh-listed-black?style=flat-square)](https://skills.sh/scavio-ai/skills)
 [![Agents](https://img.shields.io/badge/Agents-40+-blueviolet?style=flat-square)](https://skills.sh)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
@@ -19,7 +19,7 @@
 
 ## Overview
 
-[Scavio](https://scavio.dev) is a unified web data API: one key, 330+ platforms, structured JSON instead of HTML. This repo holds 345+ Agent Skills: one per platform, a website crawler skill, plus `scavio`, an umbrella that covers all of them from a single install. A skill teaches your agent which Scavio endpoints exist for a platform, what parameters they take, what the response looks like, and what each call costs in credits, so the agent can call the API correctly without you writing an integration. Every skill is in the open Agent Skills format and loads in Claude Code, Cursor, Codex, OpenCode, Goose, OpenHands, Hermes Agent, OpenClaw, and any other client that reads the format.
+[Scavio](https://scavio.dev) is a unified web data API: one key, 370+ platforms, structured JSON instead of HTML. This repo holds 380+ Agent Skills: one per platform, a website crawler skill, plus `scavio`, an umbrella that covers all of them from a single install. A skill teaches your agent which Scavio endpoints exist for a platform, what parameters they take, what the response looks like, and what each call costs in credits, so the agent can call the API correctly without you writing an integration. Every skill is in the open Agent Skills format and loads in Claude Code, Cursor, Codex, OpenCode, Goose, OpenHands, Hermes Agent, OpenClaw, and any other client that reads the format.
 
 ## Install
 
@@ -53,7 +53,7 @@ Any client that reads the Agent Skills format can also load a folder directly. C
 
 `scavio` is one `SKILL.md` that routes to a `references/` file per platform. Your agent carries one description in its context instead of fifty, and the platform detail loads only when a platform is used. The per-platform skills are the same content split up: each one is a fifth of what the umbrella loads per call, and each has its own trigger, so they fit a project that uses two or three platforms. Install one or the other, not both.
 
-Hermes Agent caps a community skill at 50 files and the umbrella ships 81, so on Hermes install the per-platform skills instead; every one of them passes the Hermes scan.
+Hermes Agent caps a community skill at 50 files and the umbrella ships 380+, so on Hermes install the per-platform skills instead; every one of them passes the Hermes scan.
 
 ## Setup
 
@@ -381,6 +381,40 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 | `douyin-scraper-api` | Videos, profiles, feeds, comments, hashtags, music, live rooms, hot search, and keyword search |
 | `weibo-scraper-api` | Profiles, posts, comments, keyword search, and hot-search and ranking boards |
 | `kuaishou-scraper-api` | Kuaishou.com profiles, videos, comments, hashtags, and search |
+| `bluesky-api` | Bluesky: profiles with follower, following and post counts, an account's posts with like, repost, reply, quote and bookmark counts, followers and following, account search by keyword, and a post with its replies. 6 endpoints, 1 credit |
+| `lobsters-api` | Lobsters: the front page, the newest stories, stories under a tag, the full tag list, one story, all of its comments with nesting depth, and user profiles. 7 endpoints, 1 or 2 credits |
+| `lowendtalk-api` | LowEndTalk: recent discussions, discussions by category such as offers, and the full text of the replies. 3 endpoints, 1 credit |
+| `v2ex-api` | V2EX: today's hot topics, the newest topics of a node, one topic in full, and member profiles. 4 endpoints, 1, 4, 5 or 6 credits |
+| `juejin-api` | Juejin: the recommended article feed with title, excerpt, tags, author, and view, like, comment and bookmark counts. 1 endpoint, 10 credits |
+| `sspai-api` | SSPAI: the articles recommended on the front page with title, excerpt, author, cover, like and comment counts, and whether an article is free to read. 1 endpoint, 6 credits |
+| `nodeseek-api` | NodeSeek: the newest posts, posts by category, one post in full, its replies, and user profiles. 5 endpoints, 1 or 4 credits |
+| `ptt-api` | PTT: posts of a board, title search inside a board, one post with every comment, comments filtered by push, boo or neutral, the busiest boards right now, and the board directory. 6 endpoints, 1, 2 or 9 credits |
+| `lemmy-api` | Lemmy: post search by keyword, a server's feed, the posts of a community, and the comments on them, with votes and comment counts. 4 endpoints, 1 credit |
+| `hacker-news-api` | Hacker News: story search by relevance or date, the current front page, Ask HN, Show HN, the comments of a story in thread order, and user profiles. 6 endpoints, 1, 3, 4 or 10 credits |
+| `stack-overflow-api` | Stack Overflow: question search with tag and sort filters, trending questions, one question in full, its answers with full text, and user profiles. 5 endpoints, 1, 3, 4 or 9 credits |
+| `deviantart-api` | DeviantArt: keyword search, popular works by category, an artist's gallery, one work with its tags and counts, and artist profiles. 5 endpoints, 1 or 2 credits |
+| `behance-api` | Behance: search for designers, studios and other creatives by name or field of work, with location, company, social links, and follower, appreciation and view counts. 1 endpoint, 1 credit |
+| `dribbble-api` | Dribbble: shot search by keyword, designers and studios for hire filtered by specialty, location, rating and budget, and designer profiles. 3 endpoints, 1 or 3 credits |
+| `discourse-forum-api` | Discourse: the topics with the latest activity, keyword search across posts and replies, and a topic with its first posts in full text. 3 endpoints, 3, 6 or 7 credits |
+| `telegram-scraper-api` | Telegram: channel details, the newest channel posts, search inside a channel's whole history, search across public channels with date filters, one post, its comments, public groups, and public accounts and bots. 8 endpoints, 1 credit |
+| `zhihu-api` | Zhihu: search across answers and articles, people, columns, topics, papers, ebooks and premium stories, search suggestions and trending searches, the hot list, profiles with their answers, articles and ideas, questions with answers and comments, and comment replies. 27 endpoints, 1 credit |
+| `truth-social-api` | Truth Social: account profiles, an account's posts with like, repost and reply counts, the replies it wrote, one post, and the posts trending now. 5 endpoints, 1 credit |
+| `snapchat-api` | Snapchat: public profiles with subscriber counts, the snaps in a current public story, a profile's latest Spotlight videos, and one Spotlight video with its counts. 4 endpoints, 1 credit |
+| `discord-server-api` | Discord: Discord's public server directory by category, one server by invite with member and online counts, and a server's public widget. 3 endpoints, 1 or 3 credits |
+| `substack-api` | Substack: search for publications and writers, search across posts, a publication's details, its posts with a date range, one post with its counts, comments, and a writer's Notes. 7 endpoints, 1 or 2 credits |
+| `medium-api` | Medium: author profiles, an author's or a publication's stories with text, claps and responses, the latest stories under a tag, tag search, and one story in full. 7 endpoints, 1, 2 or 4 credits |
+| `patreon-api` | Patreon: the creators with the most patrons per category with their patron counts, creator pages, and creators' posts with like and comment counts. 3 endpoints, 1 credit |
+| `xiaohongshu-api` | Xiaohongshu: note search with sort, type and date filters, user search, search suggestions, shop product search, profiles, notes, followers and following, one note in full, the video file of a video note, comments and replies, hashtag topics, the explore feed, the hot search list, and shop products with buyer reviews. 18 endpoints, 4 credits |
+| `wechat-official-accounts-api` | WeChat Official Accounts: article search, account details, an account's latest articles and those it published today, one article in full, its read, like, share and favorite counts, its comments, and comment replies. 8 endpoints, 4, 5 or 6 credits |
+| `wechat-channels-api` | WeChat Channels: an account's profile with its video count, one video with its like, favorite, share and comment counts, and the comments on a video. 3 endpoints, 5 or 6 credits |
+| `tumblr-api` | Tumblr: blog profiles, a blog's posts with full text, tags and note count, and public posts under a tag, filtered by post type. 3 endpoints, 1 or 9 credits |
+| `gab-social-api` | Gab: account profiles, an account's latest posts, one post, and the replies to it, with like, repost and reply counts. 4 endpoints, 1 credit |
+| `mastodon-api` | Mastodon: account lookup, an account's posts with like, reblog and reply counts, the posts trending on a server, and a server's public timeline. 4 endpoints, 1 credit |
+| `nextdoor-api` | Nextdoor: city pages with residents, average age and income, homeowner share and FAQs, neighborhood and agency pages with name and description, and the list of a city's neighborhoods. 2 endpoints, 1 credit |
+| `vk-api` | VK: posts on the public wall of a community or user with like, comment, repost and view counts, and community details with the subscriber count. 2 endpoints, 1 or 4 credits |
+| `product-hunt-api` | Product Hunt: the products launching today, one product with rating, review and follower counts, its reviews, and the votes of one launch. 4 endpoints, 1 or 2 credits |
+| `toutiao-api` | Toutiao: account profiles, an account's articles, videos and posts, search inside one account, one article in full, one video, comments, and the hot list. 7 endpoints, 1 or 5 credits |
+| `douban-api` | Douban: search across movies, series, books and albums, one title with its rating out of 10 and credits, short comments with stars, charts such as the Top 250, actors and directors, user profiles, groups and group topics. 8 endpoints, 1, 3, 4 or 6 credits |
 
 ### Travel
 
@@ -467,7 +501,7 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 
 | Skill | What it does |
 | --- | --- |
-| `scavio` | All 330+ platforms behind one trigger: routing table, shared setup, request format, cost gate, and failure handling, with a reference file per platform |
+| `scavio` | All 370+ platforms behind one trigger: routing table, shared setup, request format, cost gate, and failure handling, with a reference file per platform |
 
 ## Which skill do I want
 
@@ -476,6 +510,10 @@ Get the key at [scavio.dev](https://scavio.dev). The free tier is 50 credits on 
 **I need a lead list of local businesses.** `google-maps-api` gives places, addresses, phone numbers, hours, and coordinates for a query and map center. `company-enrichment-api` turns each result's place_id (or any business website) into the emails, phones and socials the business publishes, plus the owner's name and title with a source. `yelp-business-data` adds price band, amenities, and review text for the same kind of venue. `trustpilot-reviews-api` ranks online businesses in a category by star rating, with the website and the email and phone they published. `tripadvisor-reviews-api` covers restaurants, hotels, and attractions ranked within a geo.
 
 **I need to feed a RAG index or an LLM prompt.** `url-to-markdown-api` converts arbitrary pages to Markdown chunks, and `website-crawler-api` crawls a whole docs site or sitemap to Markdown in one job. For discussion text, `reddit-search-api` returns threaded comments. For video, `youtube-data-api` returns transcripts. For code and issues, `github-api` returns READMEs, releases, and issue threads.
+
+**I need to hear what people say about a brand or topic.** Start with `reddit-search-api`, `twitter-scraper-api` and `bluesky-api`. For developers, `hacker-news-api`, `lobsters-api`, `stack-overflow-api` and `discourse-forum-api`. For launches and creators, `product-hunt-api`, `substack-api`, `medium-api` and `patreon-api`. For public channels and servers, `telegram-scraper-api` and `discord-server-api`.
+
+**I need Chinese social media.** `xiaohongshu-api` for lifestyle notes and shop reviews, `douyin-scraper-api` and `kuaishou-scraper-api` for short video, `weibo-scraper-api` and `zhihu-api` for hot topics and discussion, `wechat-official-accounts-api` for articles by brands and media, `douban-api` for film and book ratings, `toutiao-api` for news, and `v2ex-api` and `juejin-api` for developers. Texts come back in Chinese, as on the site. For Taiwan, `ptt-api`.
 
 **I need to see what a competitor is doing.** `google-ads-transparency-api`, `meta-ad-library-api`, `tiktok-ad-library-api` and `linkedin-ad-library-api` return the ad creatives a brand is running and when they ran. `g2-software-reviews-api` and `capterra-reviews-api` return their pricing tables and review facets. `glassdoor-salary-data` and `indeed-jobs-api` return what they pay and what they are hiring for. `similarweb-traffic-api` returns Similarweb's estimate of their monthly visits, ranks, leading traffic channel, top countries and similar sites.
 

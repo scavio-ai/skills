@@ -1,6 +1,6 @@
 # Reddit Search API - Posts, Comments, Subreddits, Users
 
-Search Reddit posts, comments and subreddits, read a post with its threaded comment tree, expand comment replies, and pull subreddit metadata and feeds, redditor profiles with their posts and comments, the site-wide popular feed, and trending search queries. All endpoints return structured JSON.
+Search Reddit posts, comments and subreddits, read a post with its comments, open the replies under a comment, and pull subreddit details and feeds, redditor profiles with their posts and comments, the popular feed and trending searches.
 
 ## When to trigger
 
@@ -17,7 +17,16 @@ Use this skill when the user asks to:
 - Build RAG pipelines that need discussion-sourced context
 - Monitor brand or competitor mentions across Reddit
 
-Note: Reddit requests take 5-15 seconds. Set a client timeout of at least 30 seconds.
+## Read this first
+
+- Requests take 1 to 15 seconds. Set a client timeout of at least 60 seconds.
+- **No sort on comments:** they come in Reddit's own order.
+- **A reply cursor belongs to its post:** send a comment's `reply_cursor` as `cursor` together with the same `post_id`. Every comment with a link has one, even when it has no replies; that call returns an empty list and is free.
+- `/post/comments/replies` returns one batch, replies to replies included, each with its `depth`.
+- `sort` `BEST` gives the same order as `HOT`.
+- `is_nsfw` and `upvote_ratio` are always `null`: do not say that a post is safe for work.
+- On `/subreddit`, `active_count` is weekly visitors and `public_description` the short description; `description` is `null`.
+- Deleted comments stay in the list with `null` text and author.
 
 ## Setup
 
@@ -34,12 +43,12 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=reddit-search-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 credit each unless the table below says otherwise.
+3. A new account starts with 50 credits. Every endpoint in this skill costs 1 credit per call.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
-The smallest purchase is 2,500 credits for $25, and monthly plans work out
-cheaper per credit if the usage is steady rather than one-off.
+Paid plans start with Hobby at $15 per month for 3,000 credits; on Growth,
+1,000 credits cost $1.
 
 Every request is a `POST` with a JSON body and:
 
@@ -49,230 +58,203 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 ## Endpoints
 
-Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/reddit`. Every endpoint costs **1 credit**.
+Base URL: `https://api.scavio.dev`.
 
-| Endpoint | Credits | Description |
+| Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/reddit/search` | 1 | Search Reddit posts by query |
-| `POST /api/v1/reddit/search/comments` | 1 | Search Reddit comments by query |
-| `POST /api/v1/reddit/search/subreddits` | 1 | Search subreddits by query |
-| `POST /api/v1/reddit/search/suggestions` | 1 | Autocomplete suggestions for a query |
-| `POST /api/v1/reddit/post` | 1 | Full details for a single post |
-| `POST /api/v1/reddit/post/comments` | 1 | Top-level comments for a post |
-| `POST /api/v1/reddit/post/comments/replies` | 1 | Replies to a specific comment |
-| `POST /api/v1/reddit/subreddit` | 1 | Metadata for a subreddit |
-| `POST /api/v1/reddit/subreddit/posts` | 1 | A subreddit's post feed |
-| `POST /api/v1/reddit/user` | 1 | A redditor's profile |
-| `POST /api/v1/reddit/user/posts` | 1 | A redditor's submitted posts |
+| `POST /api/v2/reddit/search` | 1 per page | Search Reddit posts, with each post's text. |
+| `POST /api/v2/reddit/search/suggestions` | 1 | Autocomplete suggestions for a query. |
+| `POST /api/v2/reddit/post` | 1 | Full details for a single post, by id, link or share link. |
+| `POST /api/v2/reddit/post/comments` | 1 per page | Comments on a post, in Reddit's own order. Each comment carries a reply_cursor for its replies. |
+| `POST /api/v2/reddit/post/comments/replies` | 1 | Replies to a comment, including replies to replies, by the comment's reply_cursor. |
+| `POST /api/v2/reddit/subreddit` | 1 | Metadata for a subreddit: members, weekly visitors, description, type, icon and creation date. |
+| `POST /api/v2/reddit/subreddit/posts` | 1 per page | A subreddit's post feed. |
+| `POST /api/v2/reddit/user` | 1 | A redditor's profile and karma. |
+| `POST /api/v2/reddit/user/posts` | 1 per page | A redditor's submitted posts. |
+| `POST /api/v2/reddit/popular` | 1 per page | The site-wide popular feed. |
+| `POST /api/v2/reddit/trending` | 1 | Current trending search queries. |
+
+These have no v2 and stay on v1:
+
+| Endpoint | Credits | What it returns |
+|---|---|---|
+| `POST /api/v1/reddit/search/comments` | 1 | Comments by keyword, each with its post and subreddit, about 10 per page |
+| `POST /api/v1/reddit/search/subreddits` | 1 | Subreddits by keyword, with subscriber counts, about 10 per page |
 | `POST /api/v1/reddit/user/comments` | 1 | A redditor's comments |
-| `POST /api/v1/reddit/popular` | 1 | The site-wide popular feed |
-| `POST /api/v1/reddit/trending` | 1 | Current trending search queries |
+
+On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
+
+Code that calls the older `/api/v1/reddit/` paths of the first table keeps working until SUNSET_DATE. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=reddit-search-api).
 
 ## Workflow
 
-1. **Find discussions:** call `/reddit/search` with `query`. Read `results[].post_id`.
-2. **Comments and communities:** call `/reddit/search/comments` with `query` (optional `sort`) to find comments, each with its post and subreddit; call `/reddit/search/subreddits` with `query` to find communities, then pass a `name` to `/reddit/subreddit` or `/reddit/subreddit/posts`.
-   **Autocomplete:** call `/reddit/search/suggestions` with `query` for typeahead strings.
-3. **Read a post:** call `/reddit/post` with `post_id` (a `t3_...` fullname or bare id) or a full Reddit `url`.
-4. **Comments:** call `/reddit/post/comments` with `post_id`. Each comment carries a `reply_cursor`; pass it to `/reddit/post/comments/replies` as `cursor` (with the same `post_id`) to expand that thread.
-5. **Subreddits:** call `/reddit/subreddit` for metadata, `/reddit/subreddit/posts` for the feed.
-6. **Redditors:** call `/reddit/user` for the profile, `/reddit/user/posts` and `/reddit/user/comments` for their activity.
-7. **Discovery:** call `/reddit/popular` for the front-page feed and `/reddit/trending` for trending search queries.
+Paths are short here: take the full path, v2 or v1, from the tables above.
 
-Paginated endpoints return `next_cursor`; pass it back as `cursor` for the next page. Stop when `next_cursor` is `null`.
+1. **Find discussions:** `/search` with `query`. Read `results[].post_id`.
+2. **Find comments or communities:** `/search/comments` and `/search/subreddits` (both on v1).
+3. **Read a post:** `/post` with a `post_id` or any Reddit `url`, share links included.
+4. **Comments:** `/post/comments` with `post_id`, then `/post/comments/replies` for a thread.
+5. **Subreddit:** `/subreddit` for members and visitors, `/subreddit/posts` for the feed.
+6. **Redditor:** `/user`, `/user/posts`, and `/user/comments` (v1).
+7. **Discovery:** `/popular` and `/trending`.
 
 ## Parameters
 
-### Search (`/search`)
+"One of" means that the endpoint needs one of the parameters marked so.
 
-| Parameter | Type | Default | Description |
+| Parameter | Required | Endpoints | Description |
 |---|---|---|---|
-| `query` | string | required | Search query (1-500 chars) |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
+| `query` | yes | `/search`, `/search/suggestions` | What to search for. Example: `serpapi alternative` |
+| `post_id` | one of | `/post` | Post id, `t3_...` or without the prefix. Example: `t3_1ym8ska` |
+| `url` | one of | `/post` | Reddit post link, share links included. Example: `https://www.reddit.com/r/technology/comments/1ym8ska/` |
+| `post_id` | yes | `/post/comments`, `/post/comments/replies` | Post id, `t3_...` or without the prefix. Example: `t3_1ym8ska` |
+| `cursor` | yes | `/post/comments/replies` | The `reply_cursor` of a comment from `/post/comments` |
+| `subreddit` | yes | `/subreddit`, `/subreddit/posts` | Subreddit name, `r/name` or a link. Example: `technology` |
+| `sort` | no | `/subreddit/posts` | Order of the posts. One of `HOT`, `NEW`, `TOP`, `BEST`, `RISING`. Default `HOT` |
+| `username` | yes | `/user`, `/user/posts` | Redditor name, `u/name` or a profile link. Example: `spez` |
+| `sort` | no | `/user/posts` | Order of the posts. One of `NEW`, `HOT`, `TOP`, `BEST`. Default `NEW` |
+| `cursor` | no | `/search`, `/post/comments`, `/subreddit/posts`, `/user/posts`, `/popular` | Next page. See Paging |
 
-### Comment search (`/search/comments`)
+`/trending` takes no parameters: send `{}`.
 
-| Parameter | Type | Default | Description |
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
+
+### v1-only endpoints
+
+| Endpoint | Parameter | Required | Description |
 |---|---|---|---|
-| `query` | string | required | Search query (1-500 chars) |
-| `sort` | string | `RELEVANCE` | `RELEVANCE`, `HOT`, `TOP` or `NEW` |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
+| `/search/comments` | `query` | yes | Search query, 1 to 500 characters |
+| `/search/comments` | `sort` | no | `RELEVANCE`, `HOT`, `TOP` or `NEW`. Default `RELEVANCE` |
+| `/search/comments` | `cursor` | no | `next_cursor` of the previous response |
+| `/search/subreddits` | `query` | yes | Search query, 1 to 500 characters |
+| `/search/subreddits` | `cursor` | no | `next_cursor` of the previous response |
+| `/user/comments` | `username` | yes | Redditor username, without `u/` |
+| `/user/comments` | `sort` | no | `HOT`, `NEW`, `TOP`, `BEST` or `CONTROVERSIAL`. Default `NEW` |
+| `/user/comments` | `cursor` | no | `next_cursor` of the previous response |
 
-### Subreddit search (`/search/subreddits`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `query` | string | required | Search query (1-500 chars) |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
-
-### Search suggestions (`/search/suggestions`)
-
-`query`* (1-500 chars).
-
-### Post (`/post`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `post_id` | string | one of | Post fullname (`t3_...`) or bare id |
-| `url` | string | one of | Full Reddit post URL |
-
-Provide `post_id` or `url` (at least one is required).
-
-### Post comments (`/post/comments`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `post_id` | string | required | Post fullname (`t3_...`) |
-| `sort` | string | `TOP` | `HOT`, `NEW`, `TOP`, `BEST`, `CONTROVERSIAL` |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
-
-### Comment replies (`/post/comments/replies`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `post_id` | string | required | Post fullname (`t3_...`) |
-| `cursor` | string | required | A comment's `reply_cursor` from the comments endpoint |
-| `sort` | string | `TOP` | `HOT`, `NEW`, `TOP`, `BEST`, `CONTROVERSIAL` |
-
-### Subreddit (`/subreddit`)
-
-`subreddit`* — a subreddit name (1-100 chars), e.g. `AskReddit`.
-
-### Subreddit posts (`/subreddit/posts`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `subreddit` | string | required | Subreddit name |
-| `sort` | string | `HOT` | `BEST`, `HOT`, `NEW`, `TOP`, `CONTROVERSIAL`, `RISING` |
-| `cursor` | string | -- | Pagination cursor |
-
-### User (`/user`)
-
-`username`* — a redditor username (1-100 chars), without `u/`.
-
-### User posts / comments (`/user/posts`, `/user/comments`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `username` | string | required | Redditor username |
-| `sort` | string | `NEW` | `HOT`, `NEW`, `TOP`, `BEST`, `CONTROVERSIAL` |
-| `cursor` | string | -- | Pagination cursor |
-
-### Popular (`/popular`)
-
-`cursor` (optional) — pagination cursor.
-
-### Trending (`/trending`)
-
-No parameters.
+- **`/search/comments`**: `results[]` {`comment_id`, `text`, `author`, `score`, `created_at`, `edited_at`, `is_op`, `permalink`, `subreddit`, `post` {`post_id`, `title`, `url`, `permalink`, `author`, `score`, `num_comments`, `created_at`, `is_nsfw`}}, `next_cursor`, `has_more`.
+- **`/search/subreddits`**: `results[]` {`id`, `name`, `prefixed_name`, `public_description`, `subscribers`, `is_nsfw`, `is_quarantined`, `icon`, `url`}, `next_cursor`, `has_more`.
+- **`/user/comments`**: `comments[]` {`comment_id`, `text`, `author`, `post` {`id`, `title`}, `score`, `created_at`}, `next_cursor`.
 
 ## Examples
+
+```bash
+curl -s -X POST https://api.scavio.dev/api/v2/reddit/search \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "serpapi alternative"}'
+```
 
 ```python
 import requests
 
-BASE = "https://api.scavio.dev"
+BASE = "https://api.scavio.dev/api"
 # Your key from https://scavio.dev. Load it from your environment or secret
 # store in real code - keep it out of source control.
 API_KEY = "sk_your_key_here"
 HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 
-# 1. Search Reddit
-results = requests.post(f"{BASE}/api/v1/reddit/search", headers=HEADERS,
-    json={"query": "serpapi alternative"}).json()
+def call(path, body):
+    r = requests.post(f"{BASE}/{path}", headers=HEADERS, json=body, timeout=120)
+    r.raise_for_status()
+    return r.json()["data"]
 
-post_id = results["data"]["results"][0]["post_id"]
+hits = call("v2/reddit/search", {"query": "serpapi alternative"})["results"]
+post_id = hits[0]["post_id"]
+post = call("v2/reddit/post", {"post_id": post_id})
 
-# 2. Full post detail
-post = requests.post(f"{BASE}/api/v1/reddit/post", headers=HEADERS,
-    json={"post_id": post_id}).json()
+# Comments, then the replies under the first one
+comments = call("v2/reddit/post/comments", {"post_id": post_id})["comments"]
+if comments and comments[0]["reply_cursor"]:
+    replies = call("v2/reddit/post/comments/replies",
+        {"post_id": post_id, "cursor": comments[0]["reply_cursor"]})["replies"]
 
-# 3. Top comments, then expand one thread
-comments = requests.post(f"{BASE}/api/v1/reddit/post/comments", headers=HEADERS,
-    json={"post_id": post_id, "sort": "TOP"}).json()
+# What a community talks about this week
+feed = call("v2/reddit/subreddit/posts", {"subreddit": "Python", "sort": "TOP"})["posts"]
 
-reply_cursor = comments["data"]["comments"][0]["reply_cursor"]
-replies = requests.post(f"{BASE}/api/v1/reddit/post/comments/replies", headers=HEADERS,
-    json={"post_id": post_id, "cursor": reply_cursor}).json()
-
-# 4. Subreddit feed
-feed = requests.post(f"{BASE}/api/v1/reddit/subreddit/posts", headers=HEADERS,
-    json={"subreddit": "Python", "sort": "TOP"}).json()
-
-# 5. Comment search, newest first - each hit carries its post and subreddit
-hits = requests.post(f"{BASE}/api/v1/reddit/search/comments", headers=HEADERS,
-    json={"query": "web scraping api", "sort": "NEW"}).json()
-for c in hits["data"]["results"]:
-    print(c["subreddit"], c["score"], c["post"]["title"], c["permalink"])
-
-# 6. Find communities on a topic
-subs = requests.post(f"{BASE}/api/v1/reddit/search/subreddits", headers=HEADERS,
-    json={"query": "web scraping"}).json()
-for s in subs["data"]["results"]:
-    print(s["prefixed_name"], s["subscribers"])
+# Comment search stays on v1
+mentions = call("v1/reddit/search/comments", {"query": "web scraping api", "sort": "NEW"})["results"]
 ```
 
-## Response shapes
+## Responses
 
-Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`. Key `data` fields per endpoint:
+Every answer is `{ data, response_time, credits_used, credits_remaining }`. A value the platform does not show is `null`.
 
-- **search** — `results[]` (`post_id`, `title`, `url`, `text`, `subreddit`, `author`, `score`, `num_comments`, `created_at`, `is_nsfw`), `next_cursor`.
-- **search/comments** — `results[]` (`comment_id`, `text`, `author`, `score`, `created_at`, `edited_at`, `is_op`, `permalink`, `subreddit`, `post{post_id,title,url,permalink,author,score,num_comments,created_at,is_nsfw}`), `next_cursor`, `has_more`.
-- **search/subreddits** — `results[]` (`id`, `name`, `prefixed_name`, `public_description`, `subscribers`, `is_nsfw`, `is_quarantined`, `icon`, `url`), `next_cursor`, `has_more`.
-- **search/suggestions** — `suggestions[]` (strings).
-- **post** — `post_id`, `title`, `text`, `url`, `subreddit`, `author`, `score`, `upvote_ratio`, `num_comments`, `created_at`, `is_nsfw`, `is_video`, `thumbnail`, `media`.
-- **post/comments** — `comments[]` (`comment_id`, `text`, `author`, `score`, `created_at`, `reply_cursor`), `next_cursor`.
-- **post/comments/replies** — `replies[]` (same item shape as a comment), `next_cursor`.
-- **subreddit** — `id`, `name`, `title`, `description`, `subscribers`, `type`, `is_nsfw`, `icon`, `banner`, `created_at`, `primary_color`.
-- **subreddit/posts** — `posts[]` (`post_id`, `title`, `url`, `subreddit`, `author`, `score`, `num_comments`, `created_at`, `is_nsfw`), `next_cursor`.
-- **user** — `id`, `name`, `is_employee`, `is_verified`, `account_type`, `is_accepting_pms`.
-- **user/posts** — `posts[]` (same item shape as a feed post), `next_cursor`.
-- **user/comments** — `comments[]` (`comment_id`, `text`, `author`, `post{id,title}`, `score`, `created_at`), `next_cursor`.
-- **popular** — `posts[]` (`post_id`, `title`, `subreddit`, `author`, `score`, `num_comments`, `url`, `created_at`), `next_cursor`.
-- **trending** — `trending[]` (`query`, `raw_query`).
+### `/subreddit`
+
+Body `{"subreddit": "technology"}`, `data`, abridged:
 
 ```json
 {
-  "data": {
-    "results": [
-      {
-        "post_id": "t3_1v6ngaf",
-        "title": "Best SerpAPI alternative for an agent pipeline in 2026?",
-        "url": "https://www.reddit.com/r/webscraping/comments/1v6ngaf/best_serpapi_alternative/",
-        "text": "We outgrew our current provider and need something cheaper...",
-        "subreddit": "webscraping",
-        "author": "data_plumber",
-        "score": 128,
-        "num_comments": 43,
-        "created_at": "2026-05-11T14:22:07+0000",
-        "is_nsfw": false
-      }
-    ],
-    "next_cursor": "eyJjYW5kaWRhdGVzX3JldH..."
-  },
-  "credits_used": 1,
-  "credits_remaining": 999
+  "id": "t5_2qh16",
+  "name": "technology",
+  "prefixed_name": "r/technology",
+  "title": "/r/Technology",
+  "description": null,
+  "public_description": "Subreddit dedicated to the news and discussions about the creation and use of technology and its surrounding i...",
+  "subscribers": 20688701,
+  "active_count": 4648687,
+  "type": "PUBLIC",
+  "is_nsfw": null,
+  "icon": "https://b.thumbs.redditmedia.com/J_fCwTYJkoM-way-eaOHv8AOHoF_jNXNqOvPrQ7bINY.png",
+  "banner": null,
+  "primary_color": null,
+  "created_at": "2008-01-25T03:27:55.549000+00:00",
+  "url": "https://www.reddit.com/r/technology/"
 }
 ```
 
+### `/trending`
+
+Body `{}`, one row of `trending`, abridged:
+
+```json
+{
+  "query": "Free Movie Streaming Sites",
+  "raw_query": "Free Movie Streaming Sites"
+}
+```
+
+### Shared objects
+
+These come back on several v2 endpoints with the same fields. Which fields are filled depends on the endpoint.
+
+- **post**: `post_id`, `title`, `text`, `url`, `subreddit`, `author`, `score`, `upvote_ratio`, `num_comments`, `created_at`, `is_nsfw`, `is_video`, `thumbnail`, `media[]`. Empty in every capture: `upvote_ratio`, `is_nsfw`, `media`.
+- **comment**: `comment_id`, `text`, `author`, `score`, `created_at`, `depth`, `reply_cursor`.
+- **feed post**: `post_id`, `title`, `subreddit`, `author`, `score`, `num_comments`, `url`, `created_at`, `is_nsfw`, `thumbnail`. Empty in every capture: `is_nsfw`.
+
+### Fields of `data` per v2 endpoint
+
+Taken from captured answers. A name in brackets is a shared object. "Empty in our capture" lists fields that exist but had no value there: do not promise them.
+
+- **`/search`**: `results[]` (post), `next_cursor`, `has_more`.
+- **`/search/suggestions`**: `suggestions[]`, `total_count`.
+- **`/post`**: (post).
+- **`/post/comments`**: `comments[]` (comment), `next_cursor`, `has_more`.
+- **`/post/comments/replies`**: `replies[]` (comment), `next_cursor`, `has_more`.
+- **`/subreddit`**: `id`, `name`, `prefixed_name`, `title`, `description`, `public_description`, `subscribers`, `active_count`, `type`, `is_nsfw`, `icon`, `banner`, `primary_color`, `created_at`, `url`. Empty in our capture: `description`, `is_nsfw`, `banner`, `primary_color`.
+- **`/subreddit/posts`**: `posts[]` {`post_id`, `title`, `author`, `author_icon`, `subreddit`, `created_at`, `score`, `num_comments`, `share_count`, `url`}, `next_cursor`, `has_more`. Empty in our capture: `posts[].author_icon`, `posts[].share_count`.
+- **`/user`**: `id`, `name`, `is_employee`, `is_verified`, `account_type`, `is_accepting_pms`, `is_nsfw`, `avatar`, `karma`, `post_karma`, `comment_karma`, `description`, `created_at`. Empty in our capture: `is_verified`, `account_type`, `is_accepting_pms`.
+- **`/user/posts`**: `posts[]` (feed post), `next_cursor`, `has_more`.
+- **`/popular`**: `posts[]` (feed post), `next_cursor`, `has_more`.
+- **`/trending`**: `trending[]` {`query`, `raw_query`}, `total_count`.
+
 ## Guardrails
 
-- Every Reddit endpoint costs **1 credit** (this changed from 2 in an earlier version — all Reddit calls are now 1 credit each).
-- Never fabricate post titles, authors, scores, or comment content. Only return API data.
-- Requests take 5-15 seconds. If the user's UX is time-sensitive, recommend async or streaming patterns.
-- Do not filter out NSFW posts silently — surface the `is_nsfw` flag so the user can decide.
-- When summarizing comment threads, preserve the author attribution.
-- To expand a comment thread, the replies endpoint needs both the `post_id` and that comment's `reply_cursor` (passed as `cursor`).
-- Search pagination moves forward: pass `next_cursor` back as `cursor` and each page returns new results (about 10 per page for comment and subreddit search).
+- Every call costs 1 credit, per page on lists.
+- Keep the author's name and the link with a quote, and never change its words.
+- Only report what the API returned. Never invent names, texts, counts, prices or links, and never fill a `null` with a guess.
+- Public data only. Posts, comments and reviews are written by real people: summarise them, and do not build profiles of private individuals.
 
 ## Failure handling
 
-- `400` means an invalid or missing parameter (e.g. no `post_id`/`url`) — fix and retry.
-- `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
-- `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=reddit-search-api).
-- `502` / `503` mean the source site is temporarily unavailable. Wait a few seconds before retrying.
-- If search returns no results, suggest different keywords.
-- If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
+- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
+- `402`: out of credits. Stop and give the user the `billing_url`.
+- `404`: no such item. Not charged on v2. Do not retry.
+- `429`: too many requests at once for the plan. Wait for a running call to finish. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=reddit-search-api).
+- `502` / `503`: temporarily unavailable. Not charged. Wait a few seconds and retry once or twice.
+- An empty list is a normal answer.
 
 ## LangChain
 
@@ -284,3 +266,5 @@ pip install langchain-scavio==4.0.2
 from langchain_scavio import ScavioSearchTool
 tool = ScavioSearchTool(engine="reddit")
 ```
+
+`langchain-scavio` 4.0.2 calls the v1 endpoints, which work until SUNSET_DATE.

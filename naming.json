@@ -1264,13 +1264,13 @@
       "dir": "scavio-threads",
       "slug": "threads-net-api",
       "name": "threads-net-api",
-      "display": "Threads API - Profiles, Posts, Replies, Reposters",
+      "display": "Threads API - Profiles, Posts, Replies, Comments",
       "query": "threads.net api",
       "reused": "no",
       "platform": "Threads",
       "group": "Social and video",
       "endpoints": "6",
-      "credits": "2 by user_id, 4 by username"
+      "credits": "4 by username; others 2"
     },
     {
       "dir": "scavio-tiktok",
@@ -4151,6 +4151,414 @@
       "group": "Commerce",
       "endpoints": "8",
       "credits": "1 to 20"
+    },
+    {
+      "dir": "scavio-bluesky",
+      "slug": "bluesky-api",
+      "name": "bluesky-api",
+      "display": "Bluesky API - Profiles, Posts, Followers, Post Threads, User Search",
+      "query": "bluesky api",
+      "reused": "no",
+      "platform": "Bluesky",
+      "group": "Social and video",
+      "endpoints": "6",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-lobsters",
+      "slug": "lobsters-api",
+      "name": "lobsters-api",
+      "display": "Lobsters API - Front Page, Stories by Tag, Comments",
+      "query": "lobsters api",
+      "reused": "no",
+      "platform": "Lobsters",
+      "group": "Social and video",
+      "endpoints": "7",
+      "credits": "1 or 2"
+    },
+    {
+      "dir": "scavio-lowendtalk",
+      "slug": "lowendtalk-api",
+      "name": "lowendtalk-api",
+      "display": "LowEndTalk API - VPS and Hosting Offers, Discussions, Replies",
+      "query": "lowendtalk api",
+      "reused": "no",
+      "platform": "LowEndTalk",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-v2ex",
+      "slug": "v2ex-api",
+      "name": "v2ex-api",
+      "display": "V2EX API - Hot Topics, Node Posts, Topics, Profiles",
+      "query": "v2ex api",
+      "reused": "no",
+      "platform": "V2EX",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1, 4, 5 or 6"
+    },
+    {
+      "dir": "scavio-juejin",
+      "slug": "juejin-api",
+      "name": "juejin-api",
+      "display": "Juejin API - Recommended Developer Articles",
+      "query": "juejin api",
+      "reused": "no",
+      "platform": "Juejin",
+      "group": "Social and video",
+      "endpoints": "1",
+      "credits": "10"
+    },
+    {
+      "dir": "scavio-sspai",
+      "slug": "sspai-api",
+      "name": "sspai-api",
+      "display": "SSPAI API - Recommended Tech and App Articles",
+      "query": "sspai api",
+      "reused": "no",
+      "platform": "SSPAI",
+      "group": "Social and video",
+      "endpoints": "1",
+      "credits": "6"
+    },
+    {
+      "dir": "scavio-nodeseek",
+      "slug": "nodeseek-api",
+      "name": "nodeseek-api",
+      "display": "NodeSeek API - Posts, Categories, Replies, Profiles",
+      "query": "nodeseek api",
+      "reused": "no",
+      "platform": "NodeSeek",
+      "group": "Social and video",
+      "endpoints": "5",
+      "credits": "1 or 4"
+    },
+    {
+      "dir": "scavio-ptt",
+      "slug": "ptt-api",
+      "name": "ptt-api",
+      "display": "PTT API - Taiwan Bulletin Board Posts, Comments, Hot Boards",
+      "query": "ptt api",
+      "reused": "no",
+      "platform": "PTT",
+      "group": "Social and video",
+      "endpoints": "6",
+      "credits": "1, 2 or 9"
+    },
+    {
+      "dir": "scavio-lemmy",
+      "slug": "lemmy-api",
+      "name": "lemmy-api",
+      "display": "Lemmy API - Post Search, Feed, Community Posts, Comments",
+      "query": "lemmy api",
+      "reused": "no",
+      "platform": "Lemmy",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-hackernews",
+      "slug": "hacker-news-api",
+      "name": "hacker-news-api",
+      "display": "Hacker News API - Story Search, Front Page, Ask HN, Show HN, Comments",
+      "query": "hacker news api",
+      "reused": "no",
+      "platform": "Hacker News",
+      "group": "Social and video",
+      "endpoints": "6",
+      "credits": "1, 3, 4 or 10"
+    },
+    {
+      "dir": "scavio-stackoverflow",
+      "slug": "stack-overflow-api",
+      "name": "stack-overflow-api",
+      "display": "Stack Overflow API - Question Search, Answers, Trending, Profiles",
+      "query": "stack overflow api",
+      "reused": "no",
+      "platform": "Stack Overflow",
+      "group": "Social and video",
+      "endpoints": "5",
+      "credits": "1, 3, 4 or 9"
+    },
+    {
+      "dir": "scavio-deviantart",
+      "slug": "deviantart-api",
+      "name": "deviantart-api",
+      "display": "DeviantArt API - Art Search, Popular Works, Galleries, Artists",
+      "query": "deviantart api",
+      "reused": "no",
+      "platform": "DeviantArt",
+      "group": "Social and video",
+      "endpoints": "5",
+      "credits": "1 or 2"
+    },
+    {
+      "dir": "scavio-behance",
+      "slug": "behance-api",
+      "name": "behance-api",
+      "display": "Behance API - Find Designers, Studios and Creatives by Keyword",
+      "query": "behance api",
+      "reused": "no",
+      "platform": "Behance",
+      "group": "Social and video",
+      "endpoints": "1",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-dribbble",
+      "slug": "dribbble-api",
+      "name": "dribbble-api",
+      "display": "Dribbble API - Shot Search, Designers for Hire, Profiles",
+      "query": "dribbble api",
+      "reused": "no",
+      "platform": "Dribbble",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "1 or 3"
+    },
+    {
+      "dir": "scavio-discourse",
+      "slug": "discourse-forum-api",
+      "name": "discourse-forum-api",
+      "display": "Discourse Forum API - Hugging Face, PyTorch, OpenAI and Cursor Forums",
+      "query": "discourse forum api",
+      "reused": "no",
+      "platform": "Discourse",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "3, 6 or 7"
+    },
+    {
+      "dir": "scavio-telegram",
+      "slug": "telegram-scraper-api",
+      "name": "telegram-scraper-api",
+      "display": "Telegram Scraper API - Public Channels, Posts, Search, Comments, Groups",
+      "query": "telegram scraper api",
+      "reused": "no",
+      "platform": "Telegram",
+      "group": "Social and video",
+      "endpoints": "8",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-zhihu",
+      "slug": "zhihu-api",
+      "name": "zhihu-api",
+      "display": "Zhihu API - Search, Questions, Answers, Articles, Hot List",
+      "query": "zhihu api",
+      "reused": "no",
+      "platform": "Zhihu",
+      "group": "Social and video",
+      "endpoints": "27",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-truthsocial",
+      "slug": "truth-social-api",
+      "name": "truth-social-api",
+      "display": "Truth Social API - Profiles, Posts, Replies, Trending",
+      "query": "truth social api",
+      "reused": "no",
+      "platform": "Truth Social",
+      "group": "Social and video",
+      "endpoints": "5",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-snapchat",
+      "slug": "snapchat-api",
+      "name": "snapchat-api",
+      "display": "Snapchat API - Public Profiles, Stories, Spotlight Videos",
+      "query": "snapchat api",
+      "reused": "no",
+      "platform": "Snapchat",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-discord",
+      "slug": "discord-server-api",
+      "name": "discord-server-api",
+      "display": "Discord Server API - Server Directory, Member Counts, Invite Lookup, Widget",
+      "query": "discord server api",
+      "reused": "no",
+      "platform": "Discord",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "1 or 3"
+    },
+    {
+      "dir": "scavio-substack",
+      "slug": "substack-api",
+      "name": "substack-api",
+      "display": "Substack API - Newsletter Search, Publications, Posts, Comments, Notes",
+      "query": "substack api",
+      "reused": "no",
+      "platform": "Substack",
+      "group": "Social and video",
+      "endpoints": "7",
+      "credits": "1 or 2"
+    },
+    {
+      "dir": "scavio-medium",
+      "slug": "medium-api",
+      "name": "medium-api",
+      "display": "Medium API - Stories, Authors, Publications, Tags",
+      "query": "medium api",
+      "reused": "no",
+      "platform": "Medium",
+      "group": "Social and video",
+      "endpoints": "7",
+      "credits": "1, 2 or 4"
+    },
+    {
+      "dir": "scavio-patreon",
+      "slug": "patreon-api",
+      "name": "patreon-api",
+      "display": "Patreon API - Top Creators by Category, Creator Pages, Posts",
+      "query": "patreon api",
+      "reused": "no",
+      "platform": "Patreon",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-xiaohongshu",
+      "slug": "xiaohongshu-api",
+      "name": "xiaohongshu-api",
+      "display": "Xiaohongshu (RedNote) API - Note Search, Profiles, Comments, Products",
+      "query": "xiaohongshu (rednote) api",
+      "reused": "no",
+      "platform": "Xiaohongshu",
+      "group": "Social and video",
+      "endpoints": "18",
+      "credits": "4"
+    },
+    {
+      "dir": "scavio-wechat",
+      "slug": "wechat-official-accounts-api",
+      "name": "wechat-official-accounts-api",
+      "display": "WeChat Official Accounts API - Article Search, Reads, Comments",
+      "query": "wechat official accounts api",
+      "reused": "no",
+      "platform": "WeChat Official Accounts",
+      "group": "Social and video",
+      "endpoints": "8",
+      "credits": "4, 5 or 6"
+    },
+    {
+      "dir": "scavio-wechat-channels",
+      "slug": "wechat-channels-api",
+      "name": "wechat-channels-api",
+      "display": "WeChat Channels API - Account Profiles, Video Counts, Comments",
+      "query": "wechat channels api",
+      "reused": "no",
+      "platform": "WeChat Channels",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "5 or 6"
+    },
+    {
+      "dir": "scavio-tumblr",
+      "slug": "tumblr-api",
+      "name": "tumblr-api",
+      "display": "Tumblr API - Blog Posts, Tag Search, Note Counts",
+      "query": "tumblr api",
+      "reused": "no",
+      "platform": "Tumblr",
+      "group": "Social and video",
+      "endpoints": "3",
+      "credits": "1 or 9"
+    },
+    {
+      "dir": "scavio-gab",
+      "slug": "gab-social-api",
+      "name": "gab-social-api",
+      "display": "Gab Social API - Profiles, Posts, Replies",
+      "query": "gab social api",
+      "reused": "no",
+      "platform": "Gab",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-mastodon",
+      "slug": "mastodon-api",
+      "name": "mastodon-api",
+      "display": "Mastodon API - User Posts, Trending, Public Timelines",
+      "query": "mastodon api",
+      "reused": "no",
+      "platform": "Mastodon",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-nextdoor",
+      "slug": "nextdoor-api",
+      "name": "nextdoor-api",
+      "display": "Nextdoor API - City, Neighborhood and Public Agency Pages",
+      "query": "nextdoor api",
+      "reused": "no",
+      "platform": "Nextdoor",
+      "group": "Social and video",
+      "endpoints": "2",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-vk",
+      "slug": "vk-api",
+      "name": "vk-api",
+      "display": "VK API - Community Wall Posts, Subscriber Counts",
+      "query": "vk api",
+      "reused": "no",
+      "platform": "VK",
+      "group": "Social and video",
+      "endpoints": "2",
+      "credits": "1 or 4"
+    },
+    {
+      "dir": "scavio-producthunt",
+      "slug": "product-hunt-api",
+      "name": "product-hunt-api",
+      "display": "Product Hunt API - Today's Launches, Products, Reviews, Votes",
+      "query": "product hunt api",
+      "reused": "no",
+      "platform": "Product Hunt",
+      "group": "Social and video",
+      "endpoints": "4",
+      "credits": "1 or 2"
+    },
+    {
+      "dir": "scavio-toutiao",
+      "slug": "toutiao-api",
+      "name": "toutiao-api",
+      "display": "Toutiao API - Articles, Videos, Account Posts, Hot List",
+      "query": "toutiao api",
+      "reused": "no",
+      "platform": "Toutiao",
+      "group": "Social and video",
+      "endpoints": "7",
+      "credits": "1 or 5"
+    },
+    {
+      "dir": "scavio-douban",
+      "slug": "douban-api",
+      "name": "douban-api",
+      "display": "Douban API - Movie, Series, Book and Music Ratings, Comments, Charts",
+      "query": "douban api",
+      "reused": "no",
+      "platform": "Douban",
+      "group": "Social and video",
+      "endpoints": "8",
+      "credits": "1, 3, 4 or 6"
     }
   ],
   "frontmatter": [
@@ -4566,12 +4974,12 @@
     },
     {
       "dir": "scavio-instagram",
-      "description": "Instagram public data: profiles with follower counts and bio, timeline posts, reels, tagged posts, stories and highlights, single-post detail, comments, replies and likers, follower, following and similar-account lists, and search across users, hashtags, Reels, music and locations. 20 endpoints, typically 1-2 credits each; responses keep Instagram's own structure, not a normalized shape.",
+      "description": "Instagram public data: profiles with follower counts and bio, timeline posts, reels, tagged posts, stories and highlights, single-post detail, comments, replies and likers, follower, following and similar-account lists, and search across users, hashtags, Reels, music and locations. 20 endpoints, 1 or 2 credits per call for most, one stable JSON schema.",
       "tags": "instagram, instagram-api, instagram-scraper, social-media, profiles, reels, stories, followers, comments, hashtags, highlights, likers, influencer-marketing, social-listening, langchain, crewai, autogen, ai-agents, structured-data, json"
     },
     {
       "dir": "scavio-kuaishou",
-      "description": "Kuaishou (China) public data: creator profiles, posts, live status, single and batched videos, comment threads and replies, hashtag feeds, leaderboards, and video, user, live and mixed search. 14 endpoints at 1, 2, 10 or 40 credits each. Kuaishou.com only - Kwai international is not covered.",
+      "description": "Kuaishou (China) public data: creator profiles, posts, live status, single and batched videos, comment threads and replies, hashtag feeds, leaderboards, and video, user and live search. 14 endpoints at 1, 2, 10 or 40 credits each. Kuaishou.com only - Kwai international is not covered.",
       "tags": "kuaishou, kuaishou-api, kuaishou-scraper, china, chinese-social-media, short-video, creator-data, video-data, comments, live-streaming, trending, social-listening, langchain, crewai, autogen, ai-agents, structured-data, json"
     },
     {
@@ -4681,22 +5089,22 @@
     },
     {
       "dir": "scavio-threads",
-      "description": "Threads (threads.net) API: read a profile, page a user's posts and replies, fetch a single post by id or threads.net URL, walk its comment tree, and search Threads people, all as structured JSON. 6 endpoints, 2 credits by user_id and 4 by username. People search only, there is no keyword or hashtag content search.",
+      "description": "Threads (threads.net) API: read a profile, page a user's posts and replies, fetch a single post by id or threads.net URL, walk its comment tree, and search Threads people, all as structured JSON. 6 endpoints, 4 credits for the ones that take a username and 2 for the rest. People search only, there is no keyword or hashtag content search.",
       "tags": "threads, threads-api, threads-net, meta-threads, social-media, profiles, posts, replies, comments, people-search, social-listening, competitor-research, agents, langchain, crewai, structured-data, json, ai-agents"
     },
     {
       "dir": "scavio-tiktok",
-      "description": "TikTok scraper API: look up profiles by username or sec_user_id, list a user's videos, read full video detail, transcripts, comments and comment replies, search videos, users and sounds, pull hashtag stats and videos, sound detail and the Top 50 and Viral 50 charts, trending searches and videos, similar creators, playlists, live status and account region, and walk followers and followings. 24 endpoints, all 1 credit, structured JSON.",
+      "description": "TikTok scraper API: look up profiles by username, list a user's videos, read full video detail, transcripts, comments and comment replies, search videos, users and sounds, pull hashtag stats and videos, sound detail and the Top 50 and Viral 50 charts, trending searches and videos, similar creators, playlists, live status and account region, and walk followers and followings. 24 endpoints, all 1 credit, one stable JSON schema.",
       "tags": "tiktok, tiktok-scraper, tiktok-api, social-media, short-video, profiles, videos, comments, hashtags, followers, influencer-marketing, social-listening, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
       "dir": "scavio-tiktok-ads",
-      "description": "Search ads running on TikTok by keyword and/or industry, pull the top-performing ads with a performance highlight, and open one ad in full with its objective, engagement, the countries it ran in, its landing page and a playable video. 3 endpoints, 1 credit each, structured JSON.",
+      "description": "Search ads running on TikTok by keyword and/or industry, pull the top-performing ads by country and period, and open one ad in full with its objective, engagement, the countries it ran in, its landing page and a playable video. 3 endpoints, 1 credit each, structured JSON.",
       "tags": "tiktok-ads, tiktok-ad-library, tiktok-creative-center, ad-library-api, competitor-ads, ad-creative, ad-intelligence, top-ads, paid-social, marketing-research, creative-research, social-ads, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
       "dir": "scavio-tiktok-shop",
-      "description": "TikTok Shop API: search the catalog for products with exact prices, ratings and sold counts, read product detail (images, variants, stock, shipping, seller), page reviews with a star histogram, walk the category tree, list a category's or shop's catalog, and resolve any TikTok Shop link to an id. 8 endpoints, 1 credit each.",
+      "description": "TikTok Shop API: search the catalog for products with exact prices, ratings and sold counts, read product detail (images, variants, stock, shipping, seller), read reviews with stars and photos, walk the category tree, list a category's or shop's catalog, and resolve a TikTok Shop link to an id. 8 endpoints, 1 credit each.",
       "tags": "tiktok-shop, tiktok-shop-api, social-commerce, ecommerce, product-search, product-data, pricing, reviews, sellers, shops, category-catalog, competitor-research, langchain, crewai, autogen, structured-data, json, ai-agents"
     },
     {
@@ -5883,6 +6291,176 @@
       "dir": "scavio-shopee",
       "description": "Search Shopee in Singapore, Malaysia, the Philippines, Indonesia, Thailand, Vietnam, Taiwan and Brazil and read products, prices, SKUs with stock, reviews, shops, categories, trending searches and search suggestions as structured JSON. 8 endpoints, from 1 credit; nothing found is free.",
       "tags": "shopee, ecommerce, marketplace, southeast-asia, singapore, malaysia, philippines, indonesia, thailand, vietnam, taiwan, brazil, product-data, product-search, reviews, seller-data, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-bluesky",
+      "description": "Bluesky API: profiles with follower, following and post counts, an account's posts with like, repost, reply, quote and bookmark counts, followers and following, account search by keyword, and a post with its replies. Bluesky (bsky.app) is a social network for short posts, built on the open AT Protocol. 6 endpoints, 1 credit each, structured JSON. No account on Bluesky needed.",
+      "tags": "bluesky, bluesky-api, bluesky-scraper, bsky, at-protocol, social-media, profiles, posts, followers, post-threads, social-listening, brand-monitoring, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-lobsters",
+      "description": "Lobsters API: the front page, the newest stories, stories under a tag, the full tag list, one story, all of its comments with nesting depth, and user profiles. Lobsters (lobste.rs) is an invite-only link-sharing and discussion site about computing. 7 endpoints, 1 or 2 credits each, structured JSON. No account on Lobsters needed.",
+      "tags": "lobsters, lobsters-api, lobste-rs, tech-news, developer-community, programming, stories, comments, tags, link-aggregator, research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-lowendtalk",
+      "description": "LowEndTalk API: recent discussions, discussions by category such as offers, and the full text of the replies. LowEndTalk (lowendtalk.com) is a forum about low-cost VPS and hosting offers. 3 endpoints, 1 credit each, structured JSON. No account on LowEndTalk needed.",
+      "tags": "lowendtalk, lowendtalk-api, vps-deals, hosting-offers, web-hosting, vps, server-deals, forum, discussions, hosting-reviews, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-v2ex",
+      "description": "V2EX API: today's hot topics, the newest topics of a node, one topic in full, and member profiles. V2EX (v2ex.com) is a Chinese-language community of developers and designers; its boards are called nodes. 4 endpoints, 1, 4, 5 or 6 credits each, structured JSON. No account on V2EX needed.",
+      "tags": "v2ex, v2ex-api, chinese-developers, china-tech, developer-community, forum, hot-topics, trending, china-market, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-juejin",
+      "description": "Juejin API: the recommended article feed with title, excerpt, tags, author, and view, like, comment and bookmark counts. Juejin (juejin.cn) is a Chinese developer community and blog platform. 1 endpoint at 10 credits, structured JSON. No account on Juejin needed.",
+      "tags": "juejin, juejin-api, chinese-developers, china-tech, developer-blog, programming-articles, tech-articles, china-market, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-sspai",
+      "description": "SSPAI API: the articles recommended on the front page with title, excerpt, author, cover, like and comment counts, and whether an article is free to read. SSPAI (sspai.com) is a Chinese site with articles about apps, devices and productivity. 1 endpoint at 6 credits, structured JSON. No account on SSPAI needed.",
+      "tags": "sspai, sspai-api, chinese-tech-media, china-tech, app-reviews, productivity, gadgets, tech-articles, china-market, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-nodeseek",
+      "description": "NodeSeek API: the newest posts, posts by category, one post in full, its replies, and user profiles. NodeSeek (nodeseek.com) is a Chinese forum about servers, hosting and network tools. 5 endpoints, 1 or 4 credits each, structured JSON. No account on NodeSeek needed.",
+      "tags": "nodeseek, nodeseek-api, vps, hosting, chinese-forum, server-deals, china-tech, forum, discussions, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-ptt",
+      "description": "PTT API: posts of a board, title search inside a board, one post with every comment, comments filtered by push, boo or neutral, the busiest boards right now, and the board directory. PTT (ptt.cc) is Taiwan's largest bulletin board, in Traditional Chinese. 6 endpoints, 1, 2 or 9 credits each, structured JSON. No account on PTT needed.",
+      "tags": "ptt, ptt-api, ptt-cc, taiwan, taiwan-social-media, bulletin-board, traditional-chinese, forum, comments, sentiment-analysis, social-listening, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-lemmy",
+      "description": "Lemmy API: post search by keyword, a server's feed, the posts of a community, and the comments on them, with votes and comment counts. Lemmy is a federated link and discussion network: many servers (lemmy.world, lemmy.ml and others) that share communities and posts. 4 endpoints, 1 credit each, structured JSON. No account on Lemmy needed.",
+      "tags": "lemmy, lemmy-api, fediverse, lemmy-world, federated, reddit-alternative, communities, posts, comments, social-listening, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-hackernews",
+      "description": "Hacker News API: story search by relevance or date, the current front page, Ask HN, Show HN, the comments of a story in thread order, and user profiles. Hacker News (news.ycombinator.com) is Y Combinator's link and discussion site for technology and startups. 6 endpoints, 1, 3, 4 or 10 credits each, structured JSON. No account on Hacker News needed.",
+      "tags": "hacker-news, hacker-news-api, hackernews, hn-api, ycombinator, tech-news, startups, ask-hn, show-hn, comments, developer-sentiment, brand-monitoring, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-stackoverflow",
+      "description": "Stack Overflow API: question search with tag and sort filters, trending questions, one question in full, its answers with full text, and user profiles. Stack Overflow is the question and answer site for programmers; the same calls read the other Stack Exchange sites (Server Fault, Super User, Ask Ubuntu, Mathematics). 5 endpoints, 1, 3, 4 or 9 credits each, structured JSON. No account on Stack Overflow needed.",
+      "tags": "stack-overflow, stack-overflow-api, stackoverflow, stack-exchange, programming-questions, developer-qa, answers, server-fault, super-user, rag, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-deviantart",
+      "description": "DeviantArt API: keyword search, popular works by category, an artist's gallery, one work with its tags and counts, and artist profiles. DeviantArt (deviantart.com) is a community where artists publish digital art, drawings, photography and writing. 5 endpoints, 1 or 2 credits each, structured JSON. No account on DeviantArt needed.",
+      "tags": "deviantart, deviantart-api, digital-art, artwork, artists, art-search, illustration, photography, fan-art, creative, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-behance",
+      "description": "Behance API: search for designers, studios and other creatives by name or field of work, with location, company, social links, and follower, appreciation and view counts. Behance (behance.net) is Adobe's portfolio network for designers and other creatives. 1 endpoint at 1 credit, structured JSON. No account on Behance needed.",
+      "tags": "behance, behance-api, designers, design-studios, creative-talent, freelancers, portfolio, talent-sourcing, design, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-dribbble",
+      "description": "Dribbble API: shot search by keyword, designers and studios for hire filtered by specialty, location, rating and budget, and designer profiles. Dribbble (dribbble.com) is a network where designers show their work (shots) and get hired. 3 endpoints, 1 or 3 credits each, structured JSON. No account on Dribbble needed.",
+      "tags": "dribbble, dribbble-api, design-inspiration, ui-design, designers, design-agencies, freelancers, shots, talent-sourcing, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-discourse",
+      "description": "Discourse Forum API: the topics with the latest activity, keyword search across posts and replies, and a topic with its first posts in full text. Discourse is forum software; this skill reads four public AI and developer forums that run on it: Hugging Face, PyTorch, OpenAI Community and Cursor. 3 endpoints, 3, 6 or 7 credits each, structured JSON. No account on Discourse needed.",
+      "tags": "discourse, discourse-api, discourse-forum, hugging-face-forum, pytorch-forum, openai-community, cursor-forum, developer-forum, ai-developers, rag, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-telegram",
+      "description": "Telegram Scraper API: channel details, the newest channel posts, search inside a channel's whole history, search across public channels with date filters, one post, its comments, public groups, and public accounts and bots. Telegram is a messaging app whose public channels, groups and bots can be read without an account. 8 endpoints, 1 credit each, structured JSON. No account on Telegram needed.",
+      "tags": "telegram, telegram-api, telegram-scraper, telegram-channels, telegram-groups, channel-posts, telegram-search, osint, social-listening, crypto-news, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-zhihu",
+      "description": "Zhihu API: search across answers and articles, people, columns, topics, papers, ebooks and premium stories, search suggestions and trending searches, the hot list, profiles with their answers, articles and ideas, questions with answers and comments, and comment replies. Zhihu (zhihu.com) is China's largest question and answer site, with answers, articles, columns, short posts (ideas, called pins) and ebooks. 27 endpoints, 1 credit each, structured JSON. No account on Zhihu needed.",
+      "tags": "zhihu, zhihu-api, zhihu-scraper, china-social-media, chinese-qa, china-market, hot-list, trending, answers, articles, columns, market-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-truthsocial",
+      "description": "Truth Social API: account profiles, an account's posts with like, repost and reply counts, the replies it wrote, one post, and the posts trending now. Truth Social (truthsocial.com) is a social network of Trump Media with short posts. 5 endpoints, 1 credit each, structured JSON. No account on Truth Social needed.",
+      "tags": "truth-social, truth-social-api, truthsocial, truth-social-scraper, us-politics, political-monitoring, posts, trending, social-listening, news-monitoring, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-snapchat",
+      "description": "Snapchat API: public profiles with subscriber counts, the snaps in a current public story, a profile's latest Spotlight videos, and one Spotlight video with its counts. Snapchat is a photo and video app; this skill reads its public profiles, public stories and Spotlight videos. 4 endpoints, 1 credit each, structured JSON. No account on Snapchat needed.",
+      "tags": "snapchat, snapchat-api, snapchat-scraper, snapchat-stories, spotlight, public-profiles, short-video, influencer-marketing, creator-data, brand-monitoring, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-discord",
+      "description": "Discord Server API: Discord's public server directory by category, one server by invite with member and online counts, and a server's public widget. Discord is a chat platform organised in servers; this skill reads public server data only, never messages or members. 3 endpoints, 1 or 3 credits each, structured JSON. No account on Discord needed.",
+      "tags": "discord, discord-api, discord-servers, discord-server-data, member-count, invite-lookup, community-research, gaming-communities, community-growth, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-substack",
+      "description": "Substack API: search for publications and writers, search across posts, a publication's details, its posts with a date range, one post with its counts, comments, and a writer's Notes. Substack (substack.com) is a newsletter platform with publications, posts, comments and short Notes. 7 endpoints, 1 or 2 credits each, structured JSON. No account on Substack needed.",
+      "tags": "substack, substack-api, substack-scraper, newsletters, newsletter-search, publications, writers, creator-economy, media-research, notes, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-medium",
+      "description": "Medium API: author profiles, an author's or a publication's stories with text, claps and responses, the latest stories under a tag, tag search, and one story in full. Medium (medium.com) is a publishing platform for articles by authors and publications. 7 endpoints, 1, 2 or 4 credits each, structured JSON. No account on Medium needed.",
+      "tags": "medium, medium-api, medium-scraper, medium-articles, stories, publications, authors, blog-content, tags, content-research, rag, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-patreon",
+      "description": "Patreon API: the creators with the most patrons per category with their patron counts, creator pages, and creators' posts with like and comment counts. Patreon (patreon.com) is a membership platform where fans pay creators. 3 endpoints, 1 credit each, structured JSON. No account on Patreon needed.",
+      "tags": "patreon, patreon-api, patreon-scraper, creators, creator-economy, patron-count, membership, podcasts, top-creators, creator-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-xiaohongshu",
+      "description": "Xiaohongshu (RedNote) API: note search with sort, type and date filters, user search, search suggestions, shop product search, profiles, notes, followers and following, one note in full, the video file of a video note, comments and replies, hashtag topics, the explore feed, the hot search list, and shop products with buyer reviews. Xiaohongshu (xiaohongshu.com, called RedNote outside China) is a Chinese social network for lifestyle notes, photo and video posts, with its own shop. 18 endpoints, 4 credits each, structured JSON. No account on Xiaohongshu needed.",
+      "tags": "xiaohongshu, xiaohongshu-api, rednote, rednote-api, xhs, little-red-book, china-social-media, kol-data, influencer-marketing, china-market, social-commerce, product-reviews, trending, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-wechat",
+      "description": "WeChat Official Accounts API: article search, account details, an account's latest articles and those it published today, one article in full, its read, like, share and favorite counts, its comments, and comment replies. Official accounts are the public accounts of brands, media and institutions in WeChat; they publish articles on mp.weixin.qq.com. 8 endpoints, 4, 5 or 6 credits each, structured JSON. No account on WeChat Official Accounts needed.",
+      "tags": "wechat, wechat-api, wechat-official-accounts, wechat-articles, weixin, mp-weixin, china-social-media, china-media, china-market, brand-monitoring, article-metrics, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-wechat-channels",
+      "description": "WeChat Channels API: an account's profile with its video count, one video with its like, favorite, share and comment counts, and the comments on a video. WeChat Channels is the short video feed inside WeChat. 3 endpoints, 5 or 6 credits each, structured JSON. No account on WeChat Channels needed.",
+      "tags": "wechat-channels, wechat-channels-api, wechat-video, weixin-channels, china-short-video, china-social-media, video-data, china-market, kol-data, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-tumblr",
+      "description": "Tumblr API: blog profiles, a blog's posts with full text, tags and note count, and public posts under a tag, filtered by post type. Tumblr (tumblr.com) is a blogging network where people post, tag and reblog text, photos, videos and links. 3 endpoints, 1 or 9 credits each, structured JSON. No account on Tumblr needed.",
+      "tags": "tumblr, tumblr-api, tumblr-scraper, blogs, microblog, tag-search, fandom, notes, social-listening, content-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-gab",
+      "description": "Gab Social API: account profiles, an account's latest posts, one post, and the replies to it, with like, repost and reply counts. Gab (gab.com) is a US social network for short posts. 4 endpoints, 1 credit each, structured JSON. No account on Gab needed.",
+      "tags": "gab, gab-api, gab-social, gab-social-api, us-politics, political-monitoring, posts, replies, social-listening, research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-mastodon",
+      "description": "Mastodon API: account lookup, an account's posts with like, reblog and reply counts, the posts trending on a server, and a server's public timeline. Mastodon is an open source social network made of many independent servers. 4 endpoints, 1 credit each, structured JSON. No account on Mastodon needed.",
+      "tags": "mastodon, mastodon-api, mastodon-scraper, fediverse, mastodon-social, fosstodon, decentralized-social, trending, timeline, social-listening, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-nextdoor",
+      "description": "Nextdoor API: city pages with residents, average age and income, homeowner share and FAQs, neighborhood and agency pages with name and description, and the list of a city's neighborhoods. Nextdoor (nextdoor.com) is a neighborhood network; this skill reads its public city, neighborhood and public agency pages only. 2 endpoints, 1 credit each, structured JSON. No account on Nextdoor needed.",
+      "tags": "nextdoor, nextdoor-api, neighborhoods, neighborhood-data, city-data, local-data, real-estate-research, demographics, us-cities, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-vk",
+      "description": "VK API: posts on the public wall of a community or user with like, comment, repost and view counts, and community details with the subscriber count. VK (VKontakte, vk.com) is the largest Russian-language social network. 2 endpoints, 1 or 4 credits each, structured JSON. No account on VK needed.",
+      "tags": "vk, vk-api, vkontakte, vk-scraper, russian-social-media, russia, wall-posts, communities, social-listening, market-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-producthunt",
+      "description": "Product Hunt API: the products launching today, one product with rating, review and follower counts, its reviews, and the votes of one launch. Product Hunt (producthunt.com) is a site where new software and tech products are launched, voted on and reviewed. 4 endpoints, 1 or 2 credits each, structured JSON. No account on Product Hunt needed.",
+      "tags": "product-hunt, product-hunt-api, producthunt, product-launches, startups, saas, new-products, product-reviews, upvotes, competitor-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-toutiao",
+      "description": "Toutiao API: account profiles, an account's articles, videos and posts, search inside one account, one article in full, one video, comments, and the hot list. Toutiao (toutiao.com) is a Chinese news and content app by ByteDance with articles, short posts and videos. 7 endpoints, 1 or 5 credits each, structured JSON. No account on Toutiao needed.",
+      "tags": "toutiao, toutiao-api, jinri-toutiao, bytedance, china-news, china-media, china-social-media, news-monitoring, hot-list, trending, china-market, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-douban",
+      "description": "Douban API: search across movies, series, books and albums, one title with its rating out of 10 and credits, short comments with stars, charts such as the Top 250, actors and directors, user profiles, groups and group topics. Douban (douban.com) is a Chinese site where people rate and discuss movies, series, books and music, and meet in groups. 8 endpoints, 1, 3, 4 or 6 credits each, structured JSON. No account on Douban needed.",
+      "tags": "douban, douban-api, douban-movie, movie-ratings, book-ratings, music-ratings, china-entertainment, top-250, film-data, reviews, chinese-reviews, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [

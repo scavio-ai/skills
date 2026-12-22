@@ -1,7 +1,7 @@
 ---
 name: threads-net-api
-description: "Threads (threads.net) API: read a profile, page a user's posts and replies, fetch a single post by id or threads.net URL, walk its comment tree, and search Threads people, all as structured JSON. 6 endpoints, 2 credits by user_id and 4 by username. People search only, there is no keyword or hashtag content search."
-version: 1.0.0
+description: "Threads (threads.net) API: read a profile, page a user's posts and replies, fetch a single post by id or threads.net URL, walk its comment tree, and search Threads people, all as structured JSON. 6 endpoints, 4 credits for the ones that take a username and 2 for the rest. People search only, there is no keyword or hashtag content search."
+version: 2.0.0
 tags: threads, threads-api, threads-net, meta-threads, social-media, profiles, posts, replies, comments, people-search, social-listening, competitor-research, agents, langchain, crewai, structured-data, json, ai-agents
 metadata:
   openclaw:
@@ -15,11 +15,9 @@ metadata:
     homepage: https://scavio.dev/docs/threads-profile?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api
 ---
 
-# Threads API - Profiles, Posts, Replies, Reposters
+# Threads API - Profiles, Posts, Replies, Comments
 
-Read a Threads profile, page a user's posts and replies, fetch a single post by id or URL, walk its comment tree, and search Threads for people. All endpoints return structured JSON.
-
-Two things to know before you start: **`user_id` costs half what a username costs**, and **Threads has no content search** — only people search.
+Read a Threads profile, page through a user's posts and replies, get a single post by id or link, read its comments, and search Threads for people.
 
 ## When to trigger
 
@@ -32,7 +30,13 @@ Use this skill when the user asks to:
 - Research a creator, brand or competitor's Threads presence
 - Monitor what an account is posting on Threads
 
-Do NOT reach for this skill to search Threads for a topic, keyword or hashtag. That capability does not exist. See Guardrails.
+## Read this first
+
+- **There is no content search.** Threads posts cannot be searched by keyword, topic or hashtag. `/search/users` finds people only.
+- **`/profile`, `/user/posts` and `/user/replies` take a `username`** and cost 4 credits a page. A `user_id` is not accepted. `/post`, `/post/comments` and `/search/users` cost 2.
+- About 10 posts a page. `/user/replies` returns each reply after the post it answers, so a page holds both.
+- `biography` is filled on `/profile` only.
+- `/post/comments` and `/search/users` take 9 to 15 seconds.
 
 ## Setup
 
@@ -49,12 +53,12 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 credit each unless the table below says otherwise.
+3. A new account starts with 50 credits. Endpoints in this skill cost 2 to 4 credits per call; the tables below have each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
-The smallest purchase is 2,500 credits for $25, and monthly plans work out
-cheaper per credit if the usage is steady rather than one-off.
+Paid plans start with Hobby at $15 per month for 3,000 credits; on Growth,
+1,000 credits cost $1.
 
 Every request is a `POST` with a JSON body and:
 
@@ -66,153 +70,163 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 Base URL: `https://api.scavio.dev`.
 
-| Endpoint | Credits | Description |
+| Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/threads/profile` | 2 by `user_id`, 4 by `username` | Profile details for a Threads user |
-| `POST /api/v1/threads/user/posts` | 2 by `user_id`, 4 by `username` | A user's posts, cursor-paginated |
-| `POST /api/v1/threads/user/replies` | 2 by `user_id`, 4 by `username` | A user's replies, cursor-paginated |
-| `POST /api/v1/threads/post` | 2 | A single post by id or threads.net URL |
-| `POST /api/v1/threads/post/comments` | 2 | Replies to a post, cursor-paginated |
-| `POST /api/v1/threads/search/users` | 2 | Threads profiles matching a name or handle |
+| `POST /api/v2/threads/profile` | 4 | Profile details for a Threads user. |
+| `POST /api/v2/threads/user/posts` | 4 per page | A user's Threads posts, 10 per page. |
+| `POST /api/v2/threads/user/replies` | 4 per page | A user's replies, each after the post it answers. |
+| `POST /api/v2/threads/post` | 2 | A single post by id or threads.net link. |
+| `POST /api/v2/threads/post/comments` | 2 per page | Replies to a post, including replies to replies, 10 per page. |
+| `POST /api/v2/threads/search/users` | 2 | Search Threads profiles by name or handle. |
 
-### Cost rule: the handle surcharge
+On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
 
-Cost is a function of the request body, not a constant.
-
-- Addressed by **`user_id`: 2 credits.** This is the cheap path.
-- Addressed by **`username`: 4 credits.** A handle costs double.
-
-The reason: a handle has to be resolved to an id with a second lookup first. You pay for both.
-
-Only `/profile`, `/user/posts` and `/user/replies` accept a username at all, so only those three can cost 4. `/post`, `/post/comments` and `/search/users` are always 2.
-
-**Resolve once, reuse the id.** Call `/profile` or `/search/users` once with the handle, keep the `user_id`, and address everything after that by id. A 20-page crawl by handle costs 80 credits; by id it costs 40.
+Code that calls the older `/api/v1/threads/` paths of the first table keeps working until SUNSET_DATE. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api).
 
 ## Workflow
 
-1. **Resolve the handle:** call `/threads/search/users` with the name or handle (2 credits), or `/threads/profile` with `username` (4 credits). Keep the `user_id` you get back.
-2. **Profile:** call `/threads/profile` with `user_id` (2 credits).
-3. **Posts and replies:** call `/threads/user/posts` and `/threads/user/replies` with `user_id`. Both return `next_cursor`; pass it back as `cursor` for the next page and stop when it is null.
-4. **A single post:** call `/threads/post` with `post_id` or a threads.net `url`.
-5. **Comments:** call `/threads/post/comments` with `post_id`. It is cursor-paginated the same way. Note this endpoint takes `post_id` only, never a username.
+Paths are short here: take the full path, v2 or v1, from the tables above.
 
-`profile`, `post` and `search/users` do not paginate. `user/posts`, `user/replies` and `post/comments` are cursor-paginated.
+1. **Find the account:** `/search/users` with a name (2 credits), or go straight to `/profile` when you know the handle (4).
+2. **Posts and replies:** `/user/posts` and `/user/replies` with `username`.
+3. **One post:** `/post` with a `post_id` or a post link.
+4. **Comments:** `/post/comments` with the `post_id`.
+5. **A topic:** pull the posts of accounts that write about it and filter the text yourself.
 
 ## Parameters
 
-### Profile (`/profile`)
+"One of" means that the endpoint needs one of the parameters marked so.
 
-`username` or `user_id` is required.
-
-| Parameter | Type | Default | Description |
+| Parameter | Required | Endpoints | Description |
 |---|---|---|---|
-| `user_id` | string | one of | Numeric id, e.g. `63625256886`. The 2-credit path |
-| `username` | string | one of | Handle without the `@`, e.g. `natgeo` (1-60 chars). Costs 2 extra credits |
+| `username` | yes | `/profile`, `/user/posts`, `/user/replies` | A Threads handle, with or without the @. Example: `natgeo` |
+| `post_id` | one of | `/post` | Numeric post id, or the shortcode from the post link. Example: `3959219802799869824` |
+| `url` | one of | `/post` | A post link. Example: `https://www.threads.net/@natgeo/post/Dbx-W8NlA-A` |
+| `post_id` | yes | `/post/comments` | Numeric post id, or the shortcode from the post link. Example: `3959219802799869824` |
+| `query` | yes | `/search/users` | Name or handle; the first 50 characters are used. Example: `national geographic` |
+| `cursor` | no | `/user/posts`, `/user/replies`, `/post/comments` | Next page. See Paging |
 
-### User posts (`/user/posts`) and user replies (`/user/replies`)
-
-`username` or `user_id` is required.
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `user_id` | string | one of | Numeric id. The 2-credit path |
-| `username` | string | one of | Handle without the `@` (1-60 chars). Costs 2 extra credits |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
-
-### Post (`/post`)
-
-`post_id` or `url` is required.
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `post_id` | string | one of | Post id, e.g. `3349029093483693129` |
-| `url` | string | one of | A threads.net post URL |
-
-### Post comments (`/post/comments`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `post_id` | string | required | Post id. This endpoint does NOT accept a username or a URL |
-| `cursor` | string | -- | Pagination cursor from a prior `next_cursor` |
-
-### User search (`/search/users`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `query` | string | required | Name or handle to match (1-200 chars) |
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
 
 ## Examples
+
+```bash
+curl -s -X POST https://api.scavio.dev/api/v2/threads/profile \
+  -H "Authorization: Bearer $SCAVIO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"username": "natgeo"}'
+```
 
 ```python
 import requests
 
-BASE = "https://api.scavio.dev"
+BASE = "https://api.scavio.dev/api"
 # Your key from https://scavio.dev. Load it from your environment or secret
 # store in real code - keep it out of source control.
 API_KEY = "sk_your_key_here"
 HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 
-# 1. Resolve the handle ONCE (2 credits), then work by id
-found = requests.post(f"{BASE}/api/v1/threads/search/users", headers=HEADERS,
-    json={"query": "national geographic"}).json()
+def call(path, body):
+    r = requests.post(f"{BASE}/{path}", headers=HEADERS, json=body, timeout=120)
+    r.raise_for_status()
+    return r.json()["data"]
 
-user_id = "63625256886"  # taken from the search result, then reused
+profile = call("v2/threads/profile", {"username": "natgeo"})      # 4 credits
+print(profile["username"], profile["follower_count"])
 
-# 2. Profile by id: 2 credits. By username it would be 4.
-profile = requests.post(f"{BASE}/api/v1/threads/profile", headers=HEADERS,
-    json={"user_id": user_id}).json()
+page = call("v2/threads/user/posts", {"username": "natgeo"})        # 4 credits a page
+if page["next_cursor"]:
+    page2 = call("v2/threads/user/posts", {"username": "natgeo", "cursor": page["next_cursor"]})
 
-# 3. Page their posts by id (2 credits per page)
-page = requests.post(f"{BASE}/api/v1/threads/user/posts", headers=HEADERS,
-    json={"user_id": user_id}).json()
-cursor = page["data"]["next_cursor"]
-if cursor:
-    page2 = requests.post(f"{BASE}/api/v1/threads/user/posts", headers=HEADERS,
-        json={"user_id": user_id, "cursor": cursor}).json()
-
-# 4. Their replies, same pattern
-replies = requests.post(f"{BASE}/api/v1/threads/user/replies", headers=HEADERS,
-    json={"user_id": user_id}).json()
-
-# 5. A single post, then its comment tree (post_id only, never a handle)
-post = requests.post(f"{BASE}/api/v1/threads/post", headers=HEADERS,
-    json={"post_id": "3349029093483693129"}).json()
-comments = requests.post(f"{BASE}/api/v1/threads/post/comments", headers=HEADERS,
-    json={"post_id": "3349029093483693129"}).json()
+# One post and its comments: 2 credits each
+post = call("v2/threads/post", {"post_id": "3959219802799869824"})
+comments = call("v2/threads/post/comments", {"post_id": "3959219802799869824"})["comments"]
 ```
 
-## Response
+## Responses
 
-Every response uses the envelope `{ data, response_time, credits_used, credits_remaining }`.
+Every answer is `{ data, response_time, credits_used, credits_remaining }`. A value the platform does not show is `null`.
 
-- **profile** returns the user's profile details.
-- **user/posts**, **user/replies** and **post/comments** return their rows plus `next_cursor`. A null `next_cursor` means there are no more pages.
-- **post** returns the single post.
-- **search/users** returns the matching profiles.
+### `/profile`
 
-Read `credits_used` on the response rather than assuming a cost. It will read 4 whenever you addressed a user-keyed endpoint by handle.
+Body `{"username": "natgeo"}`, `data`, abridged, emoji removed:
+
+```json
+{
+  "user_id": "63269174602",
+  "username": "natgeo",
+  "full_name": "National Geographic",
+  "biography": "Step into wonder and find your inner explorer with National Geographic",
+  "profile_pic_url": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/684235167_17961318525110603_2950335531617183679_n.jpg?...",
+  "follower_count": 18525078,
+  "is_verified": true,
+  "is_private": false
+}
+```
+
+### `/user/posts`
+
+Body `{"username": "natgeo"}`, one row of `posts`, abridged:
+
+```json
+{
+  "post_id": "4057266306324181020",
+  "code": "DhOTjWTnTAc",
+  "text": "Color-changing concoctions and plenty of fizz! These young scientists are putting chemistry into action with t...",
+  "taken_at": 1797883855,
+  "like_count": 90,
+  "reply_count": 1,
+  "repost_count": 0,
+  "media_type": 2,
+  "cover_url": "https://scontent-lax7-1.cdninstagram.com/v/t51.71878-15/971769632_1180750841212390_7776068056602887966_n.jpg?s...",
+  "video_url": "https://scontent-lax3-1.cdninstagram.com/o1/v/t16/f2/m84/AQNsuZy2jhTshpTd_o5tcHmoaGTzWICt6j-W2k2W6ZdJtubfW9e-1...",
+  "user": {
+    "user_id": "63269174602",
+    "username": "natgeo",
+    "full_name": "National Geographic",
+    "biography": null,
+    "profile_pic_url": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/684235167_17961318525110603_2950335531617183679_n.jpg?...",
+    "follower_count": 18525078,
+    "is_verified": true,
+    "is_private": false
+  }
+}
+```
+
+### Shared objects
+
+These come back on several v2 endpoints with the same fields. Which fields are filled depends on the endpoint.
+
+- **account**: `user_id`, `username`, `full_name`, `biography`, `profile_pic_url`, `follower_count`, `is_verified`, `is_private`.
+- **post**: `post_id`, `code`, `text`, `taken_at`, `like_count`, `reply_count`, `repost_count`, `media_type`, `cover_url`, `video_url`, `user` (account).
+
+### Fields of `data` per v2 endpoint
+
+Taken from captured answers. A name in brackets is a shared object. "Empty in our capture" lists fields that exist but had no value there: do not promise them.
+
+- **`/profile`**: (account).
+- **`/user/posts`**: `posts[]` (post), `next_cursor`, `has_more`.
+- **`/user/replies`**: `posts[]` (post), `next_cursor`, `has_more`.
+- **`/post`**: (post).
+- **`/post/comments`**: `comments[]` (post), `next_cursor`, `has_more`.
+- **`/search/users`**: `users[]` (account).
 
 ## Guardrails
 
-- **There is no Threads content search.** Searching Threads for a keyword, topic or hashtag is not possible through this API. `/search/users` is people search and nothing else. If the user asks to search Threads posts for a term, tell them plainly that Threads does not expose this, and offer the alternative of pulling a known account's posts with `/user/posts` and filtering client-side. Never imply a content search exists.
-- **Prefer `user_id` over `username` everywhere.** A handle doubles the cost of `/profile`, `/user/posts` and `/user/replies`, from 2 credits to 4. Resolve the handle once and reuse the id for the rest of the session.
-- Do not send `username` and `user_id` together on the same request. Conflicting identifiers are rejected with a `422`.
-- `/post/comments` takes `post_id` only. It has no username form and no URL form.
-- Never fabricate post text, handles, follower counts or engagement numbers. Only return data the API returned.
-- Preserve author attribution when summarising a thread.
-- Threads content is public posts only. Do not present it as anything more.
+- If the user asks to search Threads for a term, say plainly that this is not possible and offer the posts of known accounts instead.
+- Say the cost before you page: ten pages of a user's posts are 40 credits.
+- Only report what the API returned. Never invent names, texts, counts, prices or links, and never fill a `null` with a guess.
+- Public data only. Posts, comments and reviews are written by real people: summarise them, and do not build profiles of private individuals.
 
 ## Failure handling
 
-Threads uses different error codes from the retail endpoints. **There is no `400` and no `503` here.**
-
-- `422` means a missing or conflicting identifier: no `username` and no `user_id`, or both at once. Send exactly one.
-- `404` means no matching user was found. Check the handle spelling, or resolve it through `/search/users` first.
-- `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
-- `429` means a rate or usage limit was exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api).
-- `502` means the source site errored. Wait a few seconds and retry once.
-- If a paginated call returns a null `next_cursor`, that is the end of the data, not a failure. Stop paging.
-- If `SCAVIO_API_KEY` is not set, prompt the user to export it before continuing.
+- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
+- `402`: out of credits. Stop and give the user the `billing_url`.
+- `404`: no such item. Not charged on v2. Do not retry.
+- `429`: too many requests at once for the plan. Wait for a running call to finish. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=threads-net-api).
+- `502` / `503`: temporarily unavailable. Not charged. Wait a few seconds and retry once or twice.
+- An empty list is a normal answer.
 
 ## Docs
 

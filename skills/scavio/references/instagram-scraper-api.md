@@ -1,6 +1,6 @@
 # Instagram Scraper API - Profiles, Posts, Reels, Stories, Followers
 
-Read public Instagram data as JSON: profiles, timeline posts, reels, tagged posts, active stories and saved highlights, single-post detail, comment threads, post likers, follower, following and similar-account lists, and search across users, hashtags, Reels, music and locations.
+Read public Instagram data as JSON: profiles, timeline posts, reels, tagged posts, live stories and saved highlights, single posts, comment threads, post likers, follower, following and similar-account lists, and search across users, hashtags, Reels, music and locations.
 
 ## When to trigger
 
@@ -15,39 +15,19 @@ Use this skill when the user asks to:
 - See which Reels use a given song or sound
 - Do influencer vetting, competitor tracking, or creator-discovery research on Instagram
 
-For TikTok creators use `scavio-tiktok`. For TikTok Shop products use `scavio-tiktok-shop`.
+## Read this first
 
-## Three things to read before you call anything
-
-**1. Most calls cost 1 or 2 credits. Know which is which before you loop.** `/profile`, `/user/reels`, `/user/tagged` and `/music/posts` typically cost **1 credit**; every other endpoint typically costs **2**. Three exceptions to plan around:
-
-- `/user/reels` and `/user/tagged` cost 2 the first time a given username is looked up, then 1. Sending `user_id` instead of `username` keeps them at 1.
-- `/search/users` and `/search/hashtags` cost **8** when you send a `cursor`. Page 1 is 2. Only ask for page 2 when page 1 genuinely was not enough.
-- Any request can cost more (never more than **10**) when it needs extra work to answer. `credits_used` in every response is the exact charge, so read it rather than assuming the typical price.
-
-On the free plan's 50 one-time credits that is about 50 profile lookups or 25 post-detail calls. The full table is below.
-
-**2. Post identifiers differ per endpoint.** The post endpoints take different identity sets:
-
-| Endpoint | Accepts | Does NOT accept |
-|---|---|---|
-| `/post` | `url`, `media_id`, or `shortcode` | -- |
-| `/post/comments` | `shortcode` or `url` | `media_id` |
-| `/post/likers` | `shortcode` or `url` | `media_id` |
-| `/post/comments/replies` | `media_id` + `comment_id` | `shortcode`, `url` |
-
-To get replies, take `media_id` and `pk` from a comment in the `/post/comments` response (every comment carries both) and pass them as `media_id` and `comment_id`. Comments then replies is 2 + 2 = 4 credits.
-
-**3. Responses keep Instagram's own field names, not a normalized Scavio shape.** Unlike Reddit, YouTube or LinkedIn, Instagram responses keep Instagram's structure, and it differs per endpoint (the per-endpoint notes below say where the list lives). Consequences:
-
-- **Field names are Instagram's, not friendly ones.** On `/post`, the video URL is at `video_versions[].url` and the cover image at `image_versions2.candidates[]`. `media_type` is the integer `1` (image), `2` (video), or `8` (carousel).
-- **Each endpoint answers in one structure**, but structures differ between endpoints: `/user/posts` lists items at `data.data.items`, `/user/reels` at `data.items`, `/post/comments` at `data.comments`. Read the notes below rather than guessing.
-
-Do not invent friendlier field names when reporting results, and do not claim a field is missing until you have checked the raw keys actually returned.
+- **Prices are flat:** `/profile`, `/user/reels` and `/music/posts` cost 1 credit, the other v2 endpoints 2. The endpoints still on v1 can cost more, as the second table says.
+- **Page sizes are Instagram's:** about 30 posts, 12 reels, 50 accounts. There is no `count`.
+- `/user/posts` is slow: 33 seconds measured. Set a client timeout of 120 seconds.
+- A single `/post` has no view count, music, location or carousel items. The author's `/user/posts` feed fills them.
+- `recent_posts` of `/profile` is filled only when you ask by `username`.
+- Instagram shows only part of a large follower list, and about 100 likers per post.
+- Media links stop working at `video_url_expires_at`. Download what you need, do not store the link.
 
 ## Setup
 
-Get a free API key at [scavio.dev](https://scavio.dev/?utm_source=agent-skills&utm_medium=skill&utm_campaign=instagram-scraper-api) (50 one-time credits to get started, no card required):
+Get a free API key at [scavio.dev](https://scavio.dev/?utm_source=agent-skills&utm_medium=skill&utm_campaign=instagram-scraper-api) (50 free credits to get started, no card required):
 
 ```bash
 export SCAVIO_API_KEY=sk_live_your_key
@@ -60,12 +40,12 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=instagram-scraper-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 or 2 credits each, as the table below says.
+3. A new account starts with 50 credits. Endpoints in this skill cost 1 to 2 credits per call; the tables below have each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
-The smallest purchase is 2,500 credits for $25, and monthly plans work out
-cheaper per credit if the usage is steady rather than one-off.
+Paid plans start with Hobby at $15 per month for 3,000 credits; on Growth,
+1,000 credits cost $1.
 
 Every request is a `POST` with a JSON body and:
 
@@ -75,238 +55,238 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 ## Endpoints
 
-Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/instagram`. Credits are the typical cost per call (per page for paginated endpoints); `credits_used` in each response is the exact charge, never more than 10.
+Base URL: `https://api.scavio.dev`.
 
-| Endpoint | Credits | Description |
+| Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/instagram/profile` | **1** | Profile: bio, follower/following/media counts, verified, category |
-| `POST /api/v1/instagram/user/posts` | **2** | Timeline posts for a user, about 12 per page |
-| `POST /api/v1/instagram/user/reels` | **1** (2 on a username's first lookup) | A user's reels |
-| `POST /api/v1/instagram/user/tagged` | **1** (2 on a username's first lookup) | Posts a user was tagged in |
-| `POST /api/v1/instagram/user/stories` | **2** | Currently active stories |
-| `POST /api/v1/instagram/user/highlights` | **2** | A user's story highlights: id, title, cover, item count |
-| `POST /api/v1/instagram/highlight/stories` | **2** | Every story saved in one highlight, with media URLs |
-| `POST /api/v1/instagram/post` | **2** | Full detail for one post |
-| `POST /api/v1/instagram/post/comments` | **2** | Top-level comments on a post |
-| `POST /api/v1/instagram/post/comments/replies` | **2** | Replies under one comment |
-| `POST /api/v1/instagram/post/likers` | **2** | Accounts that liked a post (up to about 1,000) and the total like count |
-| `POST /api/v1/instagram/user/followers` | **2** | Who follows this account |
-| `POST /api/v1/instagram/user/followings` | **2** | Who this account follows |
-| `POST /api/v1/instagram/user/similar` | **2** | Accounts similar to this one |
-| `POST /api/v1/instagram/search/users` | **2** (8 with a `cursor`) | Find accounts by keyword |
-| `POST /api/v1/instagram/search/hashtags` | **2** (8 with a `cursor`) | Find hashtags by keyword |
-| `POST /api/v1/instagram/search/reels` | **2** | Find Reels by keyword |
-| `POST /api/v1/instagram/search/music` | **2** | Find audio tracks by song or artist |
-| `POST /api/v1/instagram/music/posts` | **1** | Reels that use one audio track, plus its total reel count |
-| `POST /api/v1/instagram/search/locations` | **2** | Find places by name: id, address, coordinates |
+| `POST /api/v2/instagram/profile` | 1 | One Instagram account by username or user_id: name, bio, links, follower, following and post counts, verified, private and business flags, and recent posts (by username). |
+| `POST /api/v2/instagram/user/posts` | 2 per page | An account's posts, newest first, about 30 per page: caption, counts, media URLs, carousel items, music and location. Page with next_cursor. |
+| `POST /api/v2/instagram/user/reels` | 1 per page | An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. |
+| `POST /api/v2/instagram/user/stories` | 2 | An account's stories that are live now (posted in the last 24 hours), with media URLs. |
+| `POST /api/v2/instagram/post` | 2 | One Instagram post or reel by url, shortcode or media_id: caption, counts, media URLs, hashtags, author and top comments. |
+| `POST /api/v2/instagram/post/comments` | 2 per page | Comments on a post or reel: text, likes, reply count, time and author. Page with next_cursor. |
+| `POST /api/v2/instagram/post/comments/replies` | 2 per page | Replies to one comment, by the post's media_id, url or shortcode and the comment_id. Page with next_cursor. |
+| `POST /api/v2/instagram/search/hashtags` | 2 | Hashtags Instagram suggests for a keyword, up to about 15, with post counts. |
+| `POST /api/v2/instagram/user/followers` | 2 per page | Accounts that follow an account, about 50 per page. Instagram shows only part of a large follower list. Page with next_cursor. |
+| `POST /api/v2/instagram/user/followings` | 2 per page | Accounts an account follows, about 50 per page. Page with next_cursor. |
+| `POST /api/v2/instagram/user/highlights` | 2 | An account's story highlights: id, title, cover and link. |
+| `POST /api/v2/instagram/highlight/stories` | 2 | Every story saved in one highlight, with media URLs, links and duration. |
+| `POST /api/v2/instagram/music/posts` | 1 per page | Reels that use one audio track, plus the track's title, artist and total reel count. Page with next_cursor. |
+| `POST /api/v2/instagram/post/likers` | 2 per page | Accounts that liked a post (Instagram shows about 100) and its total like count. Page with next_cursor. |
+
+These have no v2 and stay on v1:
+
+| Endpoint | Credits | What it returns |
+|---|---|---|
+| `POST /api/v1/instagram/search/users` | 2, or 8 with a `cursor` | Accounts by keyword |
+| `POST /api/v1/instagram/search/reels` | 2 | Reels by keyword |
+| `POST /api/v1/instagram/search/music` | 2 | Audio tracks by song or artist |
+| `POST /api/v1/instagram/search/locations` | 2 | Places by name: id, address, coordinates |
+| `POST /api/v1/instagram/user/tagged` | 1, or 2 on a username's first lookup | Posts an account was tagged in |
+| `POST /api/v1/instagram/user/similar` | 2 | Accounts similar to this one |
+
+On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
+
+Code that calls the older `/api/v1/instagram/` paths of the first table keeps working until SUNSET_DATE. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=instagram-scraper-api).
 
 ## Workflow
 
-1. **Start from a username.** Every user endpoint accepts `username` (without the `@`). You do not need to resolve an id first, unlike TikTok.
-2. **Prefer `user_id` once you have it.** `/profile` returns it as `id` (and `pk`). When both are sent, `user_id` wins and is more stable than a username, which can be changed by its owner. On `/user/reels` and `/user/tagged` it also avoids the 2-credit first lookup.
-3. **Cheapest useful path for "what is this creator about":** `/profile` (1 credit) for counts and bio, then `/user/reels` (1) or `/user/posts` (2) for recent content with captions and engagement counts.
-4. **Paginate with `cursor`.** Pass the continuation token from the previous response back as `cursor`. Its name depends on the endpoint: `pagination_token` (user posts, Reels search), `next_max_id` (reels, tagged, followers, followings), `next_min_id` (comments), `paging_info.max_id` (music posts). Stop when none is present or `has_more` / `more_available` is false.
-5. **Do not rely on `count`.** `/user/posts` returns about 12 items per page whatever `count` says. Read how many items you actually got rather than assuming.
+Paths are short here: take the full path, v2 or v1, from the tables above.
+
+1. **Creator:** `/profile` with `username` (1 credit), then `/user/reels` (1) or `/user/posts` (2).
+2. **Post:** `/post` with a `url`, `shortcode` or `media_id`.
+3. **Discussion:** `/post/comments` with the `url` or `shortcode`; `/post/comments/replies` with the same post plus a `comment_id`.
+4. **Stories:** `/user/stories` for the last 24 hours; `/user/highlights`, then `/highlight/stories` for saved ones.
+5. **Audience:** `/user/followers`, `/user/followings`, `/post/likers`. Agree on a number of pages first.
+6. **Discovery:** `/search/hashtags` here; accounts, Reels, music and places through the v1 searches.
+7. **A song:** find the track with `/search/music` (v1), then `/music/posts` with its `id` as `music_id`.
 
 ## Parameters
 
-### Identity: `username` vs `user_id`
+"One of" means that the endpoint needs one of the parameters marked so.
 
-Nine endpoints take a user identity. Both fields are optional individually but **at least one is required**; omitting both is a 400. `user_id` takes precedence when both are sent. `user_id` is a **string**, even though it looks like a number.
-
-### Profile (`/profile`), stories (`/user/stories`), highlights (`/user/highlights`), similar accounts (`/user/similar`)
-
-| Parameter | Type | Default | Description |
+| Parameter | Required | Endpoints | Description |
 |---|---|---|---|
-| `username` | string | -- | Instagram handle without `@` |
-| `user_id` | string | -- | Numeric id as a string. Wins over `username` |
+| `username` | one of | `/profile`, `/user/posts`, `/user/reels`, `/user/stories`, `/user/followers`, `/user/followings`, `/user/highlights` | Instagram username, with or without @, or a profile link. Example: `natgeo` |
+| `user_id` | one of | `/profile`, `/user/posts`, `/user/reels`, `/user/stories`, `/user/followers`, `/user/followings`, `/user/highlights` | Numeric Instagram user id, instead of username. Example: `787132` |
+| `url` | one of | `/post`, `/post/comments`, `/post/comments/replies`, `/post/likers` | Post or reel link. Example: `https://www.instagram.com/p/Dg9JAcch-b6/` |
+| `media_id` | one of | `/post`, `/post/comments/replies` | Numeric media id (the post's id), instead of url. Example: `4052434852665353978` |
+| `shortcode` | one of | `/post`, `/post/comments`, `/post/comments/replies`, `/post/likers` | Post shortcode, instead of url. Example: `Dg9JAcch-b6` |
+| `comment_id` | yes | `/post/comments/replies` | id of a comment from /post/comments. Example: `18176439478419461` |
+| `keyword` | yes | `/search/hashtags` | What to search for. Example: `coffee` |
+| `highlight_id` | yes | `/highlight/stories` | Highlight id from /user/highlights (with or without the highlight: prefix). Example: `18194432452421322` |
+| `music_id` | yes | `/music/posts` | Audio id, as in the audio link instagram.com/reels/audio/<id>/. Example: `1747512212697470` |
+| `cursor` | no | `/user/posts`, `/user/reels`, `/post/comments`, `/post/comments/replies`, `/user/followers`, `/user/followings`, `/music/posts`, `/post/likers` | Next page. See Paging |
 
-No `count`, no `cursor`.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
 
-- `/profile` returns the profile **inlined at the root of `data`**: `data.username`, `data.full_name`, `data.follower_count`, `data.following_count`, `data.media_count`, `data.biography`, `data.is_verified`, `data.is_private`, `data.category`, `data.external_url`. There is no `data.user` wrapper.
-- `/user/stories` lists live stories at `data.items` (also grouped per user under `data.reels.<user_id>.items`), each with `taken_at`, `expiring_at`, `media_type`, `thumbnail_url` and `video_url`. An account with no active stories returns an empty list, which is a normal result and not an error.
-- `/user/highlights` lists highlights at `data.data.items`, each with `id` (for example `highlight:18149897764550869`), `title`, `media_count`, `cover_media` and `created_at`.
-- `/user/similar` lists accounts at `data.data.items` with `id`, `username`, `full_name`, `is_verified`, `is_private`. It works for most creator accounts; some brand accounts return none, which is a normal empty result.
+### v1-only endpoints
 
-### Highlight stories (`/highlight/stories`)
-
-| Parameter | Type | Default | Description |
+| Endpoint | Parameter | Required | Description |
 |---|---|---|---|
-| `highlight_id` | string | required | An `id` from `/user/highlights`, with or without the `highlight:` prefix |
+| `/search/users` | `keyword` | yes | Search term, 1 to 500 characters |
+| `/search/users` | `cursor` | no | Token from the previous response. Makes the call cost 8 |
+| `/search/reels` | `keyword` | yes | Search term |
+| `/search/reels` | `cursor` | no | `pagination_token` of the previous response |
+| `/search/music` | `keyword` | yes | Song title or artist |
+| `/search/locations` | `keyword` | yes | Place name |
+| `/user/tagged` | `username` | one of | Handle without the @ |
+| `/user/tagged` | `user_id` | one of | Numeric id as a string. Wins over `username` |
+| `/user/tagged` | `count` | no | Items per page, 1 to 50. Default `12` |
+| `/user/tagged` | `cursor` | no | `next_max_id` of the previous response |
+| `/user/similar` | `username` | one of | Handle without the @ |
+| `/user/similar` | `user_id` | one of | Numeric id as a string. Wins over `username` |
 
-Stories are at `data.data.items`, each with `taken_at`, `media_type`, `image_versions`, and on video items `video_url` and `video_versions`. The highlight's own title is at `data.data.additional_data.title`.
+These keep Instagram's own field names, which differ per endpoint. `credits_used` in the response is the exact charge, never more than 10.
 
-### User posts (`/user/posts`), reels (`/user/reels`), tagged (`/user/tagged`)
+- **`/search/users`**: accounts at `data.users` (`pk`, `username`, `full_name`, `is_verified`).
+- **`/search/reels`**: items at `data.data.items` (`code`, `caption.text`, `user`, `play_count`, `like_count`, `comment_count`, `taken_at`, `video_versions`).
+- **`/search/music`**: tracks at `data.data.items` (`id`, `title`, `display_artist`, `duration_in_ms`).
+- **`/search/locations`**: places at `data.data.items` (`id`, `name`, `address`, `city`, `latitude`, `longitude`).
+- **`/user/tagged`**: items at `data.items`. `video_url` is `null`: call `/post` with the item's `code` as `shortcode`.
+- **`/user/similar`**: accounts at `data.data.items`. Some brand accounts return none.
 
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `username` | string | -- | Handle without `@` |
-| `user_id` | string | -- | Wins over `username` |
-| `count` | number | `12` | Items per page, 1-50 (not honored on `/user/posts`) |
-| `cursor` | string | -- | Continuation token from the previous response |
-
-- `/user/posts`: items at `data.data.items`, next page token at `data.pagination_token`. Each item carries `code`, `caption.text`, `like_count`, `comment_count`, `taken_at`, `media_type`, `image_versions` and `thumbnail_url`; video items add `video_url`, `video_versions` and `play_count`.
-- `/user/reels` and `/user/tagged`: items at `data.items`, next page token at `data.next_max_id`. Each item is compact: `code`, `shortcode`, `media_type`, `is_video`, `like_count`, `comment_count`, `view_count`, `taken_at`, `caption_text`, `thumbnail_url`, `video_url`, `owner`.
-- On `/user/tagged`, `video_url` is `null` on video items and `owner.full_name` / `owner.is_verified` are `null`. To get a tagged video's URL, call `/post` with its `code`.
-
-### Followers (`/user/followers`), followings (`/user/followings`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `username` | string | -- | Handle without `@` |
-| `user_id` | string | -- | Wins over `username` |
-| `count` | number | `12` | Users per page, 1-100 |
-| `cursor` | string | -- | Continuation token (`next_max_id`) |
-
-Users are at `data.users`. The path is `followings`, plural. Follower lists on large accounts are effectively bottomless -- Instagram will not hand over millions of rows. Each page is 2 credits; set an explicit page budget with the user before starting, and stop when the continuation token stops coming back.
-
-### Post detail (`/post`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `url` | string | -- | Full post URL, e.g. `https://www.instagram.com/p/DUajw4YkorV/` |
-| `media_id` | string | -- | Numeric media id as a string. **Highest precedence** |
-| `shortcode` | string | -- | The code from the URL, e.g. `DUajw4YkorV` |
-
-One of the three is required. The post is at `data.items[0]`. Within it: `media_type` `1`/`2`/`8`, `caption.text`, `like_count`, `comment_count`, `play_count`, `user`, `usertags`, video at `video_versions[].url`, cover at `image_versions2.candidates[]`. For a carousel (`media_type: 8`) the children are under `carousel_media[]` -- walk them rather than expecting one media URL.
-
-### Post comments (`/post/comments`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `shortcode` | string | -- | The code from the post URL |
-| `url` | string | -- | Full post URL |
-| `cursor` | string | -- | Continuation token (`next_min_id`) |
-| `sort_order` | string | `popular` | `popular` or `newest` |
-
-One of `shortcode` / `url` is required. **`media_id` is not accepted here.** Comments are at `data.comments`, each with `pk`, `text`, `user`, `comment_like_count`, `child_comment_count`, `created_at` and `media_id`; `data.comment_count` and `data.has_more_comments` describe the thread.
-
-**Pass a canonical post URL or a bare shortcode only.** A `/share/` link, a profile URL, or any URL that is not of the form `instagram.com/p/<code>`, `/reel/<code>`, `/reels/<code>` or `/tv/<code>` fails. Extract the shortcode yourself and send that instead.
-
-### Comment replies (`/post/comments/replies`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `media_id` | string | required | The post's numeric media id (the `media_id` on any comment) |
-| `comment_id` | string | required | The comment's `pk` from `/post/comments` |
-| `cursor` | string | -- | Continuation token |
-
-Replies are at `data.child_comments`; the comment they answer is at `data.parent_comment`.
-
-### Post likers (`/post/likers`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `shortcode` | string | -- | The code from the post URL |
-| `url` | string | -- | Full post URL |
-
-One of the two is required; no cursor. Accounts are at `data.data.items` (`id`, `username`, `full_name`, `is_verified`, `is_private`), up to about 1,000 per post. `data.data.total` is the post's total like count, `data.data.count` how many accounts came back.
-
-### Search users (`/search/users`), search hashtags (`/search/hashtags`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `keyword` | string | required | Search term, 1-500 chars |
-| `cursor` | string | -- | Rank token from a previous response. Makes the call cost 8 |
-
-The field is `keyword`, not `query` or `search`. There is **no `count`**. Users are at `data.users` (`pk`, `username`, `full_name`, `is_verified`); hashtags at `data.hashtags` (`id`, `name`, `media_count`).
-
-### Search Reels (`/search/reels`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `keyword` | string | required | Search term |
-| `cursor` | string | -- | `pagination_token` from the previous response |
-
-Reels are at `data.data.items`, each with `code`, `caption.text`, `user`, `play_count`, `like_count`, `comment_count`, `taken_at` and `video_versions`. Next page token at `data.pagination_token`; each page is 2 credits.
-
-### Search music (`/search/music`) and music posts (`/music/posts`)
-
-| Endpoint | Parameter | Type | Description |
-|---|---|---|---|
-| `/search/music` | `keyword` | string, required | Song title or artist |
-| `/music/posts` | `music_id` | string, required | The `id` of a track from `/search/music` (numeric) |
-| `/music/posts` | `cursor` | string | `paging_info.max_id` from the previous response |
-
-`/search/music` lists tracks at `data.data.items` with `id`, `title`, `display_artist`, `duration_in_ms` and `progressive_download_url`. Pass the track's `id` (not `audio_id`) as `music_id`.
-
-`/music/posts` lists the Reels using that track at `data.items[].media` (`code`, `play_count`, `like_count`, `comment_count`, `video_versions`), with the track's total reel count at `data.media_count.clips_count` and `data.formatted_media_count`. More pages while `data.paging_info.more_available` is true; 1 credit per page.
-
-### Search locations (`/search/locations`)
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `keyword` | string | required | Place name |
-
-Places are at `data.data.items` with `id`, `name`, `address`, `city`, `latitude` and `longitude`.
-
-## Errors
-
-| Status | Meaning | What to do |
-|---|---|---|
-| 400 | Invalid body. The `details` array names the offending field | Fix and resend. Usually a missing identity field |
-| 401 | Bad or missing API key | Check `SCAVIO_API_KEY` |
-| 402 | Out of credits | Stop. Tell the user, do not retry |
-| 429 | Too many requests in flight at once | Wait for one to finish, then retry. Not a cooldown |
-| 500 | Unparseable post URL on `/post/comments` | Send a bare shortcode instead |
-| 502 | Instagram data temporarily unavailable | Retry once after a short delay, then give up |
-
-A 402 or 429 means stop, not retry harder. Report the condition to the user rather than burning the remaining balance.
-
-## Credits and spend discipline
-
-Every successful response carries `credits_used` and `credits_remaining` next to `data`. Read `credits_remaining` as you go. To check the balance without spending anything, call `GET /api/v1/usage` (0 credits, no body).
-
-Concurrency is capped per plan -- 1 simultaneous request on free and pay-as-you-go, up to 50 on Growth. Exceeding it returns 429 immediately. Do not fan out parallel Instagram calls unless you know the plan allows it.
-
-Before any multi-call workflow, state the credit cost to the user. "Scanning this account's 500 followers is 2 credits per page of up to 100, so about 10 credits" is the kind of thing to say **before** starting, not after.
-
-## Example
+## Examples
 
 ```bash
-# 1. Follower count and bio -- 1 credit
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/profile' \
+curl -s -X POST https://api.scavio.dev/api/v2/instagram/profile \
   -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"username": "nasa"}'
-
-# 2. Recent reels for the same creator -- 1 credit
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/user/reels' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"username": "nasa"}'
-
-# 3. Who liked one post, plus the total like count -- 2 credits
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/post/likers' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"shortcode": "DeJ28eTxo4s"}'
-
-# 4. Which Reels use a song: find the track, then its Reels -- 2 + 1 credits
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/search/music' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"keyword": "espresso"}'
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/music/posts' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"music_id": "1747512212697470"}'
-
-# 5. A creator's highlights, then the stories in one -- 2 + 2 credits
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/user/highlights' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
+  -H "Content-Type: application/json" \
   -d '{"username": "natgeo"}'
-curl -X POST 'https://api.scavio.dev/api/v1/instagram/highlight/stories' \
-  -H "Authorization: Bearer $SCAVIO_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"highlight_id": "highlight:18149897764550869"}'
 ```
 
-## Related skills
+```python
+import requests
 
-- `scavio-tiktok` -- TikTok creator profiles, videos, comments, hashtags
-- `scavio-tiktok-shop` -- TikTok Shop products, prices, reviews
-- `scavio-x` -- X (Twitter) posts, users, timelines, trends
-- `scavio-linkedin` -- LinkedIn people, companies, jobs, posts
-- `scavio-youtube` -- YouTube search, videos, channels, transcripts
+BASE = "https://api.scavio.dev/api"
+# Your key from https://scavio.dev. Load it from your environment or secret
+# store in real code - keep it out of source control.
+API_KEY = "sk_your_key_here"
+HEADERS = {"Authorization": f"Bearer {API_KEY}"}
+
+def call(path, body):
+    r = requests.post(f"{BASE}/{path}", headers=HEADERS, json=body, timeout=120)
+    r.raise_for_status()
+    return r.json()["data"]
+
+profile = call("v2/instagram/profile", {"username": "natgeo"})          # 1 credit
+print(profile["full_name"], profile["follower_count"])
+
+posts = call("v2/instagram/user/posts", {"username": "natgeo"})["posts"]  # 2 credits
+for p in posts:
+    print(p["posted_at"], p["media_type"], p["like_count"], p["url"])
+
+# Comments on the newest post, then the replies to the first comment that has some
+code = posts[0]["shortcode"]
+comments = call("v2/instagram/post/comments", {"shortcode": code})["comments"]
+first = next((c for c in comments if c["reply_count"]), None)
+if first:
+    replies = call("v2/instagram/post/comments/replies", {"shortcode": code, "comment_id": first["id"]})["replies"]
+```
+
+## Responses
+
+Every answer is `{ data, response_time, credits_used, credits_remaining }`. A value the platform does not show is `null`.
+
+### `/user/reels`
+
+Body `{"username": "natgeo"}`, one row of `posts`, abridged, emoji removed:
+
+```json
+{
+  "id": "4057375324646770255",
+  "shortcode": "DhOsVxiAYZP",
+  "url": "https://www.instagram.com/reel/DhOsVxiAYZP/",
+  "media_type": "video",
+  "is_reel": true,
+  "caption": "And all the more satisfying to our ears, too. #EarthMood is streaming on @disneyplus.",
+  "hashtags": [
+    "EarthMood"
+  ],
+  "mentions": [],
+  "tagged_users": [],
+  "coauthors": [],
+  "sponsors": [],
+  "posted_at": "2026-12-21T23:48:13Z",
+  "like_count": 11103,
+  "comment_count": 63,
+  "view_count": 612578,
+  "share_count": null,
+  "repost_count": null,
+  "likes_hidden": null,
+  "comments_disabled": null,
+  "is_pinned": null,
+  "is_paid_partnership": null,
+  "caption_is_edited": null,
+  "duration_seconds": 26.581,
+  "width": 1080,
+  "height": 1920,
+  "image_url": "https://scontent-bcn1-1.cdninstagram.com/v/t51.82787-15/958155182_18732662275019133_2191311973078659658_n.jpg?...",
+  "video_url": "https://scontent-bcn1-1.cdninstagram.com/o1/v/t2/f2/m86/AQOanZ4Qgy44v91QgSe9bTTi9og1o5OJ6JrZ9Dk1V2RBGOvi0Ap7UR...",
+  "video_hd_url": null,
+  "audio_url": null,
+  "video_url_expires_at": null,
+  "accessibility_caption": null,
+  "media": [],
+  "location": null,
+  "music": null,
+  "top_comments": [],
+  "author": {
+    "user_id": "787132",
+    "username": "natgeo",
+    "full_name": "National Geographic",
+    "url": "https://www.instagram.com/natgeo/",
+    "avatar_url": null,
+    "is_verified": null,
+    "is_private": null,
+    "follower_count": null
+  }
+}
+```
+
+### Shared objects
+
+These come back on several v2 endpoints with the same fields. Which fields are filled depends on the endpoint.
+
+- **post**: `id`, `shortcode`, `url`, `media_type`, `is_reel`, `caption`, `hashtags[]`, `mentions[]`, `tagged_users[]`, `coauthors[]`, `sponsors[]`, `posted_at`, `like_count`, `comment_count`, `view_count`, `share_count`, `repost_count`, `likes_hidden`, `comments_disabled`, `is_pinned`, `is_paid_partnership`, `caption_is_edited`, `duration_seconds`, `width`, `height`, `image_url`, `video_url`, `video_hd_url`, `audio_url`, `video_url_expires_at`, `accessibility_caption`, `media[]` {`media_type`, `image_url`, `video_url`, `width`, `height`}, `location` {`id`, `name`, `short_name`, `address`, `lat`, `lng`, `url`}, `music` (music), `top_comments[]` {`text`, `author` (account)}, `author` (account).
+- **music**: `audio_id`, `title`, `artist`, `url`, `is_original`, `is_trending`.
+- **account**: `user_id`, `username`, `full_name`, `url`, `avatar_url`, `is_verified`, `is_private`, `follower_count`.
+- **story**: `id`, `url`, `media_type`, `image_url`, `video_url`, `duration_seconds`, `width`, `height`, `posted_at`, `is_paid_partnership`, `links[]`, `shared_post_url`, `author` (account).
+- **comment**: `id`, `text`, `posted_at`, `like_count`, `reply_count`, `is_edited`, `liked_by_author`, `reply_to_id`, `url`, `author` (account). Empty in every capture: `is_edited`.
+
+### Fields of `data` per v2 endpoint
+
+Taken from captured answers. A name in brackets is a shared object. "Empty in our capture" lists fields that exist but had no value there: do not promise them.
+
+- **`/profile`**: `user_id`, `username`, `full_name`, `url`, `avatar_url`, `is_verified`, `is_private`, `follower_count`, `avatar_hd_url`, `bio`, `external_url`, `bio_links[]` {`url`, `title`}, `following_count`, `post_count`, `highlight_count`, `is_business`, `is_professional`, `account_type`, `has_reels`, `threads_username`, `recent_posts[]`. Empty in our capture: `account_type`, `threads_username`, `recent_posts`.
+- **`/user/posts`**: `posts[]` (post), `count`, `has_more`, `next_cursor`.
+- **`/user/reels`**: `posts[]` (post), `count`, `has_more`, `next_cursor`.
+- **`/user/stories`**: `stories[]` (story), `count`, `has_more`, `next_cursor`.
+- **`/post`**: (post).
+- **`/post/comments`**: `comments[]` (comment), `count`, `has_more`, `next_cursor`.
+- **`/post/comments/replies`**: `replies[]` (comment), `count`, `has_more`, `next_cursor`.
+- **`/search/hashtags`**: `hashtags[]` {`id`, `name`, `url`, `post_count`}, `count`, `has_more`, `next_cursor`.
+- **`/user/followers`**: `users[]` (account), `count`, `has_more`, `next_cursor`.
+- **`/user/followings`**: `users[]` (account), `count`, `has_more`, `next_cursor`.
+- **`/user/highlights`**: `highlights[]` {`id`, `title`, `url`, `cover_url`, `author` (account)}, `count`, `has_more`, `next_cursor`.
+- **`/highlight/stories`**: `highlight` {`id`, `title`}, `stories[]` (story), `count`, `has_more`, `next_cursor`.
+- **`/music/posts`**: `audio` {`audio_id`, `title`, `artist`, `url`, `reels_count`}, `posts[]` (post), `count`, `has_more`, `next_cursor`. Empty in our capture: `audio.reels_count`.
+- **`/post/likers`**: `like_count`, `users[]` (account), `count`, `has_more`, `next_cursor`.
+
+## Guardrails
+
+- Say the cost before a job of many calls. Ten pages of followers are 20 credits.
+- Private accounts are not readable. Say so, do not work around it.
+- Only report what the API returned. Never invent names, texts, counts, prices or links, and never fill a `null` with a guess.
+- Public data only. Posts, comments and reviews are written by real people: summarise them, and do not build profiles of private individuals.
+
+## Failure handling
+
+- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
+- `402`: out of credits. Stop and give the user the `billing_url`.
+- `404`: no such item. Not charged on v2. Do not retry.
+- `429`: too many requests at once for the plan. Wait for a running call to finish. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=instagram-scraper-api).
+- `502` / `503`: temporarily unavailable. Not charged. Wait a few seconds and retry once or twice.
+- `500` or `502` can come from the v1-only endpoints. Retry once, then stop.
+- An empty list is a normal answer.
