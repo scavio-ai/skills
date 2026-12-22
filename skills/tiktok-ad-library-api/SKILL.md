@@ -66,7 +66,7 @@ Base URL: `https://api.scavio.dev`. Every TikTok Ads endpoint costs **1 credit**
 | `POST /api/v2/tiktok/ads/top` | 1 per page | The top ads in one country over 7, 30 or 180 days, about 20 per page: title, industry, objective, budget level, click-through percentile, likes, cover and video links. Nothing found is free |
 | `POST /api/v1/tiktok/ads/detail` | 1 | One ad in full: title, brand, objective, click-through rate, likes, comments, shares, the countries it ran in, its landing page, and a playable video URL |
 
-Code that calls the older `/api/v1/tiktok/ads/top` keeps working until SUNSET_DATE. What changes: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-ad-library-api).
+Code that calls the older `/api/v1/tiktok/ads/top` keeps working until March 22, 2027. What changes: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-ad-library-api).
 
 ## Parameters
 

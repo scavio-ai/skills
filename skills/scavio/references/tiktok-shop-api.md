@@ -75,7 +75,7 @@ These have no v2 and stay on v1:
 
 On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
 
-Code that calls the older `/api/v1/tiktok-shop/` paths of the first table keeps working until SUNSET_DATE. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-shop-api).
+Code that calls the older `/api/v1/tiktok-shop/` paths of the first table keeps working until March 22, 2027. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-shop-api).
 
 ## Workflow
 
