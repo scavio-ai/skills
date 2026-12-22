@@ -61,11 +61,8 @@ Provide a `keyword` or an `industry` (or both).
 |---|---|---|---|
 | `keyword` | string | -- | Keyword to match ad copy and creative by |
 | `industry` | string | -- | Restrict to a single industry key (e.g. `label_22108000000`) |
-| `country` | string | `US` | Two-letter country the ad ran in |
-| `objective` | string | -- | Restrict to a campaign objective |
-| `ad_format` | string | -- | Restrict to a given ad format |
+| `objective` | string | -- | Campaign objective code: `1` traffic, `3` conversions, `4` video views, `5` reach, `8` lead generation, `15` product sales |
 | `period` | number | `180` | Lookback window in days: `7`, `30` or `180` |
-| `order_by` | string | -- | Result ordering (e.g. `for_you`) |
 | `page` | number | `1` | Page number (1-100) |
 | `limit` | number | `20` | Results per page (1-50) |
 
@@ -92,7 +89,7 @@ There is no industry filter: filter on `industry_key` in the rows, or use `ads/s
 - `ctr_top_percent` on `top` is the ad's click-through **percentile**, not a rate. The click-through rate `ctr` is on `search` and `detail`.
 - Video and cover links are directly usable but signed with a **short expiry** - fetch them promptly rather than storing the URL.
 - `top` pages with `cursor`; stop when `has_more` is false. `search` pages with `page`.
-- Results are scoped to a `country` (search defaults to `US`) and, for search, a lookback `period`.
+- `search` is **not limited to one country** and has no sort option. For ads in one country use `ads/top`, or read `countries` from `ads/detail`. `country`, `order_by` and `ad_format` are still accepted on `search`, but have no effect; the response then carries `data.notes`.
 
 ## Examples
 
@@ -107,7 +104,7 @@ HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 
 # 1. Search ads for a brand in the last 180 days
 search = requests.post(f"{BASE}/api/v1/tiktok/ads/search", headers=HEADERS,
-    json={"keyword": "nike", "country": "US", "period": 180, "limit": 20}).json()
+    json={"keyword": "nike", "period": 180, "limit": 20}).json()
 for ad in search["data"]["ads"]:
     print(ad["ad_id"], ad["ctr"], ad["title"])
 
@@ -131,7 +128,7 @@ curl:
 curl -s https://api.scavio.dev/api/v1/tiktok/ads/search \
   -H "Authorization: Bearer $SCAVIO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"keyword":"nike","country":"US","period":180}'
+  -d '{"keyword":"nike","period":180}'
 ```
 
 ## Response shape
