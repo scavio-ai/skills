@@ -118,7 +118,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | `url` | yes | `/post`, `/post/video`, `/post/comments`, `/post/comments/replies` | Note link, share link (xhslink.com) or note id. Send a link from our responses unchanged, with its xsec_token. Example: `https://www.xiaohongshu.com/explore/6b0a6ee3000000002501d310` |
 | `sort` | no | `/post/comments` | One of `default`, `newest`, `most_liked`. Default `default` |
 | `comment_id` | yes | `/post/comments/replies` | id of a comment from post/comments of the same note. Example: `6b0a6ef4000000002d01218d` |
-| `topic_id` | yes | `/hashtag`, `/hashtag/posts` | Topic id from the topics of a post, or a topic link. Example: `56b1e6a414de41130754fc08` |
+| `topic_id` | yes | `/hashtag`, `/hashtag/posts` | Topic id from the topics of a post, or a topic link. Example: `5a438d9d800086066172097e` |
 | `sort` | no | `/hashtag/posts` | One of `newest`, `popular`. Default `newest` |
 | `product_id` | yes | `/product`, `/product/reviews` | Product id from search/products, or a product link. Example: `67f24b49ee8f09000139bcd8` |
 | `sort` | no | `/product/reviews` | One of `default`, `newest`. Default `default` |
