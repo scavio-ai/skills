@@ -142,7 +142,7 @@ Taken from captured answers. "Empty in our capture" lists fields that exist but 
 
 ## Failure handling
 
-- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `400`: a missing or malformed parameter. The message says which. Not charged.
 - `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
 - `402`: out of credits. Stop and give the user the `billing_url`.
 - `404`: V2EX has no such item. Not charged. Do not retry.

@@ -34,7 +34,7 @@ See also: `xiaohongshu-api`, `weibo-scraper-api`, `douban-api` and `wechat-offic
 - **Texts and names come back in Chinese, as on the site.** Latin keywords such as Python work; `/search/premium` needs Chinese keywords.
 - `username` is the last part of a profile link, never the display name.
 - **`/question/answers` returns only the few answers a visitor sees:** often 3 to 5, never more than 20, no further pages.
-- `/user/articles`, `/post/comments`, `/pin/comments` and `/column/posts` have one page.
+- `/search/topics`, `/search/papers`, `/user/articles`, `/post/comments`, `/pin/comments` and `/column/posts` have one page.
 - Comment authors carry no username or profile link, except in `/post/comments/replies`.
 - `/search/premium` gives the opening lines, never the paid text.
 - Video links are not accepted.
@@ -78,7 +78,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/zhihu/search/users` | 1 per page | Zhihu accounts that match a name or keyword, 20 a page, with bio, follower, answer and article counts and likes received. |
 | `POST /api/v1/zhihu/search/columns` | 1 per page | Zhihu columns (blogs run by one author) that match a keyword, 20 a page, with follower, like and article counts. |
 | `POST /api/v1/zhihu/search/topics` | 1 | Up to 20 Zhihu topics that match a keyword, with follower, question and visit counts. |
-| `POST /api/v1/zhihu/search/papers` | 1 per page | Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. The number per page varies. |
+| `POST /api/v1/zhihu/search/papers` | 1 | Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. Returns the first page only. |
 | `POST /api/v1/zhihu/search/ebooks` | 1 per page | Ebooks on Zhihu, and chapters inside them, that match a keyword, about 20 a page, with an extract. type is publication for a whole book and publication_chapter for a chapter. |
 | `POST /api/v1/zhihu/search/premium` | 1 per page | Zhihu's paid stories and columns that match a keyword, 20 a page: title, opening lines, the series it belongs to, likes and comments. The paid text itself is not included. Chinese keywords work best. |
 | `POST /api/v1/zhihu/search/suggestions` | 1 | Up to 10 searches Zhihu suggests while a keyword is typed, in Zhihu's order. |
@@ -127,7 +127,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | `column` | yes | `/column/posts` | Column id or link. Find one with search/columns. Example: `pydatalysis` |
 | `article` | yes | `/article/related`, `/article/endorsement` | Article id or link. Example: `https://zhuanlan.zhihu.com/p/582594777` |
 | `pin` | yes | `/pin`, `/pin/comments` | Id or link of an idea, Zhihu's short post. Example: `https://www.zhihu.com/pin/2111886344028938886` |
-| `cursor` | no | `/search`, `/search/users`, `/search/columns`, `/search/papers`, `/search/ebooks`, `/search/premium`, `/user/answers`, `/user/pins`, `/post/comments/replies`, `/question/comments`, `/article/related` | next_cursor from the previous response, sent with the same parameters within 24 hours |
+| `cursor` | no | `/search`, `/search/users`, `/search/columns`, `/search/ebooks`, `/search/premium`, `/user/answers`, `/user/pins`, `/post/comments/replies`, `/question/comments`, `/article/related` | next_cursor from the previous response, sent with the same parameters within 24 hours |
 
 `/search/trending`, `/search/discover`, `/trending` take no parameters: send `{}`.
 
@@ -213,7 +213,7 @@ Taken from captured answers. "Empty in our capture" lists fields that exist but 
 - **`/search/users`**: `users[]` {`user_id`, `username`, `display_name`, `url`, `bio`, `avatar_url`, `gender`, `follower_count`, `answer_count`, `article_count`, `received_like_count`, `verification_label`}, `next_cursor`, `has_more`. Empty in our capture: `users[].gender`.
 - **`/search/columns`**: `columns[]` {`id`, `url`, `title`, `description`, `cover_image_url`, `follower_count`, `like_count`, `article_count`, `author` {`user_id`, `username`, `display_name`, `url`, `bio`, `avatar_url`, `follower_count`, `is_verified`, `verification_label`}}, `next_cursor`, `has_more`. Empty in our capture: `columns[].author.bio`, `columns[].author.avatar_url`, `columns[].author.follower_count`, `columns[].author.is_verified`, `columns[].author.verification_label`.
 - **`/search/topics`**: `topics[]` {`id`, `url`, `name`, `image_url`, `follower_count`, `question_count`, `visit_count`}.
-- **`/search/papers`**: `papers[]` {`id`, `url`, `title`, `abstract`, `author_names[]`, `keywords[]`, `journal`, `year`, `volume`, `issue`}, `next_cursor`, `has_more`.
+- **`/search/papers`**: `papers[]` {`id`, `url`, `title`, `abstract`, `author_names[]`, `keywords[]`, `journal`, `year`, `volume`, `issue`}.
 - **`/search/ebooks`**: `ebooks[]` {`id`, `type`, `url`, `title`, `text`, `book_title`, `author_name`, `cover_image_url`, `created_at`}, `next_cursor`, `has_more`.
 - **`/search/premium`**: `stories[]` {`id`, `type`, `url`, `title`, `text`, `series_title`, `cover_image_url`, `created_at`, `like_count`, `comment_count`}, `next_cursor`, `has_more`.
 - **`/search/suggestions`**: `suggestions[]` {`keyword`}.

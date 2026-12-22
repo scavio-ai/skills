@@ -32,6 +32,7 @@ See also: `telegram-scraper-api` for public channels.
 - **Use the short name for walls.** `/user/posts` took 54 seconds with a short name and 88 with a club number, and can fail with an unbilled `503`.
 - `/community` needs the number, not the short name.
 - A pinned post comes first, then the newest.
+- `/user/posts` has one page of up to 20 posts. Older posts are not available.
 - No search and no comments text.
 
 ## Setup
@@ -68,14 +69,14 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/vk/user/posts` | 4 per page | Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts. A pinned post comes first, then the newest. |
+| `POST /api/v1/vk/user/posts` | 4 | Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. |
 | `POST /api/v1/vk/community` | 1 | A public VK community: name, description, subscriber count, avatar and cover image. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
-1. `/user/posts` with the short name (such as `vk`) for the wall, 20 posts a page.
+1. `/user/posts` with the short name (such as `vk`) for the latest posts on the wall, up to 20.
 2. `/community` with the community number for name, description and subscriber count; a post's `author.user_id` carries that number.
 
 ## Parameters
@@ -84,9 +85,6 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 |---|---|---|---|
 | `username` | yes | `/user/posts` | Short name of a community or user (fastest), club number, or vk.com link. Example: `vk` |
 | `community_id` | yes | `/community` | Community number, with or without club or public in front, or such a vk.com link. Example: `22822305` |
-| `cursor` | no | `/user/posts` | next_cursor from the previous response, sent with the same parameters within 24 hours |
-
-**Paging.** Paged endpoints return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours, and stop when `has_more` is false. Each page is billed as one call.
 
 ## Example
 
@@ -166,7 +164,7 @@ Body `{"username": "vk"}`, one row of `posts`, abridged:
 
 Taken from captured answers. "Empty in our capture" lists fields that exist but had no value there: do not promise them.
 
-- **`/user/posts`**: `posts[]` {`id`, `url`, `text`, `created_at`, `like_count`, `comment_count`, `repost_count`, `view_count`, `media_urls[]`, `author` {`user_id`, `display_name`, `type`, `url`, `avatar_url`}}, `next_cursor`, `has_more`.
+- **`/user/posts`**: `posts[]` {`id`, `url`, `text`, `created_at`, `like_count`, `comment_count`, `repost_count`, `view_count`, `media_urls[]`, `author` {`user_id`, `display_name`, `type`, `url`, `avatar_url`}}.
 - **`/community`**: `community_id`, `name`, `description`, `url`, `subscriber_count`, `avatar_url`, `cover_url`.
 
 ## Guardrails
@@ -177,7 +175,7 @@ Taken from captured answers. "Empty in our capture" lists fields that exist but 
 
 ## Failure handling
 
-- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `400`: a missing or malformed parameter. The message says which. Not charged.
 - `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
 - `402`: out of credits. Stop and give the user the `billing_url`.
 - `404`: VK has no such item. Not charged. Do not retry.

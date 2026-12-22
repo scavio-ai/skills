@@ -18,6 +18,7 @@ See also: `truth-social-api`, `twitter-scraper-api` and `bluesky-api` for the sa
 - For some accounts Gab shows only name, bio and avatar; the counts are null then.
 - A `404` on `/profile` is not always final: try once more before you say an account does not exist.
 - **No search.** Calls take 7 to 40 seconds.
+- When Gab is slow, a call fails with an unbilled `503` after about 80 seconds: try again.
 
 ## Setup
 
@@ -140,7 +141,7 @@ Taken from captured answers. "Empty in our capture" lists fields that exist but 
 
 ## Failure handling
 
-- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `400`: a missing or malformed parameter. The message says which. Not charged.
 - `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
 - `402`: out of credits. Stop and give the user the `billing_url`.
 - `404`: Gab has no such item. Not charged. Do not retry.

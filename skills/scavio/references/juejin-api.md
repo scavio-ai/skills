@@ -13,8 +13,8 @@ See also: `v2ex-api` and `zhihu-api` for Chinese developer discussion with full 
 ## Limits to know first
 
 - **One endpoint, one feed.** No search, no full article text, no comments.
-- The feed ends after about three or four pages.
-- It costs 10 credits a page, so read one page and stop unless the user needs more.
+- **No second page.** One call returns up to 18 articles, and the feed changes over time.
+- A call costs 10 credits. Calling again at once can return the same articles.
 
 ## Setup
 
@@ -50,22 +50,18 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/juejin/recommended` | 10 per page | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. Later pages repeat some articles, so remove duplicates by id; the feed usually ends after three or four pages. |
+| `POST /api/v1/juejin/recommended` | 10 | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
-1. `/recommended` without parameters for the first page; `cursor` for the next.
-2. Remove duplicates by `id`: later pages repeat some articles.
+1. `/recommended` with an empty body `{}` for up to 18 articles.
+2. To follow the feed, call again later and remove duplicates by `id`.
 
 ## Parameters
 
-| Parameter | Required | Endpoints | Description |
-|---|---|---|---|
-| `cursor` | no | `/recommended` | next_cursor from the previous response, sent with the same parameters within 24 hours |
-
-**Paging.** Paged endpoints return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours, and stop when `has_more` is false. Each page is billed as one call.
+`/recommended` takes no parameters: send `{}`.
 
 ## Example
 
@@ -125,7 +121,7 @@ Body `{}`, one row of `articles`, abridged:
 
 Taken from captured answers. "Empty in our capture" lists fields that exist but had no value there: do not promise them.
 
-- **`/recommended`**: `articles[]` {`id`, `url`, `title`, `excerpt`, `cover_url`, `tags[]`, `view_count`, `like_count`, `comment_count`, `bookmark_count`, `created_at`, `author` {`user_id`, `display_name`}}, `next_cursor`, `has_more`.
+- **`/recommended`**: `articles[]` {`id`, `url`, `title`, `excerpt`, `cover_url`, `tags[]`, `view_count`, `like_count`, `comment_count`, `bookmark_count`, `created_at`, `author` {`user_id`, `display_name`}}.
 
 ## Guardrails
 
@@ -135,7 +131,7 @@ Taken from captured answers. "Empty in our capture" lists fields that exist but 
 
 ## Failure handling
 
-- `400`: a missing or malformed parameter, or a `cursor` that is expired or belongs to other parameters. The message says which. Not charged.
+- `400`: a missing or malformed parameter. The message says which. Not charged.
 - `401`: the API key is missing or invalid. Check `SCAVIO_API_KEY`.
 - `402`: out of credits. Stop and give the user the `billing_url`.
 - `404`: Juejin has no such item. Not charged. Do not retry.

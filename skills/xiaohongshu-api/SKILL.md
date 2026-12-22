@@ -134,7 +134,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 curl -s -X POST https://api.scavio.dev/api/v1/xiaohongshu/search/users \
   -H "Authorization: Bearer $SCAVIO_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"keyword": "starbucks", "account_type": "business", "follower_range": "over_100k"}'
+  -d '{"keyword": "starbucks"}'
 ```
 
 ```python
@@ -147,7 +147,7 @@ API_KEY = "sk_your_key_here"
 r = requests.post(
     "https://api.scavio.dev/api/v1/xiaohongshu/search/users",
     headers={"Authorization": f"Bearer {API_KEY}"},
-    json={"keyword": "starbucks", "account_type": "business", "follower_range": "over_100k"},
+    json={"keyword": "starbucks"},
     timeout=120,
 )
 r.raise_for_status()
@@ -161,7 +161,7 @@ Every answer is `{ data, response_time, credits_used, credits_remaining }`. Date
 
 ### `/search/users`
 
-Body `{"keyword": "starbucks", "account_type": "business", "follower_range": "over_100k"}`, one row of `users`, abridged:
+Body `{"keyword": "starbucks"}`, one row of `users`, abridged:
 
 ```json
 {
