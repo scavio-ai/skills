@@ -107,7 +107,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 
 `/categories` takes no parameters: send `{}`.
 
-**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. Reviews page with `page` instead.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. Reviews page with `page` instead. The v1-only endpoints page as their table below says.
 
 ### v1-only endpoints
 

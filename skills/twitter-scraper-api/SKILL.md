@@ -36,11 +36,9 @@ Use this skill when the user asks to:
 
 - The search field is `search`; for communities it is `keyword`.
 - `screen_name` is the handle without the @.
-- Replies come in X's own order. There is no sort.
 - `/community/tweets` is newest first only.
 - `/trending` covers 27 countries and `Worldwide`. Any other country is a free `400`.
 - `quoted` and `retweeted_tweet` are always `null`; `is_retweet` tells you that a row is a retweet.
-- `followers_count` on `/user/followers` is `null`: read it from `/user`.
 - Some calls take 5 to 16 seconds.
 
 ## Setup
@@ -79,18 +77,23 @@ Base URL: `https://api.scavio.dev`.
 |---|---|---|
 | `POST /api/v2/x/search` | 1 per page | Search tweets and people. |
 | `POST /api/v2/x/tweet` | 1 | Full details for a single tweet. |
-| `POST /api/v2/x/tweet/comments` | 1 per page | Replies to a tweet, in X's own order. |
-| `POST /api/v2/x/tweet/retweeters` | 1 per page | Users who retweeted a tweet. |
 | `POST /api/v2/x/user` | 1 | Profile details for a user. |
 | `POST /api/v2/x/user/tweets` | 1 per page | A user's tweets, with the pinned tweet on its own. |
-| `POST /api/v2/x/user/replies` | 1 per page | A user's replies. |
 | `POST /api/v2/x/user/media` | 1 per page | A user's media tweets. |
-| `POST /api/v2/x/user/followers` | 1 per page | A user's followers. |
-| `POST /api/v2/x/user/followings` | 1 per page | Accounts a user follows. |
 | `POST /api/v2/x/trending` | 1 | Trending topics for a country, in rank order. |
-| `POST /api/v2/x/search/communities` | 1 per page | Find X Communities by keyword, with member counts, topic and NSFW flag. |
 | `POST /api/v2/x/community` | 1 | Details for an X Community: name, description, creation date, member count, topic and rules. |
 | `POST /api/v2/x/community/tweets` | 1 per page | Posts in an X Community, newest first, with pagination. |
+
+These have no v2 and stay on v1:
+
+| Endpoint | Credits | What it returns |
+|---|---|---|
+| `POST /api/v1/x/tweet/comments` | 1 | Replies to a tweet, ranked or chronological |
+| `POST /api/v1/x/tweet/retweeters` | 1 | Users who retweeted a tweet |
+| `POST /api/v1/x/user/replies` | 1 | A user's tweets and replies |
+| `POST /api/v1/x/user/followers` | 1 | A user's followers |
+| `POST /api/v1/x/user/followings` | 1 | Accounts a user follows |
+| `POST /api/v1/x/search/communities` | 1 | X Communities by keyword, with member counts, topic and NSFW flag |
 
 On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
 
@@ -101,11 +104,11 @@ Code that calls the older `/api/v1/x/` paths of the first table keeps working un
 Paths are short here: take the full path, v2 or v1, from the tables above.
 
 1. **Find tweets or people:** `/search` with `search` and a `search_type`. Read `timeline[].tweet_id`.
-2. **One tweet:** `/tweet` with an id or a link, then `/tweet/comments` and `/tweet/retweeters`.
-3. **One account:** `/user`, then `/user/tweets`, `/user/replies` or `/user/media`.
-4. **Social graph:** `/user/followers` and `/user/followings`.
+2. **One tweet:** `/tweet` with an id or a link, then `/tweet/comments` (v1, `rank` `latest` for chronological) and `/tweet/retweeters` (v1) with the tweet id.
+3. **One account:** `/user`, then `/user/tweets`, `/user/media` or `/user/replies` (v1).
+4. **Social graph:** `/user/followers` and `/user/followings` (both v1).
 5. **Trends:** `/trending` with a `country`.
-6. **Communities:** `/search/communities`, then `/community` and `/community/tweets` with the `community_id`.
+6. **Communities:** `/search/communities` (v1), then `/community` and `/community/tweets` with the `community_id`.
 
 ## Parameters
 
@@ -113,14 +116,40 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 |---|---|---|---|
 | `search` | yes | `/search` | What to search for. Example: `artemis` |
 | `search_type` | no | `/search` | Result category (default Top). Latest returns recent posts sorted newest first within each page. People returns one row per account, with the account in `author`. One of `Top`, `Latest`, `People`, `Photos`, `Videos` |
-| `tweet_id` | yes | `/tweet`, `/tweet/comments`, `/tweet/retweeters` | A numeric tweet id or a tweet link. Example: `2134967253594456078` |
-| `screen_name` | yes | `/user`, `/user/tweets`, `/user/replies`, `/user/media`, `/user/followers`, `/user/followings` | An X handle (without @). Example: `nasa` |
+| `tweet_id` | yes | `/tweet` | A numeric tweet id or a tweet link. Example: `2134967253594456078` |
+| `screen_name` | yes | `/user`, `/user/tweets`, `/user/media` | An X handle (without @). Example: `nasa` |
 | `country` | no | `/trending` | Country name (default UnitedStates), Worldwide, or a two-letter code. Example: `UnitedStates` |
-| `keyword` | yes | `/search/communities` | What to search for. Example: `python` |
 | `community_id` | yes | `/community`, `/community/tweets` | Numeric community id. Example: `1508750875442954242` |
-| `cursor` | no | `/search`, `/tweet/comments`, `/tweet/retweeters`, `/user/tweets`, `/user/replies`, `/user/media`, `/user/followers`, `/user/followings`, `/search/communities`, `/community/tweets` | Next page. See Paging |
+| `cursor` | no | `/search`, `/user/tweets`, `/user/media`, `/community/tweets` | Next page. See Paging |
 
-**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. The v1-only endpoints page as their table below says.
+
+### v1-only endpoints
+
+| Endpoint | Parameter | Required | Description |
+|---|---|---|---|
+| `/tweet/comments` | `tweet_id` | yes | Tweet id |
+| `/tweet/comments` | `rank` | no | `top` (ranked) or `latest` (chronological). Default `top` |
+| `/tweet/comments` | `cursor` | no | `next_cursor` of the previous response |
+| `/tweet/retweeters` | `tweet_id` | yes | Tweet id |
+| `/tweet/retweeters` | `cursor` | no | `next_cursor` of the previous response |
+| `/user/replies` | `screen_name` | yes | An X handle, without @ |
+| `/user/replies` | `cursor` | no | `next_cursor` of the previous response |
+| `/user/followers` | `screen_name` | yes | An X handle, without @ |
+| `/user/followers` | `cursor` | no | `next_cursor` of the previous response |
+| `/user/followings` | `screen_name` | yes | An X handle, without @ |
+| `/user/followings` | `cursor` | no | `next_cursor` of the previous response |
+| `/search/communities` | `keyword` | yes | Search term, 1 to 500 characters |
+| `/search/communities` | `cursor` | no | `next_cursor` of the previous response |
+
+Page with `next_cursor` and stop when it is `null`.
+
+- **`/tweet/comments`**: `timeline[]` (`tweet_id`, `screen_name`, `text`, `created_at`, `favorites`), `next_cursor`, `prev_cursor`.
+- **`/tweet/retweeters`**: `retweeters[]` (`user_id`, `screen_name`, `name`, `description`, `followers_count`, `friends_count`, `statuses_count`, `media_count`, `profile_image`), `next_cursor`.
+- **`/user/replies`**: `timeline[]` (tweets, same fields), `user`, `next_cursor`.
+- **`/user/followers`**: `followers_count`, `followers[]` (`user_id`, `screen_name`, `name`, `description`, `followers_count`, `blue_verified`, `location`), `next_cursor`.
+- **`/user/followings`**: `following[]` (same fields as a follower), `next_cursor`, `more_users`.
+- **`/search/communities`**: `communities[]` (`community_id`, `name`, `member_count`, `primary_topic`, `is_nsfw`, `banner`), `next_cursor`, `has_more`.
 
 ## Examples
 
@@ -150,13 +179,13 @@ for t in hits:
     print(t["created_at"], t["favorites"], t["text"][:80])
 
 tweet = call("v2/x/tweet", {"tweet_id": hits[0]["tweet_id"]})
-replies = call("v2/x/tweet/comments", {"tweet_id": hits[0]["tweet_id"]})["timeline"]
+replies = call("v1/x/tweet/comments", {"tweet_id": hits[0]["tweet_id"], "rank": "latest"})["timeline"]
 
 nasa = call("v2/x/user", {"screen_name": "nasa"})
 print(nasa["name"], nasa["followers_count"])
 
 # Newest posts of a community
-found = call("v2/x/search/communities", {"keyword": "python"})["communities"]
+found = call("v1/x/search/communities", {"keyword": "python"})["communities"]
 posts = call("v2/x/community/tweets", {"community_id": found[0]["community_id"]})["timeline"]
 ```
 
@@ -239,9 +268,8 @@ Body `{"screen_name": "nasa"}`, one row of `timeline`, abridged, emoji removed:
 
 These come back on several v2 endpoints with the same fields. Which fields are filled depends on the endpoint.
 
-- **tweet**: `tweet_id`, `type`, `screen_name`, `text`, `display_text`, `lang`, `created_at`, `favorites`, `retweets`, `replies`, `quotes`, `bookmarks`, `views`, `source`, `conversation_id`, `author` (tweet author), `media` {`photos[]` {`id`, `url`}, `videos[]` {`id`, `thumbnail`, `duration_ms`, `url`}}, `is_retweet`, `retweeted_tweet`, `quoted`. Empty in every capture: `source`, `media.photos[].id`, `retweeted_tweet`, `quoted`.
+- **tweet**: `tweet_id`, `type`, `screen_name`, `text`, `display_text`, `lang`, `created_at`, `favorites`, `retweets`, `replies`, `quotes`, `bookmarks`, `views`, `source`, `conversation_id`, `author` (tweet author), `media` {`photos[]` {`id`, `url`}, `videos[]` {`id`, `thumbnail`, `duration_ms`, `url`}}, `is_retweet`, `retweeted_tweet`, `quoted`. Empty in every capture: `display_text`, `source`, `media.photos[].id`, `retweeted_tweet`, `quoted`.
 - **tweet author**: `user_id`, `name`, `screen_name`, `avatar`, `blue_verified`, `followers_count`, `description`.
-- **account**: `user_id`, `screen_name`, `name`, `description`, `followers_count`, `friends_count`, `statuses_count`, `media_count`, `profile_image`, `blue_verified`, `verified`, `location`, `website`, `created_at`. Empty in every capture: `verified`, `website`.
 - **profile**: `user_id`, `screen_name`, `name`, `description`, `followers_count`, `friends_count`, `statuses_count`, `media_count`, `blue_verified`, `verified_type`, `protected`, `location`, `website`, `avatar`, `header_image`, `created_at`, `pinned_tweet_ids[]`. Empty in every capture: `verified_type`, `protected`, `website`.
 
 ### Fields of `data` per v2 endpoint
@@ -250,16 +278,10 @@ Taken from captured answers. A name in brackets is a shared object. "Empty in ou
 
 - **`/search`**: `timeline[]` (tweet), `next_cursor`, `prev_cursor`, `has_more`.
 - **`/tweet`**: `tweet_id`, `type`, `screen_name`, `text`, `display_text`, `lang`, `created_at`, `favorites`, `retweets`, `replies`, `quotes`, `bookmarks`, `views`, `source`, `conversation_id`, `author` (tweet author), `media`, `is_retweet`, `retweeted_tweet`, `quoted`, `reply_to`, `in_reply_to_screen_name`, `in_reply_to_status_id`, `in_reply_to_user_id`, `sensitive`. Empty in our capture: `type`, `source`, `media`, `retweeted_tweet`, `quoted`, `reply_to`, `in_reply_to_screen_name`, `in_reply_to_status_id`, `in_reply_to_user_id`, `sensitive`.
-- **`/tweet/comments`**: `timeline[]` (tweet), `next_cursor`, `prev_cursor`, `has_more`.
-- **`/tweet/retweeters`**: `retweeters[]` (account), `next_cursor`, `has_more`.
 - **`/user`**: (profile).
 - **`/user/tweets`**: `pinned` (tweet), `timeline[]` (tweet), `next_cursor`, `prev_cursor`, `user` (profile).
-- **`/user/replies`**: `timeline[]` (tweet), `next_cursor`, `prev_cursor`, `user` (profile).
 - **`/user/media`**: `timeline[]` (tweet), `next_cursor`, `prev_cursor`, `user` (profile).
-- **`/user/followers`**: `followers_count`, `followers[]` (account), `next_cursor`, `more_users`, `has_more`. Empty in our capture: `followers_count`.
-- **`/user/followings`**: `following[]` (account), `next_cursor`, `more_users`, `has_more`.
 - **`/trending`**: `trends[]` {`name`, `description`, `context`}. Empty in our capture: `trends[].description`, `trends[].context`.
-- **`/search/communities`**: `communities[]` {`community_id`, `name`, `member_count`, `primary_topic`, `is_nsfw`, `banner`}, `next_cursor`, `has_more`.
 - **`/community`**: `community_id`, `name`, `description`, `created_at`, `member_count`, `primary_topic`, `is_nsfw`, `banner`, `rules[]` {`name`, `description`}. Empty in our capture: `rules[].description`.
 - **`/community/tweets`**: `timeline[]` (tweet), `next_cursor`, `has_more`.
 
@@ -292,4 +314,4 @@ from langchain_scavio import ScavioSearchTool
 tool = ScavioSearchTool(engine="x")
 ```
 
-`langchain-scavio` 4.0.2 calls the v1 endpoints, which work until March 22, 2027.
+`langchain-scavio` 4.0.2 calls the v1 endpoints. Those with a v2 path above work until March 22, 2027.

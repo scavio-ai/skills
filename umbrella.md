@@ -79,7 +79,7 @@ Three endpoints query the Meta, TikTok, LinkedIn and Google ad libraries in one 
 
 ## Request format
 
-- Base URL `https://api.scavio.dev`. Most endpoints are `POST /api/v1/<platform>/<resource>`; the Google verticals and most TikTok, TikTok Shop, Instagram, YouTube, X, Reddit, Threads, Douyin and Kuaishou endpoints are `POST /api/v2/...`. One platform can have both. The reference gives the exact path, so copy it from there.
+- Base URL `https://api.scavio.dev`. Most endpoints are `POST /api/v1/<platform>/<resource>`; the Google verticals and many TikTok, TikTok Shop, Instagram, YouTube, X, Reddit, Threads, Douyin and Kuaishou endpoints are `POST /api/v2/...`. One platform can have both. The reference gives the exact path, so copy it from there.
 - Every request is a `POST` with a JSON body and the header `Authorization: Bearer $SCAVIO_API_KEY`.
 - Every successful response is the envelope `{ data, response_time, credits_used, credits_remaining }`. A top-level `warnings` array appears only when the request carried a retired parameter.
 - Unknown parameters are ignored, not rejected. A `200` does not prove a parameter was honoured; check the response against what was asked.

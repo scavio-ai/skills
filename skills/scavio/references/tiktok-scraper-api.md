@@ -26,7 +26,6 @@ Use this skill when the user asks to:
 - **Most endpoints take a plain `username`.** `/user/followers` and `/user/similar` (v1) need a `sec_user_id`: get it with `/user/region` (v1, 1 credit), which takes a `username`. `/profile` often leaves it `null`.
 - **There is no `count`.** Each page holds what TikTok gives: about 30 videos for `/user/posts`, 10 to 20 for search, up to 20 comments.
 - `/user/posts` pages in newest-first order only. With `sort_type` `1` (popular) there is one page.
-- `/hashtag/videos` returns one page of about 10 videos, and `/music/chart` the top 10.
 - `/search/videos` has no sort and no date filter. Filter on `created_at` yourself.
 - `play_url`, `width`, `height` and `image_urls` of a video are filled on `/playlist/videos` only.
 - Ads are in the `tiktok-ad-library-api` skill, TikTok Shop in `tiktok-shop-api`.
@@ -76,13 +75,10 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v2/tiktok/search/videos` | 1 per page | Search TikTok videos by keyword, about 10 to 20 per page. |
 | `POST /api/v2/tiktok/search/users` | 1 per page | Search TikTok accounts by keyword, 10 to 20 per page, with sec_user_id and counts. |
 | `POST /api/v2/tiktok/hashtag` | 1 | A TikTok hashtag by name or id: description, video count, view count and cover. |
-| `POST /api/v2/tiktok/hashtag/videos` | 1 | About 10 videos for a TikTok hashtag, by name or id. One page only. |
 | `POST /api/v2/tiktok/user/followings` | 1 per page | The accounts a TikTok user follows, up to 20 per page, with bio, country and counts. |
 | `POST /api/v2/tiktok/search/suggestions` | 1 | The related searches TikTok shows for a keyword, in its order. Long-tail keywords may return none. |
 | `POST /api/v2/tiktok/music` | 1 | A TikTok sound by id: title, artist, album, duration, how many videos use it, original, commercial and copyright flags, play link and cover. |
 | `POST /api/v2/tiktok/music/videos` | 1 per page | Videos that use a TikTok sound, up to 20 per page. A short page is not the last one: has_more says when it is. |
-| `POST /api/v2/tiktok/search/music` | 1 per page | Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count, release date and play link. |
-| `POST /api/v2/tiktok/music/chart` | 1 | The top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global chart. |
 | `POST /api/v2/tiktok/user/playlists` | 1 per page | An account's playlists, up to 30 per page, with id, title, video count and cover. Accounts without playlists return an empty list. |
 | `POST /api/v2/tiktok/playlist/videos` | 1 per page | The videos in a TikTok playlist, in its order, up to 30 per page. Deleted or private videos are left out. |
 | `POST /api/v2/tiktok/user/live` | 1 | Whether a TikTok account is live right now. When it is: room title, start time, current, peak and total viewers, likes, comments, shares, products and stream link. |
@@ -91,6 +87,9 @@ These have no v2 and stay on v1:
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
+| `POST /api/v1/tiktok/hashtag/videos` | 1 | Videos under a hashtag |
+| `POST /api/v1/tiktok/search/music` | 1 | Sounds by song, artist or sound name |
+| `POST /api/v1/tiktok/music/chart` | 1 | The Top 50 or Viral 50 sound chart. One global chart |
 | `POST /api/v1/tiktok/user/followers` | 1 | A user's followers |
 | `POST /api/v1/tiktok/user/similar` | 1 | Creators similar to a user, about 30 per page |
 | `POST /api/v1/tiktok/user/region` | 1 | The country an account is registered in, plus its `sec_user_id` |
@@ -109,8 +108,8 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 2. **Video:** `/video` with `video_id`; `/video/transcript` for the spoken words. Check `has_transcript` before you read `text`.
 3. **Comments:** `/video/comments`, then `/video/comments/replies` with a `comment_id`.
 4. **Search:** `/search/videos`, `/search/users` or `/search/music` with `keyword`; `/search/suggestions` for related searches.
-5. **Hashtag:** `/hashtag` for the counts, `/hashtag/videos` with `hashtag_name` for videos.
-6. **Sounds:** take a `music_id` from `/music/chart`, `/search/music` or a video, then `/music` or `/music/videos`.
+5. **Hashtag:** `/hashtag` for the counts and the `hashtag_id`, then `/hashtag/videos` (v1) with that `hashtag_id` for videos.
+6. **Sounds:** take a sound's `id_str` from `/music/chart` or `/search/music` (both v1), or the `music_id` of a video, and send it as `music_id` to `/music` or `/music/videos`.
 7. **Playlists:** `/user/playlists`, then `/playlist/videos` with a `playlist_id`.
 8. **Social graph:** `/user/followings` with `username` (its cursor parameter is `page_token`); `/user/followers` with `sec_user_id`.
 9. **Trends and lookalikes:** `/trending/searches`, `/trending/videos` and `/user/similar`.
@@ -127,23 +126,31 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 | `video_id` | one of | `/video/transcript` | Numeric video id. Example: `7721030084617866509` |
 | `url` | one of | `/video/transcript` | A TikTok video link, instead of video_id. Example: `https://www.tiktok.com/@nike/video/7721030084617866509` |
 | `comment_id` | yes | `/video/comments/replies` | From `/video/comments`. Example: `7663530271593349889` |
-| `keyword` | yes | `/search/videos`, `/search/users`, `/search/suggestions`, `/search/music` | What to search for. Example: `fitness` |
-| `hashtag_name` | one of | `/hashtag`, `/hashtag/videos` | The hashtag, with or without #. Example: `fitness` |
-| `hashtag_id` | one of | `/hashtag`, `/hashtag/videos` | Numeric hashtag id. Example: `9261` |
+| `keyword` | yes | `/search/videos`, `/search/users`, `/search/suggestions` | What to search for. Example: `fitness` |
+| `hashtag_name` | one of | `/hashtag` | The hashtag, with or without #. Example: `fitness` |
+| `hashtag_id` | one of | `/hashtag` | Numeric hashtag id. Example: `9261` |
 | `username` | one of | `/user/followings`, `/user/playlists` | TikTok username, with or without the @. Example: `nike` |
 | `sec_user_id` | one of | `/user/followings`, `/user/playlists` | The account's sec_user_id, instead of username. Example: `MS4wLjABAAAA_3ndMt8d_tECTdpKgCxcx238tOnQZX-20wqN01aMui5zQ7hsqSdff-jC5qYC-Cl_` |
 | `music_id` | yes | `/music`, `/music/videos` | The sound's numeric id. Example: `6684054500522593030` |
-| `chart` | no | `/music/chart` | `top` is the Top 50, `viral` the Viral 50. One of `top`, `viral`. Default `top` |
 | `playlist_id` | yes | `/playlist/videos` | playlist_id from user/playlists. Example: `7646581660414905119` |
-| `cursor` | no | `/user/posts`, `/video/comments`, `/video/comments/replies`, `/search/videos`, `/search/users`, `/music/videos`, `/search/music`, `/user/playlists`, `/playlist/videos` | Next page. See Paging |
+| `cursor` | no | `/user/posts`, `/video/comments`, `/video/comments/replies`, `/search/videos`, `/search/users`, `/music/videos`, `/user/playlists`, `/playlist/videos` | Next page. See Paging |
 | `page_token` | no | `/user/followings` | Next page. See Paging |
 
-**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. On `/user/followings` the parameter is called `page_token`.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. On `/user/followings` the parameter is called `page_token`. The v1-only endpoints page as their table below says.
 
 ### v1-only endpoints
 
 | Endpoint | Parameter | Required | Description |
 |---|---|---|---|
+| `/hashtag/videos` | `hashtag_id` | yes | Numeric id from `/hashtag` |
+| `/hashtag/videos` | `cursor` | no | `data.cursor` of the previous response |
+| `/hashtag/videos` | `count` | no | Results per page, 1 to 30. Default `20` |
+| `/search/music` | `keyword` | yes | Search term, 1 to 500 characters |
+| `/search/music` | `cursor` | no | `data.cursor` of the previous response |
+| `/search/music` | `count` | no | Sounds per page, 1 to 20. Default `20` |
+| `/music/chart` | `chart` | no | `top` is the Top 50, `viral` the Viral 50. Default `top` |
+| `/music/chart` | `cursor` | no | `data.cursor` of the previous response |
+| `/music/chart` | `count` | no | Sounds per page, 1 to 50. Default `50` |
 | `/user/followers` | `sec_user_id` | yes | From `/user/region` |
 | `/user/followers` | `count` | no | Results per page, 1 to 20. Default `20` |
 | `/user/followers` | `page_token` | no | `data.next_page_token` of the previous response |
@@ -154,7 +161,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 | `/trending/searches` | none | no | Send `{}` |
 | `/trending/videos` | `count` | no | Requested videos, 1 to 15. Default `15` |
 
-These return TikTok's own raw JSON. Large numeric ids lose precision there: read `sec_uid`, `secUid` or `sec_user_id`, never a numeric `user_id`. `/user/region` returns the country of registration, not the creator's nationality. Trending has no region filter.
+These return TikTok's own raw JSON. Large numeric ids lose precision there: read `id_str`, `sec_uid`, `secUid` or `sec_user_id`, never a numeric `id` or `user_id`. Videos of `/hashtag/videos` are at `data.aweme_list`. Sounds are at `data.music` on `/search/music` and at `data.music_list[].music_info` on `/music/chart` (`id_str`, `title`, `author`, `album`, `duration`, `user_count`). On these three, stop when `data.has_more` is `0`. `/user/region` returns the country of registration, not the creator's nationality. Trending has no region filter.
 
 ## Examples
 
@@ -196,8 +203,8 @@ print(spoken["text"] if spoken["has_transcript"] else "no captions")
 comments = call("v2/tiktok/video/comments", {"video_id": videos[0]["video_id"]})["comments"]
 
 # The viral sound chart, then videos that use the first sound
-sound = call("v2/tiktok/music/chart", {"chart": "viral"})["sounds"][0]
-used_in = call("v2/tiktok/music/videos", {"music_id": sound["music_id"]})["videos"]
+sound = call("v1/tiktok/music/chart", {"chart": "viral"})["music_list"][0]["music_info"]
+used_in = call("v2/tiktok/music/videos", {"music_id": sound["id_str"]})["videos"]
 ```
 
 ## Responses
@@ -302,7 +309,7 @@ Body `{"username": "nike"}`, one row of `videos`, abridged, emoji removed:
 These come back on several v2 endpoints with the same fields. Which fields are filled depends on the endpoint.
 
 - **video**: `video_id`, `url`, `description`, `created_at`, `duration_seconds`, `language`, `country`, `is_slideshow`, `cover_url`, `play_url`, `width`, `height`, `image_urls[]`, `hashtags[]`, `view_count`, `like_count`, `comment_count`, `share_count`, `collect_count`, `repost_count`, `is_ad`, `is_sponsored`, `is_pinned`, `music` (sound), `author` (account).
-- **sound**: `music_id`, `title`, `author_name`, `album`, `url`, `duration_seconds`, `video_count`, `is_original`, `is_commercial`, `is_copyrighted`, `language`, `released_at`, `cover_url`, `play_url`. Empty in every capture: `language`.
+- **sound**: `music_id`, `title`, `author_name`, `album`, `url`, `duration_seconds`, `video_count`, `is_original`, `is_commercial`, `is_copyrighted`, `language`, `released_at`, `cover_url`, `play_url`. Empty in every capture: `is_commercial`, `language`, `released_at`.
 - **account**: `user_id`, `username`, `display_name`, `sec_user_id`, `url`, `avatar_url`, `bio`, `country`, `is_verified`, `is_private`, `follower_count`, `following_count`, `like_count`, `video_count`.
 - **comment**: `comment_id`, `video_id`, `text`, `created_at`, `like_count`, `reply_count`, `is_reply`, `reply_to_id`, `author` (account).
 
@@ -319,13 +326,10 @@ Taken from captured answers. A name in brackets is a shared object. "Empty in ou
 - **`/search/videos`**: `keyword`, `count`, `videos[]` (video), `next_cursor`, `has_more`.
 - **`/search/users`**: `keyword`, `count`, `users[]` (account), `next_cursor`, `has_more`.
 - **`/hashtag`**: `hashtag_id`, `name`, `url`, `description`, `video_count`, `view_count`, `cover_url`.
-- **`/hashtag/videos`**: `hashtag_id`, `hashtag_name`, `count`, `videos[]` (video), `next_cursor`, `has_more`.
 - **`/user/followings`**: `username`, `sec_user_id`, `count`, `users[]` (account), `next_cursor`, `has_more`. Empty in our capture: `sec_user_id`.
 - **`/search/suggestions`**: `keyword`, `count`, `suggestions[]` {`rank`, `keyword`}, `next_cursor`, `has_more`.
 - **`/music`**: (sound).
 - **`/music/videos`**: `music_id`, `count`, `videos[]` (video), `next_cursor`, `has_more`.
-- **`/search/music`**: `keyword`, `count`, `sounds[]` (sound), `next_cursor`, `has_more`.
-- **`/music/chart`**: `chart`, `count`, `sounds[]` {`rank`, `music_id`, `title`, `author_name`, `album`, `url`, `duration_seconds`, `video_count`, `is_original`, `is_commercial`, `is_copyrighted`, `language`, `released_at`, `cover_url`, `play_url`}, `next_cursor`, `has_more`. Empty in our capture: `sounds[].is_original`, `sounds[].is_commercial`, `sounds[].is_copyrighted`.
 - **`/user/playlists`**: `username`, `sec_user_id`, `count`, `playlists[]` {`playlist_id`, `title`, `url`, `cover_url`, `video_count`, `author` (account)}, `next_cursor`, `has_more`.
 - **`/playlist/videos`**: `playlist_id`, `count`, `videos[]` (video), `next_cursor`, `has_more`.
 - **`/user/live`**: `is_live`, `user` (account), `room`. Empty in our capture: `room`.
@@ -359,4 +363,4 @@ from langchain_scavio import ScavioSearchTool
 tool = ScavioSearchTool(engine="tiktok")
 ```
 
-`langchain-scavio` 4.0.2 calls the v1 endpoints, which work until March 22, 2027.
+`langchain-scavio` 4.0.2 calls the v1 endpoints. Those with a v2 path above work until March 22, 2027.

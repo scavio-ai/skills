@@ -125,7 +125,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 
 `/trending` takes no parameters: send `{}`.
 
-**Paging.** Lists return `has_more` and the next cursor: as `max_cursor` on `/user/posts`, `/home-feed` and `/music/videos`, as `cursor` on comments and search. Send it back unchanged with the same parameters, in `max_cursor` on `/user/posts` and `/home-feed`, in `cursor` everywhere else (`/music/videos` included). A search cursor works for 1 hour, the others for 24 hours. Leave it out for the first page: do not send `0`. A v1 cursor is refused with a free `400`.
+**Paging.** Lists return `has_more` and the next cursor: as `max_cursor` on `/user/posts`, `/home-feed` and `/music/videos`, as `cursor` on comments and search. Send it back unchanged with the same parameters, in `max_cursor` on `/user/posts` and `/home-feed`, in `cursor` everywhere else (`/music/videos` included). A search cursor works for 1 hour, the others for 24 hours. Leave it out for the first page: do not send `0`. A v1 cursor is refused with a free `400`. The v1-only endpoints page as their table below says.
 
 ### v1-only endpoints
 

@@ -66,7 +66,6 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v2/instagram/post` | 2 | One Instagram post or reel by url, shortcode or media_id: caption, counts, media URLs, hashtags, author and top comments. |
 | `POST /api/v2/instagram/post/comments` | 2 per page | Comments on a post or reel: text, likes, reply count, time and author. Page with next_cursor. |
 | `POST /api/v2/instagram/post/comments/replies` | 2 per page | Replies to one comment, by the post's media_id, url or shortcode and the comment_id. Page with next_cursor. |
-| `POST /api/v2/instagram/search/hashtags` | 2 | Hashtags Instagram suggests for a keyword, up to about 15, with post counts. |
 | `POST /api/v2/instagram/user/followers` | 2 per page | Accounts that follow an account, about 50 per page. Instagram shows only part of a large follower list. Page with next_cursor. |
 | `POST /api/v2/instagram/user/followings` | 2 per page | Accounts an account follows, about 50 per page. Page with next_cursor. |
 | `POST /api/v2/instagram/user/highlights` | 2 | An account's story highlights: id, title, cover and link. |
@@ -79,6 +78,7 @@ These have no v2 and stay on v1:
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/instagram/search/users` | 2, or 8 with a `cursor` | Accounts by keyword |
+| `POST /api/v1/instagram/search/hashtags` | 2, or 8 with a `cursor` | Hashtags by keyword, with post counts |
 | `POST /api/v1/instagram/search/reels` | 2 | Reels by keyword |
 | `POST /api/v1/instagram/search/music` | 2 | Audio tracks by song or artist |
 | `POST /api/v1/instagram/search/locations` | 2 | Places by name: id, address, coordinates |
@@ -98,7 +98,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 3. **Discussion:** `/post/comments` with the `url` or `shortcode`; `/post/comments/replies` with the same post plus a `comment_id`.
 4. **Stories:** `/user/stories` for the last 24 hours; `/user/highlights`, then `/highlight/stories` for saved ones.
 5. **Audience:** `/user/followers`, `/user/followings`, `/post/likers`. Agree on a number of pages first.
-6. **Discovery:** `/search/hashtags` here; accounts, Reels, music and places through the v1 searches.
+6. **Discovery:** accounts, hashtags, Reels, music and places through the v1 searches.
 7. **A song:** find the track with `/search/music` (v1), then `/music/posts` with its `id` as `music_id`.
 
 ## Parameters
@@ -113,12 +113,11 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 | `media_id` | one of | `/post`, `/post/comments/replies` | Numeric media id (the post's id), instead of url. Example: `4052434852665353978` |
 | `shortcode` | one of | `/post`, `/post/comments`, `/post/comments/replies`, `/post/likers` | Post shortcode, instead of url. Example: `Dg9JAcch-b6` |
 | `comment_id` | yes | `/post/comments/replies` | id of a comment from /post/comments. Example: `18176439478419461` |
-| `keyword` | yes | `/search/hashtags` | What to search for. Example: `coffee` |
 | `highlight_id` | yes | `/highlight/stories` | Highlight id from /user/highlights (with or without the highlight: prefix). Example: `18194432452421322` |
 | `music_id` | yes | `/music/posts` | Audio id, as in the audio link instagram.com/reels/audio/<id>/. Example: `1747512212697470` |
 | `cursor` | no | `/user/posts`, `/user/reels`, `/post/comments`, `/post/comments/replies`, `/user/followers`, `/user/followings`, `/music/posts`, `/post/likers` | Next page. See Paging |
 
-**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. The v1-only endpoints page as their table below says.
 
 ### v1-only endpoints
 
@@ -126,6 +125,8 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 |---|---|---|---|
 | `/search/users` | `keyword` | yes | Search term, 1 to 500 characters |
 | `/search/users` | `cursor` | no | Token from the previous response. Makes the call cost 8 |
+| `/search/hashtags` | `keyword` | yes | Search term, 1 to 500 characters |
+| `/search/hashtags` | `cursor` | no | `rank_token` of the previous response. Makes the call cost 8 |
 | `/search/reels` | `keyword` | yes | Search term |
 | `/search/reels` | `cursor` | no | `pagination_token` of the previous response |
 | `/search/music` | `keyword` | yes | Song title or artist |
@@ -140,6 +141,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 These keep Instagram's own field names, which differ per endpoint. `credits_used` in the response is the exact charge, never more than 10.
 
 - **`/search/users`**: accounts at `data.users` (`pk`, `username`, `full_name`, `is_verified`).
+- **`/search/hashtags`**: hashtags at `data.hashtags` (`id`, `name`, `media_count`).
 - **`/search/reels`**: items at `data.data.items` (`code`, `caption.text`, `user`, `play_count`, `like_count`, `comment_count`, `taken_at`, `video_versions`).
 - **`/search/music`**: tracks at `data.data.items` (`id`, `title`, `display_artist`, `duration_in_ms`).
 - **`/search/locations`**: places at `data.data.items` (`id`, `name`, `address`, `city`, `latitude`, `longitude`).
@@ -265,7 +267,6 @@ Taken from captured answers. A name in brackets is a shared object. "Empty in ou
 - **`/post`**: (post).
 - **`/post/comments`**: `comments[]` (comment), `count`, `has_more`, `next_cursor`.
 - **`/post/comments/replies`**: `replies[]` (comment), `count`, `has_more`, `next_cursor`.
-- **`/search/hashtags`**: `hashtags[]` {`id`, `name`, `url`, `post_count`}, `count`, `has_more`, `next_cursor`.
 - **`/user/followers`**: `users[]` (account), `count`, `has_more`, `next_cursor`.
 - **`/user/followings`**: `users[]` (account), `count`, `has_more`, `next_cursor`.
 - **`/user/highlights`**: `highlights[]` {`id`, `title`, `url`, `cover_url`, `author` (account)}, `count`, `has_more`, `next_cursor`.

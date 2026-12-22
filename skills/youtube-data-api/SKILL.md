@@ -37,7 +37,7 @@ Use this skill when the user asks to:
 - **The search field is `search`, not `query`.**
 - **`/search` finds videos, or channels with `type` `channel`.** Playlists, duration and feature filters (HD, 4K, subtitles, live) are not available and return a free `400`.
 - `upload_date` works with `sort_by` `relevance` only. With `type` `channel` neither can be sent.
-- `/related` and `/channel/shorts` have one page. Ask for Shorts by @handle to get up to 40; a channel id gives up to 20.
+- `/related` has one page.
 - `/channel/videos` has long videos only, newest first, 100 a page. No Shorts and no live streams.
 - `chapters`, `keywords` and `captions` of a video are always empty. Ask `/transcript` directly: no transcript in that language is free.
 - A `reply_cursor` must be sent with the `video_id` it came from.
@@ -87,7 +87,6 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v2/youtube/channel/search` | 1 per page | Search for channels by name. |
 | `POST /api/v2/youtube/channel` | 1 | Channel profile and about info. |
 | `POST /api/v2/youtube/channel/videos` | 1 per page | A channel's uploaded videos, newest first, 100 a page. |
-| `POST /api/v2/youtube/channel/shorts` | 1 | A channel's Shorts, newest first: up to 40 by @handle, up to 20 by channel id. |
 | `POST /api/v2/youtube/channel/community` | 1 per page | A channel's community posts. |
 | `POST /api/v2/youtube/channel/resolve` | 1 | Resolve a channel @handle or URL to its id. |
 | `POST /api/v2/youtube/community/post` | 1 | A single community post: text, author, likes, comment count, attached images, and a cursor for its comments. |
@@ -98,6 +97,7 @@ These have no v2 and stay on v1:
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/youtube/streams` | 3 | Direct playable and downloadable stream links |
+| `POST /api/v1/youtube/channel/shorts` | 1 | A channel's Shorts |
 
 On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
 
@@ -111,7 +111,7 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 2. **Details:** `/video` with a video id or watch link.
 3. **Text:** `/transcript` with `format` `text`, or `srt` for timed subtitles.
 4. **Discussion:** `/comments`, then `/comments/replies` with a comment's `reply_cursor`.
-5. **Channel:** `/channel`, `/channel/videos`, `/channel/shorts` or `/channel/community` with an @handle, link or id.
+5. **Channel:** `/channel`, `/channel/videos`, `/channel/shorts` (v1) or `/channel/community` with an @handle, link or id.
 6. **Community post:** a `post_id` from `/channel/community`, then `/community/post` and `/community/post/comments`.
 7. **Download links:** `/streams` (v1).
 
@@ -129,19 +129,22 @@ Paths are short here: take the full path, v2 or v1, from the tables above.
 | `video_id` | yes | `/comments/replies` | Video id or watch URL the comment is on; for a community post comment, the post id. Example: `dQw4w9WgXcQ` |
 | `reply_cursor` | yes | `/comments/replies` | reply_cursor from a comment in the comments or community post comments endpoint |
 | `format` | no | `/transcript` | text (plain) or srt (timed). One of `text`, `srt` |
-| `channel_id` | yes | `/channel`, `/channel/videos`, `/channel/shorts`, `/channel/community` | Channel id, @handle, or URL. Example: `UCX6OQ3DkcsbYNE6H8uQQuVA` |
+| `channel_id` | yes | `/channel`, `/channel/videos`, `/channel/community` | Channel id, @handle, or URL. Example: `UCX6OQ3DkcsbYNE6H8uQQuVA` |
 | `channel` | yes | `/channel/resolve` | A channel @handle or URL to resolve to an id. Example: `@MrBeast` |
 | `post_id` | yes | `/community/post`, `/community/post/comments` | Community post id or post URL. Example: `UgkxX6gkDxQ0KRucvyG7NLui0LhjHp0CLlfZ` |
 | `cursor` | no | `/search`, `/shorts`, `/comments`, `/comments/replies`, `/channel/search`, `/channel/videos`, `/channel/community`, `/community/post/comments` | Next page. See Paging |
 
-**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`.
+**Paging.** Lists return `next_cursor` and `has_more`. Send `next_cursor` back as `cursor` with the same parameters, within 24 hours. Leave `cursor` out for the first page. A v1 cursor is refused with a free `400`. The v1-only endpoints page as their table below says.
 
 ### v1-only endpoints
 
 | Endpoint | Parameter | Required | Description |
 |---|---|---|---|
 | `/streams` | `video_id` | yes | Video id |
+| `/channel/shorts` | `channel_id` | yes | Channel id, @handle, or URL |
+| `/channel/shorts` | `cursor` | no | `next_cursor` of the previous response |
 
+- **`/channel/shorts`**: `channel_id`, `results[]` {`video_id`, `title`, `url`, `thumbnail`, `view_count`}, `next_cursor`, `has_more`, `total_count`.
 - **`/streams`**: `video_id`, `title`, `author`, `length_seconds`, `view_count`, `is_live`, `formats[]`, `adaptive_formats[]`, `available_qualities[]`, `expires_in_seconds`. The links expire: use them promptly.
 
 ## Examples
@@ -255,7 +258,6 @@ Taken from captured answers. A name in brackets is a shared object. "Empty in ou
 - **`/channel/search`**: `results[]` {`channel_id`, `name`, `handle`, `url`, `thumbnail`, `subscriber_count`, `description`, `verified`}, `next_cursor`, `has_more`, `total_count`.
 - **`/channel`**: `channel_id`, `title`, `description`, `handle`, `url`, `subscriber_count`, `video_count`, `view_count`, `country`, `creation_date`, `creation_date_iso`, `verified`, `has_business_email`, `avatar`, `banner`, `links[]`. Empty in our capture: `has_business_email`, `banner`, `links`.
 - **`/channel/videos`**: `channel_id`, `results[]` {`video_id`, `title`, `url`, `thumbnail`, `duration_text`, `view_count`, `published_time`, `is_live`}, `next_cursor`, `has_more`. Empty in our capture: `results[].is_live`.
-- **`/channel/shorts`**: `channel_id`, `results[]` {`video_id`, `title`, `url`, `thumbnail`}, `next_cursor`, `has_more`, `total_count`.
 - **`/channel/community`**: `channel_id`, `posts[]` {`post_id`, `url`, `text`, `author_name`, `author_channel_id`, `published_time`, `vote_count`, `comment_count`, `attachment_type`, `images[]`}, `next_cursor`, `has_more`.
 - **`/channel/resolve`**: `channel_id`, `channel_url`.
 - **`/community/post`**: `post_id`, `url`, `text`, `author_name`, `author_channel_id`, `author_url`, `author_avatar`, `published_time`, `vote_count`, `comment_count`, `attachment_type`, `images[]`, `comments_cursor`.
@@ -289,4 +291,4 @@ from langchain_scavio import ScavioSearchTool
 tool = ScavioSearchTool(engine="youtube")
 ```
 
-`langchain-scavio` 4.0.2 calls the v1 endpoints, which work until March 22, 2027.
+`langchain-scavio` 4.0.2 calls the v1 endpoints. Those with a v2 path above work until March 22, 2027.
