@@ -4559,6 +4559,18 @@
       "group": "Social and video",
       "endpoints": "8",
       "credits": "1, 3, 4 or 6"
+    },
+    {
+      "dir": "scavio-temu",
+      "slug": "temu-api",
+      "name": "temu-api",
+      "display": "Temu API - Product Search, Prices, Variants, Stock, Shop Data",
+      "query": "temu api",
+      "reused": "no",
+      "platform": "Temu",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "5 or 8"
     }
   ],
   "frontmatter": [
@@ -6461,6 +6473,11 @@
       "dir": "scavio-douban",
       "description": "Douban API: search across movies, series, books and albums, one title with its rating out of 10 and credits, short comments with stars, charts such as the Top 250, actors and directors, user profiles, groups and group topics. Douban (douban.com) is a Chinese site where people rate and discuss movies, series, books and music, and meet in groups. 8 endpoints, 1, 3, 4 or 6 credits each, structured JSON. No account on Douban needed.",
       "tags": "douban, douban-api, douban-movie, movie-ratings, book-ratings, music-ratings, china-entertainment, top-250, film-data, reviews, chinese-reviews, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-temu",
+      "description": "Search Temu's US store and read products with price in USD, original price, discount, rating, units sold, every variant with its own price and stock, specifications, images and the shop as structured JSON. 2 endpoints, 5 credits a search and 8 a product; nothing found is free.",
+      "tags": "temu, temu-api, temu-product-data, temu-prices, temu-search, ecommerce, marketplace, product-data, product-search, variants, stock, seller-data, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [
