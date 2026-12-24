@@ -17,7 +17,7 @@ See also: `hacker-news-api` for Show HN launches, `g2-software-reviews-api` and 
 - **`/trending` carries no votes, rank or topics.** Votes come from `/launch`.
 - **`/launch` needs the launch number**, the `post_id` in a site's Product Hunt badge. It is not the `id` that `/product` returns.
 - `/product/reviews` returns up to 20 reviews as shown on the page, with no further pages, however many a product has.
-- `/product` took 33 to 49 seconds in our measurement. No keyword search.
+- `/product` took 14 to 66 seconds in our measurements. No keyword search.
 
 ## Setup
 
@@ -53,7 +53,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/producthunt/trending` | 1 per page | Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. Votes are not included. |
+| `POST /api/v1/producthunt/trending` | 1 per page | Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. |
 | `POST /api/v1/producthunt/product` | 2 | A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. |
 | `POST /api/v1/producthunt/product/reviews` | 1 | Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. |
 | `POST /api/v1/producthunt/launch` | 1 | One Product Hunt launch by its number: name, tagline, current vote count, whether it was featured, and its rank of the day when it placed. A site's Product Hunt badge carries the number as post_id. |
@@ -62,7 +62,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 
 ## Workflow
 
-1. `/trending` for today's launches in the site's order.
+1. `/trending` for today's launches. The order is not the ranking.
 2. `/product` with the product's link or short name (`notion`) for rating, topics and followers.
 3. `/product/reviews` for pros, cons and star ratings.
 4. `/launch` with a launch number for the votes.

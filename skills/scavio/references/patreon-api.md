@@ -17,7 +17,7 @@ See also: `substack-api` for newsletters, `youtube-data-api` and `twitch-api` fo
 - **Read patron counts from `/creators`.** On `/profile`, patron counts, tiers and social links are often not available and come back empty.
 - The body of paid posts is never included.
 - **No keyword search:** find creators by category or by a known name.
-- `/creators` took 32 seconds in our measurement. Categories with the prefix `adult-` hold adult content.
+- `/creators` took 11 to 66 seconds in our measurements, and `video` came back empty. Categories with the prefix `adult-` hold adult content.
 
 ## Setup
 
@@ -54,7 +54,7 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/patreon/profile` | 1 | A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. |
-| `POST /api/v1/patreon/user/posts` | 1 per page | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The body of paid posts is not included. |
+| `POST /api/v1/patreon/user/posts` | 1 per page | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. |
 | `POST /api/v1/patreon/creators` | 1 per page | The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.

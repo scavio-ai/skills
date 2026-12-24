@@ -58,7 +58,7 @@ Base URL: `https://api.scavio.dev`. Most endpoints cost **1 credit**; the compos
 | `POST /api/v1/github/repo/top-issues` | 5 | A repository's most-reacted open issues (reaction-ranked) |
 | `POST /api/v1/github/user/email` | 2 | Resolve a username to public commit email(s); flags `@users.noreply.github.com` |
 | `POST /api/v1/github/repo/dossier` | 5 | Composite repo profile: metadata, README excerpt, latest releases, top issues, language breakdown, top contributors, weekly activity |
-| `POST /api/v1/github/user/profile-velocity` | 10 | A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 90 days |
+| `POST /api/v1/github/user/profile-velocity` | 10 | A user's public-activity velocity: event counts, active days, events/week and most-active repo over the last 30 days |
 
 ## Parameters
 
@@ -66,7 +66,7 @@ Base URL: `https://api.scavio.dev`. Most endpoints cost **1 credit**; the compos
 
 | Endpoint | Fields |
 |---|---|
-| `profile`, `user/email`, `profile-velocity` | `handle` (required). `profile-velocity` also takes `depth`: `quick` (1 page of events), `default`/`deep` (up to 3; the public feed is capped at 300 events / 90 days) |
+| `profile`, `user/email`, `profile-velocity` | `handle` (required). `profile-velocity` also takes `depth`: `quick` (1 page of events), `default`/`deep` (up to 3; the public feed is capped at 300 events / 30 days) |
 | `repo`, `repo/readme`, `repo/dossier` | `url` (required) |
 | `profile/repos` | `handle` (required); `type` (`all`/`owner`/`member`), `sort` (`created`/`updated`/`pushed`/`full_name`, default `updated`), `direction` (`asc`/`desc`), `per_page`, `page` |
 | `repo/releases` | `url` (required); `per_page`, `page` |
@@ -125,7 +125,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 - Costs are **not uniform**: `profile-velocity` is 10 credits, `top-issues` and `dossier` are 5, `user/email` is 2, everything else is 1. Check the table before a loop.
 - A `400` (bad input), `404` (unknown user/repo/issue) and `429` (source-site rate limit) all cost nothing - only a fully-served `200` is billed.
 - `repo/issues` filters pull requests out by default; pass `type: "all"` or `type: "pr"` to include them.
-- `profile-velocity` and the public feed it reads are capped at 300 events / 90 days - it is a recent-activity signal, not a full history.
+- `profile-velocity` and the public feed it reads are capped at 300 events / 30 days - it is a recent-activity signal, not a full history.
 - `user/email` is public-commit OSINT and flags `@users.noreply.github.com` addresses. It is personal data - use it responsibly and do not build profiles of individuals.
 - Never fabricate stars, issue text, contributor names or emails. Only return what the API returned.
 

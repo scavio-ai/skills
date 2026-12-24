@@ -70,7 +70,7 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/mastodon/profile` | 1 | Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. |
-| `POST /api/v1/mastodon/user/posts` | 1 per page | An account's posts, newest first, 20 a page, with like, reblog and reply counts. Reblogs of other accounts are marked is_reblog and carry no text or counts. |
+| `POST /api/v1/mastodon/user/posts` | 1 per page | An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. |
 | `POST /api/v1/mastodon/trending` | 1 per page | Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. |
 | `POST /api/v1/mastodon/timeline` | 1 per page | The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. |
 

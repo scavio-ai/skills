@@ -33,7 +33,7 @@ See also: `pinterest-api` and `reddit-search-api` for other interest communities
 - **No follower counts:** Tumblr does not publish them.
 - `note_count` is likes, reblogs and replies together.
 - Posts carry no media links.
-- With `post_type` a page holds only the posts of that type, so it can have fewer than 20.
+- With `post_type` each page of 20 is filtered to that type, so it can hold fewer posts or none. Follow `next_cursor`.
 - Post lists cost 9 credits a page. There is no keyword search, only tags.
 
 ## Setup
@@ -86,7 +86,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | Parameter | Required | Endpoints | Description |
 |---|---|---|---|
 | `username` | yes | `/profile`, `/user/posts` | Blog name, or a blog link such as https://nasa.tumblr.com. Example: `nasa` |
-| `post_type` | no | `/user/posts`, `/tag` | Only posts of this type; a page then holds fewer posts. All types when left out. One of `text`, `photo`, `video`, `quote`, `link`, `audio` |
+| `post_type` | no | `/user/posts`, `/tag` | Keep only posts of this type. Each page of 20 is filtered, so it holds fewer posts, sometimes none: follow next_cursor. All types when left out. One of `text`, `photo`, `video`, `quote`, `link`, `audio` |
 | `tag` | yes | `/tag` | Tag, with or without #. Example: `nasa` |
 | `cursor` | no | `/user/posts`, `/tag` | next_cursor from the previous response, sent with the same parameters within 24 hours |
 

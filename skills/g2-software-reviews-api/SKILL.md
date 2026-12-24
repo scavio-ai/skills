@@ -30,7 +30,7 @@ Use this skill when the user asks to:
 
 ## Cost: 5 credits per call
 
-**G2 is 5 credits per request - the most expensive platform on Scavio, and the only one at this tier.** There is no cheaper mode. Three calls is 15 credits.
+**G2 is 5 credits per request, where most platforms cost 1.** There is no cheaper mode. Three calls is 15 credits.
 
 Plan the run before making it, tell the user the credit cost up front, and never loop over search results calling `/product` on each one.
 
@@ -86,8 +86,8 @@ Every reference endpoint also accepts a full `g2.com` URL as `url` instead of an
 
 ### Pagination
 
-- **`/search`** - `page` (1-based) with `limit` (1-100, default 20). The 100 ceiling is ours, to keep a single request inside the request deadline; G2 itself keeps paginating at any size.
-- **`/reviews`** - `page`, **fixed at 10 per page**, and it paginates well past the 10 pages G2's own widget links to.
+- **`/search`** - not available since December 2026 (free 503: G2 changed its search page). Use the slug from a G2 link with `/product` and `/reviews`. When it works: `page` (1-based) with `limit` (1-100, default 20). The 100 ceiling is ours, to keep a single request inside the request deadline; G2 itself keeps paginating at any size.
+- **`/reviews`** - `page`, **fixed at 10 per page**, and at most 10 pages for each combination of filters and sort. Page 11 is a free 400: add a filter or change `sort` to read more. Reviews with `is_summary: true` carry only an AI summary.
 - **`/product`** does not paginate.
 
 At 5 credits a page, a 10-page review pull is 50 credits. Say so before starting.

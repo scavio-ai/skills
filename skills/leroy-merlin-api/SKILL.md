@@ -25,7 +25,7 @@ Eight limits shape every answer, so say them plainly:
 - **Brazil needs a region.** Leroy Merlin Brasil prices differ per region: `region` (one of 28, from `/regions`) is required on every priced Brazil call, and every price is that region's. Prices are set per region, not per store.
 - **Store stock is Brazil only.** `/store-stock` returns exact units, the aisle and pickup for every store of a Brazilian price region (or one store). The European sites do not hold a chosen store, so there is no store stock in Europe.
 - **Europe lists the first products in full.** A European listing page of 48 carries full details for the first products only (10 to 18 in the captures, all 48 in Romania); the rest come in `other_products` as ids. Pass an id to `/product` for its details.
-- **Not every endpoint in every market.** France has no keyword search (use category or a product link); Spain has no stores or reviews right now; suggestions cover Italy, Spain, Portugal and Poland; the offers page is Italy's. See the market table below.
+- **Not every endpoint in every market.** France has no keyword search (use category or a product link); Spain has no stores right now; suggestions cover Italy, Spain, Portugal and Poland; the offers page is Italy's. See the market table below.
 - **Units are the site's.** A price is per `unit` (cada = each, m2, rolo = roll); `package` gives the box price of an item sold by the m2. Europe gives `unit_price` as the page writes it (3,56 EUR / Litro).
 - **Brazil listings are slow.** Brazil search and category can take 30-180 seconds. Set a client timeout of at least 240 seconds for them.
 - **No history.** Everything is the page at the moment of the call; Scavio keeps nothing. Poll and store your own series.
@@ -307,7 +307,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - Partial European listings: say when a page's products came as ids in `other_products`, and read `/product` for them before quoting their prices.
 - Reviews: no reviewer names are returned. Quote a review as "a Leroy Merlin customer review" and say when it is `syndicated` from another market (with its translated text as given).
 - Images and copy: do not republish Leroy Merlin's product images or copy; link products by `id` instead.
-- Not available: keyword search in France, stores and reviews in Spain, store stock outside Brazil, suggestions in Brazil, Romania and France, Ukraine and Greece, flyers, price history (poll and store), account data, cart or checkout. This API cannot reserve or buy an item.
+- Not available: keyword search in France, stores in Spain, store stock outside Brazil, suggestions in Brazil, Romania and France, Ukraine and Greece, flyers, price history (poll and store), account data, cart or checkout. This API cannot reserve or buy an item.
 - Terms: Scavio does not store Leroy Merlin data: each call fetches the public page at the moment the request asks for it and returns what it shows as JSON, with no response cache. Read the Leroy Merlin sites' current terms of use for your use case and get your own advice. This is not legal advice.
 - Never fabricate prices, units, aisles, stores, delivery quotes, ratings or dates. Only return what the API returned, with the `fetched_at` time.
 

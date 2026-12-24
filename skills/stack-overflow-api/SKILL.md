@@ -24,7 +24,7 @@ Use this skill when the user asks to:
 - Search Stack Overflow for an error message or a how-to question
 - Read a question with its answers, best score or accepted first
 - See which questions are hot for a tag
-- Feed programming answers to a RAG index
+- Find the top answer to an error message, with its link
 - Look up a user's reputation and badges
 
 See also: `github-api`, `hacker-news-api` and `reddit-search-api` for other developer sources.
@@ -32,6 +32,7 @@ See also: `github-api`, `hacker-news-api` and `reddit-search-api` for other deve
 ## Limits to know first
 
 - **Lists carry no question text.** `/post` has it.
+- Code in the text loses its indentation. Open the link for the original.
 - Links to a single answer (`/a/123`) are refused: send the question link.
 - A bare number needs `site` when the question is not on Stack Overflow.
 - A question or user that does not exist answers an unbilled `503`, not a `404`.

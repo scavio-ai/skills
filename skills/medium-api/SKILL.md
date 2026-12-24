@@ -72,9 +72,9 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/medium/profile` | 2 | A Medium author: name, bio, follower and following counts, avatar, and whether they are in the Partner Program. |
-| `POST /api/v1/medium/user/posts` | 1 per page | An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. |
+| `POST /api/v1/medium/user/posts` | 1 per page | An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
 | `POST /api/v1/medium/publication` | 4 | A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. |
-| `POST /api/v1/medium/publication/posts` | 1 per page | Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. |
+| `POST /api/v1/medium/publication/posts` | 1 per page | Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
 | `POST /api/v1/medium/tag/posts` | 1 per page | The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. |
 | `POST /api/v1/medium/search/tags` | 2 per page | Medium tags that match a keyword, 10 a page, with follower and story counts. |
 | `POST /api/v1/medium/post` | 2 | One Medium story by link: full text and paragraphs, tags, clap, clapper and response counts, word count, author and publication. A member-only story comes with its public preview only. |
@@ -84,7 +84,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 ## Workflow
 
 1. `/search/tags` with `keyword` for the tag, then `/tag/posts` for its latest stories.
-2. `/user/posts` or `/publication/posts` for stories newest first; the rows already carry the text.
+2. `/user/posts` or `/publication/posts` for stories newest first; the first page carries the full text, later pages an opening line. A list ends at 25 stories.
 3. `/post` with a story's `url` (2 credits) for the paragraphs, the exact time and the clapper count.
 
 ## Parameters

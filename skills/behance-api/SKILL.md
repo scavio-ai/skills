@@ -66,7 +66,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/behance/search/users` | 1 per page | Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. |
+| `POST /api/v1/behance/search/users` | 1 per page | Designers, studios and other creatives that match a keyword (a name or a field of work), 20 a page and up to 100, with location, company, social links, and follower, appreciation and view counts. Finds people, not projects. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

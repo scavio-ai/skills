@@ -56,7 +56,7 @@ Base URL: `https://api.scavio.dev`.
 |---|---|---|
 | `POST /api/v1/deviantart/search` | 1 per page | Works that match a keyword, 30 a page, with title, description, image links and the artist. |
 | `POST /api/v1/deviantart/popular` | 1 per page | Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. |
-| `POST /api/v1/deviantart/user/posts` | 1 per page | The works in an artist's gallery, 30 a page. |
+| `POST /api/v1/deviantart/user/posts` | 1 per page | The newest works in an artist's gallery, 30 a page and up to 100. |
 | `POST /api/v1/deviantart/post` | 2 | One work: image links, size, tags, content rating, and view, favorite, comment and download counts. |
 | `POST /api/v1/deviantart/profile` | 2 | An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. |
 

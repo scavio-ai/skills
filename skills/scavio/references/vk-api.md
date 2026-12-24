@@ -13,7 +13,7 @@ See also: `telegram-scraper-api` for public channels.
 
 ## Limits to know first
 
-- **Use the short name for walls.** `/user/posts` took 54 seconds with a short name and 88 with a club number, and can fail with an unbilled `503`.
+- **Use the short name for walls.** `/user/posts` took 21 to 54 seconds with a short name and 88 with a club number, and can fail with an unbilled `503`.
 - `/community` needs the number, not the short name.
 - A pinned post comes first, then the newest.
 - `/user/posts` has one page of up to 20 posts. Older posts are not available.

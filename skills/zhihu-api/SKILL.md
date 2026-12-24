@@ -87,7 +87,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/zhihu/trending` | 1 | The 30 questions on Zhihu's hot list now, in rank order, with the heat score Zhihu shows and answer and follower counts. |
 | `POST /api/v1/zhihu/profile` | 1 | A Zhihu account: name, bio, avatar, follower, answer and article counts and likes received. |
 | `POST /api/v1/zhihu/user/answers` | 1 per page | Answers a Zhihu account has written, newest first, 20 a page, with the question title, full text and like and comment counts. |
-| `POST /api/v1/zhihu/user/articles` | 1 | Up to 20 articles a Zhihu account has published, with text and like and comment counts. There are no further pages. |
+| `POST /api/v1/zhihu/user/articles` | 1 | Up to 20 articles a Zhihu account has published, with an excerpt and like and comment counts. There are no further pages. |
 | `POST /api/v1/zhihu/user/pins` | 1 per page | Ideas (pins, Zhihu's short posts) of an account, newest first, 20 a page, with images and like, comment, repost and collect counts. |
 | `POST /api/v1/zhihu/post` | 1 | One Zhihu answer or article with its full text, date, like, comment and collect counts and author. |
 | `POST /api/v1/zhihu/post/comments` | 1 | The first 20 comments on a Zhihu answer or article, in Zhihu's order, with like and reply counts. There are no further pages: read the replies to a comment with post/comments/replies. |
@@ -97,7 +97,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/zhihu/question/comments` | 1 per page | Comments on a Zhihu question itself, not on its answers, 10 a page, in Zhihu's order. |
 | `POST /api/v1/zhihu/question/related` | 1 | Up to 5 questions Zhihu shows beside a question, with answer, follower and comment counts. |
 | `POST /api/v1/zhihu/column/posts` | 1 | The 10 newest articles, answers and ideas of a Zhihu column. Zhihu shows visitors no older ones. |
-| `POST /api/v1/zhihu/article/related` | 1 per page | Articles Zhihu recommends under an article, up to 12 a page, with text and like counts. |
+| `POST /api/v1/zhihu/article/related` | 1 per page | Articles Zhihu recommends under an article, up to 12 a page, with an excerpt and like counts. |
 | `POST /api/v1/zhihu/article/endorsement` | 1 | The line Zhihu shows under an article about who endorsed it, such as how many people liked it, and what kind of line it is. |
 | `POST /api/v1/zhihu/pin` | 1 | One Zhihu idea (pin, a short post): text, images, dates, like, comment, repost and collect counts and author. A video idea also carries its cover image. |
 | `POST /api/v1/zhihu/pin/comments` | 1 | The first 20 comments on a Zhihu idea, in Zhihu's order, with like and reply counts. There are no further pages. |
@@ -118,7 +118,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 |---|---|---|---|
 | `keyword` | yes | `/search`, `/search/users`, `/search/columns`, `/search/topics`, `/search/papers`, `/search/ebooks`, `/search/premium`, `/search/suggestions` | What to search for. Example: `Python` |
 | `content_type` | no | `/search` | One of `all`, `answer`, `article`. Default `all` |
-| `sort` | no | `/search` | One of `relevance`, `newest`, `most_liked`. Default `relevance` |
+| `sort` | no | `/search` | One of `relevance`, `newest`, `most_liked` (sorts within each page, not across pages). Default `relevance` |
 | `username` | yes | `/profile`, `/user/answers`, `/user/articles`, `/user/pins` | Zhihu username: the last part of a profile link, or the link itself. Not the display name: find the username with search/users. Example: `hua-wei-62-16` |
 | `url` | yes | `/post`, `/post/comments`, `/post/comments/replies` | Link of an answer or an article. Example: `https://www.zhihu.com/question/314817883/answer/619744795` |
 | `comment_id` | yes | `/post/comments/replies` | id of a comment with a reply_count above 0, from post/comments. Example: `606669865` |

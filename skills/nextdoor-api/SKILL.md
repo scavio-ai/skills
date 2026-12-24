@@ -69,7 +69,7 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/nextdoor/profile` | 1 | A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. |
-| `POST /api/v1/nextdoor/city/neighborhoods` | 1 per page | The neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. |
+| `POST /api/v1/nextdoor/city/neighborhoods` | 1 per page | The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

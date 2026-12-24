@@ -67,13 +67,13 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/xiaohongshu/user/followers` | 4 per page | Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. |
 | `POST /api/v1/xiaohongshu/user/following` | 4 per page | Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. |
 | `POST /api/v1/xiaohongshu/post` | 4 | One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. |
-| `POST /api/v1/xiaohongshu/post/video` | 4 | The video file of a video note, with its length and size. |
+| `POST /api/v1/xiaohongshu/post/video` | 4 | A link to the video file of a video note, with its length. |
 | `POST /api/v1/xiaohongshu/post/comments` | 4 per page | Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. |
 | `POST /api/v1/xiaohongshu/post/comments/replies` | 4 per page | Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. |
 | `POST /api/v1/xiaohongshu/hashtag` | 4 | A hashtag topic: name, description, view count and how many notes discuss it. |
 | `POST /api/v1/xiaohongshu/hashtag/posts` | 4 per page | Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. |
 | `POST /api/v1/xiaohongshu/trending` | 4 per page | Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. |
-| `POST /api/v1/xiaohongshu/trending/searches` | 4 | The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. Refreshed about once an hour. |
+| `POST /api/v1/xiaohongshu/trending/searches` | 4 | The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. |
 | `POST /api/v1/xiaohongshu/product` | 4 | One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. |
 | `POST /api/v1/xiaohongshu/product/reviews` | 4 per page | Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. |
 
@@ -105,7 +105,6 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | `topic_id` | yes | `/hashtag`, `/hashtag/posts` | Topic id from the topics of a post, or a topic link. Example: `5a438d9d800086066172097e` |
 | `sort` | no | `/hashtag/posts` | One of `newest`, `popular`. Default `newest` |
 | `product_id` | yes | `/product`, `/product/reviews` | Product id from search/products, or a product link. Example: `67f24b49ee8f09000139bcd8` |
-| `sort` | no | `/product/reviews` | One of `default`, `newest`. Default `default` |
 | `cursor` | no | `/search`, `/search/users`, `/search/products`, `/user/posts`, `/user/followers`, `/user/following`, `/post/comments`, `/post/comments/replies`, `/hashtag/posts`, `/trending`, `/product/reviews` | next_cursor from the previous response, sent with the same parameters within 24 hours |
 
 `/trending/searches` takes no parameters: send `{}`.

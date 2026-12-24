@@ -72,7 +72,7 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/hackernews/search` | 3 per page | Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. |
-| `POST /api/v1/hackernews/front-page` | 4 | The stories on the Hacker News front page now, up to 30, in the order of the page. |
+| `POST /api/v1/hackernews/front-page` | 4 | The stories on the Hacker News front page now, up to 30, most points first. |
 | `POST /api/v1/hackernews/ask` | 3 per page | Ask HN posts, newest first, 20 a page, with the text of the question. |
 | `POST /api/v1/hackernews/show` | 3 per page | Show HN posts, newest first, 20 a page, with the link that was submitted. |
 | `POST /api/v1/hackernews/post/comments` | 10 per page | The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. |

@@ -52,7 +52,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/dribbble/search` | 1 per page | Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the designer. |
+| `POST /api/v1/dribbble/search` | 1 per page | Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. |
 | `POST /api/v1/dribbble/search/users` | 1 per page | Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. |
 | `POST /api/v1/dribbble/profile` | 3 | A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. |
 
@@ -60,7 +60,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 
 ## Workflow
 
-1. `/search` with `keyword` for shots, optionally `sort`.
+1. `/search` with `keyword` for shots, up to 72. Sort them yourself by `view_count` or `like_count`.
 2. `/search/users` with `category`, `location`, `min_rating` or `min_budget` for designers with rating, review count, starting price and response time.
 3. `/profile` for one designer or studio (3 credits).
 
@@ -69,7 +69,6 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | Parameter | Required | Endpoints | Description |
 |---|---|---|---|
 | `keyword` | yes | `/search` | What to search for. Example: `dashboard` |
-| `sort` | no | `/search` | Order of the shots. One of `popular`, `newest`, `most_viewed` |
 | `category` | no | `/search/users` | Specialty of the designer. One of `animation`, `branding`, `illustration`, `mobile`, `print`, `product-design`, `typography`, `web-design` |
 | `location` | no | `/search/users` | City, region or country of the designer. Example: `London` |
 | `min_rating` | no | `/search/users` | Lowest rating, 1 to 4 stars. 1 to 4 |

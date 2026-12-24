@@ -58,7 +58,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/douban/search` | 1 per page | Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. |
 | `POST /api/v1/douban/subject` | 1 | One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. |
 | `POST /api/v1/douban/subject/comments` | 3 per page | Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. |
-| `POST /api/v1/douban/chart` | 6 per page | An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and new books, popular albums. |
+| `POST /api/v1/douban/chart` | 6 per page | An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. |
 | `POST /api/v1/douban/person` | 3 | An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. |
 | `POST /api/v1/douban/profile` | 4 | A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. |
 | `POST /api/v1/douban/group` | 1 | A Douban group: name, description, tags, member and post counts, and when it was created. |
@@ -80,7 +80,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 | `type` | no | `/search` | What to search. movie includes series. all when left out. One of `all`, `movie`, `book`, `music` |
 | `url` | yes | `/subject`, `/subject/comments` | Link of a movie, series, book or album, or its number. Example: `https://movie.douban.com/subject/1292052/` |
 | `type` | no | `/subject`, `/subject/comments` | Only needed when url is a bare number: what the number is. movie when left out. One of `movie`, `tv`, `book`, `music` |
-| `chart` | yes | `/chart` | movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (new nonfiction), music_single (popular music). One of `movie_top250`, `movie_showing`, `movie_hot_gaia`, `tv_hot`, `book_bestseller`, `book_nonfiction`, `music_single` |
+| `chart` | yes | `/chart` | movie_top250 (Top 250 movies), movie_showing (in theaters), movie_hot_gaia (popular movies), tv_hot (popular series), book_bestseller (bestselling books), book_nonfiction (popular nonfiction), music_single (popular music). One of `movie_top250`, `movie_showing`, `movie_hot_gaia`, `tv_hot`, `book_bestseller`, `book_nonfiction`, `music_single` |
 | `url` | yes | `/person` | Celebrity link, or its number. Personage links do not work. Example: `https://movie.douban.com/celebrity/1054521/` |
 | `username` | yes | `/profile` | Username or user number, or a profile link. Example: `ahbei` |
 | `group_id` | yes | `/group` | Group number, or its link. Example: `39338` |
