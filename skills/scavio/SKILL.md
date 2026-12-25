@@ -90,6 +90,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Bonanza | [bonanza-marketplace-api](references/bonanza-marketplace-api.md) | 10 | 1; listing with description 2; booth with profile 2 |
 | Books-A-Million | [books-a-million-api](references/books-a-million-api.md) | 7 | 1 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
+| Bose | [bose-api](references/bose-api.md) | 3 | 2 |
 | Bring a Trailer | [bring-a-trailer-api](references/bring-a-trailer-api.md) | 8 | 1 |
 | Brother USA Store (brother-usa.com: printers, ink and toner, label makers, sewing and crafting machines, refurbished; US, USD) | [brother-store-api](references/brother-store-api.md) | 2 | 1 |
 | Build-A-Bear | [build-a-bear-api](references/build-a-bear-api.md) | 7 | 1 |
@@ -113,6 +114,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Coach and Kate Spade Outlet | [coach-api](references/coach-api.md) | 9 | 1; Kate Spade Outlet 2 |
 | Cobasi | [cobasi-api](references/cobasi-api.md) | 11 | 1 |
 | Coles | [coles-grocery-prices-api](references/coles-grocery-prices-api.md) | 8 | 1 |
+| Columbia Sportswear | [columbia-sportswear-api](references/columbia-sportswear-api.md) | 3 | 2 |
 | Corsair (keyboards, mice, headsets, PC components; us, ca, gb, de, fr, es, it, pl, se, jp) | [corsair-api](references/corsair-api.md) | 3 | 1 |
 | Costco | [costco-product-data](references/costco-product-data.md) | 13 | 1; US search, category, deals and clearance 2; multi-warehouse prices, stock and gas scale with warehouse count |
 | Costway (costway.com + costway.ca: online home, furniture, appliance, outdoor and baby store; us in USD, ca in CAD) | [costway-api](references/costway-api.md) | 2 | 1 |
@@ -185,6 +187,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Kohl's | [kohls-product-data](references/kohls-product-data.md) | 9 | 2; stores 1 |
 | Kroger | [kroger-grocery-data](references/kroger-grocery-data.md) | 8 | 1; search and product 2, store prices 3 |
 | L.L.Bean | [llbean-api](references/llbean-api.md) | 11 | 1 |
+| Lands' End | [lands-end-api](references/lands-end-api.md) | 3 | 1 |
 | Lenovo (laptops, desktops, tablets, displays, accessories) | [lenovo-api](references/lenovo-api.md) | 3 | 1 |
 | Leroy Merlin | [leroy-merlin-api](references/leroy-merlin-api.md) | 13 | 1 in br; it 1-2, ro 1, es/pt/pl 2, fr 5 |
 | LG (lg.com US shop: TVs, appliances, monitors, laptops) | [lg-com-api](references/lg-com-api.md) | 3 | 1 |
@@ -217,6 +220,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | MSC Industrial Supply | [msc-industrial-api](references/msc-industrial-api.md) | 5 | 5 |
 | MSI Store (laptops, desktops, monitors, graphics cards, components) | [msi-store-api](references/msi-store-api.md) | 6 | 1 |
 | Natura | [natura-api](references/natura-api.md) | 7 | 1 |
+| Neiman Marcus | [neiman-marcus-api](references/neiman-marcus-api.md) | 3 | 1; product 2 |
 | Nellis Auction | [nellis-auction-api](references/nellis-auction-api.md) | 4 | 1 |
 | Netshoes | [netshoes-api](references/netshoes-api.md) | 11 | 1 |
 | Newegg | [newegg-api](references/newegg-api.md) | 10 | 2 |
@@ -235,6 +239,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Overclockers UK (graphics cards, PC components, gaming PCs) | [overclockers-uk-api](references/overclockers-uk-api.md) | 5 | 1 |
 | Overstock (overstock.com: online furniture, rugs and home store; us in USD) | [overstock-api](references/overstock-api.md) | 2 | 1 |
 | PacSun | [pacsun-api](references/pacsun-api.md) | 9 | 1 |
+| Pandora (us.pandora.net: the jewelry store, not the music service) | [pandora-jewelry-api](references/pandora-jewelry-api.md) | 3 | 1 |
 | Party City | [party-city-api](references/party-city-api.md) | 9 | 1 |
 | PC Express (Superstore, No Frills, Loblaws, Maxi) | [loblaws-grocery-prices-api](references/loblaws-grocery-prices-api.md) | 7 | 1; product 5 (1 from the search listing), store 5 |
 | PcComponentes | [pccomponentes-prices-api](references/pccomponentes-prices-api.md) | 8 | 1 |
@@ -251,6 +256,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | QVC + HSN | [qvc-hsn-api](references/qvc-hsn-api.md) | 10 | 1 |
 | Rack Room Shoes | [rack-room-shoes-api](references/rack-room-shoes-api.md) | 8 | 1; store stock by ZIP ceil((stores checked + 1) / 5) |
 | Rakuten | [rakuten-cashback-api](references/rakuten-cashback-api.md) | 9 | 1 |
+| Ralph Lauren | [ralph-lauren-api](references/ralph-lauren-api.md) | 3 | 2 |
 | Razer Store (razer.com: gaming mice, keyboards, headsets, laptops, chairs, accessories; us, ca, gb, eu, au, sg, ap, hk) | [razer-store-api](references/razer-store-api.md) | 1 | 1 |
 | REI | [rei-api](references/rei-api.md) | 9 | 2 |
 | Reverb | [reverb-price-guide-api](references/reverb-price-guide-api.md) | 15 | 1; listing, shop, seller feedback 2; product reviews by slug 2 |
@@ -272,6 +278,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Shopify stores | [shopify-store-api](references/shopify-store-api.md) | 8 | 1 |
 | Shoppers Drug Mart (shoppersdrugmart.ca: the Canadian retail and drugstore chain; Canada only, CAD) | [shoppers-drug-mart-api](references/shoppers-drug-mart-api.md) | 3 | 2 |
 | Skate Warehouse | [skate-warehouse-api](references/skate-warehouse-api.md) | 6 | 1 |
+| Skechers | [skechers-api](references/skechers-api.md) | 3 | 1 |
 | Space NK | [space-nk-api](references/space-nk-api.md) | 9 | 1; search, category, brand with full=true up to 5 |
 | SparkFun (sparkfun.com: development boards, sensors, GNSS / RTK, kits, parts; US, USD) | [sparkfun-api](references/sparkfun-api.md) | 3 | 1 |
 | Spec's | [specs-liquor-prices](references/specs-liquor-prices.md) | 3 | 5 |
@@ -325,6 +332,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Williams-Sonoma | [williams-sonoma-api](references/williams-sonoma-api.md) | 12 | 1; search and category 5 |
 | Woolworths Australia | [woolworths-grocery-prices-api](references/woolworths-grocery-prices-api.md) | 10 | 1; category and specials 2, store-stock 2 (3 with a postcode) |
 | Woot (daily deals: electronics, home, tools, sports, grocery, clearance) | [woot-deals-api](references/woot-deals-api.md) | 5 | 1 |
+| World Market | [world-market-api](references/world-market-api.md) | 3 | 1 |
 | YesStyle | [yesstyle-api](references/yesstyle-api.md) | 9 | search, category, brand, deals, product 2; product with variants 3; reviews, suggestions, brands, markets 1 |
 | YETI | [yeti-api](references/yeti-api.md) | 7 | 1 |
 | Zappos | [zappos-api](references/zappos-api.md) | 7 | 1 |

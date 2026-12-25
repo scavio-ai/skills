@@ -4571,6 +4571,102 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "5 or 8"
+    },
+    {
+      "dir": "scavio-worldmarket",
+      "slug": "world-market-api",
+      "name": "world-market-api",
+      "display": "World Market API - Product Search, Categories, Prices, Ratings",
+      "query": "world market api",
+      "reused": "no",
+      "platform": "World Market",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-skechers",
+      "slug": "skechers-api",
+      "name": "skechers-api",
+      "display": "Skechers API - Shoe Search, Categories, Prices, Sizes, Colors",
+      "query": "skechers api",
+      "reused": "no",
+      "platform": "Skechers",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-pandora",
+      "slug": "pandora-jewelry-api",
+      "name": "pandora-jewelry-api",
+      "display": "Pandora Jewelry API - Product Search, Categories, Prices, Sizes",
+      "query": "pandora jewelry api",
+      "reused": "no",
+      "platform": "Pandora (us.pandora.net: the jewelry store, not the music service)",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-bose",
+      "slug": "bose-api",
+      "name": "bose-api",
+      "display": "Bose API - Headphones, Speakers, Prices, Categories, Ratings",
+      "query": "bose api",
+      "reused": "no",
+      "platform": "Bose",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "2"
+    },
+    {
+      "dir": "scavio-landsend",
+      "slug": "lands-end-api",
+      "name": "lands-end-api",
+      "display": "Lands' End API - Product Search, Prices, Promo Prices, Sizes",
+      "query": "lands end api",
+      "reused": "no",
+      "platform": "Lands' End",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
+    },
+    {
+      "dir": "scavio-neimanmarcus",
+      "slug": "neiman-marcus-api",
+      "name": "neiman-marcus-api",
+      "display": "Neiman Marcus API - Designer Product Search, Prices, Sale, Sizes",
+      "query": "neiman marcus api",
+      "reused": "no",
+      "platform": "Neiman Marcus",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1; product 2"
+    },
+    {
+      "dir": "scavio-ralphlauren",
+      "slug": "ralph-lauren-api",
+      "name": "ralph-lauren-api",
+      "display": "Ralph Lauren API - Product Search, Categories, Prices, Sizes",
+      "query": "ralph lauren api",
+      "reused": "no",
+      "platform": "Ralph Lauren",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "2"
+    },
+    {
+      "dir": "scavio-columbia",
+      "slug": "columbia-sportswear-api",
+      "name": "columbia-sportswear-api",
+      "display": "Columbia Sportswear API - Jackets, Product Search, Prices, Sizes",
+      "query": "columbia sportswear api",
+      "reused": "no",
+      "platform": "Columbia Sportswear",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "2"
     }
   ],
   "frontmatter": [
@@ -6478,6 +6574,46 @@
       "dir": "scavio-temu",
       "description": "Search Temu's US store and read products with price in USD, original price, discount, rating, units sold, every variant with its own price and stock, specifications, images and the shop as structured JSON. 2 endpoints, 5 credits a search and 8 a product; nothing found is free.",
       "tags": "temu, temu-api, temu-product-data, temu-prices, temu-search, ecommerce, marketplace, product-data, product-search, variants, stock, seller-data, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-worldmarket",
+      "description": "Search World Market, page through its categories and read products with price in USD, sale and regular price, rating, review count, availability and every color or size option as structured JSON. Home decor, furniture, rugs, food and drink from the US store. 3 endpoints, 1 credit each.",
+      "tags": "world-market, world-market-api, cost-plus-world-market, home-decor, furniture-prices, rugs, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-skechers",
+      "description": "Search Skechers, page through its categories and read shoes with price in USD, regular price, rating, review count, colors, and every size with its width and availability as structured JSON. Shoes, clothing and accessories from the US store. 3 endpoints, 1 credit each.",
+      "tags": "skechers, skechers-api, shoes, sneakers, sandals, footwear, shoe-prices, shoe-sizes, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-pandora",
+      "description": "Search the Pandora jewelry store, page through its categories and read charms, bracelets and rings with price in USD, regular price, metal, stones, rating, and every size with its availability as structured JSON. US store. 3 endpoints, 1 credit each.",
+      "tags": "pandora, pandora-jewelry, pandora-jewelry-api, jewelry, charms, bracelets, rings, jewelry-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-bose",
+      "description": "Search the Bose store, page through its categories and read headphones, speakers and soundbars with price in USD, regular price, features, colors, rating, review count and availability as structured JSON. US store. 3 endpoints, 2 credits each.",
+      "tags": "bose, bose-api, headphones, earbuds, speakers, soundbars, audio, headphone-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-landsend",
+      "description": "Search Lands' End, page through its categories and read clothing with price in USD, regular price, promo code price, rating, and every color and size with its own price and availability as structured JSON. Clothing, swimwear, outerwear and home from the US store. 3 endpoints, 1 credit each.",
+      "tags": "lands-end, lands-end-api, landsend, clothing, swimwear, outerwear, apparel, clothing-prices, promo-price, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-neimanmarcus",
+      "description": "Search Neiman Marcus, page through its categories and read designer products with brand, price in USD, original price, price during a promotion, and every color and size with its availability as structured JSON. Clothing, shoes, handbags and beauty from the US store. 3 endpoints, 1 credit a search or category page and 2 a product.",
+      "tags": "neiman-marcus, neiman-marcus-api, luxury, designer-clothing, designer-shoes, handbags, designer-sale, fashion-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-ralphlauren",
+      "description": "Search Ralph Lauren, page through its categories and read products with price in USD, price range, regular price, brand line, colors, rating, and the sizes of the color shown with their availability as structured JSON. Clothing, shoes, accessories and home from the US store. 3 endpoints, 2 credits each.",
+      "tags": "ralph-lauren, ralph-lauren-api, polo-ralph-lauren, polo-shirts, clothing, fashion, apparel, clothing-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-columbia",
+      "description": "Search Columbia Sportswear, list its categories and read jackets, clothing and shoes with price in USD, regular price, rating, review count, fabric, and every color and size with its own price and availability as structured JSON. US store. 3 endpoints, 2 credits each.",
+      "tags": "columbia, columbia-sportswear, columbia-sportswear-api, jackets, outerwear, outdoor-clothing, hiking, clothing-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [
