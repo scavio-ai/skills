@@ -59,7 +59,7 @@ Base URL: `https://api.scavio.dev`. The cost depends on `country`: **US 2 credit
 | `POST /api/v1/homedepot/product` | 2 | 1 | One item in full: pricing, images, spec table, dimensions, documents; for Canada with `store_id`, that store's price next to the online price |
 | `POST /api/v1/homedepot/reviews` | 2 | 1 | US: one page of 30 full review bodies. Canada: the first 8 reviews per language and the first page of questions |
 | `POST /api/v1/homedepot/stores` | 2 | 1 | Stores near a ZIP, city or address (US) or a postal code, city or latitude / longitude (Canada), with hours |
-| `POST /api/v1/homedepot/availability` | 2 | 1 | One item at one store: the store's price, promotions and stock. US also quotes delivery to a ZIP |
+| `POST /api/v1/homedepot/availability` | 2 per store for every 5 items | 1 | Up to 15 items at up to 10 stores in one US call: each store's price, promotions and stock, and delivery to a ZIP. Canada: one item at one store |
 | `POST /api/v1/homedepot/shipping` | 4 | not available (400, not charged) | US: every delivery option to a ZIP for a quantity |
 | `POST /api/v1/homedepot/clearance` | 2 | not available | US: one store's in-store clearance list, 24 a page, with regular and clearance price, percent off and units at the store |
 | `POST /api/v1/homedepot/category` | -- | 1 | Canada only: one category or collection page, with the search parameters |
@@ -116,7 +116,7 @@ The five Canada-only endpoints default to `country: "ca"` and accept no other va
 | Endpoint | Parameters |
 |---|---|
 | `/stores` | `query` (required: a ZIP code, city or address), `limit` (1-20, default 20, nearest first) |
-| `/availability` | `item_id` (required), `store_id` (pickup stock and the store's price), `zip` (5-digit ZIP to quote delivery to). Pass `store_id`, `zip`, or both; they need not be near each other |
+| `/availability` | `item_id` or `item_ids` (up to 15), `store_id` or `store_ids` (up to 10; pickup stock and the store's price), `zip` (5-digit ZIP to quote delivery to). Pass `store_id`, `zip`, or both; they need not be near each other |
 | `/shipping` | `item_id` (required), `zip` (required), `quantity` (1-999, default 1), `store_id` |
 
 ### Store clearance (`/clearance`, US)
@@ -365,6 +365,8 @@ Stock near a postal code (`item_id: "1001769719"`, `location: "H3B 1A1"`), captu
 - Always surface the product `url` so the user can verify.
 
 ## Many items at once (Batch API)
+
+For up to 15 items at up to 10 US stores, use one `/availability` call first: `{"item_ids": ["202088775", "100087613"], "store_ids": ["0121", "4702"]}`. `data.results` has one entry per item and store, `not_found` lists items Home Depot does not know, and `failed_store_ids` lists stores that could not be read (not charged; send them again). It costs 2 credits per store for every 5 items: 15 items at one store = 6 credits.
 
 For more than a few dozen calls, such as price and stock for every item at every store, send one batch job instead of a loop. Scavio runs the items in the background at the plan's concurrency and retries temporary failures; each item costs exactly what the single call costs, and failed or skipped items are free.
 
