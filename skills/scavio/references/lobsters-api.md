@@ -34,7 +34,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=lobsters-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Lobsters calls cost 1 to 2 credits; the table below has each price.
+3. A new account starts with 50 credits. Lobsters calls cost 1 to 2 credits (1 to 5 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -56,7 +56,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/lobsters/trending` | 1 per page | The hottest stories on Lobsters in the site's order, 25 a page, with the submitted link, tags, score and comment count. text is filled only on stories that have a text of their own. |
 | `POST /api/v1/lobsters/latest` | 1 per page | The newest stories on Lobsters, 25 a page, with the submitted link, tags, score and comment count. |
 | `POST /api/v1/lobsters/tag/posts` | 1 per page | Stories under one Lobsters tag, 25 a page. The tags endpoint lists every tag. |
-| `POST /api/v1/lobsters/tags` | 2 | Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. |
+| `POST /api/v1/lobsters/tags` | 2 (5 from January 31, 2027) | Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. |
 | `POST /api/v1/lobsters/post` | 1 | One Lobsters story: title, text, submitted link, tags, score (upvotes minus downvotes), comment count, author and date. |
 | `POST /api/v1/lobsters/post/comments` | 1 | Every comment on a Lobsters story in one answer, in page order. parent_id names the comment a reply answers, and depth is its nesting level, 0 for a direct comment on the story. |
 | `POST /api/v1/lobsters/profile` | 1 | A Lobsters user: name, avatar and profile link. The bio, join date and story count are filled only when the profile shows them. |

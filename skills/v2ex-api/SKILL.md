@@ -1,6 +1,6 @@
 ---
 name: v2ex-api
-description: "V2EX API: today's hot topics, the newest topics of a node, one topic in full, and member profiles. V2EX (v2ex.com) is a Chinese-language community of developers and designers; its boards are called nodes. 4 endpoints, 1, 4, 5 or 6 credits each, structured JSON. No account on V2EX needed."
+description: "V2EX API: today's hot topics, the newest topics of a node, one topic in full, and member profiles. V2EX (v2ex.com) is a Chinese-language community of developers and designers; its boards are called nodes. 4 endpoints, 1, 4, 5 or 6 credits each (1, 9, 11 or 12 from January 31, 2027), structured JSON. No account on V2EX needed."
 version: 1.0.0
 tags: v2ex, v2ex-api, chinese-developers, china-tech, developer-community, forum, hot-topics, trending, china-market, agents, structured-data, json, ai-agents
 metadata:
@@ -49,7 +49,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=v2ex-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. V2EX calls cost 1 to 6 credits; the table below has each price.
+3. A new account starts with 50 credits. V2EX calls cost 1 to 6 credits (1 to 12 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -68,17 +68,17 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/v2ex/trending` | 5 | Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. |
-| `POST /api/v1/v2ex/node/posts` | 6 | The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. |
+| `POST /api/v1/v2ex/trending` | 5 (11 from January 31, 2027) | Today's hot topics on V2EX, about 10 in one answer, with the full text, node, author and reply count. |
+| `POST /api/v1/v2ex/node/posts` | 6 (12 from January 31, 2027) | The newest topics in one V2EX node (its name for a board), about 10 in one answer, with the full text, author and reply count. |
 | `POST /api/v1/v2ex/post` | 1 | One V2EX topic: title, full text, node, author, reply count, and when it was posted and last edited. |
-| `POST /api/v1/v2ex/profile` | 4 | A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. |
+| `POST /api/v1/v2ex/profile` | 4 (9 from January 31, 2027) | A V2EX member: member number, avatar and join date. The bio, website, GitHub, Twitter and location are filled only when the member gave them. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
 1. `/trending` for today's hot topics or `/node/posts` with `node` for one board; both already carry the full text.
-2. `/post` with a topic's `url` refreshes one topic for 1 credit instead of 5 or 6.
+2. `/post` with a topic's `url` refreshes one topic for 1 credit instead of 5 or 6 (11 or 12 from January 31, 2027).
 
 ## Parameters
 

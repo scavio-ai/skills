@@ -34,7 +34,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=wechat-channels-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. WeChat Channels calls cost 5 to 6 credits; the table below has each price.
+3. A new account starts with 50 credits. WeChat Channels calls cost 5 to 6 credits (10 to 12 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -53,9 +53,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/wechat-channels/profile` | 6 | A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. |
-| `POST /api/v1/wechat-channels/video` | 5 | One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. |
-| `POST /api/v1/wechat-channels/video/comments` | 6 per page | Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. |
+| `POST /api/v1/wechat-channels/profile` | 6 (12 from January 31, 2027) | A WeChat Channels account: name, bio, avatar, region, verification, video and collection counts, live hours and linked WeChat accounts. The follower count is filled only for accounts that show it. |
+| `POST /api/v1/wechat-channels/video` | 5 (10 from January 31, 2027) | One WeChat Channels video: title, description, cover, length, size, author, and like, favorite, share and comment counts. WeChat rounds like and favorite counts above 10,000 to the hundreds, and shows every count from 100,000 up as 100002. |
+| `POST /api/v1/wechat-channels/video/comments` | 6 per page (12 from January 31, 2027) | Top-level comments on a WeChat Channels video, up to 25 a page, with like count, date and the commenter's region. The author's username is filled only for commenters who have a Channels account. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

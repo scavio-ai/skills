@@ -33,7 +33,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=bluesky-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Bluesky call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Bluesky call costs 1 credit, so 50 credits cover 50 calls. From January 31, 2027 calls cost 2 to 3 credits; the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -52,12 +52,12 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/bluesky/profile` | 1 | A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. |
-| `POST /api/v1/bluesky/user/posts` | 1 per page | An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts. |
-| `POST /api/v1/bluesky/user/followers` | 1 per page | Accounts that follow an account, 30 a page. |
-| `POST /api/v1/bluesky/user/following` | 1 per page | Accounts an account follows, 30 a page. |
-| `POST /api/v1/bluesky/search/users` | 1 per page | Accounts that match a keyword, 20 a page. |
-| `POST /api/v1/bluesky/post/thread` | 1 | A post and its replies. Each reply carries its depth and the post it answers. |
+| `POST /api/v1/bluesky/profile` | 1 (2 from January 31, 2027) | A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. |
+| `POST /api/v1/bluesky/user/posts` | 1 per page (2 from January 31, 2027) | An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts. |
+| `POST /api/v1/bluesky/user/followers` | 1 per page (2 from January 31, 2027) | Accounts that follow an account, 30 a page. |
+| `POST /api/v1/bluesky/user/following` | 1 per page (2 from January 31, 2027) | Accounts an account follows, 30 a page. |
+| `POST /api/v1/bluesky/search/users` | 1 per page (2 from January 31, 2027) | Accounts that match a keyword, 20 a page. |
+| `POST /api/v1/bluesky/post/thread` | 1 (3 from January 31, 2027) | A post and its replies. Each reply carries its depth and the post it answers. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

@@ -34,7 +34,7 @@ Use this skill when the user asks to:
 
 ## Read this first
 
-- **Prices are flat:** `/profile`, `/user/reels` and `/music/posts` cost 1 credit, the other v2 endpoints 2. The endpoints still on v1 can cost more, as the second table says.
+- **Prices are flat:** `/profile`, `/user/reels` and `/music/posts` cost 1 credit, the other v2 endpoints 2. `/user/reels` costs 2 from January 31, 2027. The endpoints still on v1 can cost more, as the second table says.
 - **Page sizes are Instagram's:** about 30 posts, 12 reels, 50 accounts. There is no `count`.
 - `/user/posts` is slow: 33 seconds measured. Set a client timeout of 120 seconds.
 - A single `/post` has no view count, music, location or carousel items. The author's `/user/posts` feed fills them.
@@ -78,7 +78,7 @@ Base URL: `https://api.scavio.dev`.
 |---|---|---|
 | `POST /api/v2/instagram/profile` | 1 | One Instagram account by username or user_id: name, bio, links, follower, following and post counts, verified, private and business flags, and recent posts (by username). |
 | `POST /api/v2/instagram/user/posts` | 2 per page | An account's posts, newest first, about 30 per page: caption, counts, media URLs, carousel items, music and location. Page with next_cursor. |
-| `POST /api/v2/instagram/user/reels` | 1 per page | An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. |
+| `POST /api/v2/instagram/user/reels` | 1 per page (2 from January 31, 2027) | An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. |
 | `POST /api/v2/instagram/user/stories` | 2 | An account's stories that are live now (posted in the last 24 hours), with media URLs. |
 | `POST /api/v2/instagram/post` | 2 | One Instagram post or reel by url, shortcode or media_id: caption, counts, media URLs, hashtags, author and top comments. |
 | `POST /api/v2/instagram/post/comments` | 2 per page | Comments on a post or reel: text, likes, reply count, time and author. Page with next_cursor. |
@@ -110,7 +110,7 @@ Code that calls the older `/api/v1/instagram/` paths of the first table keeps wo
 
 Paths are short here: take the full path, v2 or v1, from the tables above.
 
-1. **Creator:** `/profile` with `username` (1 credit), then `/user/reels` (1) or `/user/posts` (2).
+1. **Creator:** `/profile` with `username` (1 credit), then `/user/reels` (1, 2 from January 31, 2027) or `/user/posts` (2).
 2. **Post:** `/post` with a `url`, `shortcode` or `media_id`.
 3. **Discussion:** `/post/comments` with the `url` or `shortcode`; `/post/comments/replies` with the same post plus a `comment_id`.
 4. **Stories:** `/user/stories` for the last 24 hours; `/user/highlights`, then `/highlight/stories` for saved ones.

@@ -1,6 +1,6 @@
 ---
 name: tiktok-shop-api
-description: "TikTok Shop API: search the catalog for products with exact prices, ratings and sold counts, read product detail (images, variants, stock, shipping, seller), read reviews with stars and photos, walk the category tree, list a category's or shop's catalog, and resolve a TikTok Shop link to an id. 8 endpoints, 1 credit each."
+description: "TikTok Shop API: search the catalog for products with exact prices, ratings and sold counts, read product detail (images, variants, stock, shipping, seller), read reviews with stars and photos, walk the category tree, list a category's or shop's catalog, and resolve a TikTok Shop link to an id. 8 endpoints, 1 credit each (search 2 from January 31, 2027)."
 version: 2.0.0
 tags: tiktok-shop, tiktok-shop-api, social-commerce, ecommerce, product-search, product-data, pricing, reviews, sellers, shops, category-catalog, competitor-research, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
@@ -57,7 +57,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=tiktok-shop-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every endpoint in this skill costs 1 credit per call.
+3. A new account starts with 50 credits. Every endpoint in this skill costs 1 credit per call; `/search` costs 2 from January 31, 2027.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -76,7 +76,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v2/tiktok-shop/search` | 1 per page | Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. |
+| `POST /api/v2/tiktok-shop/search` | 1 per page (2 from January 31, 2027) | Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. |
 | `POST /api/v2/tiktok-shop/product/reviews` | 1 per page | Product reviews, 20 per page, with text, stars, images, variant bought and verified-purchase flags. Page with has_more, up to page 5. |
 | `POST /api/v2/tiktok-shop/categories` | 1 | The TikTok Shop category tree: about 240 categories with id, name, slug, level and image, nested under their parents. Category ids work in every region. |
 | `POST /api/v2/tiktok-shop/category/products` | 1 per page | Products listed under a category id from /tiktok-shop/categories. Page size varies (about 15 to 20), so paginate with next_cursor. |
@@ -254,7 +254,7 @@ Taken from captured answers. A name in brackets is a shared object. "Empty in ou
 
 ## Guardrails
 
-- Every call costs 1 credit, per page on lists. Say the cost before you page or loop over products.
+- Every call costs 1 credit, per page on lists (`/search` 2 from January 31, 2027). Say the cost before you page or loop over products.
 - Never compute a price from `discount_percent` or `savings`: read `price.current` of a card.
 - If `degraded` is true on a search, part of the page could not be read. Say that the list is incomplete.
 - Reviewer names arrive masked by TikTok (`C**`). Leave them so. Review images are links that expire.

@@ -1,6 +1,6 @@
 ---
 name: lemmy-api
-description: "Lemmy API: post search by keyword, a server's feed, the posts of a community, and the comments on them, with votes and comment counts. Lemmy is a federated link and discussion network: many servers (lemmy.world, lemmy.ml and others) that share communities and posts. 4 endpoints, 1 credit each, structured JSON. No account on Lemmy needed."
+description: "Lemmy API: post search by keyword, a server's feed, the posts of a community, and the comments on them, with votes and comment counts. Lemmy is a federated link and discussion network: many servers (lemmy.world, lemmy.ml and others) that share communities and posts. 4 endpoints, 1 credit each (2 from January 31, 2027), structured JSON. No account on Lemmy needed."
 version: 1.0.0
 tags: lemmy, lemmy-api, fediverse, lemmy-world, federated, reddit-alternative, communities, posts, comments, social-listening, agents, structured-data, json, ai-agents
 metadata:
@@ -51,7 +51,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=lemmy-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Lemmy call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Lemmy call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -70,10 +70,10 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/lemmy/search` | 1 per page | Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. |
-| `POST /api/v1/lemmy/feed` | 1 per page | Posts from all communities a Lemmy server knows, 20 a page. |
-| `POST /api/v1/lemmy/community/posts` | 1 per page | Posts of one community, 20 a page, with score, votes and comment count. |
-| `POST /api/v1/lemmy/community/comments` | 1 per page | Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. |
+| `POST /api/v1/lemmy/search` | 1 per page (2 from January 31, 2027) | Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. |
+| `POST /api/v1/lemmy/feed` | 1 per page (2 from January 31, 2027) | Posts from all communities a Lemmy server knows, 20 a page. |
+| `POST /api/v1/lemmy/community/posts` | 1 per page (2 from January 31, 2027) | Posts of one community, 20 a page, with score, votes and comment count. |
+| `POST /api/v1/lemmy/community/comments` | 1 per page (2 from January 31, 2027) | Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

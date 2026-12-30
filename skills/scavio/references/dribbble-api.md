@@ -33,7 +33,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=dribbble-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Dribbble calls cost 1 to 3 credits; the table below has each price.
+3. A new account starts with 50 credits. Dribbble calls cost 1 to 3 credits (2 to 6 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -52,9 +52,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/dribbble/search` | 1 per page | Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. |
-| `POST /api/v1/dribbble/search/users` | 1 per page | Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. |
-| `POST /api/v1/dribbble/profile` | 3 | A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. |
+| `POST /api/v1/dribbble/search` | 1 per page (2 from January 31, 2027) | Shots (design works) that match a keyword, 24 a page and up to 72, with image, tags, views, likes and the designer. |
+| `POST /api/v1/dribbble/search/users` | 1 per page (2 from January 31, 2027) | Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. |
+| `POST /api/v1/dribbble/profile` | 3 (6 from January 31, 2027) | A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
@@ -62,7 +62,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 
 1. `/search` with `keyword` for shots, up to 72. Sort them yourself by `view_count` or `like_count`.
 2. `/search/users` with `category`, `location`, `min_rating` or `min_budget` for designers with rating, review count, starting price and response time.
-3. `/profile` for one designer or studio (3 credits).
+3. `/profile` for one designer or studio (3 credits, 6 from January 31, 2027).
 
 ## Parameters
 

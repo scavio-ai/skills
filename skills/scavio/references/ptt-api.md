@@ -18,7 +18,7 @@ See also: `zhihu-api`, `v2ex-api` and `douban-api` for discussion in mainland Ch
 - **Search works inside one board and matches titles only.** There is no search across boards.
 - List `score` stops at 100 and moves in tens below zero, as the board shows it. `/post` has the exact push, boo and arrow counts.
 - `posted_at_local` of a comment is Taiwan time without a year, because PTT shows none.
-- Lists and search cost 9 credits a page; reading a post costs 1.
+- Lists and search cost 9 credits a page (19 from January 31, 2027); reading a post costs 1.
 - A board that does not exist is an empty, free answer; a missing post is a `404`.
 
 ## Setup
@@ -36,7 +36,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=ptt-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. PTT calls cost 1 to 9 credits; the table below has each price.
+3. A new account starts with 50 credits. PTT calls cost 1 to 9 credits (1 to 19 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -55,12 +55,12 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/ptt/board/posts` | 9 per page | Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. |
-| `POST /api/v1/ptt/search` | 9 per page | Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. |
+| `POST /api/v1/ptt/board/posts` | 9 per page (19 from January 31, 2027) | Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. |
+| `POST /api/v1/ptt/search` | 9 per page (19 from January 31, 2027) | Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. |
 | `POST /api/v1/ptt/post` | 1 | One PTT post with its full text, links, images and every comment in one answer, plus its push, boo and neutral (arrow) counts. posted_at_local of a comment is month, day and time in Taiwan: PTT shows no year. |
 | `POST /api/v1/ptt/post/comments` | 1 per page | Comments on a PTT post in floor order, 50 a page, optionally only pushes, boos or arrows, or only one user's. total_count is the number that match. The post endpoint returns all comments at once. |
-| `POST /api/v1/ptt/boards/trending` | 2 | PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. |
-| `POST /api/v1/ptt/boards/directory` | 2 | One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. |
+| `POST /api/v1/ptt/boards/trending` | 2 (5 from January 31, 2027) | PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. |
+| `POST /api/v1/ptt/boards/directory` | 2 (5 from January 31, 2027) | One level of PTT's board directory. Without folder_id it is the top level. Send the id of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

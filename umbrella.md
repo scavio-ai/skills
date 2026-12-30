@@ -31,7 +31,7 @@ Do not use it for a site that is not in the table. For an arbitrary page, `refer
 
 ## Platforms
 
-Each row is one reference file. Open it before the first call to that platform. Endpoint counts and credits are per call unless the row says otherwise; the reference has the exact table.
+Each row is one reference file. Open it before the first call to that platform. Endpoint counts and credits are per call unless the row says otherwise; the reference has the exact table. A price in brackets with a date replaces the first one on that date (00:00 UTC).
 
 <!-- PLATFORMS -->
 

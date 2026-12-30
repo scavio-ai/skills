@@ -1,6 +1,6 @@
 ---
 name: nodeseek-api
-description: "NodeSeek API: the newest posts, posts by category, one post in full, its replies, and user profiles. NodeSeek (nodeseek.com) is a Chinese forum about servers, hosting and network tools. 5 endpoints, 1 or 4 credits each, structured JSON. No account on NodeSeek needed."
+description: "NodeSeek API: the newest posts, posts by category, one post in full, its replies, and user profiles. NodeSeek (nodeseek.com) is a Chinese forum about servers, hosting and network tools. 5 endpoints, 1 or 4 credits each (1 or 9 from January 31, 2027), structured JSON. No account on NodeSeek needed."
 version: 1.0.0
 tags: nodeseek, nodeseek-api, vps, hosting, chinese-forum, server-deals, china-tech, forum, discussions, agents, structured-data, json, ai-agents
 metadata:
@@ -51,7 +51,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=nodeseek-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. NodeSeek calls cost 1 to 4 credits; the table below has each price.
+3. A new account starts with 50 credits. NodeSeek calls cost 1 to 4 credits (1 to 9 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -74,7 +74,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/nodeseek/category/posts` | 1 per page | Posts in one NodeSeek category in the site's order, about 100 a page, pinned posts first. NodeSeek lists only title, author and category here: excerpt and created_at are usually null, and the post endpoint has the full text and date. Pages can overlap by a few posts, so remove duplicates by id. |
 | `POST /api/v1/nodeseek/post` | 1 | One NodeSeek post: title, full text, category, author, date, and view and like counts. comment_count is filled only when all replies fit on one page. |
 | `POST /api/v1/nodeseek/post/comments` | 1 per page | Replies to a NodeSeek post in floor order, up to 10 a page, with the text, like count and author. The opening post is not among them. |
-| `POST /api/v1/nodeseek/profile` | 4 | A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. |
+| `POST /api/v1/nodeseek/profile` | 4 (9 from January 31, 2027) | A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

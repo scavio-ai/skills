@@ -39,7 +39,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=wechat-official-accounts-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. WeChat Official Accounts calls cost 4 to 6 credits; the table below has each price.
+3. A new account starts with 50 credits. WeChat Official Accounts calls cost 4 to 6 credits (8 to 12 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -58,14 +58,14 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/wechat/search` | 6 | Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. |
-| `POST /api/v1/wechat/account` | 6 | An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. |
-| `POST /api/v1/wechat/account/articles` | 6 per page | The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. |
-| `POST /api/v1/wechat/account/articles/today` | 6 per page | Articles an official account published today, China time. Empty when it has not published today. |
-| `POST /api/v1/wechat/article` | 4 | One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. |
-| `POST /api/v1/wechat/article/metrics` | 4 | Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. |
-| `POST /api/v1/wechat/article/comments` | 5 | The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. |
-| `POST /api/v1/wechat/article/comments/replies` | 5 per page | Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. |
+| `POST /api/v1/wechat/search` | 6 (12 from January 31, 2027) | Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. |
+| `POST /api/v1/wechat/account` | 6 (12 from January 31, 2027) | An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. |
+| `POST /api/v1/wechat/account/articles` | 6 per page (12 from January 31, 2027) | The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. |
+| `POST /api/v1/wechat/account/articles/today` | 6 per page (12 from January 31, 2027) | Articles an official account published today, China time. Empty when it has not published today. |
+| `POST /api/v1/wechat/article` | 4 (8 from January 31, 2027) | One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. |
+| `POST /api/v1/wechat/article/metrics` | 4 (8 from January 31, 2027) | Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. |
+| `POST /api/v1/wechat/article/comments` | 5 (10 from January 31, 2027) | The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. |
+| `POST /api/v1/wechat/article/comments/replies` | 5 per page (10 from January 31, 2027) | Replies to one comment under an article, with like count, date and the author's country and province. Reply ids count up from 1 inside each comment. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=truth-social-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Truth Social call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Truth Social call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,11 +54,11 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/truthsocial/profile` | 1 | A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. |
-| `POST /api/v1/truthsocial/user/posts` | 1 per page | An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. |
-| `POST /api/v1/truthsocial/user/replies` | 1 per page | Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. |
-| `POST /api/v1/truthsocial/post` | 1 | One post by link: text, author, like, repost and reply counts, hashtags and media links. |
-| `POST /api/v1/truthsocial/trending` | 1 per page | Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. |
+| `POST /api/v1/truthsocial/profile` | 1 (2 from January 31, 2027) | A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. |
+| `POST /api/v1/truthsocial/user/posts` | 1 per page (2 from January 31, 2027) | An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. |
+| `POST /api/v1/truthsocial/user/replies` | 1 per page (2 from January 31, 2027) | Replies an account wrote, up to 20 a page, each with the id of the post it answers. These are not the replies other people left on its posts. |
+| `POST /api/v1/truthsocial/post` | 1 (2 from January 31, 2027) | One post by link: text, author, like, repost and reply counts, hashtags and media links. |
+| `POST /api/v1/truthsocial/trending` | 1 per page (2 from January 31, 2027) | Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

@@ -34,7 +34,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=patreon-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Patreon call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Patreon call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -53,9 +53,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/patreon/profile` | 1 | A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. |
-| `POST /api/v1/patreon/user/posts` | 1 per page | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. |
-| `POST /api/v1/patreon/creators` | 1 per page | The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. |
+| `POST /api/v1/patreon/profile` | 1 (2 from January 31, 2027) | A creator's page: what they make, about text, post count, currency, images and launch date. Patron counts, tiers and social links are often not available and then come back empty. |
+| `POST /api/v1/patreon/user/posts` | 1 per page (2 from January 31, 2027) | A creator's posts, newest first, 20 a page: title, type, like and comment counts, date and link. The list ends at the newest 50 posts. The body of a post is not included, open or paid. |
+| `POST /api/v1/patreon/creators` | 1 per page (2 from January 31, 2027) | The creators with the most patrons in a category, or across Patreon with top-1000, 20 a page: rank, patron count, tagline and launch date. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

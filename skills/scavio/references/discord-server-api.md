@@ -34,7 +34,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=discord-server-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Discord calls cost 1 to 3 credits; the table below has each price.
+3. A new account starts with 50 credits. Discord calls cost 1 to 3 credits (1 to 5 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -53,9 +53,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/discord/servers` | 1 per page | Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. |
+| `POST /api/v1/discord/servers` | 1 per page (2 from January 31, 2027) | Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. |
 | `POST /api/v1/discord/server` | 1 | One public server by invite code or invite link: member and online counts, description, boosts, feature flags, images and the channel the invite opens. A server id works only when the server has its public widget on. |
-| `POST /api/v1/discord/server/widget` | 3 | The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. |
+| `POST /api/v1/discord/server/widget` | 3 (5 from January 31, 2027) | The public widget of a server by its id: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
@@ -63,7 +63,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 
 1. `/server` with an `invite` code or link for one server.
 2. `/servers` with a `category` for the public directory, 20 a page.
-3. `/server/widget` with a `server_id` (3 credits) for the online count, voice channels and instant invite.
+3. `/server/widget` with a `server_id` (3 credits, 5 from January 31, 2027) for the online count, voice channels and instant invite.
 
 ## Parameters
 

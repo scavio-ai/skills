@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=snapchat-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Snapchat call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Snapchat call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,10 +54,10 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/snapchat/profile` | 1 | A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. |
-| `POST /api/v1/snapchat/user/stories` | 1 | The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. |
-| `POST /api/v1/snapchat/user/posts` | 1 | The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. |
-| `POST /api/v1/snapchat/post` | 1 | One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. |
+| `POST /api/v1/snapchat/profile` | 1 (2 from January 31, 2027) | A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. |
+| `POST /api/v1/snapchat/user/stories` | 1 (2 from January 31, 2027) | The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. |
+| `POST /api/v1/snapchat/user/posts` | 1 (2 from January 31, 2027) | The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. |
+| `POST /api/v1/snapchat/post` | 1 (2 from January 31, 2027) | One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

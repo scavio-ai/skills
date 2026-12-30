@@ -79,7 +79,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v2/kuaishou/search` | 10 per page | Search Kuaishou by keyword: up to 20 videos per page. |
 | `POST /api/v2/kuaishou/search/videos` | 10 per page | Search Kuaishou videos by keyword, up to 20 per page. |
 | `POST /api/v2/kuaishou/search/users` | 10 per page | Search Kuaishou accounts by keyword: numeric user id, Kuaishou id, name, bio, gender, verified flag and follower count. Up to 30 per page. |
-| `POST /api/v2/kuaishou/user/posts` | 1 per page | An account's videos, newest first, 20 per page. The author carries follower and video counts. |
+| `POST /api/v2/kuaishou/user/posts` | 1 per page (2 from January 31, 2027) | An account's videos, newest first, 20 per page. The author carries follower and video counts. |
 | `POST /api/v2/kuaishou/user/live` | 1 | Whether a Kuaishou account is live right now, with its live stream id, whether it is a shopping stream, and the account's name, bio and avatar. |
 | `POST /api/v2/kuaishou/video` | 2 | One Kuaishou video by id or link: description, time, duration, view, like, comment and share counts, cover, play link and author. play_url is a signed file link that expires. |
 | `POST /api/v2/kuaishou/trending` | 1 | A whole Kuaishou leaderboard, about 50 rows: hot (topics with heat and label), live (streamers with stream title), shopping (selling streamers) or brand (brand accounts). |
@@ -104,7 +104,7 @@ Code that calls the older `/api/v1/kuaishou/` paths of the first table keeps wor
 
 Paths are short here: take the full path, v2 or v1, from the tables above.
 
-1. **Creator:** find the account with `/search/users` (10 credits) or `/user/resolve` for a share link (1), then `/user/posts` (1 a page).
+1. **Creator:** find the account with `/search/users` (10 credits) or `/user/resolve` for a share link (1), then `/user/posts` (1 a page, 2 from January 31, 2027).
 2. **Live check:** `/user/live` with the numeric `user_id`.
 3. **Video:** `/video` with a `photo_id` or `url` (2 credits). The `video_id` of a list row is the `photo_id`.
 4. **Comments:** `/video/comments`, then `/video/sub-comments` with a `root_comment_id` (both v1).

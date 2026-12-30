@@ -1,6 +1,6 @@
 ---
 name: douban-api
-description: "Douban API: search across movies, series, books and albums, one title with its rating out of 10 and credits, short comments with stars, charts such as the Top 250, actors and directors, user profiles, groups and group topics. Douban (douban.com) is a Chinese site where people rate and discuss movies, series, books and music, and meet in groups. 8 endpoints, 1, 3, 4 or 6 credits each, structured JSON. No account on Douban needed."
+description: "Douban API: search across movies, series, books and albums, one title with its rating out of 10 and credits, short comments with stars, charts such as the Top 250, actors and directors, user profiles, groups and group topics. Douban (douban.com) is a Chinese site where people rate and discuss movies, series, books and music, and meet in groups. 8 endpoints, 1, 3, 4 or 6 credits each (1 to 12 from January 31, 2027), structured JSON. No account on Douban needed."
 version: 1.0.0
 tags: douban, douban-api, douban-movie, movie-ratings, book-ratings, music-ratings, china-entertainment, top-250, film-data, reviews, chinese-reviews, agents, structured-data, json, ai-agents
 metadata:
@@ -52,7 +52,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=douban-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Douban calls cost 1 to 6 credits; the table below has each price.
+3. A new account starts with 50 credits. Douban calls cost 1 to 6 credits (1 to 12 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -71,22 +71,22 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/douban/search` | 1 per page | Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. |
-| `POST /api/v1/douban/subject` | 1 | One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. |
-| `POST /api/v1/douban/subject/comments` | 3 per page | Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. |
-| `POST /api/v1/douban/chart` | 6 per page | An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. |
-| `POST /api/v1/douban/person` | 3 | An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. |
-| `POST /api/v1/douban/profile` | 4 | A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. |
+| `POST /api/v1/douban/search` | 1 per page (2 from January 31, 2027) | Movies, series, books and albums on Douban that match a title or keyword, up to 20 a page, with rating out of 10, rating count, year and makers. English titles work. |
+| `POST /api/v1/douban/subject` | 1 (3 from January 31, 2027) | One Douban entry in full: titles, rating out of 10 and rating count, synopsis, genres, countries, release dates, comment and review counts and honors. Movies and series add directors, cast and running time, books add authors, translators, publisher, pages, price and table of contents, albums add artists and tracks. Fields that do not apply are null or empty. |
+| `POST /api/v1/douban/subject/comments` | 3 per page (7 from January 31, 2027) | Short comments on a movie, series, book or album, most popular first, 20 a page, with the commenter's rating of 1 to 5 stars, like count and location. |
+| `POST /api/v1/douban/chart` | 6 per page (12 from January 31, 2027) | An official Douban chart or list in order, 20 a page: the Top 250 movies, movies in theaters, popular movies and series, bestselling and nonfiction books, popular albums. |
+| `POST /api/v1/douban/person` | 3 (6 from January 31, 2027) | An actor, director or other film person on Douban: names, photo, short bio, gender, birth date and place, and follower count, as Douban writes them. |
+| `POST /api/v1/douban/profile` | 4 (9 from January 31, 2027) | A Douban user's public profile: name, bio, location, follower and following counts, how many books, movies and albums they have marked, post and review counts, and when they joined. |
 | `POST /api/v1/douban/group` | 1 | A Douban group: name, description, tags, member and post counts, and when it was created. |
-| `POST /api/v1/douban/group/topic` | 1 | A topic in a Douban group with its full text, group, author and up to 100 replies. |
+| `POST /api/v1/douban/group/topic` | 1 (2 from January 31, 2027) | A topic in a Douban group with its full text, group, author and up to 100 replies. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
 1. `/search` with `keyword` (English titles work) for the `url` and rating.
-2. `/subject` for the full entry (1 credit), `/subject/comments` for the short comments (3 credits a page).
-3. `/chart` with a `chart` name for a list in order (6 credits a page).
+2. `/subject` for the full entry (1 credit, 3 from January 31, 2027), `/subject/comments` for the short comments (3 credits a page, 7 from January 31, 2027).
+3. `/chart` with a `chart` name for a list in order (6 credits a page, 12 from January 31, 2027).
 
 ## Parameters
 

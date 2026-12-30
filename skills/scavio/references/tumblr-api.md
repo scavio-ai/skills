@@ -18,7 +18,7 @@ See also: `pinterest-api` and `reddit-search-api` for other interest communities
 - `note_count` is likes, reblogs and replies together.
 - Posts carry no media links.
 - With `post_type` each page of 20 is filtered to that type, so it can hold fewer posts or none. Follow `next_cursor`.
-- Post lists cost 9 credits a page. There is no keyword search, only tags.
+- Post lists cost 9 credits a page (19 from January 31, 2027). There is no keyword search, only tags.
 
 ## Setup
 
@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=tumblr-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Tumblr calls cost 1 to 9 credits; the table below has each price.
+3. A new account starts with 50 credits. Tumblr calls cost 1 to 9 credits (2 to 19 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,16 +54,16 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/tumblr/profile` | 1 | A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. |
-| `POST /api/v1/tumblr/user/posts` | 9 per page | A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. |
-| `POST /api/v1/tumblr/tag` | 9 per page | Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. |
+| `POST /api/v1/tumblr/profile` | 1 (2 from January 31, 2027) | A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. |
+| `POST /api/v1/tumblr/user/posts` | 9 per page (19 from January 31, 2027) | A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. |
+| `POST /api/v1/tumblr/tag` | 9 per page (19 from January 31, 2027) | Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
 1. `/tag` with `tag` for public posts under a tag, optionally `post_type`.
-2. `/profile` (1 credit) for `latest_post_at` before you spend 9 credits on `/user/posts`.
+2. `/profile` (1 credit, 2 from January 31, 2027) for `latest_post_at` before you spend 9 credits (19 from that date) on `/user/posts`.
 
 ## Parameters
 

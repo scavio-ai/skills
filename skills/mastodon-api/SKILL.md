@@ -1,6 +1,6 @@
 ---
 name: mastodon-api
-description: "Mastodon API: account lookup, an account's posts with like, reblog and reply counts, the posts trending on a server, and a server's public timeline. Mastodon is an open source social network made of many independent servers. 4 endpoints, 1 credit each, structured JSON. No account on Mastodon needed."
+description: "Mastodon API: account lookup, an account's posts with like, reblog and reply counts, the posts trending on a server, and a server's public timeline. Mastodon is an open source social network made of many independent servers. 4 endpoints, 1 credit each (2 from January 31, 2027), structured JSON. No account on Mastodon needed."
 version: 1.0.0
 tags: mastodon, mastodon-api, mastodon-scraper, fediverse, mastodon-social, fosstodon, decentralized-social, trending, timeline, social-listening, agents, structured-data, json, ai-agents
 metadata:
@@ -50,7 +50,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=mastodon-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Mastodon call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Mastodon call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -69,10 +69,10 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/mastodon/profile` | 1 | Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. |
-| `POST /api/v1/mastodon/user/posts` | 1 per page | An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. |
-| `POST /api/v1/mastodon/trending` | 1 per page | Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. |
-| `POST /api/v1/mastodon/timeline` | 1 per page | The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. |
+| `POST /api/v1/mastodon/profile` | 1 (2 from January 31, 2027) | Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. |
+| `POST /api/v1/mastodon/user/posts` | 1 per page (2 from January 31, 2027) | An account's newest posts, up to 20 a page, with like, reblog and reply counts. Replies and reblogs can be missing, and the list can end early for accounts that post many of them. A reblog is marked is_reblog and carries no text or counts. |
+| `POST /api/v1/mastodon/trending` | 1 per page (2 from January 31, 2027) | Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. |
+| `POST /api/v1/mastodon/timeline` | 1 per page (2 from January 31, 2027) | The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

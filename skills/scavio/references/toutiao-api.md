@@ -34,7 +34,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=toutiao-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Toutiao calls cost 1 to 5 credits; the table below has each price.
+3. A new account starts with 50 credits. Toutiao calls cost 1 to 5 credits (1 to 10 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -59,13 +59,13 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v1/toutiao/article` | 1 | One Toutiao article with its full text, author, region, and read, like, comment, share and impression counts. |
 | `POST /api/v1/toutiao/video` | 1 | One Toutiao video: title, duration, cover, a temporary video file link, author with follower count, and play, like, comment, share, save and impression counts. |
 | `POST /api/v1/toutiao/post/comments` | 1 per page | Comments on a Toutiao article or video, 20 a page, with like and reply counts, author and location. |
-| `POST /api/v1/toutiao/trending` | 5 | The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. |
+| `POST /api/v1/toutiao/trending` | 5 (10 from January 31, 2027) | The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
-1. `/trending` for the hot list (5 credits).
+1. `/trending` for the hot list (5 credits, 10 from January 31, 2027).
 2. `/user/posts` with a profile link, account number or `user_id` for an account's posts, newest first.
 3. `/article`, `/video` and `/post/comments` with a link from those lists.
 

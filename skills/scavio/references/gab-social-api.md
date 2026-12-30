@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=gab-social-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Gab call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Gab call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,10 +54,10 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/gab/profile` | 1 | A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. |
-| `POST /api/v1/gab/user/posts` | 1 | An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. |
-| `POST /api/v1/gab/post` | 1 | One Gab post: text, media, author, and like, repost and reply counts. |
-| `POST /api/v1/gab/post/comments` | 1 | Replies to a Gab post, up to 20, with their like, repost and reply counts. |
+| `POST /api/v1/gab/profile` | 1 (2 from January 31, 2027) | A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. |
+| `POST /api/v1/gab/user/posts` | 1 (2 from January 31, 2027) | An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. |
+| `POST /api/v1/gab/post` | 1 (2 from January 31, 2027) | One Gab post: text, media, author, and like, repost and reply counts. |
+| `POST /api/v1/gab/post/comments` | 1 (2 from January 31, 2027) | Replies to a Gab post, up to 20, with their like, repost and reply counts. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

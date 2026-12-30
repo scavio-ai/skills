@@ -1,6 +1,6 @@
 ---
 name: youtube-data-api
-description: "YouTube data API: search videos, Shorts and channels, then pull video metadata, comments and replies, transcripts, related videos, download streams, channel info, videos and community posts, and a single community post with its comments. Returns title, view count, duration, published time, channel and caption fields as JSON. 17 endpoints, 1-5 credits each."
+description: "YouTube data API: search videos, Shorts and channels, then pull video metadata, comments and replies, transcripts, related videos, download streams, channel info, videos and community posts, and a single community post with its comments. Returns title, view count, duration, published time, channel and caption fields as JSON. 17 endpoints, 1-5 credits each (1-6 from January 31, 2027)."
 version: 4.0.0
 tags: youtube, youtube-api, youtube-data-api, video-search, transcripts, captions, comments, channels, shorts, video-metadata, content-research, rag, langchain, crewai, autogen, structured-data, json, ai-agents
 metadata:
@@ -33,7 +33,7 @@ Use this skill when the user asks to:
 
 ## Read this first
 
-- **Prices differ:** `/search` and `/shorts` cost 2, `/streams` 3, `/transcript` 5, everything else 1.
+- **Prices differ:** `/search` and `/shorts` cost 2, `/streams` 3, `/transcript` 5, everything else 1. From January 31, 2027 `/streams` costs 6 and `/channel/videos` 2.
 - **The search field is `search`, not `query`.**
 - **`/search` finds videos, or channels with `type` `channel`.** Playlists, duration and feature filters (HD, 4K, subtitles, live) are not available and return a free `400`.
 - `upload_date` works with `sort_by` `relevance` only. With `type` `channel` neither can be sent.
@@ -57,7 +57,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=youtube-data-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 to 5 credits per call; the tables below have each price.
+3. A new account starts with 50 credits. Endpoints in this skill cost 1 to 5 credits per call (1 to 6 from January 31, 2027); the tables below have each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -86,7 +86,7 @@ Base URL: `https://api.scavio.dev`.
 | `POST /api/v2/youtube/related` | 1 | Videos related to a given video. |
 | `POST /api/v2/youtube/channel/search` | 1 per page | Search for channels by name. |
 | `POST /api/v2/youtube/channel` | 1 | Channel profile and about info. |
-| `POST /api/v2/youtube/channel/videos` | 1 per page | A channel's uploaded videos, newest first, 100 a page. |
+| `POST /api/v2/youtube/channel/videos` | 1 per page (2 from January 31, 2027) | A channel's uploaded videos, newest first, 100 a page. |
 | `POST /api/v2/youtube/channel/community` | 1 per page | A channel's community posts. |
 | `POST /api/v2/youtube/channel/resolve` | 1 | Resolve a channel @handle or URL to its id. |
 | `POST /api/v2/youtube/community/post` | 1 | A single community post: text, author, likes, comment count, attached images, and a cursor for its comments. |
@@ -96,12 +96,12 @@ These have no v2 and stay on v1:
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/youtube/streams` | 3 | Direct playable and downloadable stream links |
+| `POST /api/v1/youtube/streams` | 3 (6 from January 31, 2027) | Direct playable and downloadable stream links |
 | `POST /api/v1/youtube/channel/shorts` | 1 | A channel's Shorts |
 
 On v2, a call that finds nothing costs 0 credits. `credits_used` in the answer is the exact charge.
 
-Code that calls the older `/api/v1/youtube/` paths of the first table keeps working until March 22, 2027. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=youtube-data-api).
+Code that calls the older `/api/v1/youtube/` paths of the first table keeps working until March 22, 2027. On v1, `/transcript` costs 12 credits and `/channel` 3 from January 31, 2027; on v2 they stay at 5 and 1. What changes per endpoint: [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=agent-skills&utm_medium=skill&utm_campaign=youtube-data-api).
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 ---
 name: product-hunt-api
-description: "Product Hunt API: the products launching today, one product with rating, review and follower counts, its reviews, and the votes of one launch. Product Hunt (producthunt.com) is a site where new software and tech products are launched, voted on and reviewed. 4 endpoints, 1 or 2 credits each, structured JSON. No account on Product Hunt needed."
+description: "Product Hunt API: the products launching today, one product with rating, review and follower counts, its reviews, and the votes of one launch. Product Hunt (producthunt.com) is a site where new software and tech products are launched, voted on and reviewed. 4 endpoints, 1 or 2 credits each (1, 2 or 4 from January 31, 2027), structured JSON. No account on Product Hunt needed."
 version: 1.0.0
 tags: product-hunt, product-hunt-api, producthunt, product-launches, startups, saas, new-products, product-reviews, upvotes, competitor-research, agents, structured-data, json, ai-agents
 metadata:
@@ -50,7 +50,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=product-hunt-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Product Hunt calls cost 1 to 2 credits; the table below has each price.
+3. A new account starts with 50 credits. Product Hunt calls cost 1 to 2 credits (1 to 4 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -69,9 +69,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/producthunt/trending` | 1 per page | Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. |
-| `POST /api/v1/producthunt/product` | 2 | A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. |
-| `POST /api/v1/producthunt/product/reviews` | 1 | Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. |
+| `POST /api/v1/producthunt/trending` | 1 per page (2 from January 31, 2027) | Products launching on Product Hunt today, 20 a page: name, tagline and link. Votes are not included, and the order is not the ranking. |
+| `POST /api/v1/producthunt/product` | 2 (4 from January 31, 2027) | A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. |
+| `POST /api/v1/producthunt/product/reviews` | 1 (2 from January 31, 2027) | Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. |
 | `POST /api/v1/producthunt/launch` | 1 | One Product Hunt launch by its number: name, tagline, current vote count, whether it was featured, and its rank of the day when it placed. A site's Product Hunt badge carries the number as post_id. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.

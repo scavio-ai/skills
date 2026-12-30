@@ -1,6 +1,6 @@
 ---
 name: juejin-api
-description: "Juejin API: the recommended article feed with title, excerpt, tags, author, and view, like, comment and bookmark counts. Juejin (juejin.cn) is a Chinese developer community and blog platform. 1 endpoint at 10 credits, structured JSON. No account on Juejin needed."
+description: "Juejin API: the recommended article feed with title, excerpt, tags, author, and view, like, comment and bookmark counts. Juejin (juejin.cn) is a Chinese developer community and blog platform. 1 endpoint at 10 credits (21 from January 31, 2027), structured JSON. No account on Juejin needed."
 version: 1.0.0
 tags: juejin, juejin-api, chinese-developers, china-tech, developer-blog, programming-articles, tech-articles, china-market, agents, structured-data, json, ai-agents
 metadata:
@@ -30,7 +30,7 @@ See also: `v2ex-api` and `zhihu-api` for Chinese developer discussion with full 
 
 - **One endpoint, one feed.** No search, no full article text, no comments.
 - **No second page.** One call returns up to 18 articles, and the feed changes over time.
-- A call costs 10 credits. Calling again at once can return the same articles.
+- A call costs 10 credits (21 from January 31, 2027). Calling again at once can return the same articles.
 
 ## Setup
 
@@ -47,7 +47,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=juejin-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Juejin call costs 10 credits, so 50 credits cover 5 calls.
+3. A new account starts with 50 credits. Every Juejin call costs 10 credits (21 from January 31, 2027), so 50 credits cover 5 calls (2 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -66,7 +66,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/juejin/recommended` | 10 | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. |
+| `POST /api/v1/juejin/recommended` | 10 (21 from January 31, 2027) | Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

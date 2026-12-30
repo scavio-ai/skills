@@ -29,7 +29,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=linkedin-scraper-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 credit each unless the table below says otherwise.
+3. A new account starts with 50 credits. Endpoints in this skill cost 1 to 30 credits (12 to 72 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -48,17 +48,17 @@ Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/linkedin`. Cost
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/linkedin/person` | 1 | Full profile: about, experience, education, links |
-| `POST /api/v1/linkedin/person/about` | 1 | Just the narrative sections of a profile |
-| `POST /api/v1/linkedin/person/posts` | 10 per page | A member's posts, or the posts they commented on or reacted to. 50 per page, paginated |
-| `POST /api/v1/linkedin/company` | 1 | Company profile, locations, related companies |
-| `POST /api/v1/linkedin/company/posts` | 10 per page | A company's posts, 50 per page, paginated |
-| `POST /api/v1/linkedin/search/jobs` | 10 per page | Job listings by keyword and location, 25 per page, paginated |
-| `POST /api/v1/linkedin/job` | 30 | Full detail for one job listing |
-| `POST /api/v1/linkedin/post` | 1 | Full detail for one post |
-| `POST /api/v1/linkedin/post/comments` | 10 per page | Comments on a post, paginated by page number |
+| `POST /api/v1/linkedin/person` | 1 (12 from January 31, 2027) | Full profile: about, experience, education, links |
+| `POST /api/v1/linkedin/person/about` | 1 (12 from January 31, 2027) | Just the narrative sections of a profile |
+| `POST /api/v1/linkedin/person/posts` | 10 per page (72 from January 31, 2027) | A member's posts, or the posts they commented on or reacted to. 50 per page, paginated |
+| `POST /api/v1/linkedin/company` | 1 (12 from January 31, 2027) | Company profile, locations, related companies |
+| `POST /api/v1/linkedin/company/posts` | 10 per page (72 from January 31, 2027) | A company's posts, 50 per page, paginated |
+| `POST /api/v1/linkedin/search/jobs` | 10 per page (72 from January 31, 2027) | Job listings by keyword and location, 25 per page, paginated |
+| `POST /api/v1/linkedin/job` | 30 (72 from January 31, 2027) | Full detail for one job listing |
+| `POST /api/v1/linkedin/post` | 1 (12 from January 31, 2027) | Full detail for one post |
+| `POST /api/v1/linkedin/post/comments` | 10 per page (72 from January 31, 2027) | Comments on a post, paginated by page number |
 
-`/job` is by far the most expensive call here. Job search already returns title, company, location, posted time, workplace type and salary for every hit, so only call `/job` for listings the user has actually picked out - never in a loop over search results.
+`/job` is by far the most expensive call here (from January 31, 2027 it costs 72 credits, the same as one page of posts, comments or job search). Job search already returns title, company, location, posted time, workplace type and salary for every hit, so only call `/job` for listings the user has actually picked out - never in a loop over search results.
 
 **Every reference param also accepts a full LinkedIn URL.** `{"username": "williamhgates"}` and `{"url": "https://www.linkedin.com/in/williamhgates/"}` are equivalent, and the same holds for `company`, `job_id` and `post_id`.
 
@@ -83,7 +83,7 @@ Five LinkedIn datasets are no longer available. These paths still exist but alwa
 
 ### Pagination
 
-Four endpoints paginate, in two different styles. Every page is a separate call and costs 10 credits, so decide up front how many pages the user actually needs. The other five (`/person`, `/person/about`, `/company`, `/job`, `/post`) return a single object and take no paging parameter.
+Four endpoints paginate, in two different styles. Every page is a separate call and costs 10 credits (72 from January 31, 2027), so decide up front how many pages the user actually needs. The other five (`/person`, `/person/about`, `/company`, `/job`, `/post`) return a single object and take no paging parameter.
 
 **Cursor style - `/person/posts`, `/company/posts`, `/search/jobs`.** The response carries `has_more` and `next_cursor`. While `has_more` is true, send `next_cursor` back verbatim as `cursor` on the next call; stop when `has_more` is false, at which point `next_cursor` is `null`. The cursor is opaque - it is not an offset and must not be parsed, constructed or incremented - and it belongs to the endpoint and the query that produced it, so never move one between endpoints or reuse it after changing `username`, `company`, `search` or `type`. A cursor the API cannot read is not an error: it silently restarts at page one, so a mangled cursor shows up as a paging loop that never advances.
 
@@ -189,11 +189,11 @@ comments = requests.post(f"{BASE}/api/v1/linkedin/post/comments", headers=HEADER
 ```
 
 Cursor paging, capped so it cannot run away with the user's credits. `next_cursor`
-is echoed back untouched; each page is 10 credits.
+is echoed back untouched; each page is 10 credits (72 from January 31, 2027).
 
 ```python
 def paged(path, body, max_pages=3):
-    """Walk a cursor-paginated LinkedIn endpoint. 10 credits per page."""
+    """Walk a cursor-paginated LinkedIn endpoint. 10 credits per page (72 from January 31, 2027)."""
     cursor, out = None, []
     for _ in range(max_pages):
         payload = {**body, **({"cursor": cursor} if cursor else {})}
@@ -268,7 +268,7 @@ An experience entry has two shapes. A single role carries `company` plus its own
 
 ## Guardrails
 
-- Cost varies by endpoint: the four profile and single-item reads are 1 credit, the four paginated endpoints are 10 credits **per page**, and `/job` is 30. A ten-page job search is 100 credits, so cap any paging loop and tell the user the credit cost you intend to spend before you start.
+- Cost varies by endpoint: the four profile and single-item reads are 1 credit, the four paginated endpoints are 10 credits **per page**, and `/job` is 30. From January 31, 2027 the single-item reads are 12 credits, and `/job` and each page of the paginated endpoints are 72. A ten-page job search is 100 credits (720 from that date), so cap any paging loop and tell the user the credit cost you intend to spend before you start.
 - `/person` already contains the about text, experience and education - do not call `/person/about` as well for the same member, it is the same data billed twice.
 - Stop paging on the signal the endpoint actually gives you: `has_more` false for the three cursor endpoints, an empty `data[]` for `/post/comments`. Never stop on a short page of comments and never use `total` as a page budget - it is present on page 1 only.
 - Cursors are opaque and endpoint-specific. Echo `next_cursor` back unchanged; do not parse, build or increment one, and do not carry a cursor across endpoints or across a changed `username`, `company`, `search` or `type`. An unreadable cursor silently returns page one instead of erroring, which looks like a loop that never advances.

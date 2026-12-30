@@ -30,7 +30,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=sspai-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every SSPAI call costs 6 credits, so 50 credits cover 8 calls.
+3. A new account starts with 50 credits. Every SSPAI call costs 6 credits (12 from January 31, 2027), so 50 credits cover 8 calls (4 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -49,7 +49,7 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/sspai/recommended` | 6 per page | Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. |
+| `POST /api/v1/sspai/recommended` | 6 per page (12 from January 31, 2027) | Articles recommended on the front page of SSPAI, a Chinese site about apps, devices and productivity, about 10 a page: title, excerpt, author, cover, like and comment counts, and whether the article is free to read. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

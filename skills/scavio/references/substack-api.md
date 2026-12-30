@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=substack-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Substack calls cost 1 to 2 credits; the table below has each price.
+3. A new account starts with 50 credits. Substack calls cost 1 to 2 credits (2 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,13 +54,13 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/substack/search` | 1 per page | Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. |
+| `POST /api/v1/substack/search` | 1 per page (2 from January 31, 2027) | Substack publications and writers that match a keyword, 10 a page, with description, author and subscriber count where Substack shows it. Large subscriber counts are rounded by Substack. |
 | `POST /api/v1/substack/search/posts` | 2 per page | Posts across all of Substack that match a keyword, up to 12 a page, with an excerpt, like, comment and restack counts, word count and the publication's subscriber count. |
-| `POST /api/v1/substack/publication` | 1 | One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. |
-| `POST /api/v1/substack/publication/posts` | 1 per page | Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. |
-| `POST /api/v1/substack/post` | 1 | One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. |
-| `POST /api/v1/substack/post/comments` | 1 per page | Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. |
-| `POST /api/v1/substack/user/notes` | 1 per page | A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. |
+| `POST /api/v1/substack/publication` | 1 (2 from January 31, 2027) | One Substack publication by link: name, description, language, own domain, author, images and whether it sells paid subscriptions. The subscriber count is often not shown. |
+| `POST /api/v1/substack/publication/posts` | 1 per page (2 from January 31, 2027) | Posts of a publication, newest first, 10 a page, with preview text, audience, like, comment and restack counts and word count. Limit them to a date range with since and until. |
+| `POST /api/v1/substack/post` | 1 (2 from January 31, 2027) | One Substack post by link: title, subtitle, preview text, audience, tags, like, comment and restack counts, word count, author and publication. The full body is not included. |
+| `POST /api/v1/substack/post/comments` | 1 per page (2 from January 31, 2027) | Comments and replies on a post, 20 a page. A reply carries the id of the comment it answers. Empty when a publication keeps its comments to subscribers. |
+| `POST /api/v1/substack/user/notes` | 1 per page (2 from January 31, 2027) | A writer's Notes feed, newest first, 25 a page: their short notes and the posts they restacked. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

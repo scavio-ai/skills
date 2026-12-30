@@ -36,7 +36,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=medium-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Medium calls cost 1 to 4 credits; the table below has each price.
+3. A new account starts with 50 credits. Medium calls cost 1 to 4 credits (2 to 9 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -56,11 +56,11 @@ Base URL: `https://api.scavio.dev`.
 | Endpoint | Credits | What it returns |
 |---|---|---|
 | `POST /api/v1/medium/profile` | 2 | A Medium author: name, bio, follower and following counts, avatar, and whether they are in the Partner Program. |
-| `POST /api/v1/medium/user/posts` | 1 per page | An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
-| `POST /api/v1/medium/publication` | 4 | A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. |
-| `POST /api/v1/medium/publication/posts` | 1 per page | Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
-| `POST /api/v1/medium/tag/posts` | 1 per page | The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. |
-| `POST /api/v1/medium/search/tags` | 2 per page | Medium tags that match a keyword, 10 a page, with follower and story counts. |
+| `POST /api/v1/medium/user/posts` | 1 per page (2 from January 31, 2027) | An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
+| `POST /api/v1/medium/publication` | 4 (9 from January 31, 2027) | A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. |
+| `POST /api/v1/medium/publication/posts` | 1 per page (2 from January 31, 2027) | Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. A list ends at the newest 25; past the first page the text is an opening line, so send the url to post for the full text. Member-only stories can be cut to the public preview. |
+| `POST /api/v1/medium/tag/posts` | 1 per page (2 from January 31, 2027) | The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. |
+| `POST /api/v1/medium/search/tags` | 2 per page (5 from January 31, 2027) | Medium tags that match a keyword, 10 a page, with follower and story counts. |
 | `POST /api/v1/medium/post` | 2 | One Medium story by link: full text and paragraphs, tags, clap, clapper and response counts, word count, author and publication. A member-only story comes with its public preview only. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.

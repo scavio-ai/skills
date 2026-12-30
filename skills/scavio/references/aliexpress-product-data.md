@@ -42,7 +42,7 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 ## Endpoints
 
-Base URL: `https://api.scavio.dev`. Every AliExpress endpoint costs **1 credit**.
+Base URL: `https://api.scavio.dev`. Every AliExpress endpoint costs **1 credit**; `seller-products` costs 2 from January 31, 2027.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
@@ -51,7 +51,7 @@ Base URL: `https://api.scavio.dev`. Every AliExpress endpoint costs **1 credit**
 | `POST /api/v1/aliexpress/reviews` | 1 | Customer reviews: text with English translation, star rating, buyer country, per-SKU variant, photos, votes, and the product's full rating breakdown. Up to 50 per call |
 | `POST /api/v1/aliexpress/product` | 1 | One product in full: title, current/original price, discount, rating, review count, every SKU variant group with options, full image gallery, free-shipping flag, and flat seller fields (`seller_name`, `store_id`, `seller_positive_rate`, `seller_followers`; null when the page does not show them). Typically responds in 20-60 seconds |
 | `POST /api/v1/aliexpress/seller` | 1 | A storefront profile: name, store id, follower count, plus rating, opening date and catalogue size when published. Typically responds in 20-60 seconds |
-| `POST /api/v1/aliexpress/seller-products` | 1 | A seller's catalogue, 30 items per page, with `total_products` reporting the full size. Typically responds in 20-60 seconds |
+| `POST /api/v1/aliexpress/seller-products` | 1 (2 from January 31, 2027) | A seller's catalogue, 30 items per page, with `total_products` reporting the full size. Typically responds in 20-60 seconds |
 
 ## Two facts that decide how you call this
 
@@ -188,7 +188,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 
 ## Guardrails
 
-- Every call is **1 credit**, including one that comes back empty.
+- Every call is **1 credit** (`seller-products` 2 from January 31, 2027), including one that comes back empty.
 - Send `ship_to` and `currency` explicitly - they change prices, delivery estimates and which items appear at all.
 - Under a `min_price`/`max_price` filter, `total_results` is `null` by design; use the `products` array, not the total.
 - The `product`, `seller` and `seller-products` endpoints typically take 20-60 seconds and can take longer. Allow a client timeout of at least 180 seconds.

@@ -31,7 +31,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=discourse-forum-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Discourse calls cost 3 to 7 credits; the table below has each price.
+3. A new account starts with 50 credits. Discourse calls cost 3 to 7 credits (5 to 14 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -50,9 +50,9 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/discourse/latest` | 7 per page | The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. |
-| `POST /api/v1/discourse/search` | 6 per page | Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. |
-| `POST /api/v1/discourse/topic` | 3 | A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. |
+| `POST /api/v1/discourse/latest` | 7 per page (14 from January 31, 2027) | The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. |
+| `POST /api/v1/discourse/search` | 6 per page (13 from January 31, 2027) | Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. |
+| `POST /api/v1/discourse/topic` | 3 (5 from January 31, 2027) | A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

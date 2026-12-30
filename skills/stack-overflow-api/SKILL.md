@@ -1,6 +1,6 @@
 ---
 name: stack-overflow-api
-description: "Stack Overflow API: question search with tag and sort filters, trending questions, one question in full, its answers with full text, and user profiles. Stack Overflow is the question and answer site for programmers; the same calls read the other Stack Exchange sites (Server Fault, Super User, Ask Ubuntu, Mathematics). 5 endpoints, 1, 3, 4 or 9 credits each, structured JSON. No account on Stack Overflow needed."
+description: "Stack Overflow API: question search with tag and sort filters, trending questions, one question in full, its answers with full text, and user profiles. Stack Overflow is the question and answer site for programmers; the same calls read the other Stack Exchange sites (Server Fault, Super User, Ask Ubuntu, Mathematics). 5 endpoints, 1, 3, 4 or 9 credits each (1, 6, 9 or 19 from January 31, 2027), structured JSON. No account on Stack Overflow needed."
 version: 1.0.0
 tags: stack-overflow, stack-overflow-api, stackoverflow, stack-exchange, programming-questions, developer-qa, answers, server-fault, super-user, rag, agents, structured-data, json, ai-agents
 metadata:
@@ -52,7 +52,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=stack-overflow-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Stack Overflow calls cost 1 to 9 credits; the table below has each price.
+3. A new account starts with 50 credits. Stack Overflow calls cost 1 to 9 credits (1 to 19 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -71,11 +71,11 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/stackoverflow/search` | 3 per page | Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. |
-| `POST /api/v1/stackoverflow/trending` | 3 per page | Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. |
+| `POST /api/v1/stackoverflow/search` | 3 per page (6 from January 31, 2027) | Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. |
+| `POST /api/v1/stackoverflow/trending` | 3 per page (6 from January 31, 2027) | Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. |
 | `POST /api/v1/stackoverflow/post` | 1 | One question with its full text, score, views, tags and the id of the accepted answer. |
-| `POST /api/v1/stackoverflow/post/answers` | 9 per page | The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. |
-| `POST /api/v1/stackoverflow/profile` | 4 | A user: reputation, gold, silver and bronze badges, location, website and when the account was created. |
+| `POST /api/v1/stackoverflow/post/answers` | 9 per page (19 from January 31, 2027) | The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. |
+| `POST /api/v1/stackoverflow/profile` | 4 (9 from January 31, 2027) | A user: reputation, gold, silver and bronze badges, location, website and when the account was created. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
@@ -83,7 +83,7 @@ A call that finds nothing costs 0 credits, so `credits_used` in the answer is th
 
 1. `/search` with `keyword`, optionally `tag` and `sort`; rows carry the score, the answer count and `accepted_answer_id`.
 2. `/post` with the question's `url` for the full text (1 credit).
-3. `/post/answers` for the answers, highest score first (9 credits for 20).
+3. `/post/answers` for the answers, highest score first (9 credits for 20, 19 from January 31, 2027).
 
 ## Parameters
 

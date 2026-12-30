@@ -1,6 +1,6 @@
 ---
 name: nextdoor-api
-description: "Nextdoor API: city pages with residents, average age and income, homeowner share and FAQs, neighborhood and agency pages with name and description, and the list of a city's neighborhoods. Nextdoor (nextdoor.com) is a neighborhood network; this skill reads its public city, neighborhood and public agency pages only. 2 endpoints, 1 credit each, structured JSON. No account on Nextdoor needed."
+description: "Nextdoor API: city pages with residents, average age and income, homeowner share and FAQs, neighborhood and agency pages with name and description, and the list of a city's neighborhoods. Nextdoor (nextdoor.com) is a neighborhood network; this skill reads its public city, neighborhood and public agency pages only. 2 endpoints, 1 credit each (2 from January 31, 2027), structured JSON. No account on Nextdoor needed."
 version: 1.0.0
 tags: nextdoor, nextdoor-api, neighborhoods, neighborhood-data, city-data, local-data, real-estate-research, demographics, us-cities, agents, structured-data, json, ai-agents
 metadata:
@@ -49,7 +49,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=nextdoor-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Nextdoor call costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every Nextdoor call costs 1 credit (2 from January 31, 2027), so 50 credits cover 50 calls (25 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -68,8 +68,8 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/nextdoor/profile` | 1 | A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. |
-| `POST /api/v1/nextdoor/city/neighborhoods` | 1 per page | The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. |
+| `POST /api/v1/nextdoor/profile` | 1 (2 from January 31, 2027) | A public Nextdoor page of a city, a neighborhood or a public agency such as a police department. City pages carry the most: residents, average age and income, homeowner share, scores, counts of neighborhoods, groups and classifieds, and FAQs. Neighborhood and agency pages carry name, description and image; the other fields are null. |
+| `POST /api/v1/nextdoor/city/neighborhoods` | 1 per page (2 from January 31, 2027) | The first 50 neighborhoods of a city on Nextdoor with their page links, in alphabetical order, 25 a page. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

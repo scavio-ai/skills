@@ -7,7 +7,7 @@ This is HEMA the retailer (founded in Amsterdam in 1926, almost entirely own-bra
 **The job this skill is for: HEMA store stock.** For up to 12 HEMA articles, the sellable units HEMA's store service reports at each store near a city or postcode, with HEMA's stock level, next to the article's dated promotion, across the Netherlands, Belgium, France and Germany, plus HEMA's stores in Luxembourg and Austria, on a dated read.
 
 Eight limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** A not-found (an unknown article number, category, campaign or store id, a place HEMA's store finder cannot find) is a `404` charged 1 credit. A refused input (`400`) and a failed call (`502`, `503`) are not charged.
+- **1 credit per call, every endpoint** (`/store` 3 from January 31, 2027). A not-found (an unknown article number, category, campaign or store id, a place HEMA's store finder cannot find) is a `404` charged at the same price. A refused input (`400`) and a failed call (`502`, `503`) are not charged.
 - **Store stock is what HEMA's store service reports, at the moment of the call.** `sellable_units` is the count HEMA's store service gives for that store and `stock_level` its level (`full`, `regular`, `limited`). Report "HEMA's store service reported 19 sellable units at Utrecht-Centrum at 10:12 on 2026-11-22", never "the shelf has it" or "in stock at HEMA". Scavio makes no promise of its accuracy.
 - **One article number, a price per market.** `sku` (6 to 8 digits, `15300147`) is the same on every webshop; the price is set per market. On 2026-11-22 article `15300147` read EUR 8.99 on nl, fr and de and EUR 9.99 on be. Never carry one market's price over to another.
 - **Store stock needs one size and colour.** A list item's `sku` can be a colour group id (`4230175BLACK`); for store stock send a variant `sku` (`4230176`, from `online.variants[]` on the list item or `variants.groups[].variants[]` on the product).
@@ -48,7 +48,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=hema-store-stock-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every call in this skill costs 1 credit.
+3. A new account starts with 50 credits. Every call in this skill costs 1 credit (`/store` 3 from January 31, 2027).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -78,7 +78,7 @@ Base URL: `https://api.scavio.dev`. In the captures, store, sale, offers, campai
 | `POST /api/v1/hema/campaign` | A campaign page (`christmas` on every webshop, `sinterklaas` on nl and be, or a campaign slug) with its products and promotion texts | 1 |
 | `POST /api/v1/hema/suggestions` | Search suggestions for a partial query: phrases, categories with product counts, up to 5 products | 1 |
 | `POST /api/v1/hema/stores` | Every HEMA store of a country, or the stores near a city, postcode or point, with address, hours, special hours, closed dates and services | 1 |
-| `POST /api/v1/hema/store` | One store by `store_id`, optionally with one article's stock there | 1 |
+| `POST /api/v1/hema/store` | One store by `store_id`, optionally with one article's stock there | 1 (3 from January 31, 2027) |
 | `POST /api/v1/hema/reviews` | One article's reviews: rating distribution, average, rating and text-review counts, 8 reviews on page 1 then 30 per page | 1 |
 
 ## Markets
@@ -511,7 +511,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `400` means a missing or invalid parameter, and it is not charged: a `country` outside nl, be, fr, de, lu, at; `lu` or `at` on a webshop endpoint; a `language` the country does not have (or any `language` for lu / at); both or neither of `sku` / `url`; a link whose market disagrees with `country` / `language`; more than 12 `skus`; more than 6 `filters`; a `page` above 100 (reviews: above 5); an unknown `sort`; `new_only` on `/new-arrivals`; `/sale` on fr; `/offers` on fr or de; `sinterklaas` on fr or de.
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is charged 1 credit: "HEMA has no article 99999991 on nl-nl (or the number does not exist).", "HEMA has no category <path> on this market.", "HEMA has no campaign page <slug> on this market.", "HEMA's store finder found no place for "<query>" in NL.", "HEMA's store service has no store <id>.". Take article numbers, paths and store ids from a previous answer rather than guessing them. A search with no match is a `200` with `total` 0, not a `404`.
+- `404` means not found, and it is charged 1 credit (3 on `/store` from January 31, 2027): "HEMA has no article 99999991 on nl-nl (or the number does not exist).", "HEMA has no category <path> on this market.", "HEMA has no campaign page <slug> on this market.", "HEMA's store finder found no place for "<query>" in NL.", "HEMA's store service has no store <id>.". Take article numbers, paths and store ids from a previous answer rather than guessing them. A search with no match is a `200` with `total` 0, not a `404`.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=hema-store-stock-api).
 - `502` means HEMA data was temporarily unavailable ("HEMA is temporarily unavailable. Please try again."). It is not charged, so retry after a few seconds.
 - `503` with a `Retry-After` header means HEMA is busy ("HEMA is busy right now. Please retry in a few seconds."): wait the `Retry-After` seconds and send it again. Not charged.

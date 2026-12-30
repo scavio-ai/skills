@@ -16,7 +16,7 @@ See also: `weibo-scraper-api`, `douyin-scraper-api`, `zhihu-api` and `wechat-off
 
 ## Limits to know first
 
-- **Every endpoint costs 4 credits**, so say the total before you page.
+- **Every endpoint costs 4 credits (8 from January 31, 2027)**, so say the total before you page.
 - `/user/posts` and `/hashtag/posts` carry only the like count and often no text. `/post` has every count.
 - Send note links from our answers unchanged, with their `xsec_token`.
 - Many accounts hide followers or following: the answer is empty and free.
@@ -39,7 +39,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=xiaohongshu-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every Xiaohongshu call costs 4 credits, so 50 credits cover 12 calls.
+3. A new account starts with 50 credits. Every Xiaohongshu call costs 4 credits (8 from January 31, 2027), so 50 credits cover 12 calls (6 from that date).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -58,24 +58,24 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/xiaohongshu/search` | 4 per page | Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. |
-| `POST /api/v1/xiaohongshu/search/users` | 4 per page | Accounts that match a keyword, up to 20 a page, with their verification. |
-| `POST /api/v1/xiaohongshu/search/suggestions` | 4 | What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. |
-| `POST /api/v1/xiaohongshu/search/products` | 4 per page | Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. |
-| `POST /api/v1/xiaohongshu/profile` | 4 | An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. |
-| `POST /api/v1/xiaohongshu/user/posts` | 4 per page | An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. |
-| `POST /api/v1/xiaohongshu/user/followers` | 4 per page | Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. |
-| `POST /api/v1/xiaohongshu/user/following` | 4 per page | Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. |
-| `POST /api/v1/xiaohongshu/post` | 4 | One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. |
-| `POST /api/v1/xiaohongshu/post/video` | 4 | A link to the video file of a video note, with its length. |
-| `POST /api/v1/xiaohongshu/post/comments` | 4 per page | Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. |
-| `POST /api/v1/xiaohongshu/post/comments/replies` | 4 per page | Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. |
-| `POST /api/v1/xiaohongshu/hashtag` | 4 | A hashtag topic: name, description, view count and how many notes discuss it. |
-| `POST /api/v1/xiaohongshu/hashtag/posts` | 4 per page | Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. |
-| `POST /api/v1/xiaohongshu/trending` | 4 per page | Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. |
-| `POST /api/v1/xiaohongshu/trending/searches` | 4 | The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. |
-| `POST /api/v1/xiaohongshu/product` | 4 | One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. |
-| `POST /api/v1/xiaohongshu/product/reviews` | 4 per page | Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. |
+| `POST /api/v1/xiaohongshu/search` | 4 per page (8 from January 31, 2027) | Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. |
+| `POST /api/v1/xiaohongshu/search/users` | 4 per page (8 from January 31, 2027) | Accounts that match a keyword, up to 20 a page, with their verification. |
+| `POST /api/v1/xiaohongshu/search/suggestions` | 4 (8 from January 31, 2027) | What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. |
+| `POST /api/v1/xiaohongshu/search/products` | 4 per page (8 from January 31, 2027) | Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. |
+| `POST /api/v1/xiaohongshu/profile` | 4 (8 from January 31, 2027) | An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. |
+| `POST /api/v1/xiaohongshu/user/posts` | 4 per page (8 from January 31, 2027) | An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. |
+| `POST /api/v1/xiaohongshu/user/followers` | 4 per page (8 from January 31, 2027) | Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. |
+| `POST /api/v1/xiaohongshu/user/following` | 4 per page (8 from January 31, 2027) | Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. |
+| `POST /api/v1/xiaohongshu/post` | 4 (8 from January 31, 2027) | One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. |
+| `POST /api/v1/xiaohongshu/post/video` | 4 (8 from January 31, 2027) | A link to the video file of a video note, with its length. |
+| `POST /api/v1/xiaohongshu/post/comments` | 4 per page (8 from January 31, 2027) | Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. |
+| `POST /api/v1/xiaohongshu/post/comments/replies` | 4 per page (8 from January 31, 2027) | Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user ids here, so authors carry their red_id and name. |
+| `POST /api/v1/xiaohongshu/hashtag` | 4 (8 from January 31, 2027) | A hashtag topic: name, description, view count and how many notes discuss it. |
+| `POST /api/v1/xiaohongshu/hashtag/posts` | 4 per page (8 from January 31, 2027) | Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. |
+| `POST /api/v1/xiaohongshu/trending` | 4 per page (8 from January 31, 2027) | Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. |
+| `POST /api/v1/xiaohongshu/trending/searches` | 4 (8 from January 31, 2027) | The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. The list can stay the same for a day. |
+| `POST /api/v1/xiaohongshu/product` | 4 (8 from January 31, 2027) | One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. |
+| `POST /api/v1/xiaohongshu/product/reviews` | 4 per page (8 from January 31, 2027) | Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

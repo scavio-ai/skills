@@ -31,7 +31,7 @@ Do not use it for a site that is not in the table. For an arbitrary page, `refer
 
 ## Platforms
 
-Each row is one reference file. Open it before the first call to that platform. Endpoint counts and credits are per call unless the row says otherwise; the reference has the exact table.
+Each row is one reference file. Open it before the first call to that platform. Endpoint counts and credits are per call unless the row says otherwise; the reference has the exact table. A price in brackets with a date replaces the first one on that date (00:00 UTC).
 
 **Search**
 
@@ -61,7 +61,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Albertsons (Safeway, Vons, Jewel-Osco) | [safeway-grocery-data](references/safeway-grocery-data.md) | 6 | 1 |
 | ALDI | [aldi-grocery-data](references/aldi-grocery-data.md) | 3 | 1 |
 | Alibaba.com | [alibaba-wholesale-api](references/alibaba-wholesale-api.md) | 11 | 1 |
-| AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 |
+| AliExpress | [aliexpress-product-data](references/aliexpress-product-data.md) | 6 | 1 (1 or 2 from January 31, 2027) |
 | Allegro | [allegro-api](references/allegro-api.md) | 7 | 2 |
 | Amazon | [amazon-product-data](references/amazon-product-data.md) | 3 | 1 |
 | American Eagle & Aerie (jeans, clothing, intimates, activewear) | [american-eagle-api](references/american-eagle-api.md) | 3 | 1 |
@@ -166,7 +166,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Harbor Freight | [harbor-freight-api](references/harbor-freight-api.md) | 7 | 1 |
 | Harley-Davidson | [harley-davidson-api](references/harley-davidson-api.md) | 3 | 1 |
 | HEB | [heb-grocery-data](references/heb-grocery-data.md) | 3 | 2 |
-| HEMA | [hema-store-stock-api](references/hema-store-stock-api.md) | 13 | 1 |
+| HEMA | [hema-store-stock-api](references/hema-store-stock-api.md) | 13 | 1 (1 or 3 from January 31, 2027) |
 | Hershey's Store | [hersheys-candy-prices-api](references/hersheys-candy-prices-api.md) | 5 | 1 |
 | HMV (hmv.com: UK music, film and pop-culture retailer; gb in GBP) | [hmv-api](references/hmv-api.md) | 3 | 1 |
 | Home Depot | [home-depot-product-data](references/home-depot-product-data.md) | 12 | US 2 (shipping 4); Canada 1 |
@@ -303,7 +303,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | The Works (theworks.co.uk: UK books, toys, games, jigsaws, stationery and crafts store; gb in GBP) | [the-works-uk-api](references/the-works-uk-api.md) | 4 | 1 |
 | thredUP | [thredup-api](references/thredup-api.md) | 12 | 1 |
 | ThriftBooks | [thriftbooks-api](references/thriftbooks-api.md) | 8 | 1 |
-| TikTok Shop | [tiktok-shop-api](references/tiktok-shop-api.md) | 8 | 1 |
+| TikTok Shop | [tiktok-shop-api](references/tiktok-shop-api.md) | 8 | 1 (1 or 2 from January 31, 2027) |
 | Titleist | [titleist-api](references/titleist-api.md) | 6 | 1 |
 | Tractor Supply | [tractor-supply-prices-api](references/tractor-supply-prices-api.md) | 12 | 1; product 2 on a store's first lookup, store-prices 1 per 5 lookups (25 new stores 11) |
 | Trade Me (trademe.co.nz: New Zealand's online marketplace; New Zealand only, NZD) | [trade-me-api](references/trade-me-api.md) | 2 | 1 |
@@ -343,52 +343,52 @@ Each row is one reference file. Open it before the first call to that platform. 
 
 | Platform | Reference | Endpoints | Credits per call |
 |---|---|---|---|
-| Behance | [behance-api](references/behance-api.md) | 1 | 1 |
-| Bluesky | [bluesky-api](references/bluesky-api.md) | 6 | 1 |
-| DeviantArt | [deviantart-api](references/deviantart-api.md) | 5 | 1 or 2 |
-| Discord | [discord-server-api](references/discord-server-api.md) | 3 | 1 or 3 |
-| Discourse | [discourse-forum-api](references/discourse-forum-api.md) | 3 | 3, 6 or 7 |
-| Douban | [douban-api](references/douban-api.md) | 8 | 1, 3, 4 or 6 |
+| Behance | [behance-api](references/behance-api.md) | 1 | 1 (2 from January 31, 2027) |
+| Bluesky | [bluesky-api](references/bluesky-api.md) | 6 | 1 (2 or 3 from January 31, 2027) |
+| DeviantArt | [deviantart-api](references/deviantart-api.md) | 5 | 1 or 2 (2 or 4 from January 31, 2027) |
+| Discord | [discord-server-api](references/discord-server-api.md) | 3 | 1 or 3 (1, 2 or 5 from January 31, 2027) |
+| Discourse | [discourse-forum-api](references/discourse-forum-api.md) | 3 | 3, 6 or 7 (5, 13 or 14 from January 31, 2027) |
+| Douban | [douban-api](references/douban-api.md) | 8 | 1, 3, 4 or 6 (1 to 12 from January 31, 2027) |
 | Douyin | [douyin-scraper-api](references/douyin-scraper-api.md) | 27 | 1; search 10 |
-| Dribbble | [dribbble-api](references/dribbble-api.md) | 3 | 1 or 3 |
+| Dribbble | [dribbble-api](references/dribbble-api.md) | 3 | 1 or 3 (2 or 6 from January 31, 2027) |
 | Facebook | [facebook-scraper-api](references/facebook-scraper-api.md) | 11 | 1 |
-| Gab | [gab-social-api](references/gab-social-api.md) | 4 | 1 |
-| Hacker News | [hacker-news-api](references/hacker-news-api.md) | 6 | 1, 3, 4 or 10 |
+| Gab | [gab-social-api](references/gab-social-api.md) | 4 | 1 (2 from January 31, 2027) |
+| Hacker News | [hacker-news-api](references/hacker-news-api.md) | 6 | 1, 3, 4 or 10 (1, 6, 8 or 21 from January 31, 2027) |
 | Instagram | [instagram-scraper-api](references/instagram-scraper-api.md) | 20 | 1-2 |
-| Juejin | [juejin-api](references/juejin-api.md) | 1 | 10 |
+| Juejin | [juejin-api](references/juejin-api.md) | 1 | 10 (21 from January 31, 2027) |
 | Kuaishou | [kuaishou-scraper-api](references/kuaishou-scraper-api.md) | 14 | 1, 2, 10 or 40 |
-| Lemmy | [lemmy-api](references/lemmy-api.md) | 4 | 1 |
-| LinkedIn | [linkedin-scraper-api](references/linkedin-scraper-api.md) | 9 | 1-30 |
-| Lobsters | [lobsters-api](references/lobsters-api.md) | 7 | 1 or 2 |
+| Lemmy | [lemmy-api](references/lemmy-api.md) | 4 | 1 (2 from January 31, 2027) |
+| LinkedIn | [linkedin-scraper-api](references/linkedin-scraper-api.md) | 9 | 1-30 (12-72 from January 31, 2027) |
+| Lobsters | [lobsters-api](references/lobsters-api.md) | 7 | 1 or 2 (1 or 5 from January 31, 2027) |
 | LowEndTalk | [lowendtalk-api](references/lowendtalk-api.md) | 3 | 1 |
-| Mastodon | [mastodon-api](references/mastodon-api.md) | 4 | 1 |
-| Medium | [medium-api](references/medium-api.md) | 7 | 1, 2 or 4 |
-| Nextdoor | [nextdoor-api](references/nextdoor-api.md) | 2 | 1 |
-| NodeSeek | [nodeseek-api](references/nodeseek-api.md) | 5 | 1 or 4 |
-| Patreon | [patreon-api](references/patreon-api.md) | 3 | 1 |
+| Mastodon | [mastodon-api](references/mastodon-api.md) | 4 | 1 (2 from January 31, 2027) |
+| Medium | [medium-api](references/medium-api.md) | 7 | 1, 2 or 4 (2, 5 or 9 from January 31, 2027) |
+| Nextdoor | [nextdoor-api](references/nextdoor-api.md) | 2 | 1 (2 from January 31, 2027) |
+| NodeSeek | [nodeseek-api](references/nodeseek-api.md) | 5 | 1 or 4 (1 or 9 from January 31, 2027) |
+| Patreon | [patreon-api](references/patreon-api.md) | 3 | 1 (2 from January 31, 2027) |
 | Pinterest | [pinterest-api](references/pinterest-api.md) | 6 | 1; url-stats 1-2 |
-| Product Hunt | [product-hunt-api](references/product-hunt-api.md) | 4 | 1 or 2 |
-| PTT | [ptt-api](references/ptt-api.md) | 6 | 1, 2 or 9 |
+| Product Hunt | [product-hunt-api](references/product-hunt-api.md) | 4 | 1 or 2 (1, 2 or 4 from January 31, 2027) |
+| PTT | [ptt-api](references/ptt-api.md) | 6 | 1, 2 or 9 (1, 5 or 19 from January 31, 2027) |
 | Reddit | [reddit-search-api](references/reddit-search-api.md) | 14 | 1 |
-| Snapchat | [snapchat-api](references/snapchat-api.md) | 4 | 1 |
-| SSPAI | [sspai-api](references/sspai-api.md) | 1 | 6 |
-| Stack Overflow | [stack-overflow-api](references/stack-overflow-api.md) | 5 | 1, 3, 4 or 9 |
-| Substack | [substack-api](references/substack-api.md) | 7 | 1 or 2 |
+| Snapchat | [snapchat-api](references/snapchat-api.md) | 4 | 1 (2 from January 31, 2027) |
+| SSPAI | [sspai-api](references/sspai-api.md) | 1 | 6 (12 from January 31, 2027) |
+| Stack Overflow | [stack-overflow-api](references/stack-overflow-api.md) | 5 | 1, 3, 4 or 9 (1, 6, 9 or 19 from January 31, 2027) |
+| Substack | [substack-api](references/substack-api.md) | 7 | 1 or 2 (2 from January 31, 2027) |
 | Telegram | [telegram-scraper-api](references/telegram-scraper-api.md) | 8 | 1 |
 | Threads | [threads-net-api](references/threads-net-api.md) | 6 | 4 by username; others 2 |
 | TikTok | [tiktok-scraper-api](references/tiktok-scraper-api.md) | 24 | 1 |
-| Toutiao | [toutiao-api](references/toutiao-api.md) | 7 | 1 or 5 |
-| Truth Social | [truth-social-api](references/truth-social-api.md) | 5 | 1 |
-| Tumblr | [tumblr-api](references/tumblr-api.md) | 3 | 1 or 9 |
+| Toutiao | [toutiao-api](references/toutiao-api.md) | 7 | 1 or 5 (1 or 10 from January 31, 2027) |
+| Truth Social | [truth-social-api](references/truth-social-api.md) | 5 | 1 (2 from January 31, 2027) |
+| Tumblr | [tumblr-api](references/tumblr-api.md) | 3 | 1 or 9 (2 or 19 from January 31, 2027) |
 | Twitch | [twitch-api](references/twitch-api.md) | 4 | 1 |
 | Twitter/X | [twitter-scraper-api](references/twitter-scraper-api.md) | 14 | 1 |
-| V2EX | [v2ex-api](references/v2ex-api.md) | 4 | 1, 4, 5 or 6 |
-| VK | [vk-api](references/vk-api.md) | 2 | 1 or 4 |
-| WeChat Channels | [wechat-channels-api](references/wechat-channels-api.md) | 3 | 5 or 6 |
-| WeChat Official Accounts | [wechat-official-accounts-api](references/wechat-official-accounts-api.md) | 8 | 4, 5 or 6 |
+| V2EX | [v2ex-api](references/v2ex-api.md) | 4 | 1, 4, 5 or 6 (1, 9, 11 or 12 from January 31, 2027) |
+| VK | [vk-api](references/vk-api.md) | 2 | 1 or 4 (2 or 8 from January 31, 2027) |
+| WeChat Channels | [wechat-channels-api](references/wechat-channels-api.md) | 3 | 5 or 6 (10 or 12 from January 31, 2027) |
+| WeChat Official Accounts | [wechat-official-accounts-api](references/wechat-official-accounts-api.md) | 8 | 4, 5 or 6 (8, 10 or 12 from January 31, 2027) |
 | Weibo | [weibo-scraper-api](references/weibo-scraper-api.md) | 30 | 1 |
-| Xiaohongshu | [xiaohongshu-api](references/xiaohongshu-api.md) | 18 | 4 |
-| YouTube | [youtube-data-api](references/youtube-data-api.md) | 17 | 1-5 |
+| Xiaohongshu | [xiaohongshu-api](references/xiaohongshu-api.md) | 18 | 4 (8 from January 31, 2027) |
+| YouTube | [youtube-data-api](references/youtube-data-api.md) | 17 | 1-5 (1-6 from January 31, 2027) |
 | Zhihu | [zhihu-api](references/zhihu-api.md) | 27 | 1 |
 
 **Travel**

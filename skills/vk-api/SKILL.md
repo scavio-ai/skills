@@ -1,6 +1,6 @@
 ---
 name: vk-api
-description: "VK API: posts on the public wall of a community or user with like, comment, repost and view counts, and community details with the subscriber count. VK (VKontakte, vk.com) is the largest Russian-language social network. 2 endpoints, 1 or 4 credits each, structured JSON. No account on VK needed."
+description: "VK API: posts on the public wall of a community or user with like, comment, repost and view counts, and community details with the subscriber count. VK (VKontakte, vk.com) is the largest Russian-language social network. 2 endpoints, 1 or 4 credits each (2 or 8 from January 31, 2027), structured JSON. No account on VK needed."
 version: 1.0.0
 tags: vk, vk-api, vkontakte, vk-scraper, russian-social-media, russia, wall-posts, communities, social-listening, market-research, agents, structured-data, json, ai-agents
 metadata:
@@ -50,7 +50,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=vk-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. VK calls cost 1 to 4 credits; the table below has each price.
+3. A new account starts with 50 credits. VK calls cost 1 to 4 credits (2 to 8 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -69,8 +69,8 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/vk/user/posts` | 4 | Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. |
-| `POST /api/v1/vk/community` | 1 | A public VK community: name, description, subscriber count, avatar and cover image. |
+| `POST /api/v1/vk/user/posts` | 4 (8 from January 31, 2027) | Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. |
+| `POST /api/v1/vk/community` | 1 (2 from January 31, 2027) | A public VK community: name, description, subscriber count, avatar and cover image. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 

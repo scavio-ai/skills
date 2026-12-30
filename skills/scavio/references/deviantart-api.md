@@ -35,7 +35,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=deviantart-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. DeviantArt calls cost 1 to 2 credits; the table below has each price.
+3. A new account starts with 50 credits. DeviantArt calls cost 1 to 2 credits (2 to 4 from January 31, 2027); the table below has each price.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -54,18 +54,18 @@ Base URL: `https://api.scavio.dev`.
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/deviantart/search` | 1 per page | Works that match a keyword, 30 a page, with title, description, image links and the artist. |
-| `POST /api/v1/deviantart/popular` | 1 per page | Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. |
-| `POST /api/v1/deviantart/user/posts` | 1 per page | The newest works in an artist's gallery, 30 a page and up to 100. |
-| `POST /api/v1/deviantart/post` | 2 | One work: image links, size, tags, content rating, and view, favorite, comment and download counts. |
-| `POST /api/v1/deviantart/profile` | 2 | An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. |
+| `POST /api/v1/deviantart/search` | 1 per page (2 from January 31, 2027) | Works that match a keyword, 30 a page, with title, description, image links and the artist. |
+| `POST /api/v1/deviantart/popular` | 1 per page (2 from January 31, 2027) | Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. |
+| `POST /api/v1/deviantart/user/posts` | 1 per page (2 from January 31, 2027) | The newest works in an artist's gallery, 30 a page and up to 100. |
+| `POST /api/v1/deviantart/post` | 2 (4 from January 31, 2027) | One work: image links, size, tags, content rating, and view, favorite, comment and download counts. |
+| `POST /api/v1/deviantart/profile` | 2 (4 from January 31, 2027) | An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. |
 
 A call that finds nothing costs 0 credits, so `credits_used` in the answer is the exact charge.
 
 ## Workflow
 
 1. `/search` or `/popular`, optionally with `category`.
-2. `/post` with a work's `url` for tags, content rating, and view, favorite, comment and download counts (2 credits).
+2. `/post` with a work's `url` for tags, content rating, and view, favorite, comment and download counts (2 credits, 4 from January 31, 2027).
 3. `/profile` for the artist, `/user/posts` for the gallery.
 
 ## Parameters
