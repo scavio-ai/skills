@@ -4679,6 +4679,18 @@
       "group": "Commerce",
       "endpoints": "6",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-sportsmans",
+      "slug": "sportsmans-warehouse-api",
+      "name": "sportsmans-warehouse-api",
+      "display": "Sportsman's Warehouse API - Outdoor Gear Prices, Clearance, Stores",
+      "query": "sportsmans warehouse api",
+      "reused": "no",
+      "platform": "Sportsman's Warehouse",
+      "group": "Commerce",
+      "endpoints": "5",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -6631,6 +6643,11 @@
       "dir": "scavio-bootbarn",
       "description": "Search Boot Barn, list its categories and online clearance, and read boots, clothing and hats with price in USD, original price, and every size with how many are left online as structured JSON. Find Boot Barn stores near a US ZIP and how many of one size they have. US store. 6 endpoints, 2 credits each.",
       "tags": "boot-barn, bootbarn, boot-barn-api, western-boots, cowboy-boots, work-boots, western-wear, clearance, store-stock, store-locator, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-sportsmans",
+      "description": "Search Sportsman's Warehouse, list its categories and online clearance by department, and read tents, boots, fishing and hunting gear with price in USD, original price, rating, and every size with its UPC, price and website availability as structured JSON. Find its stores by US state. US store. 5 endpoints, 1 credit each.",
+      "tags": "sportsmans-warehouse, sportsmans, sportsmans-warehouse-api, camping-gear, tents, fishing-gear, hunting-gear, outdoor-gear, boots, clearance, upc, store-locator, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [

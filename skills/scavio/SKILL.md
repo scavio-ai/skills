@@ -285,6 +285,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Spec's | [specs-liquor-prices](references/specs-liquor-prices.md) | 3 | 5 |
 | Spirit Halloween + Spencer's | [spirit-halloween-spencers-api](references/spirit-halloween-spencers-api.md) | 8 | 1 |
 | SportChek | [sportchek-api](references/sportchek-api.md) | 8 | 1 |
+| Sportsman's Warehouse | [sportsmans-warehouse-api](references/sportsmans-warehouse-api.md) | 5 | 1 |
 | SSENSE | [ssense-api](references/ssense-api.md) | 7 | 1 |
 | Staples | [staples-ink-prices-api](references/staples-ink-prices-api.md) | 12 | 1 |
 | StockX | [stockx-market-data-api](references/stockx-market-data-api.md) | 6 | 2; market 4 by url key |
