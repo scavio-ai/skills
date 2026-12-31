@@ -96,7 +96,7 @@ Send `state` or `url`, not both.
 
 The result is in `data`, next to `credits_used` and `credits_remaining`. Product lists have `total`, `total_pages`, `count` and `products`.
 
-- **Price.** `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then: 38.97 to 59.99 for the boots below. `regular_price` is the original price when the store shows a markdown for a single price, `null` otherwise. `promo_price` is always `null`.
+- **Price.** `price` is what the store charges now, the lowest when sizes differ, and `price_max` the highest then: 38.97 to 59.99 for the boots below. `regular_price` is the original price when the store shows one, often `null` when sizes differ in price. `promo_price` is always `null`.
 - **Sizes differ.** Each entry in `variants` is one size or choice with its own `sku`, `price`, `availability` and `upc`. Quote the variant when the user names a color or size. `option` holds any other choice.
 - **Clearance by size.** `variants[].clearance` is true when the store marks that very size as clearance. Other sizes of the same product can be at full price.
 - **Clearance list.** It is the website's own. Markdowns made only inside one store are not on the website and not in the answer.
