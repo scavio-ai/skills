@@ -89,6 +89,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | bol.com | [bol-com-api](references/bol-com-api.md) | 9 | 2; product by EAN 4 |
 | Bonanza | [bonanza-marketplace-api](references/bonanza-marketplace-api.md) | 10 | 1; listing with description 2; booth with profile 2 |
 | Books-A-Million | [books-a-million-api](references/books-a-million-api.md) | 7 | 1 |
+| Boot Barn | [boot-barn-api](references/boot-barn-api.md) | 6 | 2 |
 | Boots | [boots-uk-api](references/boots-uk-api.md) | 4 | 1 (2 when answered on the second attempt) |
 | Bose | [bose-api](references/bose-api.md) | 3 | 2 |
 | Bring a Trailer | [bring-a-trailer-api](references/bring-a-trailer-api.md) | 8 | 1 |

@@ -4667,6 +4667,18 @@
       "group": "Commerce",
       "endpoints": "3",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-bootbarn",
+      "slug": "boot-barn-api",
+      "name": "boot-barn-api",
+      "display": "Boot Barn API - Boot Search, Prices, Clearance, Store Stock",
+      "query": "boot barn api",
+      "reused": "no",
+      "platform": "Boot Barn",
+      "group": "Commerce",
+      "endpoints": "6",
+      "credits": "2"
     }
   ],
   "frontmatter": [
@@ -6614,6 +6626,11 @@
       "dir": "scavio-columbia",
       "description": "Search Columbia Sportswear, list its categories and read jackets, clothing and shoes with price in USD, regular price, rating, review count, fabric, and every color and size with its own price and availability as structured JSON. US store. 3 endpoints, 2 credits each.",
       "tags": "columbia, columbia-sportswear, columbia-sportswear-api, jackets, outerwear, outdoor-clothing, hiking, clothing-prices, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-bootbarn",
+      "description": "Search Boot Barn, list its categories and online clearance, and read boots, clothing and hats with price in USD, original price, and every size with how many are left online as structured JSON. Find Boot Barn stores near a US ZIP and how many of one size they have. US store. 6 endpoints, 2 credits each.",
+      "tags": "boot-barn, bootbarn, boot-barn-api, western-boots, cowboy-boots, work-boots, western-wear, clearance, store-stock, store-locator, product-data, product-search, ecommerce, retail, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [
