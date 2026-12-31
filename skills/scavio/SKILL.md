@@ -431,7 +431,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Movoto | [movoto-api](references/movoto-api.md) | 5 | 1 |
 | Public Storage | [public-storage-api](references/public-storage-api.md) | 3 | 1 |
 | Realtor.com | [realtor-com-property-data](references/realtor-com-property-data.md) | 6 | 1 |
-| Redfin | [redfin-property-data](references/redfin-property-data.md) | 3 | 1 |
+| Redfin | [redfin-property-data](references/redfin-property-data.md) | 3 | 1 (2 from January 31, 2027) |
 | Rent.com | [rent-com-api](references/rent-com-api.md) | 6 | 1 |
 | RentCafe | [rentcafe-api](references/rentcafe-api.md) | 6 | 1 |
 | Rightmove | [rightmove-property-data](references/rightmove-property-data.md) | 7 | 1 |

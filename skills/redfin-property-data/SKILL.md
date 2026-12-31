@@ -43,7 +43,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=redfin-property-data) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Endpoints in this skill cost 1 credit each unless the table below says otherwise.
+3. A new account starts with 50 credits. Endpoints in this skill cost 1 credit each (2 from January 31, 2027).
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -58,13 +58,13 @@ Authorization: Bearer $SCAVIO_API_KEY
 
 ## Endpoints
 
-Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/redfin`. Every endpoint costs **1 credit**.
+Base URL: `https://api.scavio.dev`. All paths are under `/api/v1/redfin`. Every endpoint costs **1 credit** (2 from January 31, 2027).
 
 | Endpoint | Credits | What it returns |
 |---|---|---|
-| `POST /api/v1/redfin/search` | 1 | Listings, up to 350 per page, page-paginated |
-| `POST /api/v1/redfin/property` | 1 | One listing in full, with the Redfin Estimate and comps |
-| `POST /api/v1/redfin/market` | 1 | Housing-market statistics for a region |
+| `POST /api/v1/redfin/search` | 1 (2 from January 31, 2027) | Listings, up to 350 per page, page-paginated |
+| `POST /api/v1/redfin/property` | 1 (2 from January 31, 2027) | One listing in full, with the Redfin Estimate and comps |
+| `POST /api/v1/redfin/market` | 1 (2 from January 31, 2027) | Housing-market statistics for a region |
 
 `/property` and `/market` read the property or region **page**, whose inlined request cache replaces the roughly 40 internal calls that page made - which is why they cost the same as a search.
 
@@ -189,7 +189,7 @@ Every response uses the envelope `{ data, response_time, credits_used, credits_r
 
 ## Guardrails
 
-- Every call is 1 credit, including a 350-row page. Prefer one wide page over several narrow ones.
+- Every call is 1 credit (2 from January 31, 2027), including a 350-row page. Prefer one wide page over several narrow ones.
 - **Never pass a city name as `location`.** If the user says "Austin", resolve it to a redfin.com region URL or a ZIP first, or ask them for one - a name will not work and there is no name-lookup endpoint here.
 - Never treat a ZIP as a `region_id`. It will resolve to a different city and return plausible-looking data for the wrong place.
 - `sold_within_days` only makes sense with `listing_status: sold`. Do not send it with a for-sale or rental search.
