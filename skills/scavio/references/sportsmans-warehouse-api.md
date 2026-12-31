@@ -100,7 +100,7 @@ The result is in `data`, next to `credits_used` and `credits_remaining`. Product
 - **Sizes differ.** Each entry in `variants` is one size or choice with its own `sku`, `price`, `availability` and `upc`. Quote the variant when the user names a color or size. `option` holds any other choice.
 - **Clearance by size.** `variants[].clearance` is true when the store marks that very size as clearance. Other sizes of the same product can be at full price.
 - **Clearance list.** It is the website's own. Markdowns made only inside one store are not on the website and not in the answer.
-- **Regular price of a product.** On `/product` it is known only for a product with one variant.
+- **Regular price of a product.** With several sizes `/product` gives `null`. Send one size's `sku` as `product_id`: the answer is that size alone, with its original price. For the boots below, `1526390` gives 38.97 and 59.99.
 - **Features.** `features` holds the feature list and the specifications, such as `Waterproof: Yes`.
 - **Stock.** `availability` is for the website: `in_stock` or `out_of_stock`, without a quantity. It says nothing about a store.
 - **Loose matches.** Words that match nothing are answered with loose matches. Check the names before presenting them as results.
