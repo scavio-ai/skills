@@ -313,6 +313,7 @@ Each row is one reference file. Open it before the first call to that platform. 
 | Tradera (tradera.com: Sweden's online marketplace for auctions, fixed-price and second-hand items; se in SEK) | [tradera-api](references/tradera-api.md) | 3 | 1 |
 | Trendyol | [trendyol-api](references/trendyol-api.md) | 12 | 1 |
 | TrueCar | [truecar-api](references/truecar-api.md) | 9 | 1 |
+| Uber Eats | [uber-eats-api](references/uber-eats-api.md) | 2 | 1 |
 | Ubiquiti Store (store.ui.com: UniFi Wi-Fi, switching, cloud gateways, cameras, door access; us, ca, uk, eu, jp, br, mx, sg, tw, me) | [ubiquiti-store-api](references/ubiquiti-store-api.md) | 3 | 1; whole-store search 2 |
 | UGG (boots, slippers, sandals, shoes, clothing) | [ugg-api](references/ugg-api.md) | 3 | 2 |
 | Ulta Beauty | [ulta-beauty-api](references/ulta-beauty-api.md) | 4 | 1 |

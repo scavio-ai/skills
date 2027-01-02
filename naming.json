@@ -4703,6 +4703,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "2"
+    },
+    {
+      "dir": "scavio-ubereats",
+      "slug": "uber-eats-api",
+      "name": "uber-eats-api",
+      "display": "Uber Eats API - Restaurants, Full Menus, Prices",
+      "query": "uber eats api",
+      "reused": "no",
+      "platform": "Uber Eats",
+      "group": "Commerce",
+      "endpoints": "2",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -6665,6 +6677,11 @@
       "dir": "scavio-doordash",
       "description": "List the DoorDash restaurants of a US city, all cuisines or one, with rating, review count, price range and address, and read one restaurant with its whole current menu, every item with its price in USD, regular price and offer, as structured JSON. US restaurants. 2 endpoints, 2 credits each.",
       "tags": "doordash, doordash-api, doordash-menu, restaurant-menu, menu-prices, restaurants, restaurant-data, food-delivery, menu-data, restaurant-ratings, opening-hours, local-data, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-ubereats",
+      "description": "List the restaurants Uber Eats has in a US city, by page or by cuisine, and read one restaurant with every menu it has, such as Breakfast and Lunch/Dinner, each item with its price in USD, offer and sold-out flag, plus rating, address, phone and hours, as structured JSON. US restaurants. 2 endpoints, 1 credit each.",
+      "tags": "uber-eats, ubereats, uber-eats-api, ubereats-api, uber-eats-menu, restaurant-menu, menu-prices, breakfast-menu, restaurants, restaurant-data, food-delivery, opening-hours, local-data, price-research, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [

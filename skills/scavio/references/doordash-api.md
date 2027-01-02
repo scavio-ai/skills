@@ -284,6 +284,8 @@ Part of `data` of `/store` for one restaurant, read the same day. The menu had 1
 - Other countries and currencies: US restaurants only, in USD.
 - Alerts when a menu or price changes.
 
+For Uber Eats, use the `uber-eats-api` skill with the same key. It returns every menu of a restaurant, also those of other hours.
+
 ## Guardrails
 
 - Never fabricate restaurants, menu items, prices, ratings or hours. Only return data the API returned.
@@ -340,6 +342,6 @@ The Scavio MCP server exposes the endpoints as tools: `search_doordash_restauran
 
 ## Docs
 
-- [Find Restaurants](https://scavio.dev/docs/doordash-stores?utm_source=agent-skills&utm_medium=skill&utm_campaign=doordash-api)
-- [Get Menu](https://scavio.dev/docs/doordash-store?utm_source=agent-skills&utm_medium=skill&utm_campaign=doordash-api)
+- [DoorDash Restaurants](https://scavio.dev/docs/doordash-stores?utm_source=agent-skills&utm_medium=skill&utm_campaign=doordash-api)
+- [DoorDash Menu](https://scavio.dev/docs/doordash-store?utm_source=agent-skills&utm_medium=skill&utm_campaign=doordash-api)
 - [DoorDash API overview](https://scavio.dev/doordash-api?utm_source=agent-skills&utm_medium=skill&utm_campaign=doordash-api)
