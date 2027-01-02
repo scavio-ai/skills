@@ -4715,6 +4715,18 @@
       "group": "Commerce",
       "endpoints": "2",
       "credits": "1"
+    },
+    {
+      "dir": "scavio-talabat",
+      "slug": "talabat-api",
+      "name": "talabat-api",
+      "display": "Talabat API - UAE Restaurants, Menus, Delivery Fees",
+      "query": "talabat api",
+      "reused": "no",
+      "platform": "Talabat",
+      "group": "Commerce",
+      "endpoints": "3",
+      "credits": "1"
     }
   ],
   "frontmatter": [
@@ -6682,6 +6694,11 @@
       "dir": "scavio-ubereats",
       "description": "List the restaurants Uber Eats has in a US city, by page or by cuisine, and read one restaurant with every menu it has, such as Breakfast and Lunch/Dinner, each item with its price in USD, offer and sold-out flag, plus rating, address, phone and hours, as structured JSON. US restaurants. 2 endpoints, 1 credit each.",
       "tags": "uber-eats, ubereats, uber-eats-api, ubereats-api, uber-eats-menu, restaurant-menu, menu-prices, breakfast-menu, restaurants, restaurant-data, food-delivery, opening-hours, local-data, price-research, agents, structured-data, json, ai-agents"
+    },
+    {
+      "dir": "scavio-talabat",
+      "description": "Find the areas Talabat delivers to in the United Arab Emirates, list the restaurants and shops that deliver to one area with rating, delivery fee, minimum order and delivery time as its website shows them, and read one branch with its whole menu and prices in AED, in English or Arabic, as structured JSON. UAE only. 3 endpoints, 1 credit each.",
+      "tags": "talabat, talabat-api, talabat-uae, talabat-menu, uae, dubai, abu-dhabi, sharjah, restaurant-menu, menu-prices, restaurants, food-delivery, delivery-fee, arabic, aed, agents, structured-data, json, ai-agents"
     }
   ],
   "groups": [

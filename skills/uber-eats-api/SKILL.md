@@ -397,7 +397,7 @@ The `doordash-api` skill reads DoorDash with the same key. The two answer differ
 | Rating in the city list | No | Yes |
 | Credits per call | 1 | 2 |
 
-The same restaurant has a different id on each.
+The same restaurant has a different id on each. For restaurants in the United Arab Emirates, use `talabat-api`.
 
 ## Not available
 

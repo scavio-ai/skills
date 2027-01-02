@@ -284,7 +284,7 @@ Part of `data` of `/store` for one restaurant, read the same day. The menu had 1
 - Other countries and currencies: US restaurants only, in USD.
 - Alerts when a menu or price changes.
 
-For Uber Eats, use the `uber-eats-api` skill with the same key. It returns every menu of a restaurant, also those of other hours.
+For Uber Eats, use the `uber-eats-api` skill with the same key. It returns every menu of a restaurant, also those of other hours. For restaurants in the United Arab Emirates, use `talabat-api`.
 
 ## Guardrails
 
