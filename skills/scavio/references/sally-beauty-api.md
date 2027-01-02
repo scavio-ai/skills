@@ -5,7 +5,7 @@ Read Sally Beauty (sallybeauty.com, the US and Canadian beauty supply chain) and
 **The job this skill is for: what a Sally Beauty item costs today and where it is in stock.** Every product carries the price, the regular price when a lower price applies and the running promotions; one product adds the exact count of units the site can sell online, and store stock gives the exact units at each Sally Beauty store nearby. On 2026-11-28 ion Color Defense Sulfate Free Shampoo 10.5 oz (SBS-302313) read $9.59 against $11.99, 77,098 units online, in stock at 29 of 30 stores near 90012 with 8 units at the nearest.
 
 Six limits shape every answer, so say them plainly:
-- **1 credit per call, every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
+- **1 credit per call (2 from January 10, 2027), every endpoint.** `credits_used` in the response is the truth. A not-found (`404`) is charged; a refused input (`400`) and a failed call (`502`, `503`) are not.
 - **Four sites, one parameter.** `site` is `sally-us` (sallybeauty.com, USD, the default), `sally-ca` (sallybeauty.ca, CAD), `cosmoprof-us` (cosmoprofbeauty.com) or `cosmoprof-ca` (cosmoprofbeauty.ca). Sally Beauty UK and Ireland are a separate storefront and are not covered.
 - **CosmoProf is for licensed professionals.** Its prices, availability and store stock show to signed-in professionals only, so they are null; `/store-stock` and `/reviews` refuse CosmoProf sites (`400`, not charged).
 - **Stock per size.** A product with sizes is stocked per size: send a size's sku (`variations[].values[].sku`) for that size's price and units; `/store-stock` with a product that has sizes is a `400` listing them.
@@ -41,7 +41,7 @@ call below. The whole path from nothing to a working key is self-serve:
 
 1. Sign up at [dashboard.scavio.dev](https://dashboard.scavio.dev/sign-up?utm_source=agent-skills&utm_medium=skill&utm_campaign=sally-beauty-api) - email or Google, no card required.
 2. A key is created for the account automatically at signup. It is on the dashboard under API Keys, ready to copy.
-3. A new account starts with 50 credits. Every call in this skill costs 1 credit, so 50 credits cover 50 calls.
+3. A new account starts with 50 credits. Every call in this skill costs 1 credit (2 from January 10, 2027), so 50 credits cover 50 calls today.
 
 When the balance runs out the API answers `402` with a JSON body carrying
 `billing_url`. Topping up needs no code change - the same key keeps working.
@@ -195,7 +195,7 @@ Every response uses the envelope `{ data, response_time, fetched_at, credits_use
 - `400` means a missing or invalid parameter, and it is not charged: "product_id or url is required"; "site must be one of: sally-us, sally-ca, cosmoprof-us, cosmoprof-ca."; "department is for Sally Beauty sites; CosmoProf has one clearance category."; "store_stock is for Sally Beauty sites (sally-us, sally-ca): CosmoProf shows store stock to signed-in licensed professionals."; a product with sizes on store-stock (the answer lists the sizes' skus).
 - `401` means the API key is invalid or missing. Check `SCAVIO_API_KEY`.
 - `402` means the balance is out of credits. The body carries `billing_url`.
-- `404` means not found, and it is charged 1 credit: an unknown product or category id.
+- `404` means not found, and it is charged like any call: an unknown product or category id.
 - `429` means rate or usage limit exceeded. Wait before retrying. See [rate limits](https://scavio.dev/docs/rate-limits?utm_source=agent-skills&utm_medium=skill&utm_campaign=sally-beauty-api).
 - `502` and `503` mean the site's data was temporarily unavailable. They are not charged, so retry after a few seconds.
 - Most calls take 3-20 seconds; reviews 30-120. Allow a client timeout of at least 240 seconds.
